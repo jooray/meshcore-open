@@ -1,5 +1,6 @@
 package com.meshcore.meshcore_open
 
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -28,20 +29,20 @@ import io.flutter.util.ViewUtils
 // replaces the engine with a new one, so it starts fresh. Until then the old
 // engine keeps answering notification actions.
 class MainActivity : FlutterFragmentActivity() {
-    private companion object {
-        const val ENGINE_ID = "meshcore_main"
+    companion object {
+        private const val ENGINE_ID = "meshcore_main"
 
         // Time the app gets after the service stops to finish its disconnect
         // and the writes it still has queued (the longest waits 5 s).
-        const val REPLACE_DELAY_MS = 8_000L
+        private const val REPLACE_DELAY_MS = 8_000L
 
         // MainActivity instances between onCreate and onDestroy.
-        var liveActivities = 0
+        private var liveActivities = 0
 
         // Uptime at which the engine may be replaced, set when the service
         // ends while no activity exists; 0 when nothing is pending. Uptime,
         // like Dart timers, does not advance in deep sleep.
-        var replaceEngineAt = 0L
+        private var replaceEngineAt = 0L
 
         private val serviceListener = object : FlutterForegroundTaskLifecycleListener {
             override fun onEngineCreate(flutterEngine: FlutterEngine?) {}
@@ -56,7 +57,33 @@ class MainActivity : FlutterFragmentActivity() {
             }
         }
 
-        fun destroyEngine() {
+        /** True while the per-process engine exists (with or without an activity). */
+        fun hasEngine(): Boolean = FlutterEngineCache.getInstance().contains(ENGINE_ID)
+
+        /**
+         * Starts the per-process engine without an activity, for when Android
+         * wakes the app because the radio came into range
+         * ([CompanionRadioPlugin.startHeadlessEngine]). The app reconnects on
+         * its own; the next activity shows this engine like any kept one.
+         */
+        fun startWithoutWindow(context: Context) {
+            if (hasEngine()) return
+            val engine = FlutterEngine(context.applicationContext)
+            addAppPlugins(engine)
+            engine.dartExecutor.executeDartEntrypoint(
+                DartExecutor.DartEntrypoint.createDefault(),
+            )
+            FlutterEngineCache.getInstance().put(ENGINE_ID, engine)
+            FlutterForegroundTaskPlugin.addTaskLifecycleListener(serviceListener)
+        }
+
+        // The app's own plugins, which the generated registrant does not know.
+        private fun addAppPlugins(engine: FlutterEngine) {
+            engine.plugins.add(MeshcoreUsbFunctions())
+            engine.plugins.add(CompanionRadioPlugin())
+        }
+
+        private fun destroyEngine() {
             val cache = FlutterEngineCache.getInstance()
             val engine = cache.get(ENGINE_ID) ?: return
             cache.remove(ENGINE_ID)
@@ -105,14 +132,15 @@ class MainActivity : FlutterFragmentActivity() {
     // Creates and starts the engine the same way FlutterFragmentActivity does
     // for its own engine, but with the application context so it can outlive
     // this activity. Plugins are registered by the FlutterEngine constructor,
-    // and the USB plugin here, so a USB link also lives with the engine.
+    // and the app's own (USB, companion radio) here, so they live with the
+    // engine.
     private fun ensureEngine() {
         val cache = FlutterEngineCache.getInstance()
         if (cache.contains(ENGINE_ID)) return
         @Suppress("DEPRECATION")
         val shellArgs = FlutterShellArgs.fromIntent(intent).toArray()
         val engine = FlutterEngine(applicationContext, shellArgs)
-        engine.plugins.add(MeshcoreUsbFunctions())
+        addAppPlugins(engine)
         ViewUtils.calculateMaximumDisplayMetrics(this, engine)
         engine.navigationChannel.setInitialRoute(initialRoute ?: "/")
         engine.dartExecutor.executeDartEntrypoint(
