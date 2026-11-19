@@ -247,6 +247,7 @@ void main() async {
   // loads.
   await HistoryArchive.trimOldest(HistoryStore.instance);
   await connector.restoreLastRadio();
+  unawaited(connector.connectOnStart());
 
   runApp(
     MeshCoreApp(

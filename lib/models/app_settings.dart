@@ -183,6 +183,10 @@ class AppSettings {
   final String? holidayThemeDismissed;
   final String? languageOverride; // null = system default
   final bool appDebugLogEnabled;
+
+  /// Connect to the remembered radio when the app starts, unless the user
+  /// disconnected it.
+  final bool autoConnectOnStart;
   final Map<String, String> batteryChemistryByDeviceId;
   final Map<String, String> batteryChemistryByRepeaterId;
   final Map<String, int> batteryFullMvByDeviceId;
@@ -343,6 +347,7 @@ class AppSettings {
     this.holidayThemeDismissed,
     this.languageOverride,
     this.appDebugLogEnabled = false,
+    this.autoConnectOnStart = true,
     Map<String, String>? batteryChemistryByDeviceId,
     Map<String, String>? batteryChemistryByRepeaterId,
     Map<String, int>? batteryFullMvByDeviceId,
@@ -458,6 +463,7 @@ class AppSettings {
       'holiday_theme_dismissed': holidayThemeDismissed,
       'language_override': languageOverride,
       'app_debug_log_enabled': appDebugLogEnabled,
+      'auto_connect_on_start': autoConnectOnStart,
       'battery_chemistry_by_device_id': batteryChemistryByDeviceId,
       'battery_chemistry_by_repeater_id': batteryChemistryByRepeaterId,
       'battery_full_mv_by_device_id': batteryFullMvByDeviceId,
@@ -628,6 +634,7 @@ class AppSettings {
       holidayThemeDismissed: json['holiday_theme_dismissed'] as String?,
       languageOverride: json['language_override'] as String?,
       appDebugLogEnabled: json['app_debug_log_enabled'] as bool? ?? false,
+      autoConnectOnStart: json['auto_connect_on_start'] as bool? ?? true,
       batteryChemistryByDeviceId:
           (json['battery_chemistry_by_device_id'] as Map?)?.map(
             (key, value) => MapEntry(key.toString(), value.toString()),
@@ -795,6 +802,7 @@ class AppSettings {
     Object? holidayThemeDismissed = _unset,
     Object? languageOverride = _unset,
     bool? appDebugLogEnabled,
+    bool? autoConnectOnStart,
     Map<String, String>? batteryChemistryByDeviceId,
     Map<String, String>? batteryChemistryByRepeaterId,
     Map<String, int>? batteryFullMvByDeviceId,
@@ -908,6 +916,7 @@ class AppSettings {
           ? this.languageOverride
           : languageOverride as String?,
       appDebugLogEnabled: appDebugLogEnabled ?? this.appDebugLogEnabled,
+      autoConnectOnStart: autoConnectOnStart ?? this.autoConnectOnStart,
       batteryChemistryByDeviceId:
           batteryChemistryByDeviceId ?? this.batteryChemistryByDeviceId,
       batteryChemistryByRepeaterId:
