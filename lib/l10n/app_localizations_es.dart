@@ -2477,6 +2477,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chat_reply => 'Responder';
 
   @override
+  String get chat_resend => 'Reenviar';
+
+  @override
   String get chat_addReaction => 'Añadir Reacción';
 
   @override

@@ -2482,6 +2482,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chat_reply => 'Ответить';
 
   @override
+  String get chat_resend => 'Отправить снова';
+
+  @override
   String get chat_addReaction => 'Добавить реакцию';
 
   @override

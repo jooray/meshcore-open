@@ -5820,6 +5820,30 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
+  /// Sends an own channel message again as a new message (new timestamp),
+  /// so repeaters forward it even if they already saw the first copy.
+  /// Uses the channel's current flood scope, like a normal send.
+  Future<void> resendChannelMessage(
+    Channel channel,
+    ChannelMessage message,
+  ) async {
+    if (!message.isOutgoing) return;
+    final replyToId = message.replyToMessageId;
+    final replyName = message.replyToSenderName;
+    // Storage splits the `@[sender] ` reply prefix off the text; put it back.
+    final text = replyToId != null && replyName != null && replyName.isNotEmpty
+        ? '@[$replyName] ${message.text}'
+        : message.text;
+    await sendChannelMessage(
+      channel,
+      text,
+      originalText: message.originalText,
+      translatedLanguageCode: message.translatedLanguageCode,
+      translationModelId: message.translationModelId,
+      replyTo: replyToId == null ? null : _findChannelMessageById(replyToId),
+    );
+  }
+
   Future<void> sendChannelMessage(
     Channel channel,
     String text, {
