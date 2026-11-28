@@ -11,14 +11,15 @@ import 'local_api_server.dart';
 import 'local_api_traffic_log.dart';
 import 'mesh_regions.dart';
 
-/// Lifecycle for the local API: off unless the user enables it in Settings.
-///
-/// `--dart-define=LOCAL_API_ENABLED=true` turns it on by default for builds
-/// made for API development; the saved setting still wins. Not available on
-/// web.
+/// Lifecycle for the local API. MeshCore Hub turns it on by default
+/// (`--dart-define=LOCAL_API_ENABLED=false` turns that off); the saved
+/// setting in Settings still wins. Not available on web.
 class LocalApiService {
   static const String _enabledKey = 'local_api_enabled';
-  static const bool _defaultEnabled = bool.fromEnvironment('LOCAL_API_ENABLED');
+  static const bool _defaultEnabled = bool.fromEnvironment(
+    'LOCAL_API_ENABLED',
+    defaultValue: true,
+  );
 
   static LocalApiService? instance;
 
