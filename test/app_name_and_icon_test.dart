@@ -6,6 +6,14 @@ import 'package:flutter_test/flutter_test.dart';
 // See documentation/app-name-and-icon.md.
 const appName = 'MeshCore Open';
 
+// MeshCore Hub (HUB.md) renames the Android build only: the launcher label and
+// the MaterialApp title. Every other platform keeps MeshCore Open.
+const hubName = 'MeshCore Hub';
+const hubRenamed = {
+  'android/app/src/main/AndroidManifest.xml',
+  'lib/main.dart',
+};
+
 void main() {
   test('every platform shows the same app name', () {
     // Each pattern captures the name shown by one file.
@@ -37,7 +45,11 @@ void main() {
       final text = File(path).readAsStringSync();
       for (final pattern in patterns) {
         final match = RegExp(pattern, multiLine: true).firstMatch(text);
-        expect(match?.group(1), appName, reason: '$path: $pattern');
+        expect(
+          match?.group(1),
+          hubRenamed.contains(path) ? hubName : appName,
+          reason: '$path: $pattern',
+        );
       }
     }
   });

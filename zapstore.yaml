@@ -1,0 +1,23 @@
+repository: https://github.com/jooray/meshcore-open
+metadata_sources:
+    - github
+pubkey: npub1m2mvvpjugwdehtaskrcl7ksvdqnnhnjur9v6g9v266nss504q7mqvlr8p9
+match: "^meshcore-hub-[0-9].*\\.apk$"
+name: MeshCore Hub
+summary: MeshCore Open with a local API, so other apps on the phone can use the same radio.
+description: |
+  MeshCore Hub is MeshCore Open, the community client for MeshCore radios, with one addition: a local API that lets other apps on the same phone use the radio through it.
+
+  A MeshCore radio has a single Bluetooth connection. Normally the app holding it is the only one that can reach the mesh. Here MeshCore Hub keeps that connection, and apps such as LibreTag, Roadstr and Roadbeacon send and receive through it while chat keeps working. The first time an app connects, MeshCore Hub asks whether to allow it, and you can remove it later under Settings > Local API. The API is on by default and listens only on the phone itself. The protocol is documented at https://github.com/jooray/meshcore-local-api.
+
+  The local API is an open pull request to MeshCore Open, and this build is rebased on upstream as it changes. It installs next to the official MeshCore Open, but only one of the two should be connected to the radio at a time.
+tags:
+    - meshcore
+    - lora
+    - mesh
+    - radio
+    - chat
+    - offline
+license: MIT
+website: https://github.com/jooray/meshcore-open/tree/hub
+icon: ./metadata/en-US/images/icon.png
