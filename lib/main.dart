@@ -535,7 +535,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
           final customTheme = settingsService.activeCustomTheme;
           return MaterialApp(
             navigatorKey: _navigatorKey,
-            title: 'MeshCore Open',
+            title: 'MeshCore Hub',
             debugShowCheckedModeBanner: false,
             localizationsDelegates: const [
               AppLocalizations.delegate,
