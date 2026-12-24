@@ -10003,6 +10003,20 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get tcpSaved_header => 'Conexões salvas';
+
+  @override
+  String get tcpSaved_editTitle => 'Editar conexão';
+
+  @override
+  String get tcpSaved_nameLabel => 'Nome (opcional)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Removido: $name';
+  }
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -19840,4 +19854,18 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get chess_moveConfirmPlay => 'Jogar';
+
+  @override
+  String get tcpSaved_header => 'Ligações guardadas';
+
+  @override
+  String get tcpSaved_editTitle => 'Editar ligação';
+
+  @override
+  String get tcpSaved_nameLabel => 'Nome (opcional)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Removido: $name';
+  }
 }

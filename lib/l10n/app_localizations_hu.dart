@@ -9993,4 +9993,18 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get tcpSaved_header => 'Mentett kapcsolatok';
+
+  @override
+  String get tcpSaved_editTitle => 'Kapcsolat szerkesztése';
+
+  @override
+  String get tcpSaved_nameLabel => 'Név (nem kötelező)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Eltávolítva: $name';
+  }
 }

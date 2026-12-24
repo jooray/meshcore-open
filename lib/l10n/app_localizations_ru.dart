@@ -10075,4 +10075,18 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get tcpSaved_header => 'Сохранённые подключения';
+
+  @override
+  String get tcpSaved_editTitle => 'Изменить подключение';
+
+  @override
+  String get tcpSaved_nameLabel => 'Имя (необязательно)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Удалено: $name';
+  }
 }

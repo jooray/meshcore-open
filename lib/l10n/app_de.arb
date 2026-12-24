@@ -4558,5 +4558,9 @@
   "channels_gameNoticesDefault": "Entspricht der App-Einstellung",
   "chess_moveConfirmTitle": "Diesen Zug spielen?",
   "chess_moveConfirmBody": "Möchten Sie {move} wirklich spielen?",
-  "chess_moveConfirmPlay": "Zug spielen"
+  "chess_moveConfirmPlay": "Zug spielen",
+  "tcpSaved_header": "Gespeicherte Verbindungen",
+  "tcpSaved_editTitle": "Verbindung bearbeiten",
+  "tcpSaved_nameLabel": "Name (optional)",
+  "tcpSaved_removed": "{name} entfernt"
 }

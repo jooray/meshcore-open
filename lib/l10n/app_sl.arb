@@ -4662,5 +4662,9 @@
   "channels_gameNoticesDefault": "Po nastavitvi aplikacije",
   "chess_moveConfirmTitle": "Odigrati to potezo?",
   "chess_moveConfirmBody": "Ali res želite odigrati {move}?",
-  "chess_moveConfirmPlay": "Odigraj potezo"
+  "chess_moveConfirmPlay": "Odigraj potezo",
+  "tcpSaved_header": "Shranjene povezave",
+  "tcpSaved_editTitle": "Uredi povezavo",
+  "tcpSaved_nameLabel": "Ime (neobvezno)",
+  "tcpSaved_removed": "Odstranjeno: {name}"
 }

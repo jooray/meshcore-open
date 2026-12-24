@@ -4485,5 +4485,9 @@
   "channels_gameNoticesDefault": "Podľa nastavenia aplikácie",
   "chess_moveConfirmTitle": "Zahrať tento ťah?",
   "chess_moveConfirmBody": "Naozaj chcete zahrať {move}?",
-  "chess_moveConfirmPlay": "Zahrať ťah"
+  "chess_moveConfirmPlay": "Zahrať ťah",
+  "tcpSaved_header": "Uložené pripojenia",
+  "tcpSaved_editTitle": "Upraviť pripojenie",
+  "tcpSaved_nameLabel": "Názov (nepovinný)",
+  "tcpSaved_removed": "Odstránené: {name}"
 }

@@ -10026,4 +10026,18 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get tcpSaved_header => 'Shranjene povezave';
+
+  @override
+  String get tcpSaved_editTitle => 'Uredi povezavo';
+
+  @override
+  String get tcpSaved_nameLabel => 'Ime (neobvezno)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Odstranjeno: $name';
+  }
 }

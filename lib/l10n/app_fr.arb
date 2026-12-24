@@ -4557,5 +4557,9 @@
   "channels_gameNoticesDefault": "Réglage de l'application",
   "chess_moveConfirmTitle": "Jouer ce coup ?",
   "chess_moveConfirmBody": "Voulez-vous vraiment jouer {move} ?",
-  "chess_moveConfirmPlay": "Jouer le coup"
+  "chess_moveConfirmPlay": "Jouer le coup",
+  "tcpSaved_header": "Connexions enregistrées",
+  "tcpSaved_editTitle": "Modifier la connexion",
+  "tcpSaved_nameLabel": "Nom (facultatif)",
+  "tcpSaved_removed": "{name} supprimé"
 }

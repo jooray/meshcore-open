@@ -5044,5 +5044,9 @@
   "channels_gameNoticesDefault": "Podle nastavení aplikace",
   "chess_moveConfirmTitle": "Zahrát tento tah?",
   "chess_moveConfirmBody": "Opravdu chcete zahrát {move}?",
-  "chess_moveConfirmPlay": "Zahrát tah"
+  "chess_moveConfirmPlay": "Zahrát tah",
+  "tcpSaved_header": "Uložená připojení",
+  "tcpSaved_editTitle": "Upravit připojení",
+  "tcpSaved_nameLabel": "Název (nepovinný)",
+  "tcpSaved_removed": "Odstraněno: {name}"
 }

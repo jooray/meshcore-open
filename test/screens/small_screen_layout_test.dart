@@ -24,6 +24,7 @@ import 'package:meshcore_open/models/channel.dart';
 import 'package:meshcore_open/models/channel_message.dart';
 import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/models/message_filter.dart';
+import 'package:meshcore_open/models/tcp_connection.dart';
 import 'package:meshcore_open/review_mode/review_radio.dart';
 import 'package:meshcore_open/screens/about_screen.dart';
 import 'package:meshcore_open/screens/add_contact_screen.dart';
@@ -141,6 +142,10 @@ Future<_Env> _connect(WidgetTester tester) async {
   ]);
   await tester.runAsync(() async {
     await settings.loadSettings();
+    await settings.setSavedTcpConnections(const [
+      TcpConnection(host: '192.168.40.10', port: 5000, name: 'Harbour Node'),
+      TcpConnection(host: 'meshcore-very-long-hostname.local', port: 5000),
+    ]);
     await filter.load();
     // A long rule and a sender rule for the Rules page.
     await filter.addRule(

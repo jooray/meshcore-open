@@ -10021,4 +10021,18 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get tcpSaved_header => 'Uložené pripojenia';
+
+  @override
+  String get tcpSaved_editTitle => 'Upraviť pripojenie';
+
+  @override
+  String get tcpSaved_nameLabel => 'Názov (nepovinný)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Odstránené: $name';
+  }
 }

@@ -9895,4 +9895,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get tcpSaved_header => 'Saved connections';
+
+  @override
+  String get tcpSaved_editTitle => 'Edit connection';
+
+  @override
+  String get tcpSaved_nameLabel => 'Name (optional)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return '$name removed';
+  }
 }

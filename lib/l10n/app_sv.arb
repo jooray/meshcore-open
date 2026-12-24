@@ -4480,5 +4480,9 @@
   "channels_gameNoticesDefault": "Enligt appens inställning",
   "chess_moveConfirmTitle": "Spela detta drag?",
   "chess_moveConfirmBody": "Är du säker på att du vill spela {move}?",
-  "chess_moveConfirmPlay": "Spela draget"
+  "chess_moveConfirmPlay": "Spela draget",
+  "tcpSaved_header": "Sparade anslutningar",
+  "tcpSaved_editTitle": "Redigera anslutning",
+  "tcpSaved_nameLabel": "Namn (valfritt)",
+  "tcpSaved_removed": "{name} har tagits bort"
 }

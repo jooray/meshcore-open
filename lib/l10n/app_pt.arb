@@ -4485,5 +4485,9 @@
   "channels_gameNoticesDefault": "Conforme o ajuste do aplicativo",
   "chess_moveConfirmTitle": "Jogar este lance?",
   "chess_moveConfirmBody": "Tem certeza de que quer jogar {move}?",
-  "chess_moveConfirmPlay": "Jogar"
+  "chess_moveConfirmPlay": "Jogar",
+  "tcpSaved_header": "Conexões salvas",
+  "tcpSaved_editTitle": "Editar conexão",
+  "tcpSaved_nameLabel": "Nome (opcional)",
+  "tcpSaved_removed": "Removido: {name}"
 }

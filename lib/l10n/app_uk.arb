@@ -4403,5 +4403,9 @@
   "channels_gameNoticesDefault": "Як у налаштуваннях застосунку",
   "chess_moveConfirmTitle": "Зіграти цей хід?",
   "chess_moveConfirmBody": "Ви впевнені, що хочете зіграти {move}?",
-  "chess_moveConfirmPlay": "Зіграти хід"
+  "chess_moveConfirmPlay": "Зіграти хід",
+  "tcpSaved_header": "Збережені підключення",
+  "tcpSaved_editTitle": "Змінити підключення",
+  "tcpSaved_nameLabel": "Назва (необов'язково)",
+  "tcpSaved_removed": "Видалено: {name}"
 }

@@ -4490,5 +4490,9 @@
   "channels_gameNoticesDefault": "使用应用默认设置",
   "chess_moveConfirmTitle": "走这一步？",
   "chess_moveConfirmBody": "确定要走 {move} 吗？",
-  "chess_moveConfirmPlay": "走棋"
+  "chess_moveConfirmPlay": "走棋",
+  "tcpSaved_header": "已保存的连接",
+  "tcpSaved_editTitle": "编辑连接",
+  "tcpSaved_nameLabel": "名称（可选）",
+  "tcpSaved_removed": "已移除 {name}"
 }

@@ -4324,5 +4324,9 @@
   "channels_gameNoticesDefault": "Volgens de app-instelling",
   "chess_moveConfirmTitle": "Deze zet spelen?",
   "chess_moveConfirmBody": "Weet je zeker dat je {move} wilt spelen?",
-  "chess_moveConfirmPlay": "Zet spelen"
+  "chess_moveConfirmPlay": "Zet spelen",
+  "tcpSaved_header": "Opgeslagen verbindingen",
+  "tcpSaved_editTitle": "Verbinding bewerken",
+  "tcpSaved_nameLabel": "Naam (optioneel)",
+  "tcpSaved_removed": "{name} verwijderd"
 }

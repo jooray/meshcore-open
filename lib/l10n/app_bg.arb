@@ -4423,5 +4423,9 @@
   "channels_gameNoticesDefault": "По настройката на приложението",
   "chess_moveConfirmTitle": "Да изиграете ли този ход?",
   "chess_moveConfirmBody": "Сигурни ли сте, че искате да изиграете {move}?",
-  "chess_moveConfirmPlay": "Изиграй хода"
+  "chess_moveConfirmPlay": "Изиграй хода",
+  "tcpSaved_header": "Запазени връзки",
+  "tcpSaved_editTitle": "Редактиране на връзката",
+  "tcpSaved_nameLabel": "Име (по избор)",
+  "tcpSaved_removed": "Премахнато: {name}"
 }
