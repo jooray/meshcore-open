@@ -2702,5 +2702,22 @@
   "channels_gameNoticesDefault": "Conforme a definição da aplicação",
   "chess_moveConfirmTitle": "Jogar este lance?",
   "chess_moveConfirmBody": "Tem a certeza de que quer jogar {move}?",
-  "chess_moveConfirmPlay": "Jogar"
+  "chess_moveConfirmPlay": "Jogar",
+  "factoryReset_title": "Repor definições de fábrica",
+  "factoryReset_subtitle": "Apagar tudo no rádio, incluindo a sua identidade",
+  "factoryReset_intro": "O rádio recomeça como se fosse novo. Isto não pode ser anulado.",
+  "factoryReset_erased": "Apagado do rádio",
+  "factoryReset_identity": "Chave de identidade",
+  "factoryReset_identitySubtitle": "O rádio recebe uma nova. Os outros veem um novo nó e as mensagens para o antigo deixam de lhe chegar",
+  "factoryReset_contacts": "Contactos e canais",
+  "factoryReset_contactsSubtitle": "Todos, com as suas chaves e rotas",
+  "factoryReset_settings": "Definições",
+  "factoryReset_settingsSubtitle": "O nome, as definições de rádio, a localização, o PIN Bluetooth e o Wi-Fi voltam aos valores do firmware",
+  "factoryReset_kept": "Mantido na aplicação",
+  "factoryReset_keptInfo": "As conversas guardadas nesta aplicação mantêm-se, mas na identidade antiga. Depois de se ligar ao rádio reposto, só as volta a ver se restaurar uma cópia com a chave privada.",
+  "factoryReset_backupSubtitle": "Faça isto primeiro e marque também Chave privada para poder recuperar a identidade",
+  "factoryReset_confirmMessage": "Isto apaga a chave de identidade, os contactos, os canais e as definições de {name}. Não pode ser anulado.",
+  "factoryReset_confirmField": "Escreva {word} para confirmar",
+  "factoryReset_doneTitle": "Reposição enviada",
+  "factoryReset_doneInfo": "O rádio apaga-se e reinicia com uma nova identidade. Se usa Bluetooth, remova primeiro o rádio nas definições de Bluetooth do telemóvel. Depois ligue-se e configure-o de novo."
 }

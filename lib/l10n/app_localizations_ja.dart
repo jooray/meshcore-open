@@ -9589,4 +9589,64 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get factoryReset_title => '工場出荷時の状態に戻す';
+
+  @override
+  String get factoryReset_subtitle => 'ID を含め、ラジオの内容をすべて消去します';
+
+  @override
+  String get factoryReset_intro => 'ラジオは新品の状態からやり直しになります。この操作は元に戻せません。';
+
+  @override
+  String get factoryReset_erased => 'ラジオから消去されるもの';
+
+  @override
+  String get factoryReset_identity => 'ID キー';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      '新しいキーに変わります。ほかの人には新しいノードとして表示され、以前のノード宛てのメッセージは届かなくなります';
+
+  @override
+  String get factoryReset_contacts => '連絡先とチャンネル';
+
+  @override
+  String get factoryReset_contactsSubtitle => 'キーと経路を含むすべて';
+
+  @override
+  String get factoryReset_settings => '設定';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      '名前、無線設定、位置、Bluetooth PIN、Wi-Fi がファームウェアの初期値に戻ります';
+
+  @override
+  String get factoryReset_kept => 'アプリに残るもの';
+
+  @override
+  String get factoryReset_keptInfo =>
+      'このアプリに保存されたチャットは以前の ID のまま残ります。リセット後のラジオに接続してから再び表示するには、秘密鍵を含むバックアップの復元が必要です。';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      '先に行ってください。ID を元に戻せるように、秘密鍵も選択してください';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return '$name の ID キー、連絡先、チャンネル、設定を消去します。元に戻せません。';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return '確認のため $word と入力';
+  }
+
+  @override
+  String get factoryReset_doneTitle => 'リセットを送信しました';
+
+  @override
+  String get factoryReset_doneInfo =>
+      'ラジオは内容を消去し、新しい ID で再起動します。Bluetooth を使う場合は、先にスマートフォンの Bluetooth 設定からラジオを削除してください。その後、接続して設定し直してください。';
 }

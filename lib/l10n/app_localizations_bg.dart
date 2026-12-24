@@ -10023,4 +10023,67 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get factoryReset_title => 'Фабрично нулиране';
+
+  @override
+  String get factoryReset_subtitle =>
+      'Изтрива всичко от радиото, включително неговата самоличност';
+
+  @override
+  String get factoryReset_intro =>
+      'Радиото започва отначало като ново. Това не може да бъде отменено.';
+
+  @override
+  String get factoryReset_erased => 'Изтрива се от радиото';
+
+  @override
+  String get factoryReset_identity => 'Ключ за самоличност';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      'Радиото получава нов. Другите виждат нов възел и съобщенията до стария вече не стигат до вас';
+
+  @override
+  String get factoryReset_contacts => 'Контакти и канали';
+
+  @override
+  String get factoryReset_contactsSubtitle =>
+      'Всички, заедно с ключовете и пътищата им';
+
+  @override
+  String get factoryReset_settings => 'Настройки';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      'Името, настройките на радиото, местоположението, PIN за Bluetooth и Wi-Fi се връщат към стойностите по подразбиране на фърмуера';
+
+  @override
+  String get factoryReset_kept => 'Остава в приложението';
+
+  @override
+  String get factoryReset_keptInfo =>
+      'Чатовете, запазени в това приложение, остават, но под старата самоличност. След свързване с нулираното радио ще ги видите отново само ако възстановите резервно копие с частния ключ.';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      'Направете това първо и отметнете и частния ключ, за да може самоличността да се върне';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return 'Това изтрива ключа за самоличност, контактите, каналите и настройките на $name. Не може да бъде отменено.';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return 'Въведете $word за потвърждение';
+  }
+
+  @override
+  String get factoryReset_doneTitle => 'Нулирането е изпратено';
+
+  @override
+  String get factoryReset_doneInfo =>
+      'Радиото се изтрива и се рестартира с нова самоличност. Ако използвате Bluetooth, първо премахнете радиото от настройките за Bluetooth на телефона. След това се свържете и го настройте отново.';
 }

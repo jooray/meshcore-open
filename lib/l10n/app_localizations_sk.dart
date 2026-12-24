@@ -10021,4 +10021,66 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get factoryReset_title => 'Obnoviť výrobné nastavenia';
+
+  @override
+  String get factoryReset_subtitle =>
+      'Vymaže z rádia všetko vrátane jeho identity';
+
+  @override
+  String get factoryReset_intro =>
+      'Rádio začne odznova ako nové. Toto sa nedá vrátiť späť.';
+
+  @override
+  String get factoryReset_erased => 'Vymaže sa z rádia';
+
+  @override
+  String get factoryReset_identity => 'Kľúč identity';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      'Rádio dostane nový. Ostatní uvidia nový uzol a správy pre ten starý sa k vám už nedostanú';
+
+  @override
+  String get factoryReset_contacts => 'Kontakty a kanály';
+
+  @override
+  String get factoryReset_contactsSubtitle => 'Všetky, aj s kľúčmi a cestami';
+
+  @override
+  String get factoryReset_settings => 'Nastavenia';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      'Meno, nastavenia rádia, poloha, PIN Bluetooth a Wi-Fi sa vrátia na predvolené hodnoty firmvéru';
+
+  @override
+  String get factoryReset_kept => 'Zostane v aplikácii';
+
+  @override
+  String get factoryReset_keptInfo =>
+      'Chaty uložené v tejto aplikácii zostanú, ale pod starou identitou. Po pripojení k obnovenému rádiu ich znova uvidíte, iba ak obnovíte zálohu so súkromným kľúčom.';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      'Urobte to ako prvé a označte aj Súkromný kľúč, aby sa identita dala vrátiť';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return 'Vymaže sa kľúč identity, kontakty, kanály a nastavenia rádia $name. Toto sa nedá vrátiť späť.';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return 'Na potvrdenie napíšte $word';
+  }
+
+  @override
+  String get factoryReset_doneTitle => 'Reset odoslaný';
+
+  @override
+  String get factoryReset_doneInfo =>
+      'Rádio sa vymaže a spustí sa s novou identitou. Ak používate Bluetooth, najprv odstráňte rádio v nastaveniach Bluetooth v telefóne. Potom sa pripojte a nastavte ho znova.';
 }

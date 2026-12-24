@@ -4324,5 +4324,22 @@
   "channels_gameNoticesDefault": "Volgens de app-instelling",
   "chess_moveConfirmTitle": "Deze zet spelen?",
   "chess_moveConfirmBody": "Weet je zeker dat je {move} wilt spelen?",
-  "chess_moveConfirmPlay": "Zet spelen"
+  "chess_moveConfirmPlay": "Zet spelen",
+  "factoryReset_title": "Fabrieksinstellingen herstellen",
+  "factoryReset_subtitle": "Wis alles op de radio, ook de identiteit",
+  "factoryReset_intro": "De radio begint opnieuw alsof hij nieuw is. Dit kan niet ongedaan worden gemaakt.",
+  "factoryReset_erased": "Gewist van de radio",
+  "factoryReset_identity": "Identiteitssleutel",
+  "factoryReset_identitySubtitle": "De radio krijgt een nieuwe. Anderen zien een nieuw knooppunt en berichten aan het oude bereiken je niet meer",
+  "factoryReset_contacts": "Contacten en kanalen",
+  "factoryReset_contactsSubtitle": "Allemaal, met hun sleutels en paden",
+  "factoryReset_settings": "Instellingen",
+  "factoryReset_settingsSubtitle": "Naam, radio-instellingen, locatie, Bluetooth-PIN en wifi gaan terug naar de standaardwaarden van de firmware",
+  "factoryReset_kept": "Blijft in de app",
+  "factoryReset_keptInfo": "Chats die in deze app zijn opgeslagen blijven bestaan, maar onder de oude identiteit. Na verbinding met de herstelde radio zie je ze alleen terug als je een back-up met de privésleutel herstelt.",
+  "factoryReset_backupSubtitle": "Doe dit eerst en vink ook Privésleutel aan om de identiteit terug te kunnen zetten",
+  "factoryReset_confirmMessage": "Dit wist de identiteitssleutel, contacten, kanalen en instellingen van {name}. Het kan niet ongedaan worden gemaakt.",
+  "factoryReset_confirmField": "Typ {word} om te bevestigen",
+  "factoryReset_doneTitle": "Reset verzonden",
+  "factoryReset_doneInfo": "De radio wist zichzelf en start opnieuw op met een nieuwe identiteit. Gebruik je Bluetooth, verwijder de radio dan eerst in de Bluetooth-instellingen van de telefoon. Maak daarna verbinding en stel hem opnieuw in."
 }

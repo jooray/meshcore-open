@@ -4423,5 +4423,22 @@
   "channels_gameNoticesDefault": "По настройката на приложението",
   "chess_moveConfirmTitle": "Да изиграете ли този ход?",
   "chess_moveConfirmBody": "Сигурни ли сте, че искате да изиграете {move}?",
-  "chess_moveConfirmPlay": "Изиграй хода"
+  "chess_moveConfirmPlay": "Изиграй хода",
+  "factoryReset_title": "Фабрично нулиране",
+  "factoryReset_subtitle": "Изтрива всичко от радиото, включително неговата самоличност",
+  "factoryReset_intro": "Радиото започва отначало като ново. Това не може да бъде отменено.",
+  "factoryReset_erased": "Изтрива се от радиото",
+  "factoryReset_identity": "Ключ за самоличност",
+  "factoryReset_identitySubtitle": "Радиото получава нов. Другите виждат нов възел и съобщенията до стария вече не стигат до вас",
+  "factoryReset_contacts": "Контакти и канали",
+  "factoryReset_contactsSubtitle": "Всички, заедно с ключовете и пътищата им",
+  "factoryReset_settings": "Настройки",
+  "factoryReset_settingsSubtitle": "Името, настройките на радиото, местоположението, PIN за Bluetooth и Wi-Fi се връщат към стойностите по подразбиране на фърмуера",
+  "factoryReset_kept": "Остава в приложението",
+  "factoryReset_keptInfo": "Чатовете, запазени в това приложение, остават, но под старата самоличност. След свързване с нулираното радио ще ги видите отново само ако възстановите резервно копие с частния ключ.",
+  "factoryReset_backupSubtitle": "Направете това първо и отметнете и частния ключ, за да може самоличността да се върне",
+  "factoryReset_confirmMessage": "Това изтрива ключа за самоличност, контактите, каналите и настройките на {name}. Не може да бъде отменено.",
+  "factoryReset_confirmField": "Въведете {word} за потвърждение",
+  "factoryReset_doneTitle": "Нулирането е изпратено",
+  "factoryReset_doneInfo": "Радиото се изтрива и се рестартира с нова самоличност. Ако използвате Bluetooth, първо премахнете радиото от настройките за Bluetooth на телефона. След това се свържете и го настройте отново."
 }

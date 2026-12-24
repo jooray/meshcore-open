@@ -10015,4 +10015,66 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get factoryReset_title => 'Restablecer de fábrica';
+
+  @override
+  String get factoryReset_subtitle =>
+      'Borrar todo lo que hay en la radio, también su identidad';
+
+  @override
+  String get factoryReset_intro =>
+      'La radio vuelve a empezar como si fuera nueva. Esto no se puede deshacer.';
+
+  @override
+  String get factoryReset_erased => 'Se borra de la radio';
+
+  @override
+  String get factoryReset_identity => 'Clave de identidad';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      'La radio recibe una nueva. Los demás ven un nodo nuevo y los mensajes al anterior ya no le llegan';
+
+  @override
+  String get factoryReset_contacts => 'Contactos y canales';
+
+  @override
+  String get factoryReset_contactsSubtitle => 'Todos, con sus claves y rutas';
+
+  @override
+  String get factoryReset_settings => 'Ajustes';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      'El nombre, los ajustes de radio, la ubicación, el PIN de Bluetooth y el Wi-Fi vuelven a los valores del firmware';
+
+  @override
+  String get factoryReset_kept => 'Se conserva en la app';
+
+  @override
+  String get factoryReset_keptInfo =>
+      'Los chats guardados en esta app se conservan, pero con la identidad anterior. Después de conectarse a la radio restablecida, solo los verá de nuevo si restaura una copia de seguridad con la clave privada.';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      'Hágalo primero y marque también Clave privada para poder recuperar la identidad';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return 'Esto borra la clave de identidad, los contactos, los canales y los ajustes de $name. No se puede deshacer.';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return 'Escriba $word para confirmar';
+  }
+
+  @override
+  String get factoryReset_doneTitle => 'Restablecimiento enviado';
+
+  @override
+  String get factoryReset_doneInfo =>
+      'La radio se borra y se reinicia con una identidad nueva. Si usa Bluetooth, primero quite la radio en los ajustes de Bluetooth del teléfono. Después conéctese y configúrela de nuevo.';
 }

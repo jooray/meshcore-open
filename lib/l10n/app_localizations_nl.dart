@@ -9983,4 +9983,67 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get factoryReset_title => 'Fabrieksinstellingen herstellen';
+
+  @override
+  String get factoryReset_subtitle =>
+      'Wis alles op de radio, ook de identiteit';
+
+  @override
+  String get factoryReset_intro =>
+      'De radio begint opnieuw alsof hij nieuw is. Dit kan niet ongedaan worden gemaakt.';
+
+  @override
+  String get factoryReset_erased => 'Gewist van de radio';
+
+  @override
+  String get factoryReset_identity => 'Identiteitssleutel';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      'De radio krijgt een nieuwe. Anderen zien een nieuw knooppunt en berichten aan het oude bereiken je niet meer';
+
+  @override
+  String get factoryReset_contacts => 'Contacten en kanalen';
+
+  @override
+  String get factoryReset_contactsSubtitle =>
+      'Allemaal, met hun sleutels en paden';
+
+  @override
+  String get factoryReset_settings => 'Instellingen';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      'Naam, radio-instellingen, locatie, Bluetooth-PIN en wifi gaan terug naar de standaardwaarden van de firmware';
+
+  @override
+  String get factoryReset_kept => 'Blijft in de app';
+
+  @override
+  String get factoryReset_keptInfo =>
+      'Chats die in deze app zijn opgeslagen blijven bestaan, maar onder de oude identiteit. Na verbinding met de herstelde radio zie je ze alleen terug als je een back-up met de privésleutel herstelt.';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      'Doe dit eerst en vink ook Privésleutel aan om de identiteit terug te kunnen zetten';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return 'Dit wist de identiteitssleutel, contacten, kanalen en instellingen van $name. Het kan niet ongedaan worden gemaakt.';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return 'Typ $word om te bevestigen';
+  }
+
+  @override
+  String get factoryReset_doneTitle => 'Reset verzonden';
+
+  @override
+  String get factoryReset_doneInfo =>
+      'De radio wist zichzelf en start opnieuw op met een nieuwe identiteit. Gebruik je Bluetooth, verwijder de radio dan eerst in de Bluetooth-instellingen van de telefoon. Maak daarna verbinding en stel hem opnieuw in.';
 }

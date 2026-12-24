@@ -9941,4 +9941,67 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get factoryReset_title => 'Fabriksåterställning';
+
+  @override
+  String get factoryReset_subtitle =>
+      'Radera allt på radion, även dess identitet';
+
+  @override
+  String get factoryReset_intro =>
+      'Radion börjar om som ny. Det går inte att ångra.';
+
+  @override
+  String get factoryReset_erased => 'Raderas från radion';
+
+  @override
+  String get factoryReset_identity => 'Identitetsnyckel';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      'Radion får en ny. Andra ser en ny nod, och meddelanden till den gamla når dig inte längre';
+
+  @override
+  String get factoryReset_contacts => 'Kontakter och kanaler';
+
+  @override
+  String get factoryReset_contactsSubtitle =>
+      'Alla, med sina nycklar och vägar';
+
+  @override
+  String get factoryReset_settings => 'Inställningar';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      'Namn, radioinställningar, plats, Bluetooth-PIN och Wi-Fi återgår till firmwarens standardvärden';
+
+  @override
+  String get factoryReset_kept => 'Finns kvar i appen';
+
+  @override
+  String get factoryReset_keptInfo =>
+      'Chattar som sparats i den här appen finns kvar, men under den gamla identiteten. När du har anslutit till den återställda radion ser du dem igen bara om du återställer en säkerhetskopia med den privata nyckeln.';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      'Gör det här först och markera även Privat nyckel för att kunna få tillbaka identiteten';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return 'Det här raderar identitetsnyckeln, kontakterna, kanalerna och inställningarna för $name. Det går inte att ångra.';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return 'Skriv $word för att bekräfta';
+  }
+
+  @override
+  String get factoryReset_doneTitle => 'Återställning skickad';
+
+  @override
+  String get factoryReset_doneInfo =>
+      'Radion raderar sig själv och startar om med en ny identitet. Om du använder Bluetooth tar du först bort radion i telefonens Bluetooth-inställningar. Anslut sedan och ställ in den igen.';
 }

@@ -16555,6 +16555,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Run commands on this companion radio'**
   String get settings_companionCliSubtitle;
+
+  /// Row in Settings, page title and button
+  ///
+  /// In en, this message translates to:
+  /// **'Factory Reset'**
+  String get factoryReset_title;
+
+  /// Subtitle of the Factory Reset row in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Erase everything on the radio, including its identity'**
+  String get factoryReset_subtitle;
+
+  /// No description provided for @factoryReset_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio starts again as if it were new. This can\'t be undone.'**
+  String get factoryReset_intro;
+
+  /// Section: what the reset erases
+  ///
+  /// In en, this message translates to:
+  /// **'Erased from the radio'**
+  String get factoryReset_erased;
+
+  /// No description provided for @factoryReset_identity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity key'**
+  String get factoryReset_identity;
+
+  /// No description provided for @factoryReset_identitySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio gets a new one. Others see a new node, and messages to the old one no longer reach you'**
+  String get factoryReset_identitySubtitle;
+
+  /// No description provided for @factoryReset_contacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts and channels'**
+  String get factoryReset_contacts;
+
+  /// No description provided for @factoryReset_contactsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All of them, with their keys and paths'**
+  String get factoryReset_contactsSubtitle;
+
+  /// No description provided for @factoryReset_settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get factoryReset_settings;
+
+  /// No description provided for @factoryReset_settingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, radio settings, location, Bluetooth PIN and Wi-Fi go back to the firmware defaults'**
+  String get factoryReset_settingsSubtitle;
+
+  /// Section: what the app keeps after the reset
+  ///
+  /// In en, this message translates to:
+  /// **'Kept in the app'**
+  String get factoryReset_kept;
+
+  /// No description provided for @factoryReset_keptInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats saved in this app stay, but under the old identity. After you connect to the reset radio, you see them again only if you restore a backup with the private key.'**
+  String get factoryReset_keptInfo;
+
+  /// Subtitle of the Create Backup row on the Factory Reset page
+  ///
+  /// In en, this message translates to:
+  /// **'Do this first, and tick Private Key to be able to get the identity back'**
+  String get factoryReset_backupSubtitle;
+
+  /// Confirmation dialog of the factory reset
+  ///
+  /// In en, this message translates to:
+  /// **'This erases the identity key, contacts, channels and settings of {name}. It can\'t be undone.'**
+  String factoryReset_confirmMessage(String name);
+
+  /// Label of the field where the confirmation word is typed
+  ///
+  /// In en, this message translates to:
+  /// **'Type {word} to confirm'**
+  String factoryReset_confirmField(String word);
+
+  /// Shown after the reset command was sent
+  ///
+  /// In en, this message translates to:
+  /// **'Reset sent'**
+  String get factoryReset_doneTitle;
+
+  /// What to do after the reset
+  ///
+  /// In en, this message translates to:
+  /// **'The radio erases itself and restarts with a new identity. If you use Bluetooth, first remove the radio in the phone\'s Bluetooth settings. Then connect and set it up again.'**
+  String get factoryReset_doneInfo;
 }
 
 class _AppLocalizationsDelegate

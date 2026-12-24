@@ -42,6 +42,7 @@ import 'package:meshcore_open/screens/contacts_screen.dart';
 import 'package:meshcore_open/screens/coordinate_map_screen.dart';
 import 'package:meshcore_open/screens/device_info_screen.dart';
 import 'package:meshcore_open/screens/discovery_screen.dart';
+import 'package:meshcore_open/screens/factory_reset_screen.dart';
 import 'package:meshcore_open/screens/filtered_messages_screen.dart';
 import 'package:meshcore_open/screens/line_of_sight_map_screen.dart';
 import 'package:meshcore_open/screens/location_picker_screen.dart';
@@ -384,6 +385,7 @@ final Map<String, _ScreenBuilder> _screens = {
     create: (_) => MessageFilterService(),
     child: const MessageFilterRulesScreen(),
   ),
+  'FactoryReset': (_) => const FactoryResetScreen(),
   'BackupCreate': (_) => const BackupCreateScreen(),
   'BackupRestore': (_) => const BackupRestoreScreen(),
   'BackupRestore with a file': (_) => const BackupRestoreScreen(),
@@ -507,6 +509,7 @@ void main() {
             'LocationSettings',
             'ContactSettings',
             'PrivacySettings',
+            'FactoryReset',
             'BackupCreate',
             'BackupRestore',
           }.contains(entry.key))

@@ -9895,4 +9895,67 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get factoryReset_title => 'Factory Reset';
+
+  @override
+  String get factoryReset_subtitle =>
+      'Erase everything on the radio, including its identity';
+
+  @override
+  String get factoryReset_intro =>
+      'The radio starts again as if it were new. This can\'t be undone.';
+
+  @override
+  String get factoryReset_erased => 'Erased from the radio';
+
+  @override
+  String get factoryReset_identity => 'Identity key';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      'The radio gets a new one. Others see a new node, and messages to the old one no longer reach you';
+
+  @override
+  String get factoryReset_contacts => 'Contacts and channels';
+
+  @override
+  String get factoryReset_contactsSubtitle =>
+      'All of them, with their keys and paths';
+
+  @override
+  String get factoryReset_settings => 'Settings';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      'Name, radio settings, location, Bluetooth PIN and Wi-Fi go back to the firmware defaults';
+
+  @override
+  String get factoryReset_kept => 'Kept in the app';
+
+  @override
+  String get factoryReset_keptInfo =>
+      'Chats saved in this app stay, but under the old identity. After you connect to the reset radio, you see them again only if you restore a backup with the private key.';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      'Do this first, and tick Private Key to be able to get the identity back';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return 'This erases the identity key, contacts, channels and settings of $name. It can\'t be undone.';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return 'Type $word to confirm';
+  }
+
+  @override
+  String get factoryReset_doneTitle => 'Reset sent';
+
+  @override
+  String get factoryReset_doneInfo =>
+      'The radio erases itself and restarts with a new identity. If you use Bluetooth, first remove the radio in the phone\'s Bluetooth settings. Then connect and set it up again.';
 }

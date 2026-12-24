@@ -10038,4 +10038,67 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get factoryReset_title => 'Auf Werkseinstellungen zurücksetzen';
+
+  @override
+  String get factoryReset_subtitle =>
+      'Alles auf dem Funkgerät löschen, auch seine Identität';
+
+  @override
+  String get factoryReset_intro =>
+      'Das Funkgerät beginnt wieder wie neu. Das kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get factoryReset_erased => 'Wird vom Funkgerät gelöscht';
+
+  @override
+  String get factoryReset_identity => 'Identitätsschlüssel';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      'Das Funkgerät erhält einen neuen. Andere sehen einen neuen Knoten, und Nachrichten an den alten erreichen Sie nicht mehr';
+
+  @override
+  String get factoryReset_contacts => 'Kontakte und Kanäle';
+
+  @override
+  String get factoryReset_contactsSubtitle =>
+      'Alle, mit ihren Schlüsseln und Pfaden';
+
+  @override
+  String get factoryReset_settings => 'Einstellungen';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      'Name, Funkeinstellungen, Standort, Bluetooth-PIN und WLAN werden auf die Standardwerte der Firmware zurückgesetzt';
+
+  @override
+  String get factoryReset_kept => 'Bleibt in der App';
+
+  @override
+  String get factoryReset_keptInfo =>
+      'In dieser App gespeicherte Chats bleiben erhalten, aber unter der alten Identität. Nach dem Verbinden mit dem zurückgesetzten Funkgerät sehen Sie sie nur wieder, wenn Sie eine Sicherung mit dem privaten Schlüssel wiederherstellen.';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      'Tun Sie das zuerst und wählen Sie auch Privater Schlüssel aus, damit die Identität wiederhergestellt werden kann';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return 'Dies löscht den Identitätsschlüssel, die Kontakte, Kanäle und Einstellungen von $name. Das kann nicht rückgängig gemacht werden.';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return 'Zum Bestätigen $word eingeben';
+  }
+
+  @override
+  String get factoryReset_doneTitle => 'Zurücksetzen gesendet';
+
+  @override
+  String get factoryReset_doneInfo =>
+      'Das Funkgerät löscht sich und startet mit einer neuen Identität neu. Wenn Sie Bluetooth verwenden, entfernen Sie das Funkgerät zuerst in den Bluetooth-Einstellungen des Telefons. Verbinden Sie es dann und richten Sie es neu ein.';
 }

@@ -208,6 +208,7 @@ const int cmdSendTelemetryReq = 39;
 const int cmdGetCustomVar = 40;
 const int cmdSetCustomVar = 41;
 const int cmdSendBinaryReq = 50;
+const int cmdFactoryReset = 51; // FIRMWARE_VER_CODE 7+
 const int cmdSetFloodScope = 54;
 const int cmdSendControlData = 55;
 const int cmdGetStats = 56;
@@ -690,6 +691,12 @@ Uint8List buildSetCustomVarFrame(String value) {
   writer.writeString(value);
   writer.writeByte(0);
   return writer.toBytes();
+}
+
+// Build CMD_FACTORY_RESET frame
+// Format: [cmd]["reset"]
+Uint8List buildFactoryResetFrame() {
+  return Uint8List.fromList([cmdFactoryReset, ...utf8.encode('reset')]);
 }
 
 // Build CMD_REBOOT frame

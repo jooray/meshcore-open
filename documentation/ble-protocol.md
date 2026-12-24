@@ -124,6 +124,7 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 | 40 | CMD_GET_CUSTOM_VAR | Get custom variables |
 | 41 | CMD_SET_CUSTOM_VAR | Set a custom variable |
 | 50 | CMD_SEND_BINARY_REQ | Send binary request: `[50][pubkey 32][req type][...]`. Types the app sends: 0x03 telemetry, 0x05 access list, 0x06 neighbours, 0x07 owner info (repeater firmware level 2+, v1.12+; reply text "version\nname\nowner info") |
+| 51 | CMD_FACTORY_RESET | Erase the radio and restart: `[51]["reset"]` (code 7+). Older firmware answers OK or ERR first; since about v1.12 the radio closes its link before erasing, so no reply arrives |
 | 54 | CMD_SET_FLOOD_SCOPE_KEY | Set flood routing scope (v8+; `cmdSetFloodScope` in the app). `[54,0,key16]` sets, `[54,0]` clears the override (radio default scope then applies), `[54,1]` sends unscoped (firmware code 12+) |
 | 55 | CMD_SEND_CONTROL_DATA | Send control data (e.g. zero-hop discovery, v8+) |
 | 56 | CMD_GET_STATS | Request companion radio stats |

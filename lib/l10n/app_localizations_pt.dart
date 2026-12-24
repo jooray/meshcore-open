@@ -10003,6 +10003,68 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get factoryReset_title => 'Restaurar padrões de fábrica';
+
+  @override
+  String get factoryReset_subtitle =>
+      'Apagar tudo no rádio, inclusive a identidade dele';
+
+  @override
+  String get factoryReset_intro =>
+      'O rádio recomeça como se fosse novo. Isso não pode ser desfeito.';
+
+  @override
+  String get factoryReset_erased => 'Apagado do rádio';
+
+  @override
+  String get factoryReset_identity => 'Chave de identidade';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      'O rádio recebe uma nova. Os outros veem um novo nó, e as mensagens para o antigo não chegam mais até você';
+
+  @override
+  String get factoryReset_contacts => 'Contatos e canais';
+
+  @override
+  String get factoryReset_contactsSubtitle => 'Todos, com suas chaves e rotas';
+
+  @override
+  String get factoryReset_settings => 'Configurações';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      'Nome, configurações de rádio, localização, PIN Bluetooth e Wi-Fi voltam aos padrões do firmware';
+
+  @override
+  String get factoryReset_kept => 'Mantido no app';
+
+  @override
+  String get factoryReset_keptInfo =>
+      'As conversas salvas neste app continuam, mas na identidade antiga. Depois de conectar ao rádio restaurado, você só as verá de novo se restaurar um backup com a chave privada.';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      'Faça isso primeiro e marque também Chave privada para poder recuperar a identidade';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return 'Isso apaga a chave de identidade, os contatos, os canais e as configurações de $name. Não pode ser desfeito.';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return 'Digite $word para confirmar';
+  }
+
+  @override
+  String get factoryReset_doneTitle => 'Restauração enviada';
+
+  @override
+  String get factoryReset_doneInfo =>
+      'O rádio se apaga e reinicia com uma nova identidade. Se você usa Bluetooth, primeiro remova o rádio nas configurações de Bluetooth do telefone. Depois conecte e configure-o de novo.';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -19840,4 +19902,67 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get chess_moveConfirmPlay => 'Jogar';
+
+  @override
+  String get factoryReset_title => 'Repor definições de fábrica';
+
+  @override
+  String get factoryReset_subtitle =>
+      'Apagar tudo no rádio, incluindo a sua identidade';
+
+  @override
+  String get factoryReset_intro =>
+      'O rádio recomeça como se fosse novo. Isto não pode ser anulado.';
+
+  @override
+  String get factoryReset_erased => 'Apagado do rádio';
+
+  @override
+  String get factoryReset_identity => 'Chave de identidade';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      'O rádio recebe uma nova. Os outros veem um novo nó e as mensagens para o antigo deixam de lhe chegar';
+
+  @override
+  String get factoryReset_contacts => 'Contactos e canais';
+
+  @override
+  String get factoryReset_contactsSubtitle =>
+      'Todos, com as suas chaves e rotas';
+
+  @override
+  String get factoryReset_settings => 'Definições';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      'O nome, as definições de rádio, a localização, o PIN Bluetooth e o Wi-Fi voltam aos valores do firmware';
+
+  @override
+  String get factoryReset_kept => 'Mantido na aplicação';
+
+  @override
+  String get factoryReset_keptInfo =>
+      'As conversas guardadas nesta aplicação mantêm-se, mas na identidade antiga. Depois de se ligar ao rádio reposto, só as volta a ver se restaurar uma cópia com a chave privada.';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      'Faça isto primeiro e marque também Chave privada para poder recuperar a identidade';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return 'Isto apaga a chave de identidade, os contactos, os canais e as definições de $name. Não pode ser anulado.';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return 'Escreva $word para confirmar';
+  }
+
+  @override
+  String get factoryReset_doneTitle => 'Reposição enviada';
+
+  @override
+  String get factoryReset_doneInfo =>
+      'O rádio apaga-se e reinicia com uma nova identidade. Se usa Bluetooth, remova primeiro o rádio nas definições de Bluetooth do telemóvel. Depois ligue-se e configure-o de novo.';
 }

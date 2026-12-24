@@ -4662,5 +4662,22 @@
   "channels_gameNoticesDefault": "Po nastavitvi aplikacije",
   "chess_moveConfirmTitle": "Odigrati to potezo?",
   "chess_moveConfirmBody": "Ali res želite odigrati {move}?",
-  "chess_moveConfirmPlay": "Odigraj potezo"
+  "chess_moveConfirmPlay": "Odigraj potezo",
+  "factoryReset_title": "Tovarniška ponastavitev",
+  "factoryReset_subtitle": "Izbriše vse na radiu, tudi njegovo identiteto",
+  "factoryReset_intro": "Radio začne znova, kot bi bil nov. Tega ni mogoče razveljaviti.",
+  "factoryReset_erased": "Izbrisano z radia",
+  "factoryReset_identity": "Ključ identitete",
+  "factoryReset_identitySubtitle": "Radio dobi novega. Drugi vidijo novo vozlišče, sporočila staremu pa vas ne dosežejo več",
+  "factoryReset_contacts": "Stiki in kanali",
+  "factoryReset_contactsSubtitle": "Vsi, skupaj s ključi in potmi",
+  "factoryReset_settings": "Nastavitve",
+  "factoryReset_settingsSubtitle": "Ime, nastavitve radia, lokacija, Bluetooth PIN in Wi-Fi se vrnejo na privzete vrednosti vdelane programske opreme",
+  "factoryReset_kept": "Ostane v aplikaciji",
+  "factoryReset_keptInfo": "Klepeti, shranjeni v tej aplikaciji, ostanejo, vendar pod staro identiteto. Po povezavi s ponastavljenim radiem jih boste spet videli le, če obnovite varnostno kopijo z zasebnim ključem.",
+  "factoryReset_backupSubtitle": "Najprej naredite to in označite tudi Zasebni ključ, da bo identiteto mogoče obnoviti",
+  "factoryReset_confirmMessage": "To izbriše ključ identitete, stike, kanale in nastavitve radia {name}. Tega ni mogoče razveljaviti.",
+  "factoryReset_confirmField": "Za potrditev vpišite {word}",
+  "factoryReset_doneTitle": "Ponastavitev poslana",
+  "factoryReset_doneInfo": "Radio se izbriše in znova zažene z novo identiteto. Če uporabljate Bluetooth, najprej odstranite radio v nastavitvah Bluetooth telefona. Nato se povežite in ga znova nastavite."
 }

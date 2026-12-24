@@ -4490,5 +4490,22 @@
   "channels_gameNoticesDefault": "使用应用默认设置",
   "chess_moveConfirmTitle": "走这一步？",
   "chess_moveConfirmBody": "确定要走 {move} 吗？",
-  "chess_moveConfirmPlay": "走棋"
+  "chess_moveConfirmPlay": "走棋",
+  "factoryReset_title": "恢复出厂设置",
+  "factoryReset_subtitle": "清除无线电上的所有内容，包括其身份",
+  "factoryReset_intro": "无线电将像新的一样重新开始。此操作无法撤销。",
+  "factoryReset_erased": "将从无线电中清除",
+  "factoryReset_identity": "身份密钥",
+  "factoryReset_identitySubtitle": "无线电会获得新的密钥。其他人会看到一个新节点，发给旧节点的消息将不再送达",
+  "factoryReset_contacts": "联系人和频道",
+  "factoryReset_contactsSubtitle": "全部，包括密钥和路径",
+  "factoryReset_settings": "设置",
+  "factoryReset_settingsSubtitle": "名称、无线电设置、位置、蓝牙 PIN 和 Wi-Fi 将恢复为固件默认值",
+  "factoryReset_kept": "保留在应用中",
+  "factoryReset_keptInfo": "保存在此应用中的聊天会保留，但属于旧身份。连接到重置后的无线电后，只有恢复包含私钥的备份才能再次看到它们。",
+  "factoryReset_backupSubtitle": "请先执行此操作，并勾选私钥，以便日后找回身份",
+  "factoryReset_confirmMessage": "这将清除 {name} 的身份密钥、联系人、频道和设置，且无法撤销。",
+  "factoryReset_confirmField": "输入 {word} 以确认",
+  "factoryReset_doneTitle": "已发送重置命令",
+  "factoryReset_doneInfo": "无线电会清除内容并以新身份重启。如果使用蓝牙，请先在手机的蓝牙设置中移除该无线电，然后重新连接并设置。"
 }

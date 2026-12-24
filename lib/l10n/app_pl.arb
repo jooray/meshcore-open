@@ -4694,5 +4694,22 @@
   "channels_gameNoticesDefault": "Zgodnie z ustawieniem aplikacji",
   "chess_moveConfirmTitle": "Zagrać ten ruch?",
   "chess_moveConfirmBody": "Na pewno chcesz zagrać {move}?",
-  "chess_moveConfirmPlay": "Zagraj"
+  "chess_moveConfirmPlay": "Zagraj",
+  "factoryReset_title": "Przywróć ustawienia fabryczne",
+  "factoryReset_subtitle": "Usuń wszystko z radia, także jego tożsamość",
+  "factoryReset_intro": "Radio zacznie od nowa, jakby było nowe. Tej operacji nie można cofnąć.",
+  "factoryReset_erased": "Zostanie usunięte z radia",
+  "factoryReset_identity": "Klucz tożsamości",
+  "factoryReset_identitySubtitle": "Radio dostanie nowy. Inni zobaczą nowy węzeł, a wiadomości do starego już do ciebie nie dotrą",
+  "factoryReset_contacts": "Kontakty i kanały",
+  "factoryReset_contactsSubtitle": "Wszystkie, z kluczami i ścieżkami",
+  "factoryReset_settings": "Ustawienia",
+  "factoryReset_settingsSubtitle": "Nazwa, ustawienia radia, lokalizacja, PIN Bluetooth i Wi-Fi wrócą do wartości domyślnych firmware'u",
+  "factoryReset_kept": "Pozostanie w aplikacji",
+  "factoryReset_keptInfo": "Czaty zapisane w tej aplikacji zostaną, ale pod starą tożsamością. Po połączeniu ze zresetowanym radiem zobaczysz je znowu tylko po przywróceniu kopii zapasowej z kluczem prywatnym.",
+  "factoryReset_backupSubtitle": "Zrób to najpierw i zaznacz też Klucz prywatny, aby móc odzyskać tożsamość",
+  "factoryReset_confirmMessage": "To usunie klucz tożsamości, kontakty, kanały i ustawienia radia {name}. Tej operacji nie można cofnąć.",
+  "factoryReset_confirmField": "Wpisz {word}, aby potwierdzić",
+  "factoryReset_doneTitle": "Wysłano reset",
+  "factoryReset_doneInfo": "Radio wyczyści się i uruchomi z nową tożsamością. Jeśli używasz Bluetooth, najpierw usuń radio w ustawieniach Bluetooth telefonu. Potem połącz się i skonfiguruj je ponownie."
 }
