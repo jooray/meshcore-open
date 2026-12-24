@@ -10088,4 +10088,11 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_buzzer => 'Brzęczyk';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'Samo radio wydaje dźwięk, gdy przychodzi wiadomość';
 }

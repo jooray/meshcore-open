@@ -16555,6 +16555,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Run commands on this companion radio'**
   String get settings_companionCliSubtitle;
+
+  /// Switch in Settings: the small beeper built into the radio, not the phone
+  ///
+  /// In en, this message translates to:
+  /// **'Buzzer'**
+  String get settings_buzzer;
+
+  /// No description provided for @settings_buzzerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio itself beeps when a message arrives'**
+  String get settings_buzzerSubtitle;
 }
 
 class _AppLocalizationsDelegate

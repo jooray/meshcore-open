@@ -10026,4 +10026,11 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_buzzer => 'Brenčač';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'Radio sam zapiska, ko prispe sporočilo';
 }

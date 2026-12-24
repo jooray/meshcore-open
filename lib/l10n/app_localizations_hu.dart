@@ -9993,4 +9993,11 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_buzzer => 'Hangjelző';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'Maga a rádió sípol, amikor üzenet érkezik';
 }

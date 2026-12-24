@@ -9589,4 +9589,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_buzzer => 'ブザー';
+
+  @override
+  String get settings_buzzerSubtitle => 'メッセージが届くとラジオ本体が鳴ります';
 }

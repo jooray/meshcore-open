@@ -4557,5 +4557,7 @@
   "channels_gameNoticesDefault": "Secondo l'impostazione dell'app",
   "chess_moveConfirmTitle": "Giocare questa mossa?",
   "chess_moveConfirmBody": "Vuoi davvero giocare {move}?",
-  "chess_moveConfirmPlay": "Gioca la mossa"
+  "chess_moveConfirmPlay": "Gioca la mossa",
+  "settings_buzzer": "Cicalino",
+  "settings_buzzerSubtitle": "La radio stessa emette un segnale acustico quando arriva un messaggio"
 }

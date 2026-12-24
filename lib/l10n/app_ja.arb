@@ -4795,5 +4795,7 @@
   "channels_gameNoticesDefault": "アプリの初期設定に従う",
   "chess_moveConfirmTitle": "この手を指しますか？",
   "chess_moveConfirmBody": "{move} を指してよろしいですか？",
-  "chess_moveConfirmPlay": "指す"
+  "chess_moveConfirmPlay": "指す",
+  "settings_buzzer": "ブザー",
+  "settings_buzzerSubtitle": "メッセージが届くとラジオ本体が鳴ります"
 }

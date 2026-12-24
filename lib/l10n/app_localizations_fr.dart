@@ -10042,4 +10042,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_buzzer => 'Buzzer';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'La radio elle-même émet un bip à l\'arrivée d\'un message';
 }

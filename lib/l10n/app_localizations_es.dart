@@ -10015,4 +10015,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_buzzer => 'Zumbador';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'La propia radio pita cuando llega un mensaje';
 }

@@ -9941,4 +9941,11 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_buzzer => 'Summer';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'Radion själv piper när ett meddelande kommer';
 }

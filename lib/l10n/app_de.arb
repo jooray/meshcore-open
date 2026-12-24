@@ -4558,5 +4558,7 @@
   "channels_gameNoticesDefault": "Entspricht der App-Einstellung",
   "chess_moveConfirmTitle": "Diesen Zug spielen?",
   "chess_moveConfirmBody": "Möchten Sie {move} wirklich spielen?",
-  "chess_moveConfirmPlay": "Zug spielen"
+  "chess_moveConfirmPlay": "Zug spielen",
+  "settings_buzzer": "Summer",
+  "settings_buzzerSubtitle": "Das Funkgerät selbst piept, wenn eine Nachricht eintrifft"
 }

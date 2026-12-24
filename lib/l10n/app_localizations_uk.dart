@@ -10083,4 +10083,11 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_buzzer => 'Зумер';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'Саме радіо подає сигнал, коли надходить повідомлення';
 }

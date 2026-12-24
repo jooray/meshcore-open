@@ -9983,4 +9983,11 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_buzzer => 'Zoemer';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'De radio zelf piept als er een bericht binnenkomt';
 }

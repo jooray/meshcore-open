@@ -4619,5 +4619,7 @@
   "channels_gameNoticesDefault": "Según el ajuste de la aplicación",
   "chess_moveConfirmTitle": "¿Jugar esta jugada?",
   "chess_moveConfirmBody": "¿Seguro que quieres jugar {move}?",
-  "chess_moveConfirmPlay": "Jugar"
+  "chess_moveConfirmPlay": "Jugar",
+  "settings_buzzer": "Zumbador",
+  "settings_buzzerSubtitle": "La propia radio pita cuando llega un mensaje"
 }

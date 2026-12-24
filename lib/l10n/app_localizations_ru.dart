@@ -10075,4 +10075,11 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_buzzer => 'Зуммер';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'Само радио подаёт сигнал, когда приходит сообщение';
 }

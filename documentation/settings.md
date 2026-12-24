@@ -90,6 +90,11 @@ Open region management to add/fetch names and select a default flood scope. Chan
 ### Radio stats
 Opens the radio statistics screen for the paired radio: noise floor, last RSSI, last SNR, and total TX/RX airtime. Only enabled when connected to a device that supports companion radio stats (firmware code 8+). See the [radio-statistics guide](radio-statistics.md).
 
+### Buzzer
+A switch for the small beeper some radios have (for example T1000-E, Heltec T114, RAK WisMesh Tag, ThinkNode M1 or Wio Tracker L1). It is the radio itself that beeps, whatever the phone's notification settings are. The change applies at once and needs no Save.
+
+The switch appears once the radio has said that it has a buzzer. It stays hidden on radios without one, on firmware older than v1.19, and while disconnected. It is read again each time the row is shown, because a button press on the radio can change it too.
+
 ---
 
 ## Location

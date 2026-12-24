@@ -22,6 +22,7 @@ import 'radio_settings_screen.dart';
 import 'app_debug_log_screen.dart';
 import 'message_filter_settings_screen.dart';
 import 'ble_debug_log_screen.dart';
+import '../widgets/buzzer_tile.dart';
 import '../widgets/radio_stats_entry.dart';
 import 'telemetry_screen.dart';
 import '../widgets/sync_progress_overlay.dart';
@@ -303,6 +304,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ? () => pushSelfTelemetryScreen(context)
               : null,
         ),
+        const BuzzerTile(),
       ],
     );
   }

@@ -4795,5 +4795,7 @@
   "channels_gameNoticesDefault": "앱 기본값 사용",
   "chess_moveConfirmTitle": "이 수를 둘까요?",
   "chess_moveConfirmBody": "{move}를 두시겠습니까?",
-  "chess_moveConfirmPlay": "두기"
+  "chess_moveConfirmPlay": "두기",
+  "settings_buzzer": "부저",
+  "settings_buzzerSubtitle": "메시지가 도착하면 라디오 자체에서 소리가 납니다"
 }

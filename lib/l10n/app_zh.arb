@@ -4490,5 +4490,7 @@
   "channels_gameNoticesDefault": "使用应用默认设置",
   "chess_moveConfirmTitle": "走这一步？",
   "chess_moveConfirmBody": "确定要走 {move} 吗？",
-  "chess_moveConfirmPlay": "走棋"
+  "chess_moveConfirmPlay": "走棋",
+  "settings_buzzer": "蜂鸣器",
+  "settings_buzzerSubtitle": "收到消息时无线电本身会发出提示音"
 }

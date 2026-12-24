@@ -4324,5 +4324,7 @@
   "channels_gameNoticesDefault": "Volgens de app-instelling",
   "chess_moveConfirmTitle": "Deze zet spelen?",
   "chess_moveConfirmBody": "Weet je zeker dat je {move} wilt spelen?",
-  "chess_moveConfirmPlay": "Zet spelen"
+  "chess_moveConfirmPlay": "Zet spelen",
+  "settings_buzzer": "Zoemer",
+  "settings_buzzerSubtitle": "De radio zelf piept als er een bericht binnenkomt"
 }

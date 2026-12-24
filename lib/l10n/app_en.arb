@@ -5946,5 +5946,8 @@
   "companionCli_title": "Companion CLI",
   "companionCli_noReply": "No reply received.",
   "companionCli_requiresFirmware": "Requires firmware v1.18+ (ver code 14+)",
-  "settings_companionCliSubtitle": "Run commands on this companion radio"
+  "settings_companionCliSubtitle": "Run commands on this companion radio",
+  "settings_buzzer": "Buzzer",
+  "@settings_buzzer": {"description": "Switch in Settings: the small beeper built into the radio, not the phone"},
+  "settings_buzzerSubtitle": "The radio itself beeps when a message arrives"
 }

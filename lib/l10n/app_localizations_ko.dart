@@ -9602,4 +9602,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_buzzer => '부저';
+
+  @override
+  String get settings_buzzerSubtitle => '메시지가 도착하면 라디오 자체에서 소리가 납니다';
 }

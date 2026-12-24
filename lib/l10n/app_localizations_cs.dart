@@ -10014,4 +10014,10 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_buzzer => 'Bzučák';
+
+  @override
+  String get settings_buzzerSubtitle => 'Rádio samo pípne, když přijde zpráva';
 }

@@ -10029,4 +10029,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_buzzer => 'Cicalino';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'La radio stessa emette un segnale acustico quando arriva un messaggio';
 }

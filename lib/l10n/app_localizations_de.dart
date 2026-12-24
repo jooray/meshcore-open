@@ -10038,4 +10038,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_buzzer => 'Summer';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'Das Funkgerät selbst piept, wenn eine Nachricht eintrifft';
 }

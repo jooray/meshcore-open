@@ -9895,4 +9895,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_buzzer => 'Buzzer';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'The radio itself beeps when a message arrives';
 }
