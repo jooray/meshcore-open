@@ -10083,4 +10083,52 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get remoteCli_title => 'Командний рядок';
+
+  @override
+  String get remoteCli_intro =>
+      'Команди виконуються на радіо цього контакта, а не на вашому. Спершу контакт має дозволити це у своєму застосунку: меню чату, налаштування контакта, «Дозволити віддалений командний рядок». На обох радіо потрібна прошивка v1.18 або новіша.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return 'Немає відповіді. Можливо, $name поза зоною зв\'язку, не дозволяє вам команди або має старішу прошивку. Команда все ж могла виконатися.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply =>
+      'Надіслано. Радіо не відповідає на цю команду.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return 'Надіслати «$command»?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return 'Радіо контакта $name перезапуститься або вимкнеться. Вимкнене радіо можна ввімкнути лише вручну.';
+  }
+
+  @override
+  String get contact_remoteCli => 'Дозволити віддалений командний рядок';
+
+  @override
+  String get contact_remoteCliSubtitle =>
+      'Цей контакт зможе змінювати налаштування вашого радіо';
+
+  @override
+  String get contact_remoteCliConfirmTitle => 'Надати керування вашим радіо?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name зможе будь-коли виконувати команди на вашому радіо через mesh-мережу, не питаючи вас: змінювати назву, налаштування радіо й PIN-код Bluetooth, читати збережений пароль Wi-Fi, перезапускати й вимикати радіо. Дозволяйте це лише тому, кому повністю довіряєте, або власному другому радіо.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => 'Дозволити';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      'Радіо не підтвердило зміну. Перевірте перемикач і спробуйте ще раз.';
 }

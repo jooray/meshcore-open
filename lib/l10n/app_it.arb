@@ -4557,5 +4557,17 @@
   "channels_gameNoticesDefault": "Secondo l'impostazione dell'app",
   "chess_moveConfirmTitle": "Giocare questa mossa?",
   "chess_moveConfirmBody": "Vuoi davvero giocare {move}?",
-  "chess_moveConfirmPlay": "Gioca la mossa"
+  "chess_moveConfirmPlay": "Gioca la mossa",
+  "remoteCli_title": "Riga di comando",
+  "remoteCli_intro": "I comandi vengono eseguiti sulla radio di questo contatto, non sulla tua. Il contatto deve prima consentirlo nella sua app: menu della chat, impostazioni del contatto, Consenti riga di comando remota. Entrambe le radio richiedono il firmware v1.18 o successivo.",
+  "remoteCli_noAnswer": "Nessuna risposta. {name} potrebbe essere fuori portata, non consentirti di eseguire comandi o avere un firmware precedente. Il comando potrebbe comunque essere stato eseguito.",
+  "remoteCli_sentNoReply": "Inviato. La radio non risponde a questo comando.",
+  "remoteCli_powerTitle": "Inviare \"{command}\"?",
+  "remoteCli_powerMessage": "La radio di {name} si riavvierà o si spegnerà. Una radio spenta può essere riaccesa solo a mano.",
+  "contact_remoteCli": "Consenti riga di comando remota",
+  "contact_remoteCliSubtitle": "Questo contatto può modificare le impostazioni della tua radio",
+  "contact_remoteCliConfirmTitle": "Dare il controllo della tua radio?",
+  "contact_remoteCliConfirmMessage": "{name} potrà eseguire comandi sulla tua radio tramite la mesh in qualsiasi momento, senza chiederti nulla. Potrà cambiarne il nome, le impostazioni radio e il PIN Bluetooth, leggere una password Wi-Fi salvata, riavviarla o spegnerla. Consentilo solo a chi ha tutta la tua fiducia o alla tua seconda radio.",
+  "contact_remoteCliConfirmAllow": "Consenti",
+  "contact_remoteCliNotSaved": "La radio non ha confermato la modifica. Controlla l'interruttore e riprova."
 }

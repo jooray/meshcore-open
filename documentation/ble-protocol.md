@@ -186,7 +186,7 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 [0]     = resp_code
 [1–32]  = public key (32 bytes)
 [33]    = type (1=chat, 2=repeater, 3=room, 4=sensor)
-[34]    = flags (bit 0 = favorite)
+[34]    = flags (bit 0 = favorite, bits 1-3 = telemetry base/location/environment, bit 4 = may run CLI commands on this radio)
 [35]    = path_length
 [36–99] = path (64 bytes)
 [100–131] = name (32 bytes, null-padded)
@@ -286,6 +286,8 @@ Remote repeater CLI commands use the text-message command with `txtTypeCliData`,
 ```text
 [CMD_SEND_TXT_MSG=2][txt_type=1][attempt][timestamp uint32 LE][public-key prefix x6][UTF-8 command][0]
 ```
+
+A command for another companion radio uses `txt_type=3` (`TXT_TYPE_CLI_COMMAND`, firmware v1.18.0+ on both radios). The other radio runs it only if bit 4 (`0x10`) is set in the flags it holds for the sending contact, and answers with a `txt_type=1` message that starts with the command's `XX|` tag. Without the permission it does not answer; its app receives the command as a `txt_type=3` message.
 
 See `buildSendCliCommandFrame()` (takes the repeater public key) in [meshcore_protocol.dart](../lib/connector/meshcore_protocol.dart). The companion's local CLI command (`CMD_RUN_CLI_COMMAND`, 66) is not used by the app. Companion reboot uses `buildRebootFrame()`; remote repeater reboot is a CLI command.
 

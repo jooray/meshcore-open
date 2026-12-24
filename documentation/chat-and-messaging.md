@@ -20,7 +20,7 @@ From the Contacts screen, tap any Chat-type contact to open the ChatScreen.
 - **Subtitle**: Current routing path label (e.g., "2 hops", "flood (auto)", "direct (forced)") and unread count. Tapping the subtitle shows the full path details.
 - **Action buttons**:
   - **Search** (magnifier icon): Replaces the title with a search field and lists every message in this conversation's full history whose text (or translation) matches the typed word, newest first, with matches highlighted. Matching ignores case, accents and separators (`zrepeater` finds `z-repeater`). Channel search also matches sender names and skips messages caught by the [message filter](message-filter.md). Back, Esc or the arrow closes search. Channel chats have the same button.
-  - **Overflow menu** (⋮ icon): Contains Routing, Info, Bookmarks, Telemetry, Settings (link images and telemetry permissions), Chat background, Clear Chat, and Remove from contacts (rooms also have Room Server Management). Routing opens the routing sheet where you can switch between Auto, Direct, and Flood routing and manage recent paths (hop count, round-trip time, age, success count, color-coded by repeater). Info shows a dialog with contact type, path, GPS coordinates, and public key. Chat background sets a color or picture (with a fade slider) behind this chat only; see [Chat backgrounds](themes.md#chat-backgrounds).
+  - **Overflow menu** (⋮ icon): Contains Routing, Info, Bookmarks, Telemetry, Command line (direct chats only), Settings (link images, telemetry permissions and the remote command line permission), Chat background, Clear Chat, and Remove from contacts (rooms also have Room Server Management). Routing opens the routing sheet where you can switch between Auto, Direct, and Flood routing and manage recent paths (hop count, round-trip time, age, success count, color-coded by repeater). Info shows a dialog with contact type, path, GPS coordinates, and public key. Chat background sets a color or picture (with a fade slider) behind this chat only; see [Chat backgrounds](themes.md#chat-backgrounds).
 
 ### Compression
 
@@ -57,6 +57,21 @@ The composer is a rounded bubble at the bottom of the chat with one round button
 - With a hardware keyboard (browsers, desktop apps, iPhone and iPad): Enter or Numpad Enter sends, Shift+Enter starts a new line. In the Android app, Enter and Shift+Enter both start a new line
 - When a GIF is selected, the bubble shows a GIF preview with a remove button; Enter sends it
 - With no radio connected, the bubble says so and a **Connect** button takes the place of the round button
+
+## Remote Command Line
+
+Two companion radios with firmware v1.18 or newer can control each other over the mesh, for example to look after your second radio at home.
+
+**On the radio to be controlled**, open the chat with the other radio, then overflow menu → **Contact Settings** → **Allow remote command line**. The switch is off for every contact until you turn it on, and turning it on asks for a confirmation. That contact can then run commands on your radio at any time, without asking you: change its name, radio settings and Bluetooth PIN, read a saved Wi-Fi password, restart it or turn it off. The radio itself decides, so this works also while the app is closed. The switch shows what your radio has confirmed.
+
+Only this switch gives the permission. Adding a contact from a card, link, scan or imported file never does, and restoring a backup leaves it off for every contact, so turn it on again afterwards.
+
+**On the controlling radio**, open the chat and choose overflow menu → **Command line**. Type a command such as `ver` or `get radio`, or tap one of the buttons.
+
+- Commands and answers stay on that screen. They are not saved and do not appear in the chat or in notifications.
+- Each command is sent once, because repeating it could run it twice. `reboot`, `poweroff` and `shutdown` ask first and get no answer.
+- No answer can mean that the contact is out of range, has not allowed you, or has older firmware. The command may still have run.
+- If the contact has not allowed you, their radio passes the command to their app, where it appears in the chat as a command and does nothing.
 
 ## Message Types
 

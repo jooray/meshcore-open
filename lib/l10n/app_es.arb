@@ -4619,5 +4619,17 @@
   "channels_gameNoticesDefault": "Según el ajuste de la aplicación",
   "chess_moveConfirmTitle": "¿Jugar esta jugada?",
   "chess_moveConfirmBody": "¿Seguro que quieres jugar {move}?",
-  "chess_moveConfirmPlay": "Jugar"
+  "chess_moveConfirmPlay": "Jugar",
+  "remoteCli_title": "Línea de comandos",
+  "remoteCli_intro": "Los comandos se ejecutan en la radio de este contacto, no en la tuya. Antes, el contacto debe permitirlo en su aplicación: menú del chat, ajustes del contacto, Permitir línea de comandos remota. Ambas radios necesitan el firmware v1.18 o posterior.",
+  "remoteCli_noAnswer": "Sin respuesta. {name} puede estar fuera de alcance, no permitirte ejecutar comandos o tener un firmware antiguo. Aun así, es posible que el comando se haya ejecutado.",
+  "remoteCli_sentNoReply": "Enviado. La radio no responde a este comando.",
+  "remoteCli_powerTitle": "¿Enviar «{command}»?",
+  "remoteCli_powerMessage": "La radio de {name} se reiniciará o se apagará. Una radio apagada solo se puede volver a encender a mano.",
+  "contact_remoteCli": "Permitir línea de comandos remota",
+  "contact_remoteCliSubtitle": "Este contacto puede cambiar los ajustes de tu radio",
+  "contact_remoteCliConfirmTitle": "¿Dar el control de tu radio?",
+  "contact_remoteCliConfirmMessage": "{name} podrá ejecutar comandos en tu radio a través de la malla en cualquier momento, sin preguntarte. Podrá cambiar el nombre, los ajustes de radio y el PIN de Bluetooth, leer una contraseña de Wi-Fi guardada, y reiniciarla o apagarla. Permítelo solo a alguien de plena confianza o a tu propia segunda radio.",
+  "contact_remoteCliConfirmAllow": "Permitir",
+  "contact_remoteCliNotSaved": "La radio no confirmó el cambio. Revisa el interruptor e inténtalo de nuevo."
 }

@@ -4324,5 +4324,17 @@
   "channels_gameNoticesDefault": "Volgens de app-instelling",
   "chess_moveConfirmTitle": "Deze zet spelen?",
   "chess_moveConfirmBody": "Weet je zeker dat je {move} wilt spelen?",
-  "chess_moveConfirmPlay": "Zet spelen"
+  "chess_moveConfirmPlay": "Zet spelen",
+  "remoteCli_title": "Opdrachtregel",
+  "remoteCli_intro": "Opdrachten worden uitgevoerd op de radio van dit contact, niet op die van jou. Het contact moet dit eerst toestaan in de eigen app: chatmenu, contactinstellingen, Opdrachtregel op afstand toestaan. Beide radio's hebben firmware v1.18 of nieuwer nodig.",
+  "remoteCli_noAnswer": "Geen antwoord. {name} is mogelijk buiten bereik, staat je geen opdrachten toe of heeft oudere firmware. De opdracht kan toch zijn uitgevoerd.",
+  "remoteCli_sentNoReply": "Verzonden. De radio antwoordt niet op deze opdracht.",
+  "remoteCli_powerTitle": "\"{command}\" verzenden?",
+  "remoteCli_powerMessage": "De radio van {name} start opnieuw op of gaat uit. Een uitgeschakelde radio kan alleen met de hand weer worden aangezet.",
+  "contact_remoteCli": "Opdrachtregel op afstand toestaan",
+  "contact_remoteCliSubtitle": "Dit contact kan de instellingen van je radio wijzigen",
+  "contact_remoteCliConfirmTitle": "Controle over je radio geven?",
+  "contact_remoteCliConfirmMessage": "{name} kan dan op elk moment via de mesh opdrachten op je radio uitvoeren, zonder het je te vragen. Zo kunnen de naam, radio-instellingen en Bluetooth-pincode worden gewijzigd, een opgeslagen wifi-wachtwoord worden gelezen, en de radio worden herstart of uitgezet. Sta dit alleen toe voor iemand die je volledig vertrouwt, of voor je eigen tweede radio.",
+  "contact_remoteCliConfirmAllow": "Toestaan",
+  "contact_remoteCliNotSaved": "De radio heeft de wijziging niet bevestigd. Controleer de schakelaar en probeer het opnieuw."
 }

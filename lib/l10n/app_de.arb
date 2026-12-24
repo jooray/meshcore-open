@@ -4558,5 +4558,17 @@
   "channels_gameNoticesDefault": "Entspricht der App-Einstellung",
   "chess_moveConfirmTitle": "Diesen Zug spielen?",
   "chess_moveConfirmBody": "Möchten Sie {move} wirklich spielen?",
-  "chess_moveConfirmPlay": "Zug spielen"
+  "chess_moveConfirmPlay": "Zug spielen",
+  "remoteCli_title": "Befehlszeile",
+  "remoteCli_intro": "Befehle laufen auf dem Funkgerät dieses Kontakts, nicht auf deinem. Der Kontakt muss das zuerst in seiner App erlauben: Chat-Menü, Kontakteinstellungen, Entfernte Befehlszeile erlauben. Beide Funkgeräte brauchen Firmware v1.18 oder neuer.",
+  "remoteCli_noAnswer": "Keine Antwort. {name} ist vielleicht außer Reichweite, erlaubt dir keine Befehle oder hat ältere Firmware. Der Befehl kann trotzdem ausgeführt worden sein.",
+  "remoteCli_sentNoReply": "Gesendet. Das Funkgerät antwortet auf diesen Befehl nicht.",
+  "remoteCli_powerTitle": "„{command}“ senden?",
+  "remoteCli_powerMessage": "Das Funkgerät von {name} startet neu oder schaltet sich aus. Ein ausgeschaltetes Funkgerät lässt sich nur von Hand wieder einschalten.",
+  "contact_remoteCli": "Entfernte Befehlszeile erlauben",
+  "contact_remoteCliSubtitle": "Dieser Kontakt kann die Einstellungen deines Funkgeräts ändern",
+  "contact_remoteCliConfirmTitle": "Kontrolle über dein Funkgerät geben?",
+  "contact_remoteCliConfirmMessage": "{name} kann dann jederzeit über das Mesh Befehle auf deinem Funkgerät ausführen, ohne dich zu fragen. Das umfasst Name, Funkeinstellungen und Bluetooth-PIN ändern, ein gespeichertes WLAN-Passwort lesen sowie Neustart und Ausschalten. Erlaube das nur jemandem, dem du voll vertraust, oder deinem eigenen zweiten Funkgerät.",
+  "contact_remoteCliConfirmAllow": "Erlauben",
+  "contact_remoteCliNotSaved": "Das Funkgerät hat die Änderung nicht bestätigt. Prüfe den Schalter und versuche es erneut."
 }

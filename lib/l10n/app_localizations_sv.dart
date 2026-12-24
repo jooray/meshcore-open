@@ -9941,4 +9941,52 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get remoteCli_title => 'Kommandorad';
+
+  @override
+  String get remoteCli_intro =>
+      'Kommandon körs på den här kontaktens radio, inte på din. Kontakten måste först tillåta det i sin app: chattmenyn, kontaktinställningar, Tillåt kommandorad på distans. Båda radiorna behöver firmware v1.18 eller senare.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return 'Inget svar. $name kan vara utom räckhåll, inte tillåta dina kommandon eller ha äldre firmware. Kommandot kan ändå ha körts.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply =>
+      'Skickat. Radion svarar inte på det här kommandot.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return 'Skicka \"$command\"?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return 'Radion hos $name startar om eller stängs av. En avstängd radio kan bara slås på igen för hand.';
+  }
+
+  @override
+  String get contact_remoteCli => 'Tillåt kommandorad på distans';
+
+  @override
+  String get contact_remoteCliSubtitle =>
+      'Den här kontakten kan ändra inställningarna i din radio';
+
+  @override
+  String get contact_remoteCliConfirmTitle => 'Ge kontroll över din radio?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name kan då när som helst köra kommandon på din radio via mesh, utan att fråga dig. Det går att ändra namn, radioinställningar och Bluetooth-PIN, läsa ett sparat wifi-lösenord och starta om eller stänga av radion. Tillåt det bara för någon du litar helt på, eller för din egen andra radio.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => 'Tillåt';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      'Radion bekräftade inte ändringen. Kontrollera reglaget och försök igen.';
 }

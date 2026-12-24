@@ -4557,5 +4557,17 @@
   "channels_gameNoticesDefault": "Réglage de l'application",
   "chess_moveConfirmTitle": "Jouer ce coup ?",
   "chess_moveConfirmBody": "Voulez-vous vraiment jouer {move} ?",
-  "chess_moveConfirmPlay": "Jouer le coup"
+  "chess_moveConfirmPlay": "Jouer le coup",
+  "remoteCli_title": "Ligne de commande",
+  "remoteCli_intro": "Les commandes s'exécutent sur la radio de ce contact, pas sur la vôtre. Le contact doit d'abord l'autoriser dans son application : menu de la discussion, paramètres du contact, Autoriser la ligne de commande à distance. Les deux radios ont besoin du firmware v1.18 ou plus récent.",
+  "remoteCli_noAnswer": "Pas de réponse. {name} est peut-être hors de portée, ne vous autorise pas à lancer des commandes ou a un firmware plus ancien. La commande a pu s'exécuter quand même.",
+  "remoteCli_sentNoReply": "Envoyé. La radio ne répond pas à cette commande.",
+  "remoteCli_powerTitle": "Envoyer « {command} » ?",
+  "remoteCli_powerMessage": "La radio de {name} va redémarrer ou s'éteindre. Une radio éteinte ne peut être rallumée qu'à la main.",
+  "contact_remoteCli": "Autoriser la ligne de commande à distance",
+  "contact_remoteCliSubtitle": "Ce contact peut modifier les réglages de votre radio",
+  "contact_remoteCliConfirmTitle": "Donner le contrôle de votre radio ?",
+  "contact_remoteCliConfirmMessage": "{name} pourra à tout moment lancer des commandes sur votre radio via le mesh, sans vous demander. Il sera possible de changer son nom, ses réglages radio et le code PIN Bluetooth, de lire un mot de passe Wi-Fi enregistré, et de la redémarrer ou de l'éteindre. N'autorisez que quelqu'un en qui vous avez toute confiance, ou votre propre deuxième radio.",
+  "contact_remoteCliConfirmAllow": "Autoriser",
+  "contact_remoteCliNotSaved": "La radio n'a pas confirmé la modification. Vérifiez l'interrupteur et réessayez."
 }

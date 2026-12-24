@@ -223,6 +223,7 @@ const int cmdRunCliCommand = 66; // FIRMWARE_VER_CODE 14+
 // Text message types
 const int txtTypePlain = 0;
 const int txtTypeCliData = 1;
+const int txtTypeCliCommand = 3; // command for another companion (v1.18+)
 const int txtTypeSigned = 2;
 
 // Repeater request types (for server requests)
@@ -420,6 +421,8 @@ const int contactFlagFavorite = 0x01;
 const int contactFlagTeleBase = 0x02; // 'base' permission includes battery
 const int contactFlagTeleLoc = 0x04;
 const int contactFlagTeleEnv = 0x08; //access environment sensors
+// Lets the contact run CLI commands on this radio (companion v1.18+).
+const int contactFlagRemoteCli = 0x10;
 const int contactPathLenOffset = 35;
 const int contactPathOffset = 36;
 const int contactNameOffset = 100;
@@ -438,7 +441,14 @@ const int msgTextOffset = 38;
 class ParsedContactText {
   final Uint8List senderPrefix;
   final String text;
-  const ParsedContactText({required this.senderPrefix, required this.text});
+
+  /// TXT_TYPE_*: plain, CLI data, signed or CLI command.
+  final int textType;
+  const ParsedContactText({
+    required this.senderPrefix,
+    required this.text,
+    this.textType = txtTypePlain,
+  });
 }
 
 ParsedContactText? parseContactMessageText(Uint8List frame) {
@@ -471,7 +481,11 @@ ParsedContactText? parseContactMessageText(Uint8List frame) {
     final text = message.readCString();
     if (text.isEmpty) return null;
 
-    return ParsedContactText(senderPrefix: senderPrefix, text: text);
+    return ParsedContactText(
+      senderPrefix: senderPrefix,
+      text: text,
+      textType: textType <= txtTypeCliCommand ? textType : shiftedType,
+    );
   } catch (e) {
     debugPrint('Error parsing contact message text: $e');
     return null;
@@ -930,12 +944,13 @@ Uint8List buildSendCliCommandFrame(
   String command, {
   int attempt = 0,
   int? timestampSeconds,
+  int textType = txtTypeCliData,
 }) {
   final timestamp =
       timestampSeconds ?? (DateTime.now().millisecondsSinceEpoch ~/ 1000);
   final writer = BufferWriter();
   writer.writeByte(cmdSendTxtMsg);
-  writer.writeByte(txtTypeCliData);
+  writer.writeByte(textType);
   writer.writeByte(attempt.clamp(0, 255));
   writer.writeUInt32LE(timestamp);
   writer.writeBytes(repeaterPubKey.sublist(0, 6));

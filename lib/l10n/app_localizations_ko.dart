@@ -9602,4 +9602,50 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get remoteCli_title => '명령줄';
+
+  @override
+  String get remoteCli_intro =>
+      '명령은 내 무전기가 아니라 이 연락처의 무전기에서 실행됩니다. 먼저 상대가 앱의 채팅 메뉴, 연락처 설정에서 \'원격 명령줄 허용\'을 켜야 합니다. 두 무전기 모두 펌웨어 v1.18 이상이 필요합니다.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return '응답이 없습니다. $name이(가) 범위를 벗어났거나, 명령을 허용하지 않았거나, 펌웨어가 오래되었을 수 있습니다. 명령은 실행되었을 수도 있습니다.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply => '보냈습니다. 무전기는 이 명령에 응답하지 않습니다.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return '\"$command\"을(를) 보낼까요?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return '$name의 무전기가 다시 시작되거나 꺼집니다. 꺼진 무전기는 직접 켜야만 합니다.';
+  }
+
+  @override
+  String get contact_remoteCli => '원격 명령줄 허용';
+
+  @override
+  String get contact_remoteCliSubtitle => '이 연락처가 내 무전기 설정을 바꿀 수 있습니다';
+
+  @override
+  String get contact_remoteCliConfirmTitle => '무전기 제어 권한을 줄까요?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name이(가) 언제든지 묻지 않고 메시를 통해 내 무전기에서 명령을 실행할 수 있게 됩니다. 이름, 무선 설정, 블루투스 PIN을 바꾸고, 저장된 Wi-Fi 비밀번호를 읽고, 무전기를 다시 시작하거나 끌 수 있습니다. 완전히 신뢰하는 사람이나 내 두 번째 무전기에만 허용하세요.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => '허용';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      '무전기가 변경을 확인하지 않았습니다. 스위치를 확인하고 다시 시도하세요.';
 }

@@ -19,6 +19,7 @@ import '../helpers/cyr2lat.dart';
 import '../helpers/message_url_image_helper.dart';
 import '../helpers/path_helper.dart';
 import '../helpers/reaction_helper.dart';
+import '../widgets/confirm_clear_dialog.dart';
 import '../widgets/message_status_icon.dart';
 import '../widgets/empty_state.dart';
 import '../helpers/chat_scroll_anchor.dart';
@@ -53,6 +54,7 @@ import 'channel_message_path_screen.dart';
 import 'chat_compression_screen.dart';
 import 'contacts_screen.dart' show confirmRemoveContact;
 import 'map_screen.dart';
+import 'remote_companion_cli_screen.dart';
 import 'repeater_hub_screen.dart';
 import '../widgets/emoji_picker.dart';
 import '../widgets/gif_message.dart';
@@ -573,6 +575,16 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                       ),
                                     ),
                                   );
+                                case 'remoteCli':
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute<void>(
+                                      builder: (context) =>
+                                          RemoteCompanionCliScreen(
+                                            contact: contact,
+                                          ),
+                                    ),
+                                  );
                                 case 'roomManagement':
                                   _showRoomManagementLogin(contact);
                                 case 'clearChat':
@@ -611,6 +623,15 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                   label: context.l10n.contact_telemetry,
                                 ),
                               ),
+                              if (contact.type == advTypeChat)
+                                PopupMenuItem(
+                                  value: 'remoteCli',
+                                  enabled: !readOnly,
+                                  child: MeshMenuItemRow(
+                                    icon: Icons.terminal,
+                                    label: context.l10n.remoteCli_title,
+                                  ),
+                                ),
                               if (isRoom)
                                 PopupMenuItem(
                                   value: 'roomManagement',
@@ -1301,6 +1322,10 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     bool teleBaseEnabled = contact.teleBaseEnabled;
     bool teleLocEnabled = contact.teleLocEnabled;
     bool teleEnvEnabled = contact.teleEnvEnabled;
+    // Unlike the other switches, shows only what the radio has confirmed.
+    bool isRemoteCliAllowed() => _resolveContact(connector).remoteCliAllowed;
+    bool remoteCliAllowed = isRemoteCliAllowed();
+    bool savingRemoteCli = false;
     // Each toggle is committed immediately, like the link-image switch, so
     // dismissing the dialog by tapping outside keeps the change. All three
     // flags are sent every time so overlapping writes can't undo each other.
@@ -1380,6 +1405,32 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                     commitTelemetryFlags();
                   },
                 ),
+                if (contact.type == advTypeChat || remoteCliAllowed) ...[
+                  const Divider(height: 8),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(context.l10n.contact_remoteCli),
+                    subtitle: Text(
+                      connector.isConnected &&
+                              !connector.supportsRemoteCompanionCli
+                          ? context.l10n.settings_requiresFirmware('v1.18')
+                          : context.l10n.contact_remoteCliSubtitle,
+                    ),
+                    value: remoteCliAllowed,
+                    onChanged:
+                        connector.supportsRemoteCompanionCli && !savingRemoteCli
+                        ? (value) async {
+                            setDialogState(() => savingRemoteCli = true);
+                            await _setRemoteCliAllowed(contact, value);
+                            if (!context.mounted) return;
+                            setDialogState(() {
+                              savingRemoteCli = false;
+                              remoteCliAllowed = isRemoteCliAllowed();
+                            });
+                          }
+                        : null,
+                  ),
+                ],
               ],
             ),
           ),
@@ -1391,6 +1442,33 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
           ],
         ),
       ),
+    );
+  }
+
+  /// Lets [contact] run commands on this radio, after a warning, or stops it.
+  Future<void> _setRemoteCliAllowed(Contact contact, bool allowed) async {
+    final l10n = context.l10n;
+    if (allowed) {
+      final confirmed = await showConfirmClearDialog(
+        context,
+        title: l10n.contact_remoteCliConfirmTitle,
+        message: l10n.contact_remoteCliConfirmMessage(contact.name),
+        confirmLabel: l10n.contact_remoteCliConfirmAllow,
+      );
+      if (!confirmed || !mounted) return;
+    }
+    final connector = context.read<MeshCoreConnector>();
+    var saved = false;
+    try {
+      await connector.setContactFlags(contact, remoteCli: allowed);
+      saved = _resolveContact(connector).remoteCliAllowed == allowed;
+    } catch (_) {
+      // Reported below.
+    }
+    if (saved || !mounted) return;
+    showDismissibleSnackBar(
+      context,
+      content: Text(l10n.contact_remoteCliNotSaved),
     );
   }
 

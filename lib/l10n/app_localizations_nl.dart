@@ -9983,4 +9983,52 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get remoteCli_title => 'Opdrachtregel';
+
+  @override
+  String get remoteCli_intro =>
+      'Opdrachten worden uitgevoerd op de radio van dit contact, niet op die van jou. Het contact moet dit eerst toestaan in de eigen app: chatmenu, contactinstellingen, Opdrachtregel op afstand toestaan. Beide radio\'s hebben firmware v1.18 of nieuwer nodig.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return 'Geen antwoord. $name is mogelijk buiten bereik, staat je geen opdrachten toe of heeft oudere firmware. De opdracht kan toch zijn uitgevoerd.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply =>
+      'Verzonden. De radio antwoordt niet op deze opdracht.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return '\"$command\" verzenden?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return 'De radio van $name start opnieuw op of gaat uit. Een uitgeschakelde radio kan alleen met de hand weer worden aangezet.';
+  }
+
+  @override
+  String get contact_remoteCli => 'Opdrachtregel op afstand toestaan';
+
+  @override
+  String get contact_remoteCliSubtitle =>
+      'Dit contact kan de instellingen van je radio wijzigen';
+
+  @override
+  String get contact_remoteCliConfirmTitle => 'Controle over je radio geven?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name kan dan op elk moment via de mesh opdrachten op je radio uitvoeren, zonder het je te vragen. Zo kunnen de naam, radio-instellingen en Bluetooth-pincode worden gewijzigd, een opgeslagen wifi-wachtwoord worden gelezen, en de radio worden herstart of uitgezet. Sta dit alleen toe voor iemand die je volledig vertrouwt, of voor je eigen tweede radio.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => 'Toestaan';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      'De radio heeft de wijziging niet bevestigd. Controleer de schakelaar en probeer het opnieuw.';
 }

@@ -9895,4 +9895,52 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get remoteCli_title => 'Command line';
+
+  @override
+  String get remoteCli_intro =>
+      'Commands run on this contact\'s radio, not on yours. The contact has to allow it first in their app: chat menu, Contact Settings, Allow remote command line. Both radios need firmware v1.18 or newer.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return 'No answer. $name may be out of range, may not allow you to run commands, or may have older firmware. The command may still have run.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply =>
+      'Sent. The radio does not answer this command.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return 'Send \"$command\"?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return 'The radio of $name will restart or turn off. A radio that is turned off can only be turned on again by hand.';
+  }
+
+  @override
+  String get contact_remoteCli => 'Allow remote command line';
+
+  @override
+  String get contact_remoteCliSubtitle =>
+      'This contact can change the settings of your radio';
+
+  @override
+  String get contact_remoteCliConfirmTitle => 'Give control of your radio?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name will be able to run commands on your radio over the mesh at any time, without asking you. They can change its name, radio settings and Bluetooth PIN, read a saved Wi-Fi password, and restart it or turn it off. Allow this only for someone you fully trust, or for your own second radio.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => 'Allow';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      'The radio did not confirm the change. Check the switch and try again.';
 }

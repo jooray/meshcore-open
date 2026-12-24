@@ -10023,4 +10023,53 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get remoteCli_title => 'Команден ред';
+
+  @override
+  String get remoteCli_intro =>
+      'Командите се изпълняват на радиото на този контакт, а не на вашето. Контактът първо трябва да разреши това в своето приложение: меню на чата, настройки на контакта, Разреши отдалечен команден ред. И двете радиа се нуждаят от фърмуер v1.18 или по-нов.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return 'Няма отговор. $name може да е извън обхват, да не ви разрешава команди или да е с по-стар фърмуер. Командата все пак може да е изпълнена.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply =>
+      'Изпратено. Радиото не отговаря на тази команда.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return 'Да се изпрати ли „$command“?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return 'Радиото на $name ще се рестартира или изключи. Изключено радио може да се включи отново само на ръка.';
+  }
+
+  @override
+  String get contact_remoteCli => 'Разреши отдалечен команден ред';
+
+  @override
+  String get contact_remoteCliSubtitle =>
+      'Този контакт може да променя настройките на вашето радио';
+
+  @override
+  String get contact_remoteCliConfirmTitle =>
+      'Да се даде ли контрол над вашето радио?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name ще може по всяко време да изпълнява команди на вашето радио през mesh мрежата, без да ви пита. Може да променя името, радио настройките и Bluetooth PIN кода, да прочете запазена Wi-Fi парола и да рестартира или изключи радиото. Разрешете това само на човек, на когото имате пълно доверие, или на собственото си второ радио.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => 'Разреши';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      'Радиото не потвърди промяната. Проверете превключвателя и опитайте отново.';
 }

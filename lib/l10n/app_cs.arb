@@ -5044,5 +5044,17 @@
   "channels_gameNoticesDefault": "Podle nastavení aplikace",
   "chess_moveConfirmTitle": "Zahrát tento tah?",
   "chess_moveConfirmBody": "Opravdu chcete zahrát {move}?",
-  "chess_moveConfirmPlay": "Zahrát tah"
+  "chess_moveConfirmPlay": "Zahrát tah",
+  "remoteCli_title": "Příkazový řádek",
+  "remoteCli_intro": "Příkazy se provedou na rádiu tohoto kontaktu, ne na tvém. Kontakt to musí nejdřív povolit ve své aplikaci: menu chatu, nastavení kontaktu, Povolit vzdálený příkazový řádek. Obě rádia potřebují firmware v1.18 nebo novější.",
+  "remoteCli_noAnswer": "Bez odpovědi. {name} může být mimo dosah, nemusí ti povolovat příkazy nebo má starší firmware. Příkaz se přesto mohl provést.",
+  "remoteCli_sentNoReply": "Odesláno. Na tento příkaz rádio neodpovídá.",
+  "remoteCli_powerTitle": "Odeslat „{command}“?",
+  "remoteCli_powerMessage": "Rádio kontaktu {name} se restartuje nebo vypne. Vypnuté rádio jde znovu zapnout jen ručně.",
+  "contact_remoteCli": "Povolit vzdálený příkazový řádek",
+  "contact_remoteCliSubtitle": "Tento kontakt může měnit nastavení tvého rádia",
+  "contact_remoteCliConfirmTitle": "Předat kontrolu nad tvým rádiem?",
+  "contact_remoteCliConfirmMessage": "{name} bude moct přes mesh kdykoli spouštět příkazy na tvém rádiu, aniž by se tě ptal. Může změnit jeho jméno, nastavení rádia a Bluetooth PIN, přečíst uložené heslo k Wi-Fi a restartovat ho nebo vypnout. Povol to jen někomu, komu naprosto důvěřuješ, nebo svému druhému rádiu.",
+  "contact_remoteCliConfirmAllow": "Povolit",
+  "contact_remoteCliNotSaved": "Rádio změnu nepotvrdilo. Zkontroluj přepínač a zkus to znovu."
 }

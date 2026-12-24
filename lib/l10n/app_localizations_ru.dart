@@ -10075,4 +10075,52 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get remoteCli_title => 'Командная строка';
+
+  @override
+  String get remoteCli_intro =>
+      'Команды выполняются на радио этого контакта, а не на вашем. Сначала контакт должен разрешить это в своём приложении: меню чата, настройки контакта, «Разрешить удалённую командную строку». На обоих радио нужна прошивка v1.18 или новее.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return 'Нет ответа. Возможно, $name вне зоны связи, не разрешает вам команды или использует старую прошивку. Команда всё же могла выполниться.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply =>
+      'Отправлено. Радио не отвечает на эту команду.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return 'Отправить «$command»?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return 'Радио контакта $name перезапустится или выключится. Выключенное радио можно включить только вручную.';
+  }
+
+  @override
+  String get contact_remoteCli => 'Разрешить удалённую командную строку';
+
+  @override
+  String get contact_remoteCliSubtitle =>
+      'Этот контакт сможет менять настройки вашего радио';
+
+  @override
+  String get contact_remoteCliConfirmTitle => 'Дать управление вашим радио?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name сможет в любое время выполнять команды на вашем радио через mesh-сеть, не спрашивая вас: менять имя, настройки радио и PIN-код Bluetooth, читать сохранённый пароль Wi-Fi, перезапускать и выключать радио. Разрешайте это только тому, кому полностью доверяете, или своему второму радио.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => 'Разрешить';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      'Радио не подтвердило изменение. Проверьте переключатель и попробуйте снова.';
 }

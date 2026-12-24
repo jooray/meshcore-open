@@ -2702,5 +2702,17 @@
   "channels_gameNoticesDefault": "Conforme a definição da aplicação",
   "chess_moveConfirmTitle": "Jogar este lance?",
   "chess_moveConfirmBody": "Tem a certeza de que quer jogar {move}?",
-  "chess_moveConfirmPlay": "Jogar"
+  "chess_moveConfirmPlay": "Jogar",
+  "remoteCli_title": "Linha de comandos",
+  "remoteCli_intro": "Os comandos são executados no rádio deste contacto, não no seu. Antes, o contacto tem de o permitir na aplicação dele: menu da conversa, definições do contacto, Permitir linha de comandos remota. Os dois rádios precisam do firmware v1.18 ou mais recente.",
+  "remoteCli_noAnswer": "Sem resposta. {name} pode estar fora de alcance, não lhe permitir executar comandos ou ter um firmware mais antigo. Mesmo assim, o comando pode ter sido executado.",
+  "remoteCli_sentNoReply": "Enviado. O rádio não responde a este comando.",
+  "remoteCli_powerTitle": "Enviar \"{command}\"?",
+  "remoteCli_powerMessage": "O rádio de {name} vai reiniciar ou desligar-se. Um rádio desligado só pode ser ligado de novo manualmente.",
+  "contact_remoteCli": "Permitir linha de comandos remota",
+  "contact_remoteCliSubtitle": "Este contacto pode alterar as definições do seu rádio",
+  "contact_remoteCliConfirmTitle": "Dar controlo do seu rádio?",
+  "contact_remoteCliConfirmMessage": "{name} poderá executar comandos no seu rádio através da malha a qualquer momento, sem lhe perguntar. Poderá mudar o nome, as definições de rádio e o PIN do Bluetooth, ler uma palavra-passe de Wi-Fi guardada, e reiniciar ou desligar o rádio. Permita isto só a alguém em quem confia totalmente ou ao seu próprio segundo rádio.",
+  "contact_remoteCliConfirmAllow": "Permitir",
+  "contact_remoteCliNotSaved": "O rádio não confirmou a alteração. Verifique o interruptor e tente novamente."
 }

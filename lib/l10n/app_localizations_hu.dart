@@ -9993,4 +9993,52 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get remoteCli_title => 'Parancssor';
+
+  @override
+  String get remoteCli_intro =>
+      'A parancsok ennek a kapcsolatnak a rádióján futnak, nem a tiéden. A kapcsolatnak ezt előbb engedélyeznie kell az alkalmazásában: csevegés menü, kapcsolat beállításai, Távoli parancssor engedélyezése. Mindkét rádióhoz v1.18-as vagy újabb firmware kell.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return 'Nincs válasz. Lehet, hogy $name hatótávolságon kívül van, nem engedélyezi a parancsaidat, vagy régebbi firmware-t használ. A parancs ettől még lefuthatott.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply =>
+      'Elküldve. A rádió erre a parancsra nem válaszol.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return 'Elküldöd: „$command”?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return '$name rádiója újraindul vagy kikapcsol. A kikapcsolt rádiót csak kézzel lehet újra bekapcsolni.';
+  }
+
+  @override
+  String get contact_remoteCli => 'Távoli parancssor engedélyezése';
+
+  @override
+  String get contact_remoteCliSubtitle =>
+      'Ez a kapcsolat módosíthatja a rádiód beállításait';
+
+  @override
+  String get contact_remoteCliConfirmTitle => 'Átadod a rádiód irányítását?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name bármikor futtathat majd parancsokat a rádiódon a meshen keresztül, anélkül hogy megkérdezne. Módosíthatja a nevét, a rádióbeállításokat és a Bluetooth PIN-kódot, kiolvashatja a mentett Wi-Fi-jelszót, és újraindíthatja vagy kikapcsolhatja. Csak olyannak engedélyezd, akiben teljesen megbízol, vagy a saját második rádiódnak.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => 'Engedélyezés';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      'A rádió nem erősítette meg a módosítást. Ellenőrizd a kapcsolót, és próbáld újra.';
 }
