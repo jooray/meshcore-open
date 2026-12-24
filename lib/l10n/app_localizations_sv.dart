@@ -9941,4 +9941,31 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get shareChannel_title => 'Dela kanal';
+
+  @override
+  String get shareChannel_warning =>
+      'Alla som har den här koden eller länken kan läsa och skriva i kanalen.';
+
+  @override
+  String get shareChannel_scanHint => 'Skanna för att lägga till kanalen';
+
+  @override
+  String get shareChannel_includeRegion => 'Ta med region';
+
+  @override
+  String get shareChannel_copyLink => 'Kopiera länk';
+
+  @override
+  String get shareChannel_linkCopied => 'Länken kopierad';
+
+  @override
+  String get shareChannel_shareFailed => 'Det gick inte att dela kanalen';
+
+  @override
+  String shareChannel_communityNote(String community) {
+    return 'Kanalen tillhör gemenskapen $community. Koden öppnar bara den här kanalen. Om du vill bjuda in någon till hela gemenskapen delar du dess QR-kod från Hantera Gemenskaper.';
+  }
 }

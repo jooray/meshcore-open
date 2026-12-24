@@ -4480,5 +4480,13 @@
   "channels_gameNoticesDefault": "Enligt appens inställning",
   "chess_moveConfirmTitle": "Spela detta drag?",
   "chess_moveConfirmBody": "Är du säker på att du vill spela {move}?",
-  "chess_moveConfirmPlay": "Spela draget"
+  "chess_moveConfirmPlay": "Spela draget",
+  "shareChannel_title": "Dela kanal",
+  "shareChannel_warning": "Alla som har den här koden eller länken kan läsa och skriva i kanalen.",
+  "shareChannel_scanHint": "Skanna för att lägga till kanalen",
+  "shareChannel_includeRegion": "Ta med region",
+  "shareChannel_copyLink": "Kopiera länk",
+  "shareChannel_linkCopied": "Länken kopierad",
+  "shareChannel_shareFailed": "Det gick inte att dela kanalen",
+  "shareChannel_communityNote": "Kanalen tillhör gemenskapen {community}. Koden öppnar bara den här kanalen. Om du vill bjuda in någon till hela gemenskapen delar du dess QR-kod från Hantera Gemenskaper."
 }

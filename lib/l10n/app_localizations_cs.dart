@@ -10014,4 +10014,31 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get shareChannel_title => 'Sdílet kanál';
+
+  @override
+  String get shareChannel_warning =>
+      'Kdokoli s tímto kódem nebo odkazem může v kanálu číst i psát.';
+
+  @override
+  String get shareChannel_scanHint => 'Naskenujte a přidejte tento kanál';
+
+  @override
+  String get shareChannel_includeRegion => 'Přidat region';
+
+  @override
+  String get shareChannel_copyLink => 'Kopírovat odkaz';
+
+  @override
+  String get shareChannel_linkCopied => 'Odkaz zkopírován';
+
+  @override
+  String get shareChannel_shareFailed => 'Kanál se nepodařilo sdílet';
+
+  @override
+  String shareChannel_communityNote(String community) {
+    return 'Tento kanál patří do komunity $community. Kód zpřístupní jen tento kanál. Pokud chcete někoho pozvat do celé komunity, sdílejte její QR kód v části Spravovat komunity.';
+  }
 }

@@ -10026,4 +10026,31 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get shareChannel_title => 'Deli kanal';
+
+  @override
+  String get shareChannel_warning =>
+      'Vsak, ki ima to kodo ali povezavo, lahko v tem kanalu bere in piše.';
+
+  @override
+  String get shareChannel_scanHint => 'Skenirajte za dodajanje tega kanala';
+
+  @override
+  String get shareChannel_includeRegion => 'Vključi regijo';
+
+  @override
+  String get shareChannel_copyLink => 'Kopiraj povezavo';
+
+  @override
+  String get shareChannel_linkCopied => 'Povezava kopirana';
+
+  @override
+  String get shareChannel_shareFailed => 'Kanala ni bilo mogoče deliti';
+
+  @override
+  String shareChannel_communityNote(String community) {
+    return 'Ta kanal pripada skupnosti $community. Koda odpre samo ta kanal. Če želite nekoga povabiti v celotno skupnost, delite njeno kodo QR v razdelku Upravljanje skupnosti.';
+  }
 }

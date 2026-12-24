@@ -4795,5 +4795,13 @@
   "channels_gameNoticesDefault": "アプリの初期設定に従う",
   "chess_moveConfirmTitle": "この手を指しますか？",
   "chess_moveConfirmBody": "{move} を指してよろしいですか？",
-  "chess_moveConfirmPlay": "指す"
+  "chess_moveConfirmPlay": "指す",
+  "shareChannel_title": "チャンネルを共有",
+  "shareChannel_warning": "このコードまたはリンクを持つ人は誰でも、このチャンネルを読み書きできます。",
+  "shareChannel_scanHint": "スキャンしてこのチャンネルを追加",
+  "shareChannel_includeRegion": "地域を含める",
+  "shareChannel_copyLink": "リンクをコピー",
+  "shareChannel_linkCopied": "リンクをコピーしました",
+  "shareChannel_shareFailed": "チャンネルを共有できませんでした",
+  "shareChannel_communityNote": "このチャンネルはコミュニティ「{community}」のものです。このコードで開けるのはこのチャンネルだけです。コミュニティ全体に招待するには、「コミュニティを管理」からQRコードを共有してください。"
 }

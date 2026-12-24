@@ -4662,5 +4662,13 @@
   "channels_gameNoticesDefault": "Po nastavitvi aplikacije",
   "chess_moveConfirmTitle": "Odigrati to potezo?",
   "chess_moveConfirmBody": "Ali res želite odigrati {move}?",
-  "chess_moveConfirmPlay": "Odigraj potezo"
+  "chess_moveConfirmPlay": "Odigraj potezo",
+  "shareChannel_title": "Deli kanal",
+  "shareChannel_warning": "Vsak, ki ima to kodo ali povezavo, lahko v tem kanalu bere in piše.",
+  "shareChannel_scanHint": "Skenirajte za dodajanje tega kanala",
+  "shareChannel_includeRegion": "Vključi regijo",
+  "shareChannel_copyLink": "Kopiraj povezavo",
+  "shareChannel_linkCopied": "Povezava kopirana",
+  "shareChannel_shareFailed": "Kanala ni bilo mogoče deliti",
+  "shareChannel_communityNote": "Ta kanal pripada skupnosti {community}. Koda odpre samo ta kanal. Če želite nekoga povabiti v celotno skupnost, delite njeno kodo QR v razdelku Upravljanje skupnosti."
 }

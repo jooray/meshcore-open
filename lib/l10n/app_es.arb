@@ -4619,5 +4619,13 @@
   "channels_gameNoticesDefault": "Según el ajuste de la aplicación",
   "chess_moveConfirmTitle": "¿Jugar esta jugada?",
   "chess_moveConfirmBody": "¿Seguro que quieres jugar {move}?",
-  "chess_moveConfirmPlay": "Jugar"
+  "chess_moveConfirmPlay": "Jugar",
+  "shareChannel_title": "Compartir canal",
+  "shareChannel_warning": "Cualquiera que tenga este código o enlace puede leer y escribir en este canal.",
+  "shareChannel_scanHint": "Escanea para añadir este canal",
+  "shareChannel_includeRegion": "Incluir la región",
+  "shareChannel_copyLink": "Copiar enlace",
+  "shareChannel_linkCopied": "Enlace copiado",
+  "shareChannel_shareFailed": "No se pudo compartir el canal",
+  "shareChannel_communityNote": "Este canal pertenece a la comunidad {community}. El código solo da acceso a este canal. Para invitar a alguien a toda la comunidad, comparte su código QR desde Gestionar Comunidades."
 }

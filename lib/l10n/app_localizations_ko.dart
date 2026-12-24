@@ -9602,4 +9602,30 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get shareChannel_title => '채널 공유';
+
+  @override
+  String get shareChannel_warning => '이 코드나 링크를 가진 사람은 누구나 이 채널을 읽고 쓸 수 있습니다.';
+
+  @override
+  String get shareChannel_scanHint => '스캔하여 이 채널 추가';
+
+  @override
+  String get shareChannel_includeRegion => '지역 포함';
+
+  @override
+  String get shareChannel_copyLink => '링크 복사';
+
+  @override
+  String get shareChannel_linkCopied => '링크가 복사되었습니다';
+
+  @override
+  String get shareChannel_shareFailed => '채널을 공유하지 못했습니다';
+
+  @override
+  String shareChannel_communityNote(String community) {
+    return '이 채널은 $community 커뮤니티에 속합니다. 이 코드로는 이 채널만 열 수 있습니다. 커뮤니티 전체에 초대하려면 \'커뮤니티 관리\'에서 QR 코드를 공유하세요.';
+  }
 }

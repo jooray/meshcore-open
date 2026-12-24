@@ -88,6 +88,7 @@ import 'bookmarks_screen.dart';
 import 'channel_chat_transcript_grouping.dart';
 import 'chat_compression_screen.dart';
 import 'channels_screen.dart' show confirmDeleteChannel, showEditChannelSheet;
+import 'share_channel_screen.dart';
 import 'channel_message_path_screen.dart';
 import 'map_screen.dart';
 import 'region_management_screen.dart';
@@ -747,6 +748,13 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
               widget.channel,
               onSaved: _onChannelEdited,
             );
+          case 'shareChannel':
+            pushShareChannelScreen(
+              context,
+              connector,
+              widget.channel,
+              community: _communityIndex.getCommunityForChannel(widget.channel),
+            );
           case 'showBookmarks':
             final channelLabel = widget.channel.name.isEmpty
                 ? '#${context.l10n.channels_channelIndex(widget.channel.index)}'
@@ -854,6 +862,14 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
             enabled: !readOnly,
             child: _menuRow(Icons.settings, context.l10n.channels_editChannel),
           ),
+          if (widget.channel.storageId != null)
+            PopupMenuItem(
+              value: 'shareChannel',
+              child: _menuRow(
+                Icons.share_outlined,
+                context.l10n.shareChannel_title,
+              ),
+            ),
           PopupMenuItem(
             value: 'showBookmarks',
             child: _menuRow(

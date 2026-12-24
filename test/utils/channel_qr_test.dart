@@ -25,13 +25,28 @@ void main() {
       expect(result.psk.every((b) => b == 0xab), isTrue);
     });
 
-    test('ignores the optional region_scope parameter', () {
-      final result = parseChannelQr(
-        'meshcore://channel/add?name=Test&secret=${'00' * 16}&region_scope=gb-est',
-      );
+    String link(String region) =>
+        'meshcore://channel/add?name=Test&secret=${'00' * 16}&region_scope=$region';
 
-      expect(result, isNotNull);
-      expect(result!.name, 'Test');
+    test('reads the optional region_scope, with or without #', () {
+      expect(parseChannelQr(link('gb-est'))!.region, 'gb-est');
+      expect(parseChannelQr(link('%23gb-est'))!.region, 'gb-est');
+    });
+
+    test('drops a region_scope that is not a region name', () {
+      for (final region in [
+        '',
+        '%23',
+        '!unscoped',
+        'a%20b',
+        'SK',
+        'a%0Ab',
+        'x' * 31,
+      ]) {
+        final result = parseChannelQr(link(region));
+        expect(result, isNotNull, reason: region);
+        expect(result!.region, isNull, reason: region);
+      }
     });
 
     test('rejects missing name, bad secret and other links', () {
@@ -60,6 +75,32 @@ void main() {
       );
       expect(parseChannelQr('{"type":"meshcore_community"}'), isNull);
       expect(parseChannelQr(''), isNull);
+    });
+  });
+
+  group('buildChannelQrLink', () {
+    const secret = '8b3387e9c5cdea6ac9e5edbaa115cd72';
+
+    test('writes the official format', () {
+      expect(
+        buildChannelQrLink(name: 'Public', pskHex: secret),
+        'meshcore://channel/add?name=Public&secret=$secret',
+      );
+      expect(
+        buildChannelQrLink(name: 'Public', pskHex: secret, region: '#sk'),
+        'meshcore://channel/add?name=Public&secret=$secret&region_scope=sk',
+      );
+    });
+
+    test('names with special characters read back unchanged', () {
+      for (final name in ['#test', 'a&b=c+d', 'Čučoriedka 100 %', '🏔️ x']) {
+        final parsed = parseChannelQr(
+          buildChannelQrLink(name: name, pskHex: secret, region: 'gb-est'),
+        );
+        expect(parsed!.name, name);
+        expect(parsed.region, 'gb-est');
+        expect(parsed.psk.first, 0x8b);
+      }
     });
   });
 }

@@ -3727,5 +3727,13 @@
   "channels_gameNoticesDefault": "Как в настройках приложения",
   "chess_moveConfirmTitle": "Сделать этот ход?",
   "chess_moveConfirmBody": "Вы уверены, что хотите сыграть {move}?",
-  "chess_moveConfirmPlay": "Сделать ход"
+  "chess_moveConfirmPlay": "Сделать ход",
+  "shareChannel_title": "Поделиться каналом",
+  "shareChannel_warning": "Любой, у кого есть этот код или ссылка, может читать и писать в этом канале.",
+  "shareChannel_scanHint": "Отсканируйте, чтобы добавить этот канал",
+  "shareChannel_includeRegion": "Добавить регион",
+  "shareChannel_copyLink": "Копировать ссылку",
+  "shareChannel_linkCopied": "Ссылка скопирована",
+  "shareChannel_shareFailed": "Не удалось поделиться каналом",
+  "shareChannel_communityNote": "Этот канал принадлежит сообществу {community}. Код открывает только этот канал. Чтобы пригласить кого-то во всё сообщество, поделитесь его QR-кодом в разделе «Управление сообществами»."
 }

@@ -9983,4 +9983,31 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get shareChannel_title => 'Kanaal delen';
+
+  @override
+  String get shareChannel_warning =>
+      'Iedereen met deze code of link kan in dit kanaal lezen en schrijven.';
+
+  @override
+  String get shareChannel_scanHint => 'Scan om dit kanaal toe te voegen';
+
+  @override
+  String get shareChannel_includeRegion => 'Regio meesturen';
+
+  @override
+  String get shareChannel_copyLink => 'Link kopiëren';
+
+  @override
+  String get shareChannel_linkCopied => 'Link gekopieerd';
+
+  @override
+  String get shareChannel_shareFailed => 'Kan het kanaal niet delen';
+
+  @override
+  String shareChannel_communityNote(String community) {
+    return 'Dit kanaal hoort bij de community $community. De code opent alleen dit kanaal. Wil je iemand uitnodigen voor de hele community, deel dan de QR-code via Communities beheren.';
+  }
 }

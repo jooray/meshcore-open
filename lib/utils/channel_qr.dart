@@ -1,7 +1,8 @@
 import 'dart:typed_data';
 
 /// Parsed result of an official MeshCore channel QR / link:
-/// `meshcore://channel/add?name=<name>&secret=<32 hex chars>`.
+/// `meshcore://channel/add?name=<name>&secret=<32 hex chars>`, optionally
+/// with `&region_scope=<region>`.
 class ScannedChannel {
   /// Channel name as encoded in the link; never empty.
   final String name;
@@ -9,10 +10,39 @@ class ScannedChannel {
   /// 16-byte channel secret.
   final Uint8List psk;
 
-  const ScannedChannel({required this.name, required this.psk});
+  /// Region to send in, without a leading `#`; null when the link has none or
+  /// one that is not a region name this app can store.
+  final String? region;
+
+  const ScannedChannel({required this.name, required this.psk, this.region});
 }
 
 const int _channelSecretBytes = 16;
+
+/// The region names Regions accepts, see `region_management_screen.dart`.
+final RegExp _regionName = RegExp(r'^[a-z0-9-]{1,30}$');
+
+/// Channel link that [parseChannelQr] and the official app read.
+String buildChannelQrLink({
+  required String name,
+  required String pskHex,
+  String? region,
+}) {
+  return Uri(
+    scheme: 'meshcore',
+    host: 'channel',
+    path: '/add',
+    queryParameters: {
+      'name': name,
+      'secret': pskHex,
+      if (region != null && region.isNotEmpty)
+        'region_scope': _withoutHash(region),
+    },
+  ).toString();
+}
+
+String _withoutHash(String region) =>
+    region.startsWith('#') ? region.substring(1) : region;
 
 /// Returns null when [data] is not a recognizable MeshCore channel QR/link.
 ScannedChannel? parseChannelQr(String data) {
@@ -42,7 +72,12 @@ ScannedChannel? parseChannelQr(String data) {
   final psk = _tryHexDecode(params['secret'] ?? '');
   if (psk == null || psk.length != _channelSecretBytes) return null;
 
-  return ScannedChannel(name: name, psk: psk);
+  final region = _withoutHash((params['region_scope'] ?? '').trim());
+  return ScannedChannel(
+    name: name,
+    psk: psk,
+    region: _regionName.hasMatch(region) ? region : null,
+  );
 }
 
 /// Local hex decoder so this util stays pure-Dart; see `contact_qr.dart`.

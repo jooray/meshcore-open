@@ -4403,5 +4403,13 @@
   "channels_gameNoticesDefault": "Як у налаштуваннях застосунку",
   "chess_moveConfirmTitle": "Зіграти цей хід?",
   "chess_moveConfirmBody": "Ви впевнені, що хочете зіграти {move}?",
-  "chess_moveConfirmPlay": "Зіграти хід"
+  "chess_moveConfirmPlay": "Зіграти хід",
+  "shareChannel_title": "Поділитись каналом",
+  "shareChannel_warning": "Будь-хто, хто має цей код або посилання, може читати й писати в цьому каналі.",
+  "shareChannel_scanHint": "Відскануйте, щоб додати цей канал",
+  "shareChannel_includeRegion": "Додати регіон",
+  "shareChannel_copyLink": "Копіювати посилання",
+  "shareChannel_linkCopied": "Посилання скопійовано",
+  "shareChannel_shareFailed": "Не вдалося поділитись каналом",
+  "shareChannel_communityNote": "Цей канал належить спільноті {community}. Код відкриває лише цей канал. Щоб запросити когось до всієї спільноти, поділіться її QR-кодом у розділі «Керувати спільнотами»."
 }

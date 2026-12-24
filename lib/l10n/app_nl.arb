@@ -4324,5 +4324,13 @@
   "channels_gameNoticesDefault": "Volgens de app-instelling",
   "chess_moveConfirmTitle": "Deze zet spelen?",
   "chess_moveConfirmBody": "Weet je zeker dat je {move} wilt spelen?",
-  "chess_moveConfirmPlay": "Zet spelen"
+  "chess_moveConfirmPlay": "Zet spelen",
+  "shareChannel_title": "Kanaal delen",
+  "shareChannel_warning": "Iedereen met deze code of link kan in dit kanaal lezen en schrijven.",
+  "shareChannel_scanHint": "Scan om dit kanaal toe te voegen",
+  "shareChannel_includeRegion": "Regio meesturen",
+  "shareChannel_copyLink": "Link kopiëren",
+  "shareChannel_linkCopied": "Link gekopieerd",
+  "shareChannel_shareFailed": "Kan het kanaal niet delen",
+  "shareChannel_communityNote": "Dit kanaal hoort bij de community {community}. De code opent alleen dit kanaal. Wil je iemand uitnodigen voor de hele community, deel dan de QR-code via Communities beheren."
 }

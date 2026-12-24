@@ -10,6 +10,8 @@ Regions limit which configured repeaters forward a channel flood. They are routi
 4. Choose a Default region to use for channels without their own override. None means the app sets no default scope (the radio default region, if any, applies).
 5. In channel chat, tap the title or landscape icon to select an override. The subtitle shows the effective region, with `(default)` when inherited from the app default or `(radio default)` when the radio's own default applies.
 
+Adding a channel from a QR code that names a region sets that region as the channel's override and adds it to your region list. The name must follow the rules in step 3 (a leading `#` is ignored); otherwise the channel is added without a region. See [Sharing a channel](channels.md#sharing-a-channel).
+
 Tapping the selected region again, or choosing Clear region, removes the channel override. **If a default exists, clearing an override falls back to that default; it does not force an unscoped send.** To send a channel truly unscoped, pick **No region (unscoped)** instead (see below).
 
 ## Manage regions on a repeater

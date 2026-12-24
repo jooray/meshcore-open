@@ -102,7 +102,7 @@ A live QR scanner view with instruction text overlay. The picture button in the 
   - The channel goes into the next free slot; if every slot is used, or the channel list is still syncing from the radio, a snackbar explains why and nothing is written
   - If a channel with the same secret is already on the radio, a snackbar says so and scanning continues
   - Names longer than the radio's 31-byte limit are shortened
-  - The optional `region_scope` parameter is not applied; set the channel's region manually afterwards
+  - The optional `region_scope` parameter names a region: the confirmation shows it, and it becomes the new channel's own [region](regions.md)
 - Invalid QR: shows an orange error snackbar
 - Valid QR but the add fails (the radio write for a channel, or saving a community): shows a red error snackbar; the scanner stays open
 

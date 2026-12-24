@@ -4558,5 +4558,13 @@
   "channels_gameNoticesDefault": "Entspricht der App-Einstellung",
   "chess_moveConfirmTitle": "Diesen Zug spielen?",
   "chess_moveConfirmBody": "Möchten Sie {move} wirklich spielen?",
-  "chess_moveConfirmPlay": "Zug spielen"
+  "chess_moveConfirmPlay": "Zug spielen",
+  "shareChannel_title": "Kanal teilen",
+  "shareChannel_warning": "Jeder mit diesem Code oder Link kann in diesem Kanal lesen und schreiben.",
+  "shareChannel_scanHint": "Scannen, um diesen Kanal hinzuzufügen",
+  "shareChannel_includeRegion": "Region mitgeben",
+  "shareChannel_copyLink": "Link kopieren",
+  "shareChannel_linkCopied": "Link kopiert",
+  "shareChannel_shareFailed": "Kanal konnte nicht geteilt werden",
+  "shareChannel_communityNote": "Dieser Kanal gehört zur Community {community}. Der Code öffnet nur diesen Kanal. Um jemanden in die ganze Community einzuladen, teile ihren QR-Code unter „Verwalten von Communities“."
 }

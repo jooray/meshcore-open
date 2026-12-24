@@ -4485,5 +4485,13 @@
   "channels_gameNoticesDefault": "Podľa nastavenia aplikácie",
   "chess_moveConfirmTitle": "Zahrať tento ťah?",
   "chess_moveConfirmBody": "Naozaj chcete zahrať {move}?",
-  "chess_moveConfirmPlay": "Zahrať ťah"
+  "chess_moveConfirmPlay": "Zahrať ťah",
+  "shareChannel_title": "Zdieľať kanál",
+  "shareChannel_warning": "Ktokoľvek s týmto kódom alebo odkazom môže v kanáli čítať aj písať.",
+  "shareChannel_scanHint": "Naskenujte a pridajte tento kanál",
+  "shareChannel_includeRegion": "Pridať región",
+  "shareChannel_copyLink": "Kopírovať odkaz",
+  "shareChannel_linkCopied": "Odkaz skopírovaný",
+  "shareChannel_shareFailed": "Kanál sa nepodarilo zdieľať",
+  "shareChannel_communityNote": "Tento kanál patrí do komunity {community}. Kód sprístupní iba tento kanál. Ak chcete niekoho pozvať do celej komunity, zdieľajte jej QR kód v časti Spravovať komunity."
 }

@@ -9895,4 +9895,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get shareChannel_title => 'Share Channel';
+
+  @override
+  String get shareChannel_warning =>
+      'Anyone with this code or link can read and write in this channel.';
+
+  @override
+  String get shareChannel_scanHint => 'Scan to add this channel';
+
+  @override
+  String get shareChannel_includeRegion => 'Include region';
+
+  @override
+  String get shareChannel_copyLink => 'Copy Link';
+
+  @override
+  String get shareChannel_linkCopied => 'Link copied';
+
+  @override
+  String get shareChannel_shareFailed => 'Couldn\'t share the channel';
+
+  @override
+  String shareChannel_communityNote(String community) {
+    return 'This channel belongs to the community $community. The code opens only this channel. To invite someone to the whole community, share its QR code from Manage Communities.';
+  }
 }

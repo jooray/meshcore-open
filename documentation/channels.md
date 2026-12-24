@@ -54,7 +54,7 @@ Tap the "+" FAB to open a dialog with six options:
 2. **Join Private Channel** — Enter a name and a 32-hex PSK (non-hex characters like spaces and dashes are silently stripped, so pasted keys with formatting are accepted)
 3. **Join Public Channel** — One tap; uses the well-known public PSK (only shown if no public channel exists)
 4. **Join Hashtag Channel** — Enter a hashtag name; PSK is derived from the name. If communities exist, choose between regular hashtag (SHA-256) or community hashtag (HMAC)
-5. **Scan a QR Code** — Opens the QR scanner to join a community, or to add a channel from an official MeshCore channel QR code (`meshcore://channel/add?name=…&secret=…`, as shared by the official app and community sites)
+5. **Scan a QR Code** — Opens the QR scanner to join a community, or to add a channel from an official MeshCore channel QR code (`meshcore://channel/add?name=…&secret=…`, as shared by this app, the official app and community sites). If the code names a region (`region_scope`), the confirmation shows it, and the new channel gets it as its own [region](regions.md)
 6. **Create Community** — Enter a name; generates a random 32-byte secret; optionally adds a community public channel; shows QR code for sharing
 
 Name limits count the `#` and any community prefix, so the name stored on the radio matches what you typed and others derive the same key. Adding a channel is blocked until the channel list has finished syncing from the radio (a snackbar says the channels are still loading), and the free slot is picked when you confirm, so an existing channel is never overwritten.
@@ -65,8 +65,17 @@ Name limits count the `#` and any community prefix, so the name stored on the ra
 |---|---|
 | Mark as read | Clears the channel's unread count and notification; a snackbar offers **Undo**, which brings the count back. Disabled while the channel has no unread messages |
 | Edit | Change name, PSK (with a dice icon to generate a random PSK), or "Enable URL images" toggle (previews image links; requires internet). Compression is chosen inside the channel chat (see below) |
+| Share Channel | Opens the channel's QR code and link; see [Sharing a channel](#sharing-a-channel). Works while disconnected |
 | Notification settings | Choose all messages, mentions only or muted for this channel. Hidden on web in a browser that cannot show notifications; see [Notifications on web](notifications.md#web) |
 | Delete | Remove the channel from the device and delete its messages, settings, region and images (confirmation required) |
+
+### Sharing a channel
+
+**Share Channel** shows the channel as a QR code, with **Copy Link** and **Share** for the same link. The format is the [official one](https://docs.meshcore.io/qr_codes/), so the official app reads it too. The code holds the channel's key: anyone who has it can read and write in the channel, and you can only undo that by moving everyone to a new key.
+
+When the channel has its own region, **Include region** (on by default) adds it as `region_scope`. The official app reads it from v1.47.0; older versions ignore it. An inherited default region is not included.
+
+A channel of a community can be shared this way as well. Its key is derived one-way from the community's secret, so the code opens that one channel and reveals nothing about the community's other channels. The page says so and points to the community's own QR code for inviting someone to all of it.
 
 Channel history and settings belong to the channel's key, not its slot on the radio. A slot reused for another channel (here or in another app) starts empty, editing a channel's PSK starts a fresh history, and adding a channel again with its old PSK brings its history back.
 
@@ -82,6 +91,7 @@ Tap a channel card to open the channel chat screen.
 - Tap the title or landscape icon to select a region; see [Regions](regions.md)
 - Overflow menu (⋮) → **Notifications**: choose all messages, mentions only or muted for this channel. The row shows the current mode. Hidden on web in a browser that cannot show notifications; see [Notifications on web](notifications.md#web)
 - Overflow menu (⋮) → **Edit channel** and **Delete channel**: the same sheet and confirmation as a long-press in the channel list
+- Overflow menu (⋮) → **Share Channel**: the channel's QR code and link; see [Sharing a channel](#sharing-a-channel)
 - Overflow menu (⋮) → **Bookmarks**: opens the **Bookmarks** screen scoped to this channel, with a split pill at the top to switch between **All** and `#channel` (plus in-screen search, copy, and single or bulk removal with confirmation).
 - Overflow menu (⋮) → **Chat background**: a color or picture, with a fade slider, behind this channel only. See [Chat backgrounds](themes.md#chat-backgrounds). Holiday greetings in new messages play a short animation, as in [direct chat](chat-and-messaging.md#message-list)
 

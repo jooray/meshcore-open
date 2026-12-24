@@ -11,6 +11,7 @@ import '../helpers/utf8_length_limiter.dart';
 import '../l10n/l10n.dart';
 import '../models/community.dart';
 import '../storage/community_store.dart';
+import '../storage/region_store.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/channel_qr.dart';
 import '../utils/radio_guard.dart';
@@ -188,6 +189,7 @@ class _CommunityQrScannerScreenState extends State<CommunityQrScannerScreen> {
   ) async {
     final connector = context.read<MeshCoreConnector>();
     final name = truncateUtf8(channel.name, maxRadioNameBytes);
+    final region = channel.region;
     final alreadyOnRadio = connector.channels.any(
       (c) => listEquals(c.psk, channel.psk),
     );
@@ -228,12 +230,24 @@ class _CommunityQrScannerScreenState extends State<CommunityQrScannerScreen> {
                     ),
                     const SizedBox(width: 14),
                     Expanded(
-                      child: Text(
-                        name,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 15,
-                        ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            name,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 15,
+                            ),
+                          ),
+                          if (region != null)
+                            Text(
+                              context.l10n.channels_regionSetTo(region),
+                              style: TextStyle(
+                                color: sheetScheme.onSurfaceVariant,
+                              ),
+                            ),
+                        ],
                       ),
                     ),
                   ],
@@ -290,6 +304,7 @@ class _CommunityQrScannerScreenState extends State<CommunityQrScannerScreen> {
     }
 
     await connector.setChannel(nextIndex, name, channel.psk);
+    if (region != null) await _applyRegion(connector, channel.psk, region);
     if (!context.mounted) return false;
     showDismissibleSnackBar(
       context,
@@ -298,6 +313,22 @@ class _CommunityQrScannerScreenState extends State<CommunityQrScannerScreen> {
     );
     Navigator.pop(context);
     return true;
+  }
+
+  /// Assigns the scanned region to the channel just added. The refresh after
+  /// the write tells which slot really holds the key.
+  Future<void> _applyRegion(
+    MeshCoreConnector connector,
+    Uint8List psk,
+    Region region,
+  ) async {
+    final added = connector.channels
+        .where((c) => listEquals(c.psk, psk))
+        .firstOrNull;
+    if (added == null) return;
+    // The region picker only offers names from this list.
+    RegionStore().addRegion(region);
+    await connector.setChannelRegion(added.index, region);
   }
 
   /// Returns true when the screen popped itself (OK pressed).

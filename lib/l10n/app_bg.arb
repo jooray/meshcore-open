@@ -4423,5 +4423,13 @@
   "channels_gameNoticesDefault": "По настройката на приложението",
   "chess_moveConfirmTitle": "Да изиграете ли този ход?",
   "chess_moveConfirmBody": "Сигурни ли сте, че искате да изиграете {move}?",
-  "chess_moveConfirmPlay": "Изиграй хода"
+  "chess_moveConfirmPlay": "Изиграй хода",
+  "shareChannel_title": "Сподели канал",
+  "shareChannel_warning": "Всеки с този код или връзка може да чете и пише в този канал.",
+  "shareChannel_scanHint": "Сканирайте, за да добавите този канал",
+  "shareChannel_includeRegion": "Включване на региона",
+  "shareChannel_copyLink": "Копирай връзката",
+  "shareChannel_linkCopied": "Връзката е копирана",
+  "shareChannel_shareFailed": "Каналът не можа да бъде споделен",
+  "shareChannel_communityNote": "Този канал принадлежи към общността {community}. Кодът отваря само този канал. За да поканите някого в цялата общност, споделете нейния QR код от „Управление на общности“."
 }

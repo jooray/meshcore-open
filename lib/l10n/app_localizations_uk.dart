@@ -10083,4 +10083,31 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get shareChannel_title => 'Поділитись каналом';
+
+  @override
+  String get shareChannel_warning =>
+      'Будь-хто, хто має цей код або посилання, може читати й писати в цьому каналі.';
+
+  @override
+  String get shareChannel_scanHint => 'Відскануйте, щоб додати цей канал';
+
+  @override
+  String get shareChannel_includeRegion => 'Додати регіон';
+
+  @override
+  String get shareChannel_copyLink => 'Копіювати посилання';
+
+  @override
+  String get shareChannel_linkCopied => 'Посилання скопійовано';
+
+  @override
+  String get shareChannel_shareFailed => 'Не вдалося поділитись каналом';
+
+  @override
+  String shareChannel_communityNote(String community) {
+    return 'Цей канал належить спільноті $community. Код відкриває лише цей канал. Щоб запросити когось до всієї спільноти, поділіться її QR-кодом у розділі «Керувати спільнотами».';
+  }
 }

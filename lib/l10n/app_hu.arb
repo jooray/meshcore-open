@@ -4524,5 +4524,13 @@
   "channels_gameNoticesDefault": "Az alkalmazás alapértelmezése",
   "chess_moveConfirmTitle": "Meglépi ezt a lépést?",
   "chess_moveConfirmBody": "Biztosan ezt szeretnéd lépni: {move}?",
-  "chess_moveConfirmPlay": "Lépés"
+  "chess_moveConfirmPlay": "Lépés",
+  "shareChannel_title": "Csatorna megosztása",
+  "shareChannel_warning": "Ezzel a kóddal vagy hivatkozással bárki olvashat és írhat ebben a csatornában.",
+  "shareChannel_scanHint": "Beolvasással hozzáadható ez a csatorna",
+  "shareChannel_includeRegion": "Régió megadása",
+  "shareChannel_copyLink": "Hivatkozás másolása",
+  "shareChannel_linkCopied": "Hivatkozás másolva",
+  "shareChannel_shareFailed": "Nem sikerült megosztani a csatornát",
+  "shareChannel_communityNote": "Ez a csatorna a(z) {community} közösséghez tartozik. A kód csak ezt a csatornát nyitja meg. Ha valakit a teljes közösségbe szeretne meghívni, ossza meg annak QR-kódját a Közösségek kezelése menüből."
 }
