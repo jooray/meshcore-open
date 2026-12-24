@@ -204,7 +204,7 @@ sealed class _DiscoveryFilterAction {
 }
 
 class _DiscoverySortAction extends _DiscoveryFilterAction {
-  final ContactSortOption option;
+  final DiscoverySortOption option;
   const _DiscoverySortAction(this.option);
 }
 
@@ -214,9 +214,9 @@ class _DiscoveryTypeFilterAction extends _DiscoveryFilterAction {
 }
 
 class DiscoveryContactsFilterMenu extends StatelessWidget {
-  final ContactSortOption sortOption;
+  final DiscoverySortOption sortOption;
   final ContactTypeFilter typeFilter;
-  final ValueChanged<ContactSortOption> onSortChanged;
+  final ValueChanged<DiscoverySortOption> onSortChanged;
   final ValueChanged<ContactTypeFilter> onTypeFilterChanged;
 
   const DiscoveryContactsFilterMenu({
@@ -237,14 +237,19 @@ class DiscoveryContactsFilterMenu extends StatelessWidget {
           title: l10n.listFilter_sortBy,
           options: [
             SortFilterMenuOption(
-              value: _DiscoverySortAction(ContactSortOption.lastSeen),
+              value: _DiscoverySortAction(DiscoverySortOption.lastSeen),
               label: l10n.listFilter_heardRecently,
-              checked: sortOption == ContactSortOption.lastSeen,
+              checked: sortOption == DiscoverySortOption.lastSeen,
             ),
             SortFilterMenuOption(
-              value: _DiscoverySortAction(ContactSortOption.name),
+              value: _DiscoverySortAction(DiscoverySortOption.name),
               label: l10n.listFilter_az,
-              checked: sortOption == ContactSortOption.name,
+              checked: sortOption == DiscoverySortOption.name,
+            ),
+            SortFilterMenuOption(
+              value: _DiscoverySortAction(DiscoverySortOption.fewestHops),
+              label: l10n.listFilter_fewestHops,
+              checked: sortOption == DiscoverySortOption.fewestHops,
             ),
           ],
         ),

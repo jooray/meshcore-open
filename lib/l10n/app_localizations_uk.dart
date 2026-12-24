@@ -10083,4 +10083,7 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get listFilter_fewestHops => 'Найменше переходів';
 }

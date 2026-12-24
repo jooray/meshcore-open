@@ -49,8 +49,8 @@ class ContactDiscoveryStore {
     await prefs.setString(keyFor, jsonEncode(jsonList));
   }
 
-  /// Exports [contacts] for sharing. Routing paths are left out: a path is
-  /// the route from this radio and is meaningless on another one.
+  /// Exports [contacts] for sharing. Routing paths and hop counts are left
+  /// out: they are relative to this radio and meaningless on another one.
   String exportContactsJson(List<Contact> contacts) {
     final jsonList = contacts.map((contact) {
       final json = _toJson(contact);
@@ -68,6 +68,7 @@ class ContactDiscoveryStore {
     'pathHashWidth',
     'pathOverride',
     'pathOverrideBytes',
+    'advertHops',
   ];
 
   /// Merges an export file into [existingContacts], each entry on its own:
@@ -160,6 +161,7 @@ class ContactDiscoveryStore {
       'lastModified': contact.lastModified?.millisecondsSinceEpoch,
       'lastMessageAt': contact.lastMessageAt.millisecondsSinceEpoch,
       'isActive': contact.isActive,
+      'advertHops': contact.advertHops,
       'rawPacket': contact.rawPacket != null
           ? base64Encode(contact.rawPacket!)
           : null,
@@ -241,6 +243,7 @@ class ContactDiscoveryStore {
       rawPacket: json['rawPacket'] != null
           ? Uint8List.fromList(base64Decode(json['rawPacket'] as String))
           : null,
+      advertHops: importing ? null : json['advertHops'] as int?,
     );
   }
 }

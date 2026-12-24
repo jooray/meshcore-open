@@ -9589,4 +9589,7 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get listFilter_fewestHops => 'ホップ数が少ない順';
 }

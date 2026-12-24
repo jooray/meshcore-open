@@ -5044,5 +5044,6 @@
   "channels_gameNoticesDefault": "Podle nastavení aplikace",
   "chess_moveConfirmTitle": "Zahrát tento tah?",
   "chess_moveConfirmBody": "Opravdu chcete zahrát {move}?",
-  "chess_moveConfirmPlay": "Zahrát tah"
+  "chess_moveConfirmPlay": "Zahrát tah",
+  "listFilter_fewestHops": "Nejméně skoků"
 }

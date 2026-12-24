@@ -2851,7 +2851,9 @@ class AppLocalizationsSk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'skoky',
+      other: 'skokov',
+      many: 'skoku',
+      few: 'skoky',
       one: 'skok',
     );
     return '$count $_temp0';
@@ -10021,4 +10023,7 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get listFilter_fewestHops => 'Najmenej skokov';
 }

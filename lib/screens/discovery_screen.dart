@@ -34,7 +34,7 @@ class DiscoveryScreen extends StatefulWidget {
 class _DiscoveryScreenState extends State<DiscoveryScreen> {
   final TextEditingController _searchController = TextEditingController();
   String searchQuery = '';
-  ContactSortOption sortOption = ContactSortOption.lastSeen;
+  DiscoverySortOption sortOption = DiscoverySortOption.lastSeen;
   ContactTypeFilter typeFilter = ContactTypeFilter.all;
   Timer? _searchDebounce;
   final DerivedListCache<Contact> _filteredCache = DerivedListCache<Contact>();
@@ -167,6 +167,18 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     );
   }
 
+  /// Type, hop count of the last advert when known, and the short key.
+  String _tileDetails(BuildContext context, Contact contact) {
+    final l10n = context.l10n;
+    final hops = contact.advertHops;
+    return [
+      contact.typeLabel(l10n),
+      if (hops != null)
+        hops == 0 ? l10n.chat_direct : l10n.chat_hopsCount(hops),
+      contact.shortPubKeyHex,
+    ].join(' · ');
+  }
+
   Widget _buildDiscoveryTile(
     BuildContext context,
     Contact contact,
@@ -216,13 +228,11 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                     ),
                   ),
                   const SizedBox(height: 3),
-                  // Type and short pub key
                   Row(
                     children: [
                       Expanded(
                         child: Text(
-                          '${contact.typeLabel(context.l10n)} · '
-                          '${contact.shortPubKeyHex}',
+                          _tileDetails(context, contact),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: MeshTheme.mono(
@@ -631,26 +641,19 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
 
     int tieBreak(Contact a, Contact b) {
       switch (sortOption) {
-        case ContactSortOption.lastSeen:
+        case DiscoverySortOption.lastSeen:
           return b.lastSeen.compareTo(a.lastSeen);
-        case ContactSortOption.name:
+        case DiscoverySortOption.name:
           return a.name.toLowerCase().compareTo(b.name.toLowerCase());
-        default:
-          return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+        case DiscoverySortOption.fewestHops:
+          // Unknown (null) goes last, the most recent first among equals.
+          final hops = (a.advertHops ?? 0xFF).compareTo(b.advertHops ?? 0xFF);
+          return hops != 0 ? hops : b.lastSeen.compareTo(a.lastSeen);
       }
     }
 
     if (searchQuery.trim().isEmpty) {
-      switch (sortOption) {
-        case ContactSortOption.lastSeen:
-          filtered.sort((a, b) => b.lastSeen.compareTo(a.lastSeen));
-        case ContactSortOption.name:
-          filtered.sort(
-            (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
-          );
-        default:
-          break;
-      }
+      filtered.sort(tieBreak);
     } else {
       filtered.sort(
         (a, b) => compareContactQueryRank(a, b, searchQuery, tieBreak),

@@ -10936,6 +10936,9 @@ class MeshCoreConnector extends ChangeNotifier {
       final pathLenRaw = packet.readByte();
       final pathByteLen = decodePathByteLen(pathLenRaw);
       final pathHashWidth = decodePathHashWidth(pathLenRaw);
+      // Not a valid path: the radio logs such a packet, then drops it
+      // (Packet::isValidPathLen).
+      if (pathLenRaw >> 6 == 3 || pathByteLen > maxPathSize) return;
       final pathBytes = packet.readBytes(pathByteLen);
       final payload = packet.readBytes(packet.remaining);
 
@@ -11077,6 +11080,7 @@ class MeshCoreConnector extends ChangeNotifier {
         latitude: hasLocation ? latitude : null,
         longitude: hasLocation ? longitude : null,
         lastSeen: DateTime.fromMillisecondsSinceEpoch(timestamp * 1000),
+        advertHops: path.length ~/ pathHashWidth,
       );
       // The firmware decides whether to store it: PUSH_CODE_ADVERT (then
       // GET_CONTACT_BY_KEY) adds it to _contacts and notifies.
@@ -11388,6 +11392,7 @@ class MeshCoreConnector extends ChangeNotifier {
     // Update existing contact
     if (existingIndex >= 0) {
       final existing = _discoveredContacts[existingIndex];
+      final advertHops = _mergeAdvertHops(existing, contact);
       _discoveredContacts[existingIndex] = existing.copyWith(
         rawPacket: rawPacket,
         // A nameless advert or removal must not wipe a known name.
@@ -11401,6 +11406,8 @@ class MeshCoreConnector extends ChangeNotifier {
         lastSeen: contact.lastSeen,
         flags: 0,
         isActive: addActive,
+        advertHops: advertHops,
+        clearAdvertHops: advertHops == null,
       );
       notifyListeners();
       _scheduleDiscoveredContactsPersist();
@@ -11421,6 +11428,7 @@ class MeshCoreConnector extends ChangeNotifier {
       lastMessageAt: contact.lastMessageAt,
       isActive: addActive,
       flags: 0,
+      advertHops: contact.advertHops,
     );
 
     if (_evictDiscoveredContactsEnabled) {
@@ -11443,6 +11451,17 @@ class MeshCoreConnector extends ChangeNotifier {
         );
       }
     }
+  }
+
+  /// Hop count to keep for a discovered node. One advert is reported several
+  /// times: raw for every copy heard, then as a contact frame that carries no
+  /// hop count. Those share its timestamp, so the shortest way wins; another
+  /// advert starts over.
+  static int? _mergeAdvertHops(Contact existing, Contact update) {
+    final known = existing.advertHops;
+    final heard = update.advertHops;
+    if (known == null || existing.lastSeen != update.lastSeen) return heard;
+    return heard == null ? known : math.min(known, heard);
   }
 
   void _evictStalestDiscoveredContact() {

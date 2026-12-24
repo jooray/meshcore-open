@@ -16555,6 +16555,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Run commands on this companion radio'**
   String get settings_companionCliSubtitle;
+
+  /// Sort option for discovered contacts: nodes heard over the fewest hops first
+  ///
+  /// In en, this message translates to:
+  /// **'Fewest hops'**
+  String get listFilter_fewestHops;
 }
 
 class _AppLocalizationsDelegate

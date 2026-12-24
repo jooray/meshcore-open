@@ -119,7 +119,9 @@ Open **Add Contact** from the Contacts overflow menu or the person-add floating 
 - **Scan QR Code**: Opens the QR scanner.
 
 ### Import from Discovered Contacts
-Overflow menu → "Discovered Contacts". Shows nodes heard passively that haven't been added yet. Tap to immediately import (no confirmation dialog), or long-press for more options (Copy URI, Delete). The Discovery screen has its own search bar, type filters (Users, Repeaters, Rooms), and sort options (Last Seen, A-Z). Its overflow menu has **Export discovered contacts**, **Import discovered contacts**, and "Delete All".
+Overflow menu → "Discovered Contacts". Shows nodes heard passively that haven't been added yet. Tap to immediately import (no confirmation dialog), or long-press for more options (Copy URI, Delete). The Discovery screen has its own search bar, type filters (Users, Repeaters, Rooms), and sort options (Heard recently, A-Z, Fewest hops). Its overflow menu has **Export discovered contacts**, **Import discovered contacts**, and "Delete All".
+
+Each row shows the node type, how many repeaters its last advert passed (**Direct** when your radio heard the node itself), and the short public key. **Fewest hops** puts the closest nodes first and nodes with an unknown hop count last. When the same advert arrives several ways, the shortest one counts. The count is unknown for imported nodes, for contacts you removed, and for nodes heard before this was added, until their next advert. It is not saved into the contact: adding a node works the same as before.
 
 ### Scan for Nearby Nodes
 
@@ -134,7 +136,7 @@ On the Discovered Contacts screen, tap the radar icon (**Scan for nearby nodes**
 
 Use the Discovered Contacts overflow menu to move the list of heard-but-not-added nodes between devices or radios.
 
-- **Export discovered contacts** writes `meshcore_discovered_contacts.json`. On desktop a save dialog opens; on mobile the OS share sheet opens. The file holds each node's public key, name, type, flags, GPS position, timestamps, and its last advert packet. It contains no private keys and no routing paths (a path is only valid from the radio that learned it). On web the file downloads.
+- **Export discovered contacts** writes `meshcore_discovered_contacts.json`. On desktop a save dialog opens; on mobile the OS share sheet opens. The file holds each node's public key, name, type, flags, GPS position, timestamps, and its last advert packet. It contains no private keys, routing paths or hop counts (paths and hop counts are only valid from the radio that learned them). On web the file downloads.
 - **Import discovered contacts** opens a file picker for a `.json` export (up to 2 MB) and requires a connected radio; imports go to that radio's discovered list. Nodes already in your contact list or discovered list, duplicates within the file, and your own node are skipped. Entries that can't be read (for example a public key that isn't 32 bytes) are skipped individually instead of failing the whole file. Imported nodes get no routing path, and future timestamps are clamped to now. When discovered-contact eviction is on, the list is trimmed back to its limit afterwards. A snackbar reports how many were imported, skipped, and unreadable, or that the file isn't a discovered-contacts export.
 - Imported nodes go into the discovered list of the radio you're connected to. When eviction of discovered contacts is on, the list is trimmed back to the 500 most recently seen nodes the next time it loads.
 

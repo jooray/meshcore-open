@@ -621,7 +621,7 @@
   "chat_pathHistoryFull": "História ciest je plná. Odstráňte záznamy, aby ste mohli pridať nové.",
   "chat_hopSingular": "skok",
   "chat_hopPlural": "skoky",
-  "chat_hopsCount": "{count} {count, plural, =1{skok} other{skoky}}",
+  "chat_hopsCount": "{count} {count, plural, one{skok} few{skoky} many{skoku} other{skokov}}",
   "@chat_hopsCount": {
     "placeholders": {
       "count": {
@@ -4485,5 +4485,6 @@
   "channels_gameNoticesDefault": "Podľa nastavenia aplikácie",
   "chess_moveConfirmTitle": "Zahrať tento ťah?",
   "chess_moveConfirmBody": "Naozaj chcete zahrať {move}?",
-  "chess_moveConfirmPlay": "Zahrať ťah"
+  "chess_moveConfirmPlay": "Zahrať ťah",
+  "listFilter_fewestHops": "Najmenej skokov"
 }

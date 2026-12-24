@@ -9993,4 +9993,7 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get listFilter_fewestHops => 'Legkevesebb ugrás';
 }

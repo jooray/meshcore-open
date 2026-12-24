@@ -5946,5 +5946,7 @@
   "companionCli_title": "Companion CLI",
   "companionCli_noReply": "No reply received.",
   "companionCli_requiresFirmware": "Requires firmware v1.18+ (ver code 14+)",
-  "settings_companionCliSubtitle": "Run commands on this companion radio"
+  "settings_companionCliSubtitle": "Run commands on this companion radio",
+  "listFilter_fewestHops": "Fewest hops",
+  "@listFilter_fewestHops": {"description": "Sort option for discovered contacts: nodes heard over the fewest hops first"}
 }
