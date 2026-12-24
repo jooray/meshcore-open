@@ -2950,7 +2950,9 @@
   "appSettings_batteryFullReferenceValue": "{millivolts} mV를 100%로 간주합니다",
   "@appSettings_batteryFullReferenceValue": {
     "placeholders": {
-      "millivolts": {"type": "int"}
+      "millivolts": {
+        "type": "int"
+      }
     }
   },
   "appSettings_batteryFullReferenceSet": "현재 측정값 사용",
@@ -4909,5 +4911,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pathDiscovery_title": "경로 찾기",
+  "pathDiscovery_hint": "이 연락처에 양방향 경로를 물어봅니다. flood를 한 번 보내며 전송 시간을 사용합니다. 상대가 내 텔레메트리 요청을 허용한 경우에만 응답하므로, 응답이 없어도 연결할 수 없다는 뜻은 아닙니다.",
+  "pathDiscovery_hintLogin": "이 노드에 양방향 경로를 물어봅니다. flood를 한 번 보내며 전송 시간을 사용합니다. 이미 로그인한 노드만 응답하므로, 응답이 없어도 연결할 수 없다는 뜻은 아닙니다.",
+  "pathDiscovery_action": "경로 찾기",
+  "pathDiscovery_waiting": "최대 {seconds}초 동안 응답을 기다리는 중",
+  "pathDiscovery_noAnswer": "{name}의 응답이 없습니다. 그래도 연결 가능할 수 있습니다.",
+  "pathDiscovery_refused": "무전기가 요청을 거부했습니다",
+  "pathDiscovery_failed": "요청 중 무전기와의 연결이 끊어졌습니다",
+  "pathDiscovery_outbound": "{name}(으)로 가는 경로",
+  "pathDiscovery_inbound": "{name}에서 돌아오는 경로",
+  "pathDiscovery_use": "이 경로 사용"
 }

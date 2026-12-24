@@ -26,7 +26,9 @@ class PendingCommandReply {
   /// For GET_CONTACT_BY_KEY: only a CONTACT frame for this key is the reply.
   final Uint8List? matchKey;
   final String? channelSendQueueId;
-  final Completer<void>? completer;
+
+  /// Completes with the reply frame, or null for a plain RESP_CODE_OK.
+  final Completer<Uint8List?>? completer;
   final DateTime createdAt;
 
   /// Set when the sender gave up waiting. The entry then stays queued as a
@@ -79,6 +81,7 @@ int? replyCodeForCommand(Uint8List data) {
     case cmdSendStatusReq:
     case cmdSendTracePath:
     case cmdSendBinaryReq:
+    case cmdSendPathDiscoveryReq:
     case cmdSendAnonReq:
       return respCodeSent;
     case cmdSendTelemetryReq:
@@ -155,13 +158,13 @@ class PendingCommandReplies {
           ? Uint8List.fromList(data.sublist(1, 1 + pubKeySize))
           : null,
       channelSendQueueId: channelSendQueueId,
-      completer: waitForReply ? Completer<void>() : null,
+      completer: waitForReply ? Completer<Uint8List?>() : null,
       createdAt: _clock(),
     );
     if (pending.completer != null) {
       // The sender awaits this future after transport I/O; attach an error
       // handler now in case the ERR arrives first.
-      unawaited(pending.completer!.future.catchError((_) {}));
+      unawaited(pending.completer!.future.catchError((_) => null));
     }
     _queue.add(pending);
     return pending;
@@ -206,7 +209,7 @@ class PendingCommandReplies {
           (p.matchKey == null || listEquals(p.matchKey, key)),
     );
     if (index < 0) return false;
-    _queue.removeAt(index).completer?.complete();
+    _queue.removeAt(index).completer?.complete(frame);
     return true;
   }
 

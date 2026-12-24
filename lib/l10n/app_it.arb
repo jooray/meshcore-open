@@ -2956,7 +2956,9 @@
   "appSettings_batteryFullReferenceValue": "{millivolts} mV corrispondono al 100%",
   "@appSettings_batteryFullReferenceValue": {
     "placeholders": {
-      "millivolts": {"type": "int"}
+      "millivolts": {
+        "type": "int"
+      }
     }
   },
   "appSettings_batteryFullReferenceSet": "Usa la lettura attuale",
@@ -4671,5 +4673,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pathDiscovery_title": "Trova un percorso",
+  "pathDiscovery_hint": "Chiede a questo contatto il percorso in entrambe le direzioni. Invia un solo flood e usa tempo di trasmissione. Il contatto risponde solo se consente le tue richieste di telemetria, quindi nessuna risposta non significa che sia irraggiungibile.",
+  "pathDiscovery_hintLogin": "Chiede a questo nodo il percorso in entrambe le direzioni. Invia un solo flood e usa tempo di trasmissione. Il nodo risponde solo se hai già effettuato l'accesso, quindi nessuna risposta non significa che sia irraggiungibile.",
+  "pathDiscovery_action": "Trova percorso",
+  "pathDiscovery_waiting": "In attesa di risposta, fino a {seconds} s",
+  "pathDiscovery_noAnswer": "Nessuna risposta da {name}. Potrebbe comunque essere raggiungibile.",
+  "pathDiscovery_refused": "La radio ha rifiutato la richiesta",
+  "pathDiscovery_failed": "Persa la connessione con la tua radio durante la richiesta",
+  "pathDiscovery_outbound": "Verso {name}",
+  "pathDiscovery_inbound": "Ritorno da {name}",
+  "pathDiscovery_use": "Usa questo percorso"
 }

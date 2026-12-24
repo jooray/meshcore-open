@@ -2999,7 +2999,9 @@
   "appSettings_batteryFullReferenceValue": "{millivolts} mV geldt als 100%",
   "@appSettings_batteryFullReferenceValue": {
     "placeholders": {
-      "millivolts": {"type": "int"}
+      "millivolts": {
+        "type": "int"
+      }
     }
   },
   "appSettings_batteryFullReferenceSet": "Huidige meting gebruiken",
@@ -4438,5 +4440,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pathDiscovery_title": "Een pad zoeken",
+  "pathDiscovery_hint": "Vraagt dit contact om het pad in beide richtingen. Dit stuurt één keer een flood en kost zendtijd. Het contact antwoordt alleen als het je telemetrieverzoeken toestaat, dus geen antwoord betekent niet dat het onbereikbaar is.",
+  "pathDiscovery_hintLogin": "Vraagt dit knooppunt om het pad in beide richtingen. Dit stuurt één keer een flood en kost zendtijd. Het knooppunt antwoordt alleen als je er al op bent ingelogd, dus geen antwoord betekent niet dat het onbereikbaar is.",
+  "pathDiscovery_action": "Pad zoeken",
+  "pathDiscovery_waiting": "Wacht maximaal {seconds} s op antwoord",
+  "pathDiscovery_noAnswer": "Geen antwoord van {name}. Mogelijk is het toch bereikbaar.",
+  "pathDiscovery_refused": "De radio heeft het verzoek geweigerd",
+  "pathDiscovery_failed": "De verbinding met je radio viel weg tijdens het verzoek",
+  "pathDiscovery_outbound": "Naar {name}",
+  "pathDiscovery_inbound": "Terug van {name}",
+  "pathDiscovery_use": "Dit pad gebruiken"
 }

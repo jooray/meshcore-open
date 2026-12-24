@@ -10198,4 +10198,48 @@ class AppLocalizationsFr extends AppLocalizations {
   String localApi_regionCountry(int radius) {
     return 'Pays · rayon de $radius km';
   }
+
+  @override
+  String get pathDiscovery_title => 'Trouver un chemin';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Demande à ce contact le chemin dans les deux sens. Un seul flood est envoyé et utilise du temps d\'antenne. Le contact ne répond que s\'il autorise vos demandes de télémétrie : une absence de réponse ne veut pas dire qu\'il est injoignable.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'Demande à ce nœud le chemin dans les deux sens. Un seul flood est envoyé et utilise du temps d\'antenne. Le nœud ne répond que si vous vous y êtes déjà connecté : une absence de réponse ne veut pas dire qu\'il est injoignable.';
+
+  @override
+  String get pathDiscovery_action => 'Trouver le chemin';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'Attente d\'une réponse, $seconds s au maximum';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return 'Pas de réponse de $name. Il est peut-être quand même joignable.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'La radio a refusé la demande';
+
+  @override
+  String get pathDiscovery_failed =>
+      'Liaison avec votre radio perdue pendant la demande';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'Vers $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'Retour depuis $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Utiliser ce chemin';
 }

@@ -208,6 +208,7 @@ const int cmdSendTelemetryReq = 39;
 const int cmdGetCustomVar = 40;
 const int cmdSetCustomVar = 41;
 const int cmdSendBinaryReq = 50;
+const int cmdSendPathDiscoveryReq = 52; // companion v1.8.0+
 const int cmdSetFloodScope = 54;
 const int cmdSendControlData = 55;
 const int cmdGetStats = 56;
@@ -297,6 +298,7 @@ const int pushCodeTraceData = 0x89;
 const int pushCodeNewAdvert = 0x8A;
 const int pushCodeTelemetryResponse = 0x8B;
 const int pushCodeBinaryResponse = 0x8C;
+const int pushCodePathDiscoveryResponse = 0x8D;
 const int pushCodeControlData = 0x8E;
 const int pushCodeContactDeleted = 0x8F;
 const int pushCodeContactsFull = 0x90;
@@ -978,6 +980,101 @@ Uint8List buildSendBinaryReq(Uint8List repeaterPubKey, {Uint8List? payload}) {
     writer.writeBytes(payload);
   }
   return writer.toBytes();
+}
+
+/// RESP_CODE_SENT for a mesh request: `[6][is_flood][tag u32 LE][timeout u32 LE]`.
+typedef SentReply = ({bool isFlood, int tag, int timeoutMs});
+
+/// Parses RESP_CODE_SENT, or returns null for any other or short frame.
+SentReply? parseSentFrame(Uint8List frame) {
+  if (frame.length < 10 || frame[0] != respCodeSent) return null;
+  final data = ByteData.sublistView(frame);
+  return (
+    isFlood: frame[1] != 0,
+    tag: data.getUint32(2, Endian.little),
+    timeoutMs: data.getUint32(6, Endian.little),
+  );
+}
+
+/// CMD_SEND_PATH_DISCOVERY_REQ: `[52][0][pub_key 32]`. The radio floods a
+/// telemetry request (battery only) to the contact, whatever path it has.
+Uint8List buildPathDiscoveryRequestFrame(Uint8List pubKey) {
+  final writer = BufferWriter();
+  writer.writeByte(cmdSendPathDiscoveryReq);
+  writer.writeByte(0); // reserved
+  writer.writeBytes(pubKey);
+  return writer.toBytes();
+}
+
+/// One direction of a discovered path: [bytes] holds [hopCount] public-key
+/// prefixes of [hashWidth] bytes each.
+class DiscoveredPath {
+  const DiscoveredPath({
+    required this.bytes,
+    required this.hopCount,
+    required this.hashWidth,
+  });
+
+  final Uint8List bytes;
+  final int hopCount;
+  final int hashWidth;
+}
+
+/// PUSH_CODE_PATH_DISCOVERY_RESPONSE:
+/// `[0x8D][0][pub_key prefix 6][out_path_len][out_path][in_path_len][in_path]`.
+/// Both lengths are packed: hop count in bits 0-5, hash width - 1 in bits 6-7.
+class PathDiscoveryResponse {
+  const PathDiscoveryResponse({
+    required this.publicKeyPrefix,
+    required this.outbound,
+    required this.inbound,
+  });
+
+  final Uint8List publicKeyPrefix;
+
+  /// From this radio to the contact, nearest hop first; usable as its path.
+  final DiscoveredPath outbound;
+
+  /// From the contact back to this radio, the hop nearest the contact first.
+  final DiscoveredPath inbound;
+}
+
+/// Parses a path discovery push, or returns null when it is another frame,
+/// cut short, or has a path the firmware would not accept.
+PathDiscoveryResponse? parsePathDiscoveryResponse(Uint8List frame) {
+  if (frame.isEmpty || frame[0] != pushCodePathDiscoveryResponse) return null;
+  final reader = BufferReader(frame);
+
+  DiscoveredPath? readPath() {
+    if (reader.remaining < 1) return null;
+    final packed = reader.readByte();
+    final width = (packed >> 6) + 1;
+    final hopCount = packed & 0x3F;
+    final byteLength = hopCount * width;
+    if (width > maxPathHashWidth ||
+        byteLength > maxPathSize ||
+        byteLength > reader.remaining) {
+      return null;
+    }
+    return DiscoveredPath(
+      bytes: reader.readBytes(byteLength),
+      hopCount: hopCount,
+      hashWidth: width,
+    );
+  }
+
+  if (reader.remaining < 2 + 6) return null;
+  reader.skipBytes(2);
+  final prefix = reader.readBytes(6);
+  final outbound = readPath();
+  if (outbound == null) return null;
+  final inbound = readPath();
+  if (inbound == null) return null;
+  return PathDiscoveryResponse(
+    publicKeyPrefix: prefix,
+    outbound: outbound,
+    inbound: inbound,
+  );
 }
 
 Uint8List buildSendControlDataFrame(Uint8List payload) {

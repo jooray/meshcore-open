@@ -10230,4 +10230,48 @@ class AppLocalizationsRu extends AppLocalizations {
   String localApi_regionCountry(int radius) {
     return 'Страна · радиус $radius км';
   }
+
+  @override
+  String get pathDiscovery_title => 'Найти путь';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Запрашивает у контакта путь в обе стороны. Отправляет один flood и занимает эфирное время. Контакт отвечает, только если разрешает вам запрашивать телеметрию, поэтому отсутствие ответа не значит, что он недоступен.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'Запрашивает у узла путь в обе стороны. Отправляет один flood и занимает эфирное время. Узел отвечает, только если вы уже входили на него, поэтому отсутствие ответа не значит, что он недоступен.';
+
+  @override
+  String get pathDiscovery_action => 'Найти путь';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'Ожидание ответа, до $seconds с';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return 'Нет ответа от $name. Возможно, связь всё же есть.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'Радио отклонило запрос';
+
+  @override
+  String get pathDiscovery_failed =>
+      'Во время запроса пропала связь с вашим радио';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'К узлу $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'Обратно от $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Использовать этот путь';
 }

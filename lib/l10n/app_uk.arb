@@ -2875,7 +2875,9 @@
   "appSettings_batteryFullReferenceValue": "{millivolts} мВ вважаються 100%",
   "@appSettings_batteryFullReferenceValue": {
     "placeholders": {
-      "millivolts": {"type": "int"}
+      "millivolts": {
+        "type": "int"
+      }
     }
   },
   "appSettings_batteryFullReferenceSet": "Використати поточне показання",
@@ -4517,5 +4519,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pathDiscovery_title": "Знайти шлях",
+  "pathDiscovery_hint": "Запитує в контакта шлях в обох напрямках. Надсилає один flood і займає ефірний час. Контакт відповідає, лише якщо дозволяє вам запитувати телеметрію, тому відсутність відповіді не означає, що він недоступний.",
+  "pathDiscovery_hintLogin": "Запитує у вузла шлях в обох напрямках. Надсилає один flood і займає ефірний час. Вузол відповідає, лише якщо ви вже входили на нього, тому відсутність відповіді не означає, що він недоступний.",
+  "pathDiscovery_action": "Знайти шлях",
+  "pathDiscovery_waiting": "Очікування відповіді, до {seconds} с",
+  "pathDiscovery_noAnswer": "Немає відповіді від {name}. Можливо, зв'язок усе ж є.",
+  "pathDiscovery_refused": "Радіо відхилило запит",
+  "pathDiscovery_failed": "Під час запиту втрачено зв'язок із вашим радіо",
+  "pathDiscovery_outbound": "До {name}",
+  "pathDiscovery_inbound": "Назад від {name}",
+  "pathDiscovery_use": "Використати цей шлях"
 }

@@ -2902,7 +2902,9 @@
   "appSettings_batteryFullReferenceValue": "{millivolts} mV се приемат за 100%",
   "@appSettings_batteryFullReferenceValue": {
     "placeholders": {
-      "millivolts": {"type": "int"}
+      "millivolts": {
+        "type": "int"
+      }
     }
   },
   "appSettings_batteryFullReferenceSet": "Използвай текущото показание",
@@ -4537,5 +4539,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pathDiscovery_title": "Намиране на път",
+  "pathDiscovery_hint": "Пита този контакт за пътя в двете посоки. Изпраща един flood и използва ефирно време. Контактът отговаря само ако разрешава вашите заявки за телеметрия, затова липсата на отговор не означава, че е недостъпен.",
+  "pathDiscovery_hintLogin": "Пита този възел за пътя в двете посоки. Изпраща един flood и използва ефирно време. Възелът отговаря само ако вече сте влезли в него, затова липсата на отговор не означава, че е недостъпен.",
+  "pathDiscovery_action": "Намери път",
+  "pathDiscovery_waiting": "Изчакване на отговор до {seconds} с",
+  "pathDiscovery_noAnswer": "Няма отговор от {name}. Въпреки това може да е достъпен.",
+  "pathDiscovery_refused": "Радиото отхвърли заявката",
+  "pathDiscovery_failed": "Връзката с вашето радио прекъсна по време на заявката",
+  "pathDiscovery_outbound": "Към {name}",
+  "pathDiscovery_inbound": "Обратно от {name}",
+  "pathDiscovery_use": "Използвай този път"
 }

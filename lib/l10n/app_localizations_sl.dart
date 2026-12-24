@@ -10182,4 +10182,48 @@ class AppLocalizationsSl extends AppLocalizations {
   String localApi_regionCountry(int radius) {
     return 'Država · polmer $radius km';
   }
+
+  @override
+  String get pathDiscovery_title => 'Poišči pot';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Ta stik vpraša za pot v obe smeri. Enkrat pošlje flood in porabi čas oddajanja. Stik odgovori le, če dovoljuje tvoje zahteve za telemetrijo, zato odsotnost odgovora ne pomeni, da je nedosegljiv.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'To vozlišče vpraša za pot v obe smeri. Enkrat pošlje flood in porabi čas oddajanja. Vozlišče odgovori le, če si se vanj že prijavil, zato odsotnost odgovora ne pomeni, da je nedosegljivo.';
+
+  @override
+  String get pathDiscovery_action => 'Poišči pot';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'Čakanje na odgovor, največ $seconds s';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return '$name ne odgovarja. Kljub temu je morda dosegljiv.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'Radio je zahtevo zavrnil';
+
+  @override
+  String get pathDiscovery_failed =>
+      'Med zahtevo se je prekinila povezava s tvojim radiem';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'Tja: $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'Nazaj: $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Uporabi to pot';
 }

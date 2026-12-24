@@ -10049,4 +10049,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String localApi_regionCountry(int radius) {
     return 'Country · $radius km radius';
   }
+
+  @override
+  String get pathDiscovery_title => 'Find a path';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Asks this contact for the path in both directions. It floods once and uses airtime. The contact answers only if it allows your telemetry requests, so no answer does not mean it is unreachable.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'Asks this node for the path in both directions. It floods once and uses airtime. The node answers only after you have logged in to it, so no answer does not mean it is unreachable.';
+
+  @override
+  String get pathDiscovery_action => 'Find path';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'Waiting up to $seconds s for an answer';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return 'No answer from $name. It may still be reachable.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'The radio refused the request';
+
+  @override
+  String get pathDiscovery_failed =>
+      'Lost contact with your radio during the request';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'To $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'Back from $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Use this path';
 }

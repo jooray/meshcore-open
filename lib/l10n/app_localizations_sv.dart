@@ -10096,4 +10096,48 @@ class AppLocalizationsSv extends AppLocalizations {
   String localApi_regionCountry(int radius) {
     return 'Land · radie $radius km';
   }
+
+  @override
+  String get pathDiscovery_title => 'Hitta en väg';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Frågar kontakten om vägen i båda riktningarna. Skickar en flood en gång och använder sändningstid. Kontakten svarar bara om den tillåter dina telemetriförfrågningar, så uteblivet svar betyder inte att den inte kan nås.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'Frågar noden om vägen i båda riktningarna. Skickar en flood en gång och använder sändningstid. Noden svarar bara om du redan har loggat in på den, så uteblivet svar betyder inte att den inte kan nås.';
+
+  @override
+  String get pathDiscovery_action => 'Hitta väg';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'Väntar på svar i högst $seconds s';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return 'Inget svar från $name. Det kan ändå gå att nå.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'Radion avvisade förfrågan';
+
+  @override
+  String get pathDiscovery_failed =>
+      'Anslutningen till din radio bröts under förfrågan';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'Till $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'Tillbaka från $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Använd den här vägen';
 }

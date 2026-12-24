@@ -2816,7 +2816,9 @@
   "appSettings_batteryFullReferenceValue": "{millivolts} mV equivale a 100%",
   "@appSettings_batteryFullReferenceValue": {
     "placeholders": {
-      "millivolts": {"type": "int"}
+      "millivolts": {
+        "type": "int"
+      }
     }
   },
   "appSettings_batteryFullReferenceSet": "Usar leitura atual",
@@ -4599,5 +4601,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pathDiscovery_title": "Encontrar um caminho",
+  "pathDiscovery_hint": "Pergunta a este contato o caminho nos dois sentidos. Envia um flood uma vez e usa tempo de transmissão. O contato só responde se permitir seus pedidos de telemetria, então a falta de resposta não significa que ele esteja inacessível.",
+  "pathDiscovery_hintLogin": "Pergunta a este nó o caminho nos dois sentidos. Envia um flood uma vez e usa tempo de transmissão. O nó só responde se você já tiver feito login nele, então a falta de resposta não significa que ele esteja inacessível.",
+  "pathDiscovery_action": "Encontrar caminho",
+  "pathDiscovery_waiting": "Aguardando resposta por até {seconds} s",
+  "pathDiscovery_noAnswer": "Sem resposta de {name}. Ainda assim, pode estar acessível.",
+  "pathDiscovery_refused": "O rádio recusou o pedido",
+  "pathDiscovery_failed": "A conexão com seu rádio caiu durante o pedido",
+  "pathDiscovery_outbound": "Para {name}",
+  "pathDiscovery_inbound": "De volta de {name}",
+  "pathDiscovery_use": "Usar este caminho"
 }

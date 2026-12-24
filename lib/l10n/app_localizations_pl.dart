@@ -10244,4 +10244,48 @@ class AppLocalizationsPl extends AppLocalizations {
   String localApi_regionCountry(int radius) {
     return 'Kraj · promień $radius km';
   }
+
+  @override
+  String get pathDiscovery_title => 'Znajdź ścieżkę';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Pyta ten kontakt o ścieżkę w obu kierunkach. Wysyła jeden flood i zużywa czas antenowy. Kontakt odpowiada tylko wtedy, gdy zezwala na twoje żądania telemetrii, więc brak odpowiedzi nie oznacza, że jest nieosiągalny.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'Pyta ten węzeł o ścieżkę w obu kierunkach. Wysyła jeden flood i zużywa czas antenowy. Węzeł odpowiada tylko wtedy, gdy już się na nim zalogowano, więc brak odpowiedzi nie oznacza, że jest nieosiągalny.';
+
+  @override
+  String get pathDiscovery_action => 'Znajdź ścieżkę';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'Oczekiwanie na odpowiedź, maks. $seconds s';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return 'Brak odpowiedzi od $name. Kontakt nadal może być osiągalny.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'Radio odrzuciło żądanie';
+
+  @override
+  String get pathDiscovery_failed =>
+      'Utracono połączenie z twoim radiem w trakcie żądania';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'Do: $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'Z powrotem od: $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Użyj tej ścieżki';
 }

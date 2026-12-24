@@ -10138,4 +10138,48 @@ class AppLocalizationsNl extends AppLocalizations {
   String localApi_regionCountry(int radius) {
     return 'Land · straal $radius km';
   }
+
+  @override
+  String get pathDiscovery_title => 'Een pad zoeken';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Vraagt dit contact om het pad in beide richtingen. Dit stuurt één keer een flood en kost zendtijd. Het contact antwoordt alleen als het je telemetrieverzoeken toestaat, dus geen antwoord betekent niet dat het onbereikbaar is.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'Vraagt dit knooppunt om het pad in beide richtingen. Dit stuurt één keer een flood en kost zendtijd. Het knooppunt antwoordt alleen als je er al op bent ingelogd, dus geen antwoord betekent niet dat het onbereikbaar is.';
+
+  @override
+  String get pathDiscovery_action => 'Pad zoeken';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'Wacht maximaal $seconds s op antwoord';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return 'Geen antwoord van $name. Mogelijk is het toch bereikbaar.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'De radio heeft het verzoek geweigerd';
+
+  @override
+  String get pathDiscovery_failed =>
+      'De verbinding met je radio viel weg tijdens het verzoek';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'Naar $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'Terug van $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Dit pad gebruiken';
 }

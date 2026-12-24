@@ -304,6 +304,9 @@ class MeshCoreConnector extends ChangeNotifier {
   static const String _reactionSendQueuePrefix = '__reaction_send__';
   // TXT_TYPE_CLI_COMMAND (firmware TxtDataHelpers.h).
   static const int _txtTypeCliCommand = 3;
+  // The firmware estimate covers the request's airtime only; the answer
+  // floods back after a short delay.
+  static const Duration _pathDiscoveryExtraWait = Duration(seconds: 5);
   // ERR_CODE_NOT_FOUND (companion MyMesh.cpp).
   static const int _errCodeNotFound = 2;
   int _reactionSendQueueSequence = 0;
@@ -913,6 +916,15 @@ class MeshCoreConnector extends ChangeNotifier {
   /// CMD_SEND_CONTROL_DATA / PUSH_CODE_CONTROL_DATA (node discover) exist
   /// from ver code 8.
   bool get supportsNodeDiscover => (_firmwareVerCode ?? 0) >= 8;
+
+  /// CMD_SEND_PATH_DISCOVERY_REQ exists from v1.8.0. Ver code 7 also covers
+  /// v1.7.x, which answers it with ERR.
+  bool get supportsPathDiscovery => (_firmwareVerCode ?? 0) >= 7;
+
+  /// True while [discoverContactPath] waits. The radio tracks one mesh
+  /// request at a time, so a second one would drop the first.
+  bool get isDiscoveringPath => _isDiscoveringPath;
+  bool _isDiscoveringPath = false;
 
   /// CMD_SET_PATH_HASH_MODE exists from ver code 10 (v1.14.0).
   bool get supportsPathHashMode => (_firmwareVerCode ?? 0) >= 10;
@@ -5098,6 +5110,31 @@ class MeshCoreConnector extends ChangeNotifier {
     String? channelSendQueueId,
     bool expectsGenericAck = false,
     bool waitForGenericAck = false,
+  }) => _sendTrackedFrame(
+    data,
+    channelSendQueueId: channelSendQueueId,
+    expectsGenericAck: expectsGenericAck,
+    waitForGenericAck: waitForGenericAck,
+  );
+
+  /// Sends a mesh request that the radio answers with RESP_CODE_SENT and
+  /// returns that reply. It is matched by command order, so the SENT of a
+  /// message or another request sent meanwhile is not taken for this one.
+  /// Throws [FirmwareCommandException] when the radio refuses the request.
+  Future<SentReply> sendMeshRequest(Uint8List data) async {
+    final frame = await _sendTrackedFrame(data, waitForGenericAck: true);
+    final reply = frame == null ? null : parseSentFrame(frame);
+    if (reply == null) throw const FormatException('Bad RESP_CODE_SENT');
+    return reply;
+  }
+
+  /// Returns the reply frame when [waitForGenericAck] is set and the reply is
+  /// more than a plain RESP_CODE_OK.
+  Future<Uint8List?> _sendTrackedFrame(
+    Uint8List data, {
+    String? channelSendQueueId,
+    bool expectsGenericAck = false,
+    bool waitForGenericAck = false,
   }) async {
     if (!isConnected) {
       throw const RadioNotConnectedException();
@@ -5160,7 +5197,9 @@ class MeshCoreConnector extends ChangeNotifier {
 
     if (pendingAck?.completer != null) {
       try {
-        await pendingAck!.completer!.future.timeout(const Duration(seconds: 5));
+        return await pendingAck!.completer!.future.timeout(
+          const Duration(seconds: 5),
+        );
       } on TimeoutException {
         // Keep a tombstone: the firmware still answers this command later,
         // and that reply must not be credited to the next pending command.
@@ -5170,6 +5209,7 @@ class MeshCoreConnector extends ChangeNotifier {
         );
       }
     }
+    return null;
   }
 
   Future<void> requestBatteryStatus({bool force = false}) async {
@@ -7193,6 +7233,54 @@ class MeshCoreConnector extends ChangeNotifier {
     return controller.stream;
   }
 
+  /// Floods one request to [contact] and returns the paths it took there and
+  /// back, or null when no answer came in time. Never retries. The radio only
+  /// reports the paths and stores nothing, so the caller decides whether to
+  /// set the outbound one.
+  ///
+  /// [onSent] gets the time this will wait for the answer. Throws when the
+  /// radio refuses the request or the link drops.
+  Future<PathDiscoveryResponse?> discoverContactPath(
+    Contact contact, {
+    void Function(Duration timeout)? onSent,
+  }) async {
+    if (_isDiscoveringPath) {
+      throw StateError('A path discovery is already running');
+    }
+    _isDiscoveringPath = true;
+    notifyListeners();
+    final answer = Completer<PathDiscoveryResponse?>();
+    // The push has no tag. The radio checks the request's tag and forgets it
+    // when another request replaces it, so the key prefix is enough here.
+    final subscription = receivedFrames.listen((frame) {
+      final response = parsePathDiscoveryResponse(frame);
+      if (response == null || answer.isCompleted) return;
+      if (!_matchesPrefix(contact.publicKey, response.publicKeyPrefix)) return;
+      answer.complete(response);
+    });
+    void onConnectionChange() {
+      if (isConnected || answer.isCompleted) return;
+      answer.completeError(const RadioNotConnectedException());
+    }
+
+    try {
+      final sent = await sendMeshRequest(
+        buildPathDiscoveryRequestFrame(contact.publicKey),
+      );
+      final timeout =
+          Duration(milliseconds: math.min(sent.timeoutMs, 120000)) +
+          _pathDiscoveryExtraWait;
+      onSent?.call(timeout);
+      addListener(onConnectionChange);
+      return await answer.future.timeout(timeout, onTimeout: () => null);
+    } finally {
+      removeListener(onConnectionChange);
+      unawaited(subscription.cancel());
+      _isDiscoveringPath = false;
+      notifyListeners();
+    }
+  }
+
   /// The best-known contact for a scan response: an existing contact or a
   /// discovered advert with the same key, else a placeholder built from the
   /// response (direct neighbour; firmware fills the name on its next advert).
@@ -8188,6 +8276,7 @@ class MeshCoreConnector extends ChangeNotifier {
         _handlePathUpdated(frame);
         break;
       case pushCodeControlData:
+      case pushCodePathDiscoveryResponse:
         // Optional feature-specific services listen to receivedFrames directly.
         break;
       case pushCodeLoginSuccess:

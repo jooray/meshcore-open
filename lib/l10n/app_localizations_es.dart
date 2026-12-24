@@ -10171,4 +10171,48 @@ class AppLocalizationsEs extends AppLocalizations {
   String localApi_regionCountry(int radius) {
     return 'País · radio de $radius km';
   }
+
+  @override
+  String get pathDiscovery_title => 'Buscar una ruta';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Pregunta a este contacto por la ruta en ambos sentidos. Envía un flood una vez y usa tiempo de aire. El contacto solo responde si permite tus solicitudes de telemetría, así que la falta de respuesta no significa que sea inalcanzable.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'Pregunta a este nodo por la ruta en ambos sentidos. Envía un flood una vez y usa tiempo de aire. El nodo solo responde si ya has iniciado sesión en él, así que la falta de respuesta no significa que sea inalcanzable.';
+
+  @override
+  String get pathDiscovery_action => 'Buscar ruta';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'Esperando respuesta, hasta $seconds s';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return '$name no ha respondido. Aun así, puede estar accesible.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'La radio rechazó la solicitud';
+
+  @override
+  String get pathDiscovery_failed =>
+      'Se perdió la conexión con tu radio durante la solicitud';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'Hacia $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'De vuelta desde $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Usar esta ruta';
 }

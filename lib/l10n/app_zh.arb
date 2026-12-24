@@ -2814,7 +2814,9 @@
   "appSettings_batteryFullReferenceValue": "{millivolts} mV 视为 100%",
   "@appSettings_batteryFullReferenceValue": {
     "placeholders": {
-      "millivolts": {"type": "int"}
+      "millivolts": {
+        "type": "int"
+      }
     }
   },
   "appSettings_batteryFullReferenceSet": "使用当前读数",
@@ -4604,5 +4606,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pathDiscovery_title": "查找路径",
+  "pathDiscovery_hint": "向此联系人询问双向路径。会发送一次 flood 并占用空中时间。只有对方允许您的遥测请求时才会回复，因此没有回复并不表示无法到达。",
+  "pathDiscovery_hintLogin": "向此节点询问双向路径。会发送一次 flood 并占用空中时间。只有您已登录过该节点时它才会回复，因此没有回复并不表示无法到达。",
+  "pathDiscovery_action": "查找路径",
+  "pathDiscovery_waiting": "正在等待回复，最多 {seconds} 秒",
+  "pathDiscovery_noAnswer": "{name} 没有回复，但仍可能可以到达。",
+  "pathDiscovery_refused": "电台拒绝了该请求",
+  "pathDiscovery_failed": "请求期间与您的电台失去连接",
+  "pathDiscovery_outbound": "前往 {name}",
+  "pathDiscovery_inbound": "从 {name} 返回",
+  "pathDiscovery_use": "使用此路径"
 }

@@ -10176,4 +10176,48 @@ class AppLocalizationsSk extends AppLocalizations {
   String localApi_regionCountry(int radius) {
     return 'Krajina · polomer $radius km';
   }
+
+  @override
+  String get pathDiscovery_title => 'Nájsť cestu';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Opýta sa kontaktu na cestu v oboch smeroch. Pošle jeden flood a zaberie vysielací čas. Kontakt odpovie, len ak ti povoľuje čítať telemetriu, takže ak neodpovie, neznamená to, že je nedostupný.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'Opýta sa uzla na cestu v oboch smeroch. Pošle jeden flood a zaberie vysielací čas. Uzol odpovie, len ak si sa doň už prihlásil, takže ak neodpovie, neznamená to, že je nedostupný.';
+
+  @override
+  String get pathDiscovery_action => 'Nájsť cestu';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'Čaká sa na odpoveď, najviac $seconds s';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return '$name neodpovedá. Stále však môže byť dostupný.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'Rádio požiadavku odmietlo';
+
+  @override
+  String get pathDiscovery_failed =>
+      'Počas požiadavky sa stratilo spojenie s tvojím rádiom';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'Tam: $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'Späť: $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Použiť túto cestu';
 }

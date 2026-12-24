@@ -2940,7 +2940,9 @@
   "appSettings_batteryFullReferenceValue": "{millivolts} mV számít 100%-nak",
   "@appSettings_batteryFullReferenceValue": {
     "placeholders": {
-      "millivolts": {"type": "int"}
+      "millivolts": {
+        "type": "int"
+      }
     }
   },
   "appSettings_batteryFullReferenceSet": "Jelenlegi érték használata",
@@ -4638,5 +4640,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pathDiscovery_title": "Útvonal keresése",
+  "pathDiscovery_hint": "Megkérdezi ettől a kapcsolattól az útvonalat mindkét irányban. Egyszer küld floodot, és adásidőt használ. A kapcsolat csak akkor válaszol, ha engedélyezi a telemetriakéréseidet, ezért a válasz hiánya nem jelenti azt, hogy elérhetetlen.",
+  "pathDiscovery_hintLogin": "Megkérdezi ettől a csomóponttól az útvonalat mindkét irányban. Egyszer küld floodot, és adásidőt használ. A csomópont csak akkor válaszol, ha már bejelentkeztél rá, ezért a válasz hiánya nem jelenti azt, hogy elérhetetlen.",
+  "pathDiscovery_action": "Útvonal keresése",
+  "pathDiscovery_waiting": "Várakozás válaszra, legfeljebb {seconds} mp",
+  "pathDiscovery_noAnswer": "{name} nem válaszolt. Ettől még elérhető lehet.",
+  "pathDiscovery_refused": "A rádió elutasította a kérést",
+  "pathDiscovery_failed": "A kérés közben megszakadt a kapcsolat a rádióddal",
+  "pathDiscovery_outbound": "Oda: {name}",
+  "pathDiscovery_inbound": "Vissza: {name}",
+  "pathDiscovery_use": "Útvonal használata"
 }

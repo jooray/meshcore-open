@@ -2804,7 +2804,9 @@
   "appSettings_batteryFullReferenceValue": "{millivolts} mV räknas som 100 %",
   "@appSettings_batteryFullReferenceValue": {
     "placeholders": {
-      "millivolts": {"type": "int"}
+      "millivolts": {
+        "type": "int"
+      }
     }
   },
   "appSettings_batteryFullReferenceSet": "Använd aktuell avläsning",
@@ -4594,5 +4596,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pathDiscovery_title": "Hitta en väg",
+  "pathDiscovery_hint": "Frågar kontakten om vägen i båda riktningarna. Skickar en flood en gång och använder sändningstid. Kontakten svarar bara om den tillåter dina telemetriförfrågningar, så uteblivet svar betyder inte att den inte kan nås.",
+  "pathDiscovery_hintLogin": "Frågar noden om vägen i båda riktningarna. Skickar en flood en gång och använder sändningstid. Noden svarar bara om du redan har loggat in på den, så uteblivet svar betyder inte att den inte kan nås.",
+  "pathDiscovery_action": "Hitta väg",
+  "pathDiscovery_waiting": "Väntar på svar i högst {seconds} s",
+  "pathDiscovery_noAnswer": "Inget svar från {name}. Det kan ändå gå att nå.",
+  "pathDiscovery_refused": "Radion avvisade förfrågan",
+  "pathDiscovery_failed": "Anslutningen till din radio bröts under förfrågan",
+  "pathDiscovery_outbound": "Till {name}",
+  "pathDiscovery_inbound": "Tillbaka från {name}",
+  "pathDiscovery_use": "Använd den här vägen"
 }

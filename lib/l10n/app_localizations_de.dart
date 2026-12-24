@@ -10194,4 +10194,48 @@ class AppLocalizationsDe extends AppLocalizations {
   String localApi_regionCountry(int radius) {
     return 'Land · $radius km Radius';
   }
+
+  @override
+  String get pathDiscovery_title => 'Pfad suchen';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Fragt diesen Kontakt nach dem Pfad in beide Richtungen. Das sendet einmal per Flood und kostet Sendezeit. Der Kontakt antwortet nur, wenn er deine Telemetrieanfragen erlaubt. Keine Antwort heißt also nicht, dass er nicht erreichbar ist.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'Fragt diesen Knoten nach dem Pfad in beide Richtungen. Das sendet einmal per Flood und kostet Sendezeit. Der Knoten antwortet erst, nachdem du dich bei ihm angemeldet hast. Keine Antwort heißt also nicht, dass er nicht erreichbar ist.';
+
+  @override
+  String get pathDiscovery_action => 'Pfad suchen';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'Warte bis zu $seconds s auf Antwort';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return 'Keine Antwort von $name. Erreichbar sein kann der Kontakt trotzdem.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'Das Funkgerät hat die Anfrage abgelehnt';
+
+  @override
+  String get pathDiscovery_failed =>
+      'Während der Anfrage ging die Verbindung zu deinem Funkgerät verloren';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'Zu $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'Zurück von $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Diesen Pfad verwenden';
 }

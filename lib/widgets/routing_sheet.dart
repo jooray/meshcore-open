@@ -12,6 +12,7 @@ import '../screens/path_trace_map.dart';
 import '../services/path_history_service.dart';
 import '../utils/radio_guard.dart';
 import 'mesh_ui.dart';
+import 'path_discovery_card.dart';
 import 'path_editor_sheet.dart';
 import 'right_click_menu_area.dart';
 
@@ -133,12 +134,12 @@ class _RoutingSheetBodyState extends State<_RoutingSheetBody> {
     await _verifyPath(connector, contact, result);
   }
 
-  Future<void> _applyHistoryPath(
+  Future<void> _applyPath(
     MeshCoreConnector connector,
     Contact contact,
-    PathRecord record,
+    List<int> pathBytes,
   ) async {
-    final bytes = Uint8List.fromList(record.pathBytes);
+    final bytes = Uint8List.fromList(pathBytes);
     final hopCount = bytes.length ~/ connector.pathHashByteWidth;
     await connector.setPathOverride(
       contact,
@@ -654,7 +655,7 @@ class _RoutingSheetBodyState extends State<_RoutingSheetBody> {
             ],
           ),
           onTap: usable && !inUse
-              ? () => _applyHistoryPath(connector, contact, record)
+              ? () => _applyPath(connector, contact, record.pathBytes)
               : null,
           onLongPress: hasBytes
               ? () => _showPathDetail(context, connector, contact, record)
@@ -789,6 +790,16 @@ class _RoutingSheetBodyState extends State<_RoutingSheetBody> {
             const SizedBox(height: 16),
             _currentRouteCard(context, connector, contact, mode, floodStats),
             const SizedBox(height: 16),
+            if (connector.contacts.any(
+              (c) => c.publicKeyHex == contact.publicKeyHex,
+            )) ...[
+              PathDiscoveryCard(
+                connector: connector,
+                contact: contact,
+                onUsePath: (bytes) => _applyPath(connector, contact, bytes),
+              ),
+              const SizedBox(height: 16),
+            ],
             Text(l10n.routing_knownPaths, style: theme.textTheme.titleSmall),
             Text(
               l10n.routing_knownPathsHint,

@@ -9562,4 +9562,47 @@ class AppLocalizationsZh extends AppLocalizations {
   String localApi_regionCountry(int radius) {
     return '国家 · 半径 $radius 公里';
   }
+
+  @override
+  String get pathDiscovery_title => '查找路径';
+
+  @override
+  String get pathDiscovery_hint =>
+      '向此联系人询问双向路径。会发送一次 flood 并占用空中时间。只有对方允许您的遥测请求时才会回复，因此没有回复并不表示无法到达。';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      '向此节点询问双向路径。会发送一次 flood 并占用空中时间。只有您已登录过该节点时它才会回复，因此没有回复并不表示无法到达。';
+
+  @override
+  String get pathDiscovery_action => '查找路径';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return '正在等待回复，最多 $seconds 秒';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return '$name 没有回复，但仍可能可以到达。';
+  }
+
+  @override
+  String get pathDiscovery_refused => '电台拒绝了该请求';
+
+  @override
+  String get pathDiscovery_failed => '请求期间与您的电台失去连接';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return '前往 $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return '从 $name 返回';
+  }
+
+  @override
+  String get pathDiscovery_use => '使用此路径';
 }

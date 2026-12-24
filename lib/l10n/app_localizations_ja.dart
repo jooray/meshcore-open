@@ -9739,4 +9739,47 @@ class AppLocalizationsJa extends AppLocalizations {
   String localApi_regionCountry(int radius) {
     return '国 · 半径 $radius km';
   }
+
+  @override
+  String get pathDiscovery_title => '経路を探す';
+
+  @override
+  String get pathDiscovery_hint =>
+      'この連絡先に往復の経路を問い合わせます。floodを1回送信し、通信時間を使います。相手があなたのテレメトリ要求を許可している場合だけ応答するため、応答がなくても到達できないとは限りません。';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'このノードに往復の経路を問い合わせます。floodを1回送信し、通信時間を使います。ログイン済みの場合だけ応答するため、応答がなくても到達できないとは限りません。';
+
+  @override
+  String get pathDiscovery_action => '経路を探す';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return '応答を最大$seconds秒待っています';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return '$nameから応答がありません。それでも到達できる可能性があります。';
+  }
+
+  @override
+  String get pathDiscovery_refused => '無線機が要求を拒否しました';
+
+  @override
+  String get pathDiscovery_failed => '要求中に無線機との接続が切れました';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return '$nameへの経路';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return '$nameからの戻り';
+  }
+
+  @override
+  String get pathDiscovery_use => 'この経路を使う';
 }

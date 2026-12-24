@@ -124,6 +124,7 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 | 40 | CMD_GET_CUSTOM_VAR | Get custom variables |
 | 41 | CMD_SET_CUSTOM_VAR | Set a custom variable |
 | 50 | CMD_SEND_BINARY_REQ | Send binary request: `[50][pubkey 32][req type][...]`. Types the app sends: 0x03 telemetry, 0x05 access list, 0x06 neighbours, 0x07 owner info (repeater firmware level 2+, v1.12+; reply text "version\nname\nowner info") |
+| 52 | CMD_SEND_PATH_DISCOVERY_REQ | Flood a battery-only telemetry request to a contact and report the paths it took: `[52][0][pubkey 32]` (companion v1.8.0+). Answered with RESP_CODE_SENT (tag and estimated timeout), or RESP_CODE_ERR 2 (not a contact) or 3 (not sent). The radio tracks one mesh request at a time; a new status, telemetry, binary, anonymous or path request replaces it |
 | 54 | CMD_SET_FLOOD_SCOPE_KEY | Set flood routing scope (v8+; `cmdSetFloodScope` in the app). `[54,0,key16]` sets, `[54,0]` clears the override (radio default scope then applies), `[54,1]` sends unscoped (firmware code 12+) |
 | 55 | CMD_SEND_CONTROL_DATA | Send control data (e.g. zero-hop discovery, v8+) |
 | 56 | CMD_GET_STATS | Request companion radio stats |
@@ -175,6 +176,7 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 | 0x8A | PUSH_CODE_NEW_ADVERT | New node discovered |
 | 0x8B | PUSH_CODE_TELEMETRY_RESPONSE | Sensor telemetry data |
 | 0x8C | PUSH_CODE_BINARY_RESPONSE | Binary data response |
+| 0x8D | PUSH_CODE_PATH_DISCOVERY_RESPONSE | Answer to command 52: `[0x8D][0][pubkey prefix 6][out_path_len][out_path][in_path_len][in_path]`. Both lengths are [packed](routing-paths.md#encoded-paths-and-model-fields) and no padding follows a path. The radio does not store the paths |
 | 0x8E | PUSH_CODE_CONTROL_DATA | Control data push (e.g. zero-hop discovery response) |
 
 ## Data Models
