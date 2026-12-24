@@ -238,7 +238,7 @@ class MeshCoreLinkHandler {
       content: Text(
         existing == null
             ? l10n.contactShare_isYou
-            : l10n.link_contactExists(existing.name),
+            : l10n.link_contactExists(existing.displayName),
       ),
     );
     return true;
