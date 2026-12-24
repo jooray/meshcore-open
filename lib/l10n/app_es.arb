@@ -4619,5 +4619,16 @@
   "channels_gameNoticesDefault": "Según el ajuste de la aplicación",
   "chess_moveConfirmTitle": "¿Jugar esta jugada?",
   "chess_moveConfirmBody": "¿Seguro que quieres jugar {move}?",
-  "chess_moveConfirmPlay": "Jugar"
+  "chess_moveConfirmPlay": "Jugar",
+  "pathDiscovery_title": "Buscar una ruta",
+  "pathDiscovery_hint": "Pregunta a este contacto por la ruta en ambos sentidos. Envía un flood una vez y usa tiempo de aire. El contacto solo responde si permite tus solicitudes de telemetría, así que la falta de respuesta no significa que sea inalcanzable.",
+  "pathDiscovery_hintLogin": "Pregunta a este nodo por la ruta en ambos sentidos. Envía un flood una vez y usa tiempo de aire. El nodo solo responde si ya has iniciado sesión en él, así que la falta de respuesta no significa que sea inalcanzable.",
+  "pathDiscovery_action": "Buscar ruta",
+  "pathDiscovery_waiting": "Esperando respuesta, hasta {seconds} s",
+  "pathDiscovery_noAnswer": "{name} no ha respondido. Aun así, puede estar accesible.",
+  "pathDiscovery_refused": "La radio rechazó la solicitud",
+  "pathDiscovery_failed": "Se perdió la conexión con tu radio durante la solicitud",
+  "pathDiscovery_outbound": "Hacia {name}",
+  "pathDiscovery_inbound": "De vuelta desde {name}",
+  "pathDiscovery_use": "Usar esta ruta"
 }

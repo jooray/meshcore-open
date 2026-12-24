@@ -4557,5 +4557,16 @@
   "channels_gameNoticesDefault": "Réglage de l'application",
   "chess_moveConfirmTitle": "Jouer ce coup ?",
   "chess_moveConfirmBody": "Voulez-vous vraiment jouer {move} ?",
-  "chess_moveConfirmPlay": "Jouer le coup"
+  "chess_moveConfirmPlay": "Jouer le coup",
+  "pathDiscovery_title": "Trouver un chemin",
+  "pathDiscovery_hint": "Demande à ce contact le chemin dans les deux sens. Un seul flood est envoyé et utilise du temps d'antenne. Le contact ne répond que s'il autorise vos demandes de télémétrie : une absence de réponse ne veut pas dire qu'il est injoignable.",
+  "pathDiscovery_hintLogin": "Demande à ce nœud le chemin dans les deux sens. Un seul flood est envoyé et utilise du temps d'antenne. Le nœud ne répond que si vous vous y êtes déjà connecté : une absence de réponse ne veut pas dire qu'il est injoignable.",
+  "pathDiscovery_action": "Trouver le chemin",
+  "pathDiscovery_waiting": "Attente d'une réponse, {seconds} s au maximum",
+  "pathDiscovery_noAnswer": "Pas de réponse de {name}. Il est peut-être quand même joignable.",
+  "pathDiscovery_refused": "La radio a refusé la demande",
+  "pathDiscovery_failed": "Liaison avec votre radio perdue pendant la demande",
+  "pathDiscovery_outbound": "Vers {name}",
+  "pathDiscovery_inbound": "Retour depuis {name}",
+  "pathDiscovery_use": "Utiliser ce chemin"
 }

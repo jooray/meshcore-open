@@ -4662,5 +4662,16 @@
   "channels_gameNoticesDefault": "Po nastavitvi aplikacije",
   "chess_moveConfirmTitle": "Odigrati to potezo?",
   "chess_moveConfirmBody": "Ali res želite odigrati {move}?",
-  "chess_moveConfirmPlay": "Odigraj potezo"
+  "chess_moveConfirmPlay": "Odigraj potezo",
+  "pathDiscovery_title": "Poišči pot",
+  "pathDiscovery_hint": "Ta stik vpraša za pot v obe smeri. Enkrat pošlje flood in porabi čas oddajanja. Stik odgovori le, če dovoljuje tvoje zahteve za telemetrijo, zato odsotnost odgovora ne pomeni, da je nedosegljiv.",
+  "pathDiscovery_hintLogin": "To vozlišče vpraša za pot v obe smeri. Enkrat pošlje flood in porabi čas oddajanja. Vozlišče odgovori le, če si se vanj že prijavil, zato odsotnost odgovora ne pomeni, da je nedosegljivo.",
+  "pathDiscovery_action": "Poišči pot",
+  "pathDiscovery_waiting": "Čakanje na odgovor, največ {seconds} s",
+  "pathDiscovery_noAnswer": "{name} ne odgovarja. Kljub temu je morda dosegljiv.",
+  "pathDiscovery_refused": "Radio je zahtevo zavrnil",
+  "pathDiscovery_failed": "Med zahtevo se je prekinila povezava s tvojim radiem",
+  "pathDiscovery_outbound": "Tja: {name}",
+  "pathDiscovery_inbound": "Nazaj: {name}",
+  "pathDiscovery_use": "Uporabi to pot"
 }

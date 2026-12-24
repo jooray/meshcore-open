@@ -10029,4 +10029,48 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get pathDiscovery_title => 'Trova un percorso';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Chiede a questo contatto il percorso in entrambe le direzioni. Invia un solo flood e usa tempo di trasmissione. Il contatto risponde solo se consente le tue richieste di telemetria, quindi nessuna risposta non significa che sia irraggiungibile.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'Chiede a questo nodo il percorso in entrambe le direzioni. Invia un solo flood e usa tempo di trasmissione. Il nodo risponde solo se hai già effettuato l\'accesso, quindi nessuna risposta non significa che sia irraggiungibile.';
+
+  @override
+  String get pathDiscovery_action => 'Trova percorso';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'In attesa di risposta, fino a $seconds s';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return 'Nessuna risposta da $name. Potrebbe comunque essere raggiungibile.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'La radio ha rifiutato la richiesta';
+
+  @override
+  String get pathDiscovery_failed =>
+      'Persa la connessione con la tua radio durante la richiesta';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'Verso $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'Ritorno da $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Usa questo percorso';
 }

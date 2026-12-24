@@ -4324,5 +4324,16 @@
   "channels_gameNoticesDefault": "Volgens de app-instelling",
   "chess_moveConfirmTitle": "Deze zet spelen?",
   "chess_moveConfirmBody": "Weet je zeker dat je {move} wilt spelen?",
-  "chess_moveConfirmPlay": "Zet spelen"
+  "chess_moveConfirmPlay": "Zet spelen",
+  "pathDiscovery_title": "Een pad zoeken",
+  "pathDiscovery_hint": "Vraagt dit contact om het pad in beide richtingen. Dit stuurt één keer een flood en kost zendtijd. Het contact antwoordt alleen als het je telemetrieverzoeken toestaat, dus geen antwoord betekent niet dat het onbereikbaar is.",
+  "pathDiscovery_hintLogin": "Vraagt dit knooppunt om het pad in beide richtingen. Dit stuurt één keer een flood en kost zendtijd. Het knooppunt antwoordt alleen als je er al op bent ingelogd, dus geen antwoord betekent niet dat het onbereikbaar is.",
+  "pathDiscovery_action": "Pad zoeken",
+  "pathDiscovery_waiting": "Wacht maximaal {seconds} s op antwoord",
+  "pathDiscovery_noAnswer": "Geen antwoord van {name}. Mogelijk is het toch bereikbaar.",
+  "pathDiscovery_refused": "De radio heeft het verzoek geweigerd",
+  "pathDiscovery_failed": "De verbinding met je radio viel weg tijdens het verzoek",
+  "pathDiscovery_outbound": "Naar {name}",
+  "pathDiscovery_inbound": "Terug van {name}",
+  "pathDiscovery_use": "Dit pad gebruiken"
 }

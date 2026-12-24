@@ -9993,4 +9993,48 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get pathDiscovery_title => 'Útvonal keresése';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Megkérdezi ettől a kapcsolattól az útvonalat mindkét irányban. Egyszer küld floodot, és adásidőt használ. A kapcsolat csak akkor válaszol, ha engedélyezi a telemetriakéréseidet, ezért a válasz hiánya nem jelenti azt, hogy elérhetetlen.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'Megkérdezi ettől a csomóponttól az útvonalat mindkét irányban. Egyszer küld floodot, és adásidőt használ. A csomópont csak akkor válaszol, ha már bejelentkeztél rá, ezért a válasz hiánya nem jelenti azt, hogy elérhetetlen.';
+
+  @override
+  String get pathDiscovery_action => 'Útvonal keresése';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'Várakozás válaszra, legfeljebb $seconds mp';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return '$name nem válaszolt. Ettől még elérhető lehet.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'A rádió elutasította a kérést';
+
+  @override
+  String get pathDiscovery_failed =>
+      'A kérés közben megszakadt a kapcsolat a rádióddal';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'Oda: $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'Vissza: $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Útvonal használata';
 }

@@ -4694,5 +4694,16 @@
   "channels_gameNoticesDefault": "Zgodnie z ustawieniem aplikacji",
   "chess_moveConfirmTitle": "Zagrać ten ruch?",
   "chess_moveConfirmBody": "Na pewno chcesz zagrać {move}?",
-  "chess_moveConfirmPlay": "Zagraj"
+  "chess_moveConfirmPlay": "Zagraj",
+  "pathDiscovery_title": "Znajdź ścieżkę",
+  "pathDiscovery_hint": "Pyta ten kontakt o ścieżkę w obu kierunkach. Wysyła jeden flood i zużywa czas antenowy. Kontakt odpowiada tylko wtedy, gdy zezwala na twoje żądania telemetrii, więc brak odpowiedzi nie oznacza, że jest nieosiągalny.",
+  "pathDiscovery_hintLogin": "Pyta ten węzeł o ścieżkę w obu kierunkach. Wysyła jeden flood i zużywa czas antenowy. Węzeł odpowiada tylko wtedy, gdy już się na nim zalogowano, więc brak odpowiedzi nie oznacza, że jest nieosiągalny.",
+  "pathDiscovery_action": "Znajdź ścieżkę",
+  "pathDiscovery_waiting": "Oczekiwanie na odpowiedź, maks. {seconds} s",
+  "pathDiscovery_noAnswer": "Brak odpowiedzi od {name}. Kontakt nadal może być osiągalny.",
+  "pathDiscovery_refused": "Radio odrzuciło żądanie",
+  "pathDiscovery_failed": "Utracono połączenie z twoim radiem w trakcie żądania",
+  "pathDiscovery_outbound": "Do: {name}",
+  "pathDiscovery_inbound": "Z powrotem od: {name}",
+  "pathDiscovery_use": "Użyj tej ścieżki"
 }

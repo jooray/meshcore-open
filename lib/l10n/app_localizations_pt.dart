@@ -10003,6 +10003,50 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get pathDiscovery_title => 'Encontrar um caminho';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Pergunta a este contato o caminho nos dois sentidos. Envia um flood uma vez e usa tempo de transmissão. O contato só responde se permitir seus pedidos de telemetria, então a falta de resposta não significa que ele esteja inacessível.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'Pergunta a este nó o caminho nos dois sentidos. Envia um flood uma vez e usa tempo de transmissão. O nó só responde se você já tiver feito login nele, então a falta de resposta não significa que ele esteja inacessível.';
+
+  @override
+  String get pathDiscovery_action => 'Encontrar caminho';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'Aguardando resposta por até $seconds s';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return 'Sem resposta de $name. Ainda assim, pode estar acessível.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'O rádio recusou o pedido';
+
+  @override
+  String get pathDiscovery_failed =>
+      'A conexão com seu rádio caiu durante o pedido';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'Para $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'De volta de $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Usar este caminho';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -19840,4 +19884,48 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get chess_moveConfirmPlay => 'Jogar';
+
+  @override
+  String get pathDiscovery_title => 'Encontrar um caminho';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Pergunta a este contacto o caminho nos dois sentidos. Envia um flood uma vez e usa tempo de transmissão. O contacto só responde se permitir os seus pedidos de telemetria, por isso a falta de resposta não significa que esteja inacessível.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'Pergunta a este nó o caminho nos dois sentidos. Envia um flood uma vez e usa tempo de transmissão. O nó só responde se já tiver iniciado sessão nele, por isso a falta de resposta não significa que esteja inacessível.';
+
+  @override
+  String get pathDiscovery_action => 'Encontrar caminho';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'A aguardar resposta até $seconds s';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return 'Sem resposta de $name. Mesmo assim, pode estar acessível.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'O rádio recusou o pedido';
+
+  @override
+  String get pathDiscovery_failed =>
+      'A ligação ao seu rádio perdeu-se durante o pedido';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'Para $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'De volta de $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Usar este caminho';
 }

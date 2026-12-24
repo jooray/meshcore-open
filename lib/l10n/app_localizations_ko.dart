@@ -9602,4 +9602,47 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get pathDiscovery_title => '경로 찾기';
+
+  @override
+  String get pathDiscovery_hint =>
+      '이 연락처에 양방향 경로를 물어봅니다. flood를 한 번 보내며 전송 시간을 사용합니다. 상대가 내 텔레메트리 요청을 허용한 경우에만 응답하므로, 응답이 없어도 연결할 수 없다는 뜻은 아닙니다.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      '이 노드에 양방향 경로를 물어봅니다. flood를 한 번 보내며 전송 시간을 사용합니다. 이미 로그인한 노드만 응답하므로, 응답이 없어도 연결할 수 없다는 뜻은 아닙니다.';
+
+  @override
+  String get pathDiscovery_action => '경로 찾기';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return '최대 $seconds초 동안 응답을 기다리는 중';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return '$name의 응답이 없습니다. 그래도 연결 가능할 수 있습니다.';
+  }
+
+  @override
+  String get pathDiscovery_refused => '무전기가 요청을 거부했습니다';
+
+  @override
+  String get pathDiscovery_failed => '요청 중 무전기와의 연결이 끊어졌습니다';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return '$name(으)로 가는 경로';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return '$name에서 돌아오는 경로';
+  }
+
+  @override
+  String get pathDiscovery_use => '이 경로 사용';
 }

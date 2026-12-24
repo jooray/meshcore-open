@@ -4558,5 +4558,16 @@
   "channels_gameNoticesDefault": "Entspricht der App-Einstellung",
   "chess_moveConfirmTitle": "Diesen Zug spielen?",
   "chess_moveConfirmBody": "Möchten Sie {move} wirklich spielen?",
-  "chess_moveConfirmPlay": "Zug spielen"
+  "chess_moveConfirmPlay": "Zug spielen",
+  "pathDiscovery_title": "Pfad suchen",
+  "pathDiscovery_hint": "Fragt diesen Kontakt nach dem Pfad in beide Richtungen. Das sendet einmal per Flood und kostet Sendezeit. Der Kontakt antwortet nur, wenn er deine Telemetrieanfragen erlaubt. Keine Antwort heißt also nicht, dass er nicht erreichbar ist.",
+  "pathDiscovery_hintLogin": "Fragt diesen Knoten nach dem Pfad in beide Richtungen. Das sendet einmal per Flood und kostet Sendezeit. Der Knoten antwortet erst, nachdem du dich bei ihm angemeldet hast. Keine Antwort heißt also nicht, dass er nicht erreichbar ist.",
+  "pathDiscovery_action": "Pfad suchen",
+  "pathDiscovery_waiting": "Warte bis zu {seconds} s auf Antwort",
+  "pathDiscovery_noAnswer": "Keine Antwort von {name}. Erreichbar sein kann der Kontakt trotzdem.",
+  "pathDiscovery_refused": "Das Funkgerät hat die Anfrage abgelehnt",
+  "pathDiscovery_failed": "Während der Anfrage ging die Verbindung zu deinem Funkgerät verloren",
+  "pathDiscovery_outbound": "Zu {name}",
+  "pathDiscovery_inbound": "Zurück von {name}",
+  "pathDiscovery_use": "Diesen Pfad verwenden"
 }

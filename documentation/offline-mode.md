@@ -29,7 +29,7 @@ Unavailable (shown disabled or hidden):
 
 - Sending: messages, reactions, replies, resend, GIFs, images, location and contact sharing, map pins.
 - Channels: add, edit, delete, join or leave a community, pull to refresh.
-- Contacts: add (clipboard, QR, discovered), remove, favourite, share, adverts, path trace, forget path, discovered-contact import/export and delete.
+- Contacts: add (clipboard, QR, discovered), remove, favourite, share, adverts, path trace, find a path, forget path, discovered-contact import/export and delete.
 - Repeaters and rooms: login, management and telemetry. Tapping a room opens its saved chat without a login, read-only.
 - Region fetching, radio settings and other radio commands in Settings.
 - Changing stored history: clear chat, delete messages, bulk delete, mark spam / not spam (also in the Filtered Messages list).

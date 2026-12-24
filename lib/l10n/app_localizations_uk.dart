@@ -10083,4 +10083,48 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get pathDiscovery_title => 'Знайти шлях';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Запитує в контакта шлях в обох напрямках. Надсилає один flood і займає ефірний час. Контакт відповідає, лише якщо дозволяє вам запитувати телеметрію, тому відсутність відповіді не означає, що він недоступний.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'Запитує у вузла шлях в обох напрямках. Надсилає один flood і займає ефірний час. Вузол відповідає, лише якщо ви вже входили на нього, тому відсутність відповіді не означає, що він недоступний.';
+
+  @override
+  String get pathDiscovery_action => 'Знайти шлях';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'Очікування відповіді, до $seconds с';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return 'Немає відповіді від $name. Можливо, зв\'язок усе ж є.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'Радіо відхилило запит';
+
+  @override
+  String get pathDiscovery_failed =>
+      'Під час запиту втрачено зв\'язок із вашим радіо';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'До $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'Назад від $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Використати цей шлях';
 }

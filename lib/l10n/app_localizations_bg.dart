@@ -10023,4 +10023,48 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get pathDiscovery_title => 'Намиране на път';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Пита този контакт за пътя в двете посоки. Изпраща един flood и използва ефирно време. Контактът отговаря само ако разрешава вашите заявки за телеметрия, затова липсата на отговор не означава, че е недостъпен.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'Пита този възел за пътя в двете посоки. Изпраща един flood и използва ефирно време. Възелът отговаря само ако вече сте влезли в него, затова липсата на отговор не означава, че е недостъпен.';
+
+  @override
+  String get pathDiscovery_action => 'Намери път';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'Изчакване на отговор до $seconds с';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return 'Няма отговор от $name. Въпреки това може да е достъпен.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'Радиото отхвърли заявката';
+
+  @override
+  String get pathDiscovery_failed =>
+      'Връзката с вашето радио прекъсна по време на заявката';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'Към $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'Обратно от $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Използвай този път';
 }

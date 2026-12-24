@@ -10014,4 +10014,48 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get pathDiscovery_title => 'Najít cestu';
+
+  @override
+  String get pathDiscovery_hint =>
+      'Zeptá se kontaktu na cestu v obou směrech. Pošle jeden flood a zabere vysílací čas. Kontakt odpoví, jen když ti povoluje číst telemetrii, takže když neodpoví, neznamená to, že je nedostupný.';
+
+  @override
+  String get pathDiscovery_hintLogin =>
+      'Zeptá se uzlu na cestu v obou směrech. Pošle jeden flood a zabere vysílací čas. Uzel odpoví, jen když ses k němu už přihlásil, takže když neodpoví, neznamená to, že je nedostupný.';
+
+  @override
+  String get pathDiscovery_action => 'Najít cestu';
+
+  @override
+  String pathDiscovery_waiting(int seconds) {
+    return 'Čeká se na odpověď, nejvýše $seconds s';
+  }
+
+  @override
+  String pathDiscovery_noAnswer(String name) {
+    return '$name neodpovídá. Přesto může být dostupný.';
+  }
+
+  @override
+  String get pathDiscovery_refused => 'Rádio požadavek odmítlo';
+
+  @override
+  String get pathDiscovery_failed =>
+      'Během požadavku se ztratilo spojení s tvým rádiem';
+
+  @override
+  String pathDiscovery_outbound(String name) {
+    return 'Tam: $name';
+  }
+
+  @override
+  String pathDiscovery_inbound(String name) {
+    return 'Zpět: $name';
+  }
+
+  @override
+  String get pathDiscovery_use => 'Použít tuto cestu';
 }

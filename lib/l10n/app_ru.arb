@@ -3727,5 +3727,16 @@
   "channels_gameNoticesDefault": "Как в настройках приложения",
   "chess_moveConfirmTitle": "Сделать этот ход?",
   "chess_moveConfirmBody": "Вы уверены, что хотите сыграть {move}?",
-  "chess_moveConfirmPlay": "Сделать ход"
+  "chess_moveConfirmPlay": "Сделать ход",
+  "pathDiscovery_title": "Найти путь",
+  "pathDiscovery_hint": "Запрашивает у контакта путь в обе стороны. Отправляет один flood и занимает эфирное время. Контакт отвечает, только если разрешает вам запрашивать телеметрию, поэтому отсутствие ответа не значит, что он недоступен.",
+  "pathDiscovery_hintLogin": "Запрашивает у узла путь в обе стороны. Отправляет один flood и занимает эфирное время. Узел отвечает, только если вы уже входили на него, поэтому отсутствие ответа не значит, что он недоступен.",
+  "pathDiscovery_action": "Найти путь",
+  "pathDiscovery_waiting": "Ожидание ответа, до {seconds} с",
+  "pathDiscovery_noAnswer": "Нет ответа от {name}. Возможно, связь всё же есть.",
+  "pathDiscovery_refused": "Радио отклонило запрос",
+  "pathDiscovery_failed": "Во время запроса пропала связь с вашим радио",
+  "pathDiscovery_outbound": "К узлу {name}",
+  "pathDiscovery_inbound": "Обратно от {name}",
+  "pathDiscovery_use": "Использовать этот путь"
 }

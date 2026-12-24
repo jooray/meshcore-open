@@ -2702,5 +2702,16 @@
   "channels_gameNoticesDefault": "Conforme a definição da aplicação",
   "chess_moveConfirmTitle": "Jogar este lance?",
   "chess_moveConfirmBody": "Tem a certeza de que quer jogar {move}?",
-  "chess_moveConfirmPlay": "Jogar"
+  "chess_moveConfirmPlay": "Jogar",
+  "pathDiscovery_title": "Encontrar um caminho",
+  "pathDiscovery_hint": "Pergunta a este contacto o caminho nos dois sentidos. Envia um flood uma vez e usa tempo de transmissão. O contacto só responde se permitir os seus pedidos de telemetria, por isso a falta de resposta não significa que esteja inacessível.",
+  "pathDiscovery_hintLogin": "Pergunta a este nó o caminho nos dois sentidos. Envia um flood uma vez e usa tempo de transmissão. O nó só responde se já tiver iniciado sessão nele, por isso a falta de resposta não significa que esteja inacessível.",
+  "pathDiscovery_action": "Encontrar caminho",
+  "pathDiscovery_waiting": "A aguardar resposta até {seconds} s",
+  "pathDiscovery_noAnswer": "Sem resposta de {name}. Mesmo assim, pode estar acessível.",
+  "pathDiscovery_refused": "O rádio recusou o pedido",
+  "pathDiscovery_failed": "A ligação ao seu rádio perdeu-se durante o pedido",
+  "pathDiscovery_outbound": "Para {name}",
+  "pathDiscovery_inbound": "De volta de {name}",
+  "pathDiscovery_use": "Usar este caminho"
 }

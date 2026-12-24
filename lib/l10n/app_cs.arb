@@ -5044,5 +5044,16 @@
   "channels_gameNoticesDefault": "Podle nastavení aplikace",
   "chess_moveConfirmTitle": "Zahrát tento tah?",
   "chess_moveConfirmBody": "Opravdu chcete zahrát {move}?",
-  "chess_moveConfirmPlay": "Zahrát tah"
+  "chess_moveConfirmPlay": "Zahrát tah",
+  "pathDiscovery_title": "Najít cestu",
+  "pathDiscovery_hint": "Zeptá se kontaktu na cestu v obou směrech. Pošle jeden flood a zabere vysílací čas. Kontakt odpoví, jen když ti povoluje číst telemetrii, takže když neodpoví, neznamená to, že je nedostupný.",
+  "pathDiscovery_hintLogin": "Zeptá se uzlu na cestu v obou směrech. Pošle jeden flood a zabere vysílací čas. Uzel odpoví, jen když ses k němu už přihlásil, takže když neodpoví, neznamená to, že je nedostupný.",
+  "pathDiscovery_action": "Najít cestu",
+  "pathDiscovery_waiting": "Čeká se na odpověď, nejvýše {seconds} s",
+  "pathDiscovery_noAnswer": "{name} neodpovídá. Přesto může být dostupný.",
+  "pathDiscovery_refused": "Rádio požadavek odmítlo",
+  "pathDiscovery_failed": "Během požadavku se ztratilo spojení s tvým rádiem",
+  "pathDiscovery_outbound": "Tam: {name}",
+  "pathDiscovery_inbound": "Zpět: {name}",
+  "pathDiscovery_use": "Použít tuto cestu"
 }

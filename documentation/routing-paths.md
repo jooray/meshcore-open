@@ -62,6 +62,18 @@ Contacts/messages persist hop count, path bytes, and width. Legacy contact recor
 
 `resolvePathSelection` uses a route picked from history even when the radio itself holds no path for the contact, so repeater logins and commands use proven routes instead of flooding.
 
+## Finding a path on demand
+
+The routing sheet's **Find a path** card asks the contact for the current path in both directions, on tap only and without retries (companion firmware v1.8 or newer). The radio floods one battery-only telemetry request, so it uses airtime. The card waits as long as the radio estimates, plus a few seconds, then shows the hops to the contact and the hops back. The two directions often differ.
+
+The radio only reports these paths. **Use this path** sets the outbound one the same way as a path picked from Known paths: the contact switches to Manual with it.
+
+No answer does not mean the node is unreachable:
+
+- A chat contact answers only if its telemetry settings allow you to read the basic telemetry.
+- Repeaters, room servers and sensors answer only nodes that have logged in to them.
+- Another request sent meanwhile (status, telemetry, a login screen) replaces this one in the radio.
+
 ## Building a path by hand
 
 Chat → Routing → Manual opens the Build Path sheet. The hops you have added stay pinned at the top, including while the keyboard is open, and the one just added is highlighted. Under that list is the hex field, so a path can be typed without scrolling past every repeater. On a very short sheet, such as landscape with the keyboard open, the hop list, hex field, search field, and repeater list scroll together so the search field stays reachable. Search matches repeater and room names and hop hashes (the public-key prefix). Names use the shared fuzzy search, so a separator-insensitive or prefix hit comes before a weaker name match, then hash-only matches.

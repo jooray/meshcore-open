@@ -16555,6 +16555,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Run commands on this companion radio'**
   String get settings_companionCliSubtitle;
+
+  /// Title of the routing sheet card that asks a contact for its current path
+  ///
+  /// In en, this message translates to:
+  /// **'Find a path'**
+  String get pathDiscovery_title;
+
+  /// Explains path discovery for a chat contact
+  ///
+  /// In en, this message translates to:
+  /// **'Asks this contact for the path in both directions. It floods once and uses airtime. The contact answers only if it allows your telemetry requests, so no answer does not mean it is unreachable.'**
+  String get pathDiscovery_hint;
+
+  /// Explains path discovery for a repeater, room or sensor
+  ///
+  /// In en, this message translates to:
+  /// **'Asks this node for the path in both directions. It floods once and uses airtime. The node answers only after you have logged in to it, so no answer does not mean it is unreachable.'**
+  String get pathDiscovery_hintLogin;
+
+  /// Button that sends one path request
+  ///
+  /// In en, this message translates to:
+  /// **'Find path'**
+  String get pathDiscovery_action;
+
+  /// Shown while waiting; the wait is computed by the radio
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting up to {seconds} s for an answer'**
+  String pathDiscovery_waiting(int seconds);
+
+  /// No description provided for @pathDiscovery_noAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from {name}. It may still be reachable.'**
+  String pathDiscovery_noAnswer(String name);
+
+  /// The connected radio answered the request with an error
+  ///
+  /// In en, this message translates to:
+  /// **'The radio refused the request'**
+  String get pathDiscovery_refused;
+
+  /// The link to the connected radio failed during the request
+  ///
+  /// In en, this message translates to:
+  /// **'Lost contact with your radio during the request'**
+  String get pathDiscovery_failed;
+
+  /// Label of the discovered path to the contact
+  ///
+  /// In en, this message translates to:
+  /// **'To {name}'**
+  String pathDiscovery_outbound(String name);
+
+  /// Label of the discovered path from the contact back to this radio
+  ///
+  /// In en, this message translates to:
+  /// **'Back from {name}'**
+  String pathDiscovery_inbound(String name);
+
+  /// Button that sets the discovered outbound path as the contact's manual path
+  ///
+  /// In en, this message translates to:
+  /// **'Use this path'**
+  String get pathDiscovery_use;
 }
 
 class _AppLocalizationsDelegate

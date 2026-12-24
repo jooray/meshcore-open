@@ -4485,5 +4485,16 @@
   "channels_gameNoticesDefault": "Podľa nastavenia aplikácie",
   "chess_moveConfirmTitle": "Zahrať tento ťah?",
   "chess_moveConfirmBody": "Naozaj chcete zahrať {move}?",
-  "chess_moveConfirmPlay": "Zahrať ťah"
+  "chess_moveConfirmPlay": "Zahrať ťah",
+  "pathDiscovery_title": "Nájsť cestu",
+  "pathDiscovery_hint": "Opýta sa kontaktu na cestu v oboch smeroch. Pošle jeden flood a zaberie vysielací čas. Kontakt odpovie, len ak ti povoľuje čítať telemetriu, takže ak neodpovie, neznamená to, že je nedostupný.",
+  "pathDiscovery_hintLogin": "Opýta sa uzla na cestu v oboch smeroch. Pošle jeden flood a zaberie vysielací čas. Uzol odpovie, len ak si sa doň už prihlásil, takže ak neodpovie, neznamená to, že je nedostupný.",
+  "pathDiscovery_action": "Nájsť cestu",
+  "pathDiscovery_waiting": "Čaká sa na odpoveď, najviac {seconds} s",
+  "pathDiscovery_noAnswer": "{name} neodpovedá. Stále však môže byť dostupný.",
+  "pathDiscovery_refused": "Rádio požiadavku odmietlo",
+  "pathDiscovery_failed": "Počas požiadavky sa stratilo spojenie s tvojím rádiom",
+  "pathDiscovery_outbound": "Tam: {name}",
+  "pathDiscovery_inbound": "Späť: {name}",
+  "pathDiscovery_use": "Použiť túto cestu"
 }

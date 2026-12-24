@@ -4795,5 +4795,16 @@
   "channels_gameNoticesDefault": "アプリの初期設定に従う",
   "chess_moveConfirmTitle": "この手を指しますか？",
   "chess_moveConfirmBody": "{move} を指してよろしいですか？",
-  "chess_moveConfirmPlay": "指す"
+  "chess_moveConfirmPlay": "指す",
+  "pathDiscovery_title": "経路を探す",
+  "pathDiscovery_hint": "この連絡先に往復の経路を問い合わせます。floodを1回送信し、通信時間を使います。相手があなたのテレメトリ要求を許可している場合だけ応答するため、応答がなくても到達できないとは限りません。",
+  "pathDiscovery_hintLogin": "このノードに往復の経路を問い合わせます。floodを1回送信し、通信時間を使います。ログイン済みの場合だけ応答するため、応答がなくても到達できないとは限りません。",
+  "pathDiscovery_action": "経路を探す",
+  "pathDiscovery_waiting": "応答を最大{seconds}秒待っています",
+  "pathDiscovery_noAnswer": "{name}から応答がありません。それでも到達できる可能性があります。",
+  "pathDiscovery_refused": "無線機が要求を拒否しました",
+  "pathDiscovery_failed": "要求中に無線機との接続が切れました",
+  "pathDiscovery_outbound": "{name}への経路",
+  "pathDiscovery_inbound": "{name}からの戻り",
+  "pathDiscovery_use": "この経路を使う"
 }
