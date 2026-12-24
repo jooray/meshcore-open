@@ -4557,5 +4557,14 @@
   "channels_gameNoticesDefault": "Réglage de l'application",
   "chess_moveConfirmTitle": "Jouer ce coup ?",
   "chess_moveConfirmBody": "Voulez-vous vraiment jouer {move} ?",
-  "chess_moveConfirmPlay": "Jouer le coup"
+  "chess_moveConfirmPlay": "Jouer le coup",
+  "discoveredContacts_infoGet": "Obtenir le nom et le propriétaire",
+  "discoveredContacts_infoWaiting": "Interrogation du répéteur…",
+  "discoveredContacts_infoNoAnswer": "Pas de réponse. Le répéteur doit avoir le firmware v1.12 ou plus récent et ne répond qu'à quelques questions de ce type toutes les 3 minutes.",
+  "discoveredContacts_infoName": "Nom : {name}",
+  "discoveredContacts_infoOwner": "Propriétaire : {info}",
+  "discoveredContacts_infoOwnerNotSet": "Propriétaire : non renseigné",
+  "discoveredContacts_infoRegions": "Régions : {regions}",
+  "discoveredContacts_infoRegionsNone": "Régions : aucune",
+  "discoveredContacts_infoRegionsNoAnswer": "Régions : pas de réponse"
 }

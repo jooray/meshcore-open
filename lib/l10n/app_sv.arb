@@ -4480,5 +4480,14 @@
   "channels_gameNoticesDefault": "Enligt appens inställning",
   "chess_moveConfirmTitle": "Spela detta drag?",
   "chess_moveConfirmBody": "Är du säker på att du vill spela {move}?",
-  "chess_moveConfirmPlay": "Spela draget"
+  "chess_moveConfirmPlay": "Spela draget",
+  "discoveredContacts_infoGet": "Hämta namn och ägare",
+  "discoveredContacts_infoWaiting": "Frågar repeatern…",
+  "discoveredContacts_infoNoAnswer": "Inget svar. Repeatern behöver firmware v1.12 eller senare och svarar bara på några sådana frågor var tredje minut.",
+  "discoveredContacts_infoName": "Namn: {name}",
+  "discoveredContacts_infoOwner": "Ägare: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Ägare: inte angiven",
+  "discoveredContacts_infoRegions": "Regioner: {regions}",
+  "discoveredContacts_infoRegionsNone": "Regioner: inga",
+  "discoveredContacts_infoRegionsNoAnswer": "Regioner: inget svar"
 }

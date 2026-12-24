@@ -10003,6 +10003,40 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get discoveredContacts_infoGet => 'Obter nome e proprietário';
+
+  @override
+  String get discoveredContacts_infoWaiting => 'Consultando o repetidor…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      'Sem resposta. O repetidor precisa do firmware v1.12 ou mais recente e só responde a algumas perguntas desse tipo a cada 3 minutos.';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return 'Nome: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return 'Proprietário: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => 'Proprietário: não definido';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return 'Regiões: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => 'Regiões: nenhuma';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer => 'Regiões: sem resposta';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -19840,4 +19874,38 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get chess_moveConfirmPlay => 'Jogar';
+
+  @override
+  String get discoveredContacts_infoGet => 'Obter nome e proprietário';
+
+  @override
+  String get discoveredContacts_infoWaiting => 'A consultar o repetidor…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      'Sem resposta. O repetidor precisa do firmware v1.12 ou mais recente e só responde a algumas perguntas deste tipo a cada 3 minutos.';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return 'Nome: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return 'Proprietário: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => 'Proprietário: não definido';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return 'Regiões: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => 'Regiões: nenhuma';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer => 'Regiões: sem resposta';
 }

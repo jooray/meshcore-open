@@ -4324,5 +4324,14 @@
   "channels_gameNoticesDefault": "Volgens de app-instelling",
   "chess_moveConfirmTitle": "Deze zet spelen?",
   "chess_moveConfirmBody": "Weet je zeker dat je {move} wilt spelen?",
-  "chess_moveConfirmPlay": "Zet spelen"
+  "chess_moveConfirmPlay": "Zet spelen",
+  "discoveredContacts_infoGet": "Naam en eigenaar opvragen",
+  "discoveredContacts_infoWaiting": "Repeater wordt gevraagd…",
+  "discoveredContacts_infoNoAnswer": "Geen antwoord. De repeater heeft firmware v1.12 of nieuwer nodig en beantwoordt maar een paar van zulke vragen per 3 minuten.",
+  "discoveredContacts_infoName": "Naam: {name}",
+  "discoveredContacts_infoOwner": "Eigenaar: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Eigenaar: niet ingesteld",
+  "discoveredContacts_infoRegions": "Regio's: {regions}",
+  "discoveredContacts_infoRegionsNone": "Regio's: geen",
+  "discoveredContacts_infoRegionsNoAnswer": "Regio's: geen antwoord"
 }

@@ -4558,5 +4558,14 @@
   "channels_gameNoticesDefault": "Entspricht der App-Einstellung",
   "chess_moveConfirmTitle": "Diesen Zug spielen?",
   "chess_moveConfirmBody": "Möchten Sie {move} wirklich spielen?",
-  "chess_moveConfirmPlay": "Zug spielen"
+  "chess_moveConfirmPlay": "Zug spielen",
+  "discoveredContacts_infoGet": "Name und Betreiber abfragen",
+  "discoveredContacts_infoWaiting": "Repeater wird gefragt…",
+  "discoveredContacts_infoNoAnswer": "Keine Antwort. Der Repeater braucht Firmware v1.12 oder neuer und beantwortet nur wenige solche Anfragen pro 3 Minuten.",
+  "discoveredContacts_infoName": "Name: {name}",
+  "discoveredContacts_infoOwner": "Betreiber: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Betreiber: nicht angegeben",
+  "discoveredContacts_infoRegions": "Regionen: {regions}",
+  "discoveredContacts_infoRegionsNone": "Regionen: keine",
+  "discoveredContacts_infoRegionsNoAnswer": "Regionen: keine Antwort"
 }

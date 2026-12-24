@@ -16555,6 +16555,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Run commands on this companion radio'**
   String get settings_companionCliSubtitle;
+
+  /// Button on a scanned repeater: asks it for its name, owner and regions without logging in
+  ///
+  /// In en, this message translates to:
+  /// **'Get name and owner'**
+  String get discoveredContacts_infoGet;
+
+  /// Shown while the repeater is being asked
+  ///
+  /// In en, this message translates to:
+  /// **'Asking the repeater…'**
+  String get discoveredContacts_infoWaiting;
+
+  /// The repeater did not answer the name and owner request
+  ///
+  /// In en, this message translates to:
+  /// **'No answer. The repeater needs firmware v1.12 or newer and answers only a few such questions every 3 minutes.'**
+  String get discoveredContacts_infoNoAnswer;
+
+  /// Name the repeater reported about itself
+  ///
+  /// In en, this message translates to:
+  /// **'Name: {name}'**
+  String discoveredContacts_infoName(String name);
+
+  /// Owner text the repeater's operator has set
+  ///
+  /// In en, this message translates to:
+  /// **'Owner: {info}'**
+  String discoveredContacts_infoOwner(String info);
+
+  /// No description provided for @discoveredContacts_infoOwnerNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner: not set'**
+  String get discoveredContacts_infoOwnerNotSet;
+
+  /// Comma-separated regions the repeater forwards
+  ///
+  /// In en, this message translates to:
+  /// **'Regions: {regions}'**
+  String discoveredContacts_infoRegions(String regions);
+
+  /// The repeater answered with no named regions
+  ///
+  /// In en, this message translates to:
+  /// **'Regions: none'**
+  String get discoveredContacts_infoRegionsNone;
+
+  /// The repeater answered the owner question but not the regions one
+  ///
+  /// In en, this message translates to:
+  /// **'Regions: no answer'**
+  String get discoveredContacts_infoRegionsNoAnswer;
 }
 
 class _AppLocalizationsDelegate

@@ -10083,4 +10083,39 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get discoveredContacts_infoGet => 'Дізнатися назву й власника';
+
+  @override
+  String get discoveredContacts_infoWaiting => 'Запит до ретранслятора…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      'Немає відповіді. Ретранслятору потрібна прошивка v1.12 або новіша, і він відповідає лише на кілька таких запитів за 3 хвилини.';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return 'Назва: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return 'Власник: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => 'Власник: не вказано';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return 'Регіони: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => 'Регіони: немає';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer =>
+      'Регіони: немає відповіді';
 }

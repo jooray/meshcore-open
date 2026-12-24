@@ -9895,4 +9895,38 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get discoveredContacts_infoGet => 'Get name and owner';
+
+  @override
+  String get discoveredContacts_infoWaiting => 'Asking the repeater…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      'No answer. The repeater needs firmware v1.12 or newer and answers only a few such questions every 3 minutes.';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return 'Name: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return 'Owner: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => 'Owner: not set';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return 'Regions: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => 'Regions: none';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer => 'Regions: no answer';
 }

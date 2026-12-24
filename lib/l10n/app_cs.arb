@@ -5044,5 +5044,14 @@
   "channels_gameNoticesDefault": "Podle nastavení aplikace",
   "chess_moveConfirmTitle": "Zahrát tento tah?",
   "chess_moveConfirmBody": "Opravdu chcete zahrát {move}?",
-  "chess_moveConfirmPlay": "Zahrát tah"
+  "chess_moveConfirmPlay": "Zahrát tah",
+  "discoveredContacts_infoGet": "Zjistit jméno a vlastníka",
+  "discoveredContacts_infoWaiting": "Ptám se opakovače…",
+  "discoveredContacts_infoNoAnswer": "Bez odpovědi. Opakovač potřebuje firmware v1.12 nebo novější a každé 3 minuty odpoví jen na pár takových dotazů.",
+  "discoveredContacts_infoName": "Jméno: {name}",
+  "discoveredContacts_infoOwner": "Vlastník: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Vlastník: neuveden",
+  "discoveredContacts_infoRegions": "Regiony: {regions}",
+  "discoveredContacts_infoRegionsNone": "Regiony: žádné",
+  "discoveredContacts_infoRegionsNoAnswer": "Regiony: bez odpovědi"
 }

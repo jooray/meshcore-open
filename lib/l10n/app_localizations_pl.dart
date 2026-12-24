@@ -10088,4 +10088,39 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get discoveredContacts_infoGet => 'Pobierz nazwę i właściciela';
+
+  @override
+  String get discoveredContacts_infoWaiting => 'Pytanie przekaźnika…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      'Brak odpowiedzi. Przekaźnik wymaga oprogramowania v1.12 lub nowszego i odpowiada tylko na kilka takich pytań co 3 minuty.';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return 'Nazwa: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return 'Właściciel: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => 'Właściciel: nie podano';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return 'Regiony: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => 'Regiony: brak';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer =>
+      'Regiony: brak odpowiedzi';
 }

@@ -4795,5 +4795,14 @@
   "channels_gameNoticesDefault": "アプリの初期設定に従う",
   "chess_moveConfirmTitle": "この手を指しますか？",
   "chess_moveConfirmBody": "{move} を指してよろしいですか？",
-  "chess_moveConfirmPlay": "指す"
+  "chess_moveConfirmPlay": "指す",
+  "discoveredContacts_infoGet": "名前と所有者を取得",
+  "discoveredContacts_infoWaiting": "リピーターに問い合わせ中…",
+  "discoveredContacts_infoNoAnswer": "応答がありません。リピーターにはファームウェアv1.12以降が必要で、このような質問には3分間に数回しか応答しません。",
+  "discoveredContacts_infoName": "名前: {name}",
+  "discoveredContacts_infoOwner": "所有者: {info}",
+  "discoveredContacts_infoOwnerNotSet": "所有者: 未設定",
+  "discoveredContacts_infoRegions": "リージョン: {regions}",
+  "discoveredContacts_infoRegionsNone": "リージョン: なし",
+  "discoveredContacts_infoRegionsNoAnswer": "リージョン: 応答なし"
 }

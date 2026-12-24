@@ -10026,4 +10026,38 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get discoveredContacts_infoGet => 'Pridobi ime in lastnika';
+
+  @override
+  String get discoveredContacts_infoWaiting => 'Poizvedba pri repetitorju…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      'Ni odgovora. Repetitor potrebuje strojno programsko opremo v1.12 ali novejšo in vsake 3 minute odgovori le na nekaj takih vprašanj.';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return 'Ime: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return 'Lastnik: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => 'Lastnik: ni naveden';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return 'Regije: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => 'Regije: nobene';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer => 'Regije: ni odgovora';
 }

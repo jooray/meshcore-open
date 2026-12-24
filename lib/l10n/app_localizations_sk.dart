@@ -10021,4 +10021,38 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get discoveredContacts_infoGet => 'Zistiť meno a vlastníka';
+
+  @override
+  String get discoveredContacts_infoWaiting => 'Pýtam sa opakovača…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      'Bez odpovede. Opakovač potrebuje firmvér v1.12 alebo novší a každé 3 minúty odpovie len na pár takýchto otázok.';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return 'Meno: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return 'Vlastník: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => 'Vlastník: neuvedený';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return 'Regióny: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => 'Regióny: žiadne';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer => 'Regióny: bez odpovede';
 }

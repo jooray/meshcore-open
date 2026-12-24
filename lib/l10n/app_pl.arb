@@ -4694,5 +4694,14 @@
   "channels_gameNoticesDefault": "Zgodnie z ustawieniem aplikacji",
   "chess_moveConfirmTitle": "Zagrać ten ruch?",
   "chess_moveConfirmBody": "Na pewno chcesz zagrać {move}?",
-  "chess_moveConfirmPlay": "Zagraj"
+  "chess_moveConfirmPlay": "Zagraj",
+  "discoveredContacts_infoGet": "Pobierz nazwę i właściciela",
+  "discoveredContacts_infoWaiting": "Pytanie przekaźnika…",
+  "discoveredContacts_infoNoAnswer": "Brak odpowiedzi. Przekaźnik wymaga oprogramowania v1.12 lub nowszego i odpowiada tylko na kilka takich pytań co 3 minuty.",
+  "discoveredContacts_infoName": "Nazwa: {name}",
+  "discoveredContacts_infoOwner": "Właściciel: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Właściciel: nie podano",
+  "discoveredContacts_infoRegions": "Regiony: {regions}",
+  "discoveredContacts_infoRegionsNone": "Regiony: brak",
+  "discoveredContacts_infoRegionsNoAnswer": "Regiony: brak odpowiedzi"
 }

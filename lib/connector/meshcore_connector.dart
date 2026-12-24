@@ -282,6 +282,9 @@ class MeshCoreConnector extends ChangeNotifier {
     staleAfter: _commandAckTimeout * 2,
   );
   static const String _reactionSendQueuePrefix = '__reaction_send__';
+  // More than the radio's 8 hidden slots, as the keys also include contacts
+  // that another app has deleted.
+  static const int _maxUnlistedContactChecks = 32;
   // TXT_TYPE_CLI_COMMAND (firmware TxtDataHelpers.h).
   static const int _txtTypeCliCommand = 3;
   // ERR_CODE_NOT_FOUND (companion MyMesh.cpp).
@@ -864,6 +867,11 @@ class MeshCoreConnector extends ChangeNotifier {
   /// CMD_SEND_CONTROL_DATA / PUSH_CODE_CONTROL_DATA (node discover) exist
   /// from ver code 8.
   bool get supportsNodeDiscover => (_firmwareVerCode ?? 0) >= 8;
+
+  /// Whether CMD_SEND_ANON_REQ also works for a key that is not a contact. Ver
+  /// code 13 can do it too, but v1.16.0 (also 13) then keeps a nameless
+  /// contact for the key, so this asks for v1.18.0.
+  bool get supportsAnonRequestToUnsaved => (_firmwareVerCode ?? 0) >= 14;
 
   /// CMD_SET_PATH_HASH_MODE exists from ver code 10 (v1.14.0).
   bool get supportsPathHashMode => (_firmwareVerCode ?? 0) >= 10;
@@ -5366,6 +5374,25 @@ class MeshCoreConnector extends ChangeNotifier {
     _continueAfterContactSync();
   }
 
+  /// Asks the radio by key for contacts it no longer listed. A contact added
+  /// after an anonymous request to it stays in one of the radio's 8 slots for
+  /// such requests, and CMD_GET_CONTACTS skips those until the radio restarts
+  /// (BaseChatMesh::startContactsIterator).
+  Future<void> _recoverUnlistedContacts(Set<String> keys) async {
+    for (final keyHex in keys.take(_maxUnlistedContactChecks)) {
+      if (!isConnected) return;
+      _knownContactKeys.add(keyHex); // Not a new contact to notify about.
+      try {
+        await sendFrame(
+          buildGetContactByKeyFrame(hexToPubKey(keyHex)),
+          waitForGenericAck: true,
+        );
+      } catch (_) {
+        _knownContactKeys.remove(keyHex);
+      }
+    }
+  }
+
   /// Runs the work that waits for a contact sync to end, whether it finished
   /// with END_OF_CONTACTS, stalled, or failed to start.
   void _continueAfterContactSync() {
@@ -7628,9 +7655,14 @@ class MeshCoreConnector extends ChangeNotifier {
         if (!_preserveContactsOnRefresh && !_contactSyncUsesSinceFilter) {
           // A full sync replaced _contacts; drop keys the radio no longer
           // holds so removed nodes reappear in discovery.
+          final synced = _contacts.map((c) => c.publicKeyHex).toSet();
+          final missing = _knownContactKeys.difference(synced);
           _knownContactKeys
             ..clear()
-            ..addAll(_contacts.map((c) => c.publicKeyHex));
+            ..addAll(synced);
+          if (supportsAnonRequestToUnsaved) {
+            unawaited(_recoverUnlistedContacts(missing));
+          }
         }
         _preserveContactsOnRefresh = false;
         _telemetryFixesDuringSync.clear();

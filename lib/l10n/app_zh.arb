@@ -4490,5 +4490,14 @@
   "channels_gameNoticesDefault": "使用应用默认设置",
   "chess_moveConfirmTitle": "走这一步？",
   "chess_moveConfirmBody": "确定要走 {move} 吗？",
-  "chess_moveConfirmPlay": "走棋"
+  "chess_moveConfirmPlay": "走棋",
+  "discoveredContacts_infoGet": "获取名称和所有者",
+  "discoveredContacts_infoWaiting": "正在询问中继器…",
+  "discoveredContacts_infoNoAnswer": "没有回复。中继器需要固件 v1.12 或更高版本，并且每 3 分钟只回答少量此类询问。",
+  "discoveredContacts_infoName": "名称：{name}",
+  "discoveredContacts_infoOwner": "所有者：{info}",
+  "discoveredContacts_infoOwnerNotSet": "所有者：未设置",
+  "discoveredContacts_infoRegions": "区域：{regions}",
+  "discoveredContacts_infoRegionsNone": "区域：无",
+  "discoveredContacts_infoRegionsNoAnswer": "区域：无回复"
 }

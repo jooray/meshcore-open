@@ -4423,5 +4423,14 @@
   "channels_gameNoticesDefault": "По настройката на приложението",
   "chess_moveConfirmTitle": "Да изиграете ли този ход?",
   "chess_moveConfirmBody": "Сигурни ли сте, че искате да изиграете {move}?",
-  "chess_moveConfirmPlay": "Изиграй хода"
+  "chess_moveConfirmPlay": "Изиграй хода",
+  "discoveredContacts_infoGet": "Вземи име и собственик",
+  "discoveredContacts_infoWaiting": "Запитване към ретранслатора…",
+  "discoveredContacts_infoNoAnswer": "Няма отговор. Ретранслаторът се нуждае от фърмуер v1.12 или по-нов и отговаря само на няколко такива въпроса на всеки 3 минути.",
+  "discoveredContacts_infoName": "Име: {name}",
+  "discoveredContacts_infoOwner": "Собственик: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Собственик: не е зададен",
+  "discoveredContacts_infoRegions": "Региони: {regions}",
+  "discoveredContacts_infoRegionsNone": "Региони: няма",
+  "discoveredContacts_infoRegionsNoAnswer": "Региони: няма отговор"
 }

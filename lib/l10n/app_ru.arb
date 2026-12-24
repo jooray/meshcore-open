@@ -3727,5 +3727,14 @@
   "channels_gameNoticesDefault": "Как в настройках приложения",
   "chess_moveConfirmTitle": "Сделать этот ход?",
   "chess_moveConfirmBody": "Вы уверены, что хотите сыграть {move}?",
-  "chess_moveConfirmPlay": "Сделать ход"
+  "chess_moveConfirmPlay": "Сделать ход",
+  "discoveredContacts_infoGet": "Узнать имя и владельца",
+  "discoveredContacts_infoWaiting": "Запрос к ретранслятору…",
+  "discoveredContacts_infoNoAnswer": "Нет ответа. Ретранслятору нужна прошивка v1.12 или новее, и он отвечает лишь на несколько таких запросов за 3 минуты.",
+  "discoveredContacts_infoName": "Имя: {name}",
+  "discoveredContacts_infoOwner": "Владелец: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Владелец: не указан",
+  "discoveredContacts_infoRegions": "Регионы: {regions}",
+  "discoveredContacts_infoRegionsNone": "Регионы: нет",
+  "discoveredContacts_infoRegionsNoAnswer": "Регионы: нет ответа"
 }

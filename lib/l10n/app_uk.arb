@@ -4403,5 +4403,14 @@
   "channels_gameNoticesDefault": "Як у налаштуваннях застосунку",
   "chess_moveConfirmTitle": "Зіграти цей хід?",
   "chess_moveConfirmBody": "Ви впевнені, що хочете зіграти {move}?",
-  "chess_moveConfirmPlay": "Зіграти хід"
+  "chess_moveConfirmPlay": "Зіграти хід",
+  "discoveredContacts_infoGet": "Дізнатися назву й власника",
+  "discoveredContacts_infoWaiting": "Запит до ретранслятора…",
+  "discoveredContacts_infoNoAnswer": "Немає відповіді. Ретранслятору потрібна прошивка v1.12 або новіша, і він відповідає лише на кілька таких запитів за 3 хвилини.",
+  "discoveredContacts_infoName": "Назва: {name}",
+  "discoveredContacts_infoOwner": "Власник: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Власник: не вказано",
+  "discoveredContacts_infoRegions": "Регіони: {regions}",
+  "discoveredContacts_infoRegionsNone": "Регіони: немає",
+  "discoveredContacts_infoRegionsNoAnswer": "Регіони: немає відповіді"
 }

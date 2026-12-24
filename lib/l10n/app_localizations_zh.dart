@@ -9415,4 +9415,38 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get discoveredContacts_infoGet => '获取名称和所有者';
+
+  @override
+  String get discoveredContacts_infoWaiting => '正在询问中继器…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      '没有回复。中继器需要固件 v1.12 或更高版本，并且每 3 分钟只回答少量此类询问。';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return '名称：$name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return '所有者：$info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => '所有者：未设置';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return '区域：$regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => '区域：无';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer => '区域：无回复';
 }

@@ -10038,4 +10038,39 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get discoveredContacts_infoGet => 'Name und Betreiber abfragen';
+
+  @override
+  String get discoveredContacts_infoWaiting => 'Repeater wird gefragt…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      'Keine Antwort. Der Repeater braucht Firmware v1.12 oder neuer und beantwortet nur wenige solche Anfragen pro 3 Minuten.';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return 'Name: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return 'Betreiber: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => 'Betreiber: nicht angegeben';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return 'Regionen: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => 'Regionen: keine';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer =>
+      'Regionen: keine Antwort';
 }

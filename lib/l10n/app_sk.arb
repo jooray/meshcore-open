@@ -4485,5 +4485,14 @@
   "channels_gameNoticesDefault": "Podľa nastavenia aplikácie",
   "chess_moveConfirmTitle": "Zahrať tento ťah?",
   "chess_moveConfirmBody": "Naozaj chcete zahrať {move}?",
-  "chess_moveConfirmPlay": "Zahrať ťah"
+  "chess_moveConfirmPlay": "Zahrať ťah",
+  "discoveredContacts_infoGet": "Zistiť meno a vlastníka",
+  "discoveredContacts_infoWaiting": "Pýtam sa opakovača…",
+  "discoveredContacts_infoNoAnswer": "Bez odpovede. Opakovač potrebuje firmvér v1.12 alebo novší a každé 3 minúty odpovie len na pár takýchto otázok.",
+  "discoveredContacts_infoName": "Meno: {name}",
+  "discoveredContacts_infoOwner": "Vlastník: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Vlastník: neuvedený",
+  "discoveredContacts_infoRegions": "Regióny: {regions}",
+  "discoveredContacts_infoRegionsNone": "Regióny: žiadne",
+  "discoveredContacts_infoRegionsNoAnswer": "Regióny: bez odpovede"
 }
