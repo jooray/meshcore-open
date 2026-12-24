@@ -3863,5 +3863,17 @@
   "discoveredContacts_infoOwnerNotSet": "Владелец: не указан",
   "discoveredContacts_infoRegions": "Регионы: {regions}",
   "discoveredContacts_infoRegionsNone": "Регионы: нет",
-  "discoveredContacts_infoRegionsNoAnswer": "Регионы: нет ответа"
+  "discoveredContacts_infoRegionsNoAnswer": "Регионы: нет ответа",
+  "remoteCli_title": "Командная строка",
+  "remoteCli_intro": "Команды выполняются на радио этого контакта, а не на вашем. Сначала контакт должен разрешить это в своём приложении: меню чата, настройки контакта, «Разрешить удалённую командную строку». На обоих радио нужна прошивка v1.18 или новее.",
+  "remoteCli_noAnswer": "Нет ответа. Возможно, {name} вне зоны связи, не разрешает вам команды или использует старую прошивку. Команда всё же могла выполниться.",
+  "remoteCli_sentNoReply": "Отправлено. Радио не отвечает на эту команду.",
+  "remoteCli_powerTitle": "Отправить «{command}»?",
+  "remoteCli_powerMessage": "Радио контакта {name} перезапустится или выключится. Выключенное радио можно включить только вручную.",
+  "contact_remoteCli": "Разрешить удалённую командную строку",
+  "contact_remoteCliSubtitle": "Этот контакт сможет менять настройки вашего радио",
+  "contact_remoteCliConfirmTitle": "Дать управление вашим радио?",
+  "contact_remoteCliConfirmMessage": "{name} сможет в любое время выполнять команды на вашем радио через mesh-сеть, не спрашивая вас: менять имя, настройки радио и PIN-код Bluetooth, читать сохранённый пароль Wi-Fi, перезапускать и выключать радио. Разрешайте это только тому, кому полностью доверяете, или своему второму радио.",
+  "contact_remoteCliConfirmAllow": "Разрешить",
+  "contact_remoteCliNotSaved": "Радио не подтвердило изменение. Проверьте переключатель и попробуйте снова."
 }

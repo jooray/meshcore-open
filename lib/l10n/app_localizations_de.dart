@@ -10273,4 +10273,53 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get discoveredContacts_infoRegionsNoAnswer =>
       'Regionen: keine Antwort';
+
+  @override
+  String get remoteCli_title => 'Befehlszeile';
+
+  @override
+  String get remoteCli_intro =>
+      'Befehle laufen auf dem Funkgerät dieses Kontakts, nicht auf deinem. Der Kontakt muss das zuerst in seiner App erlauben: Chat-Menü, Kontakteinstellungen, Entfernte Befehlszeile erlauben. Beide Funkgeräte brauchen Firmware v1.18 oder neuer.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return 'Keine Antwort. $name ist vielleicht außer Reichweite, erlaubt dir keine Befehle oder hat ältere Firmware. Der Befehl kann trotzdem ausgeführt worden sein.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply =>
+      'Gesendet. Das Funkgerät antwortet auf diesen Befehl nicht.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return '„$command“ senden?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return 'Das Funkgerät von $name startet neu oder schaltet sich aus. Ein ausgeschaltetes Funkgerät lässt sich nur von Hand wieder einschalten.';
+  }
+
+  @override
+  String get contact_remoteCli => 'Entfernte Befehlszeile erlauben';
+
+  @override
+  String get contact_remoteCliSubtitle =>
+      'Dieser Kontakt kann die Einstellungen deines Funkgeräts ändern';
+
+  @override
+  String get contact_remoteCliConfirmTitle =>
+      'Kontrolle über dein Funkgerät geben?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name kann dann jederzeit über das Mesh Befehle auf deinem Funkgerät ausführen, ohne dich zu fragen. Das umfasst Name, Funkeinstellungen und Bluetooth-PIN ändern, ein gespeichertes WLAN-Passwort lesen sowie Neustart und Ausschalten. Erlaube das nur jemandem, dem du voll vertraust, oder deinem eigenen zweiten Funkgerät.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => 'Erlauben';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      'Das Funkgerät hat die Änderung nicht bestätigt. Prüfe den Schalter und versuche es erneut.';
 }

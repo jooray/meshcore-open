@@ -10278,4 +10278,53 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get discoveredContacts_infoRegionsNoAnswer =>
       'Régions : pas de réponse';
+
+  @override
+  String get remoteCli_title => 'Ligne de commande';
+
+  @override
+  String get remoteCli_intro =>
+      'Les commandes s\'exécutent sur la radio de ce contact, pas sur la vôtre. Le contact doit d\'abord l\'autoriser dans son application : menu de la discussion, paramètres du contact, Autoriser la ligne de commande à distance. Les deux radios ont besoin du firmware v1.18 ou plus récent.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return 'Pas de réponse. $name est peut-être hors de portée, ne vous autorise pas à lancer des commandes ou a un firmware plus ancien. La commande a pu s\'exécuter quand même.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply =>
+      'Envoyé. La radio ne répond pas à cette commande.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return 'Envoyer « $command » ?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return 'La radio de $name va redémarrer ou s\'éteindre. Une radio éteinte ne peut être rallumée qu\'à la main.';
+  }
+
+  @override
+  String get contact_remoteCli => 'Autoriser la ligne de commande à distance';
+
+  @override
+  String get contact_remoteCliSubtitle =>
+      'Ce contact peut modifier les réglages de votre radio';
+
+  @override
+  String get contact_remoteCliConfirmTitle =>
+      'Donner le contrôle de votre radio ?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name pourra à tout moment lancer des commandes sur votre radio via le mesh, sans vous demander. Il sera possible de changer son nom, ses réglages radio et le code PIN Bluetooth, de lire un mot de passe Wi-Fi enregistré, et de la redémarrer ou de l\'éteindre. N\'autorisez que quelqu\'un en qui vous avez toute confiance, ou votre propre deuxième radio.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => 'Autoriser';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      'La radio n\'a pas confirmé la modification. Vérifiez l\'interrupteur et réessayez.';
 }

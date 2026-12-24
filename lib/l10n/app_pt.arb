@@ -4621,5 +4621,17 @@
   "discoveredContacts_infoOwnerNotSet": "Proprietário: não definido",
   "discoveredContacts_infoRegions": "Regiões: {regions}",
   "discoveredContacts_infoRegionsNone": "Regiões: nenhuma",
-  "discoveredContacts_infoRegionsNoAnswer": "Regiões: sem resposta"
+  "discoveredContacts_infoRegionsNoAnswer": "Regiões: sem resposta",
+  "remoteCli_title": "Linha de comando",
+  "remoteCli_intro": "Os comandos são executados no rádio deste contato, não no seu. Antes, o contato precisa permitir isso no aplicativo dele: menu da conversa, configurações do contato, Permitir linha de comando remota. Os dois rádios precisam do firmware v1.18 ou mais recente.",
+  "remoteCli_noAnswer": "Sem resposta. {name} pode estar fora de alcance, não permitir que você execute comandos ou ter um firmware mais antigo. Mesmo assim, o comando pode ter sido executado.",
+  "remoteCli_sentNoReply": "Enviado. O rádio não responde a este comando.",
+  "remoteCli_powerTitle": "Enviar \"{command}\"?",
+  "remoteCli_powerMessage": "O rádio de {name} vai reiniciar ou desligar. Um rádio desligado só pode ser ligado de novo manualmente.",
+  "contact_remoteCli": "Permitir linha de comando remota",
+  "contact_remoteCliSubtitle": "Este contato pode alterar as configurações do seu rádio",
+  "contact_remoteCliConfirmTitle": "Dar controle do seu rádio?",
+  "contact_remoteCliConfirmMessage": "{name} poderá executar comandos no seu rádio pela malha a qualquer momento, sem perguntar. Poderá mudar o nome, as configurações de rádio e o PIN do Bluetooth, ler uma senha de Wi-Fi salva, e reiniciar ou desligar o rádio. Permita isso só a alguém em quem você confia totalmente ou ao seu próprio segundo rádio.",
+  "contact_remoteCliConfirmAllow": "Permitir",
+  "contact_remoteCliNotSaved": "O rádio não confirmou a alteração. Verifique o botão e tente de novo."
 }

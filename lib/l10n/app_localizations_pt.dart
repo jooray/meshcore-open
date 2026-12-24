@@ -10237,6 +10237,54 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get discoveredContacts_infoRegionsNoAnswer => 'Regiões: sem resposta';
+
+  @override
+  String get remoteCli_title => 'Linha de comando';
+
+  @override
+  String get remoteCli_intro =>
+      'Os comandos são executados no rádio deste contato, não no seu. Antes, o contato precisa permitir isso no aplicativo dele: menu da conversa, configurações do contato, Permitir linha de comando remota. Os dois rádios precisam do firmware v1.18 ou mais recente.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return 'Sem resposta. $name pode estar fora de alcance, não permitir que você execute comandos ou ter um firmware mais antigo. Mesmo assim, o comando pode ter sido executado.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply =>
+      'Enviado. O rádio não responde a este comando.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return 'Enviar \"$command\"?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return 'O rádio de $name vai reiniciar ou desligar. Um rádio desligado só pode ser ligado de novo manualmente.';
+  }
+
+  @override
+  String get contact_remoteCli => 'Permitir linha de comando remota';
+
+  @override
+  String get contact_remoteCliSubtitle =>
+      'Este contato pode alterar as configurações do seu rádio';
+
+  @override
+  String get contact_remoteCliConfirmTitle => 'Dar controle do seu rádio?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name poderá executar comandos no seu rádio pela malha a qualquer momento, sem perguntar. Poderá mudar o nome, as configurações de rádio e o PIN do Bluetooth, ler uma senha de Wi-Fi salva, e reiniciar ou desligar o rádio. Permita isso só a alguém em quem você confia totalmente ou ao seu próprio segundo rádio.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => 'Permitir';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      'O rádio não confirmou a alteração. Verifique o botão e tente de novo.';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -20188,4 +20236,52 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get discoveredContacts_infoRegionsNoAnswer => 'Regiões: sem resposta';
+
+  @override
+  String get remoteCli_title => 'Linha de comandos';
+
+  @override
+  String get remoteCli_intro =>
+      'Os comandos são executados no rádio deste contacto, não no seu. Antes, o contacto tem de o permitir na aplicação dele: menu da conversa, definições do contacto, Permitir linha de comandos remota. Os dois rádios precisam do firmware v1.18 ou mais recente.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return 'Sem resposta. $name pode estar fora de alcance, não lhe permitir executar comandos ou ter um firmware mais antigo. Mesmo assim, o comando pode ter sido executado.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply =>
+      'Enviado. O rádio não responde a este comando.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return 'Enviar \"$command\"?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return 'O rádio de $name vai reiniciar ou desligar-se. Um rádio desligado só pode ser ligado de novo manualmente.';
+  }
+
+  @override
+  String get contact_remoteCli => 'Permitir linha de comandos remota';
+
+  @override
+  String get contact_remoteCliSubtitle =>
+      'Este contacto pode alterar as definições do seu rádio';
+
+  @override
+  String get contact_remoteCliConfirmTitle => 'Dar controlo do seu rádio?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name poderá executar comandos no seu rádio através da malha a qualquer momento, sem lhe perguntar. Poderá mudar o nome, as definições de rádio e o PIN do Bluetooth, ler uma palavra-passe de Wi-Fi guardada, e reiniciar ou desligar o rádio. Permita isto só a alguém em quem confia totalmente ou ao seu próprio segundo rádio.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => 'Permitir';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      'O rádio não confirmou a alteração. Verifique o interruptor e tente novamente.';
 }

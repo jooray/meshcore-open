@@ -4798,5 +4798,17 @@
   "discoveredContacts_infoOwnerNotSet": "Lastnik: ni naveden",
   "discoveredContacts_infoRegions": "Regije: {regions}",
   "discoveredContacts_infoRegionsNone": "Regije: nobene",
-  "discoveredContacts_infoRegionsNoAnswer": "Regije: ni odgovora"
+  "discoveredContacts_infoRegionsNoAnswer": "Regije: ni odgovora",
+  "remoteCli_title": "Ukazna vrstica",
+  "remoteCli_intro": "Ukazi se izvedejo na radiu tega stika, ne na tvojem. Stik mora to najprej dovoliti v svoji aplikaciji: meni klepeta, nastavitve stika, Dovoli oddaljeno ukazno vrstico. Oba radia potrebujeta strojno programsko opremo v1.18 ali novejšo.",
+  "remoteCli_noAnswer": "Ni odgovora. {name} je morda zunaj dosega, ti ne dovoli ukazov ali ima starejšo strojno programsko opremo. Ukaz se je kljub temu morda izvedel.",
+  "remoteCli_sentNoReply": "Poslano. Radio na ta ukaz ne odgovori.",
+  "remoteCli_powerTitle": "Poslati »{command}«?",
+  "remoteCli_powerMessage": "Radio stika {name} se bo znova zagnal ali izklopil. Izklopljen radio je mogoče znova vklopiti samo ročno.",
+  "contact_remoteCli": "Dovoli oddaljeno ukazno vrstico",
+  "contact_remoteCliSubtitle": "Ta stik lahko spreminja nastavitve tvojega radia",
+  "contact_remoteCliConfirmTitle": "Predati nadzor nad tvojim radiem?",
+  "contact_remoteCliConfirmMessage": "{name} bo lahko kadar koli prek mesha izvajal ukaze na tvojem radiu, ne da bi te vprašal. Lahko spremeni ime, radijske nastavitve in PIN za Bluetooth, prebere shranjeno geslo za Wi-Fi ter radio znova zažene ali izklopi. Dovoli to samo nekomu, ki mu popolnoma zaupaš, ali svojemu drugemu radiu.",
+  "contact_remoteCliConfirmAllow": "Dovoli",
+  "contact_remoteCliNotSaved": "Radio spremembe ni potrdil. Preveri stikalo in poskusi znova."
 }

@@ -1208,6 +1208,29 @@ class BackupService {
     }
   }
 
+  /// A backup file can come from anywhere. Restoring one must not let its
+  /// contacts run commands on this radio, so that permission has to be given
+  /// again in the app.
+  /// [contacts] is a JSON list, still encoded or not.
+  static Object? _withoutRemoteCliPermission(Object? contacts) {
+    try {
+      final decoded = contacts is String ? jsonDecode(contacts) : contacts;
+      if (decoded is! List) return contacts;
+      return [
+        for (final contact in decoded)
+          if (contact is Map && contact['flags'] is int)
+            {
+              ...contact,
+              'flags': (contact['flags'] as int) & ~contactFlagRemoteCli,
+            }
+          else
+            contact,
+      ];
+    } on FormatException {
+      return contacts;
+    }
+  }
+
   static Future<void> _restorePreferences(
     Object? rawValues, {
     required BackupSection section,
@@ -1270,7 +1293,9 @@ class BackupService {
         sourcePrefix,
         destinationPrefix,
       );
-      final value = entry.value;
+      final value = key == 'contacts$destinationPrefix'
+          ? _withoutRemoteCliPermission(entry.value)
+          : entry.value;
       if (HistoryStore.isHistoryKey(key)) {
         await HistoryStore.instance.setString(
           key,

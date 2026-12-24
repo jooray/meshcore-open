@@ -16921,6 +16921,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Regions: no answer'**
   String get discoveredContacts_infoRegionsNoAnswer;
+
+  /// Chat menu item and screen title: command line of the contact's radio
+  ///
+  /// In en, this message translates to:
+  /// **'Command line'**
+  String get remoteCli_title;
+
+  /// Explains the remote command line at the top of the screen
+  ///
+  /// In en, this message translates to:
+  /// **'Commands run on this contact\'s radio, not on yours. The contact has to allow it first in their app: chat menu, Contact Settings, Allow remote command line. Both radios need firmware v1.18 or newer.'**
+  String get remoteCli_intro;
+
+  /// No description provided for @remoteCli_noAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer. {name} may be out of range, may not allow you to run commands, or may have older firmware. The command may still have run.'**
+  String remoteCli_noAnswer(String name);
+
+  /// After a restart or power-off command, which the other radio never answers
+  ///
+  /// In en, this message translates to:
+  /// **'Sent. The radio does not answer this command.'**
+  String get remoteCli_sentNoReply;
+
+  /// Confirms sending reboot, poweroff or shutdown
+  ///
+  /// In en, this message translates to:
+  /// **'Send \"{command}\"?'**
+  String remoteCli_powerTitle(String command);
+
+  /// No description provided for @remoteCli_powerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio of {name} will restart or turn off. A radio that is turned off can only be turned on again by hand.'**
+  String remoteCli_powerMessage(String name);
+
+  /// Contact settings switch: lets this contact run commands on the user's radio
+  ///
+  /// In en, this message translates to:
+  /// **'Allow remote command line'**
+  String get contact_remoteCli;
+
+  /// No description provided for @contact_remoteCliSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This contact can change the settings of your radio'**
+  String get contact_remoteCliSubtitle;
+
+  /// No description provided for @contact_remoteCliConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give control of your radio?'**
+  String get contact_remoteCliConfirmTitle;
+
+  /// No description provided for @contact_remoteCliConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will be able to run commands on your radio over the mesh at any time, without asking you. They can change its name, radio settings and Bluetooth PIN, read a saved Wi-Fi password, and restart it or turn it off. Allow this only for someone you fully trust, or for your own second radio.'**
+  String contact_remoteCliConfirmMessage(String name);
+
+  /// Button that gives the contact control of the radio
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get contact_remoteCliConfirmAllow;
+
+  /// The radio did not confirm the change of the remote command line permission
+  ///
+  /// In en, this message translates to:
+  /// **'The radio did not confirm the change. Check the switch and try again.'**
+  String get contact_remoteCliNotSaved;
 }
 
 class _AppLocalizationsDelegate

@@ -10250,4 +10250,52 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get discoveredContacts_infoRegionsNoAnswer =>
       'Regiones: sin respuesta';
+
+  @override
+  String get remoteCli_title => 'Línea de comandos';
+
+  @override
+  String get remoteCli_intro =>
+      'Los comandos se ejecutan en la radio de este contacto, no en la tuya. Antes, el contacto debe permitirlo en su aplicación: menú del chat, ajustes del contacto, Permitir línea de comandos remota. Ambas radios necesitan el firmware v1.18 o posterior.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return 'Sin respuesta. $name puede estar fuera de alcance, no permitirte ejecutar comandos o tener un firmware antiguo. Aun así, es posible que el comando se haya ejecutado.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply =>
+      'Enviado. La radio no responde a este comando.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return '¿Enviar «$command»?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return 'La radio de $name se reiniciará o se apagará. Una radio apagada solo se puede volver a encender a mano.';
+  }
+
+  @override
+  String get contact_remoteCli => 'Permitir línea de comandos remota';
+
+  @override
+  String get contact_remoteCliSubtitle =>
+      'Este contacto puede cambiar los ajustes de tu radio';
+
+  @override
+  String get contact_remoteCliConfirmTitle => '¿Dar el control de tu radio?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name podrá ejecutar comandos en tu radio a través de la malla en cualquier momento, sin preguntarte. Podrá cambiar el nombre, los ajustes de radio y el PIN de Bluetooth, leer una contraseña de Wi-Fi guardada, y reiniciarla o apagarla. Permítelo solo a alguien de plena confianza o a tu propia segunda radio.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => 'Permitir';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      'La radio no confirmó el cambio. Revisa el interruptor e inténtalo de nuevo.';
 }

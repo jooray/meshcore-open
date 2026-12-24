@@ -10323,4 +10323,53 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get discoveredContacts_infoRegionsNoAnswer =>
       'Regiony: brak odpowiedzi';
+
+  @override
+  String get remoteCli_title => 'Wiersz poleceń';
+
+  @override
+  String get remoteCli_intro =>
+      'Polecenia są wykonywane na radiu tego kontaktu, a nie na twoim. Kontakt musi najpierw zezwolić na to w swojej aplikacji: menu czatu, ustawienia kontaktu, Zezwól na zdalny wiersz poleceń. Oba radia wymagają oprogramowania v1.18 lub nowszego.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return 'Brak odpowiedzi. $name może być poza zasięgiem, nie zezwalać ci na polecenia lub mieć starsze oprogramowanie. Polecenie mogło mimo to zostać wykonane.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply =>
+      'Wysłano. Radio nie odpowiada na to polecenie.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return 'Wysłać „$command”?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return 'Radio kontaktu $name uruchomi się ponownie lub wyłączy. Wyłączone radio można włączyć tylko ręcznie.';
+  }
+
+  @override
+  String get contact_remoteCli => 'Zezwól na zdalny wiersz poleceń';
+
+  @override
+  String get contact_remoteCliSubtitle =>
+      'Ten kontakt może zmieniać ustawienia twojego radia';
+
+  @override
+  String get contact_remoteCliConfirmTitle =>
+      'Przekazać kontrolę nad swoim radiem?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name będzie w każdej chwili móc wykonywać polecenia na twoim radiu przez sieć mesh, bez pytania cię o zgodę. Może zmienić jego nazwę, ustawienia radiowe i kod PIN Bluetooth, odczytać zapisane hasło Wi-Fi oraz uruchomić je ponownie lub wyłączyć. Zezwól na to tylko komuś, komu w pełni ufasz, albo swojemu drugiemu radiu.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => 'Zezwól';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      'Radio nie potwierdziło zmiany. Sprawdź przełącznik i spróbuj ponownie.';
 }

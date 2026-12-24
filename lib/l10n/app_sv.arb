@@ -4616,5 +4616,17 @@
   "discoveredContacts_infoOwnerNotSet": "Ägare: inte angiven",
   "discoveredContacts_infoRegions": "Regioner: {regions}",
   "discoveredContacts_infoRegionsNone": "Regioner: inga",
-  "discoveredContacts_infoRegionsNoAnswer": "Regioner: inget svar"
+  "discoveredContacts_infoRegionsNoAnswer": "Regioner: inget svar",
+  "remoteCli_title": "Kommandorad",
+  "remoteCli_intro": "Kommandon körs på den här kontaktens radio, inte på din. Kontakten måste först tillåta det i sin app: chattmenyn, kontaktinställningar, Tillåt kommandorad på distans. Båda radiorna behöver firmware v1.18 eller senare.",
+  "remoteCli_noAnswer": "Inget svar. {name} kan vara utom räckhåll, inte tillåta dina kommandon eller ha äldre firmware. Kommandot kan ändå ha körts.",
+  "remoteCli_sentNoReply": "Skickat. Radion svarar inte på det här kommandot.",
+  "remoteCli_powerTitle": "Skicka \"{command}\"?",
+  "remoteCli_powerMessage": "Radion hos {name} startar om eller stängs av. En avstängd radio kan bara slås på igen för hand.",
+  "contact_remoteCli": "Tillåt kommandorad på distans",
+  "contact_remoteCliSubtitle": "Den här kontakten kan ändra inställningarna i din radio",
+  "contact_remoteCliConfirmTitle": "Ge kontroll över din radio?",
+  "contact_remoteCliConfirmMessage": "{name} kan då när som helst köra kommandon på din radio via mesh, utan att fråga dig. Det går att ändra namn, radioinställningar och Bluetooth-PIN, läsa ett sparat wifi-lösenord och starta om eller stänga av radion. Tillåt det bara för någon du litar helt på, eller för din egen andra radio.",
+  "contact_remoteCliConfirmAllow": "Tillåt",
+  "contact_remoteCliNotSaved": "Radion bekräftade inte ändringen. Kontrollera reglaget och försök igen."
 }

@@ -9816,4 +9816,50 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get discoveredContacts_infoRegionsNoAnswer => 'リージョン: 応答なし';
+
+  @override
+  String get remoteCli_title => 'コマンドライン';
+
+  @override
+  String get remoteCli_intro =>
+      'コマンドは自分の無線機ではなく、この連絡先の無線機で実行されます。先に相手がアプリのチャットメニュー、連絡先の設定で「リモートコマンドラインを許可」をオンにする必要があります。両方の無線機にファームウェアv1.18以降が必要です。';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return '応答がありません。$nameが圏外か、コマンドを許可していないか、ファームウェアが古い可能性があります。コマンドは実行された可能性もあります。';
+  }
+
+  @override
+  String get remoteCli_sentNoReply => '送信しました。無線機はこのコマンドに応答しません。';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return '「$command」を送信しますか？';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return '$nameの無線機が再起動するか、電源が切れます。電源が切れた無線機は手動でしか入れ直せません。';
+  }
+
+  @override
+  String get contact_remoteCli => 'リモートコマンドラインを許可';
+
+  @override
+  String get contact_remoteCliSubtitle => 'この連絡先が自分の無線機の設定を変更できます';
+
+  @override
+  String get contact_remoteCliConfirmTitle => '無線機の操作を許可しますか？';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$nameは、いつでも確認なしにメッシュ経由で自分の無線機のコマンドを実行できるようになります。名前、無線設定、Bluetooth PINの変更、保存されたWi-Fiパスワードの読み取り、再起動や電源オフができます。完全に信頼できる相手か、自分の2台目の無線機にだけ許可してください。';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => '許可';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      '無線機が変更を確認しませんでした。スイッチを確認して、もう一度お試しください。';
 }

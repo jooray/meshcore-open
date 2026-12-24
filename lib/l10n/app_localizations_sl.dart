@@ -10260,4 +10260,52 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get discoveredContacts_infoRegionsNoAnswer => 'Regije: ni odgovora';
+
+  @override
+  String get remoteCli_title => 'Ukazna vrstica';
+
+  @override
+  String get remoteCli_intro =>
+      'Ukazi se izvedejo na radiu tega stika, ne na tvojem. Stik mora to najprej dovoliti v svoji aplikaciji: meni klepeta, nastavitve stika, Dovoli oddaljeno ukazno vrstico. Oba radia potrebujeta strojno programsko opremo v1.18 ali novejšo.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return 'Ni odgovora. $name je morda zunaj dosega, ti ne dovoli ukazov ali ima starejšo strojno programsko opremo. Ukaz se je kljub temu morda izvedel.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply => 'Poslano. Radio na ta ukaz ne odgovori.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return 'Poslati »$command«?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return 'Radio stika $name se bo znova zagnal ali izklopil. Izklopljen radio je mogoče znova vklopiti samo ročno.';
+  }
+
+  @override
+  String get contact_remoteCli => 'Dovoli oddaljeno ukazno vrstico';
+
+  @override
+  String get contact_remoteCliSubtitle =>
+      'Ta stik lahko spreminja nastavitve tvojega radia';
+
+  @override
+  String get contact_remoteCliConfirmTitle =>
+      'Predati nadzor nad tvojim radiem?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name bo lahko kadar koli prek mesha izvajal ukaze na tvojem radiu, ne da bi te vprašal. Lahko spremeni ime, radijske nastavitve in PIN za Bluetooth, prebere shranjeno geslo za Wi-Fi ter radio znova zažene ali izklopi. Dovoli to samo nekomu, ki mu popolnoma zaupaš, ali svojemu drugemu radiu.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => 'Dovoli';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      'Radio spremembe ni potrdil. Preveri stikalo in poskusi znova.';
 }

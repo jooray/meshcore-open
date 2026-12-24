@@ -305,8 +305,6 @@ class MeshCoreConnector extends ChangeNotifier {
   // More than the radio's 8 hidden slots, as the keys also include contacts
   // that another app has deleted.
   static const int _maxUnlistedContactChecks = 32;
-  // TXT_TYPE_CLI_COMMAND (firmware TxtDataHelpers.h).
-  static const int _txtTypeCliCommand = 3;
   // The firmware estimate covers the request's airtime only; the answer
   // floods back after a short delay.
   static const Duration _pathDiscoveryExtraWait = Duration(seconds: 5);
@@ -942,6 +940,10 @@ class MeshCoreConnector extends ChangeNotifier {
 
   /// CMD_RUN_CLI_COMMAND / RESP_CODE_CLI_REPLY exist from ver code 14 (v1.18+).
   bool get supportsCompanionCli => (_firmwareVerCode ?? 0) >= 14;
+
+  /// TXT_TYPE_CLI_COMMAND and the contact permission for it exist from ver
+  /// code 14 (v1.18+), on both radios.
+  bool get supportsRemoteCompanionCli => (_firmwareVerCode ?? 0) >= 14;
   Future<void> _companionCliChain = Future<void>.value();
 
   /// CMD_SET_FLOOD_SCOPE `[54,1]` (send unscoped, overriding the radio's
@@ -5781,7 +5783,7 @@ class MeshCoreConnector extends ChangeNotifier {
               .firstOrNull;
     final frame = buildContactQrFrame(
       card,
-      existing: existing,
+      existing: existing?.copyWith(flags: _flagsToWrite(existing)),
       pathHashByteWidth: pathHashByteWidth,
     );
     await sendFrame(frame, waitForGenericAck: true);
@@ -5921,7 +5923,7 @@ class MeshCoreConnector extends ChangeNotifier {
           customPath,
           encodedPathLen,
           type: contact.type,
-          flags: contact.flags,
+          flags: _flagsToWrite(contact),
           name: contact.name,
           lastAdvert: _deviceLastAdvert(contact),
         ),
@@ -5963,16 +5965,54 @@ class MeshCoreConnector extends ChangeNotifier {
     return contact.lastSeen;
   }
 
+  /// The flags to write for [contact]: the ones it already has here, else its
+  /// own. A contact that is not saved yet may come from a file, a card or a
+  /// link, so it never brings the permission to run commands on this radio.
+  int _flagsToWrite(Contact contact) =>
+      getContactByPubKeyHex(contact.publicKeyHex)?.flags ??
+      (contact.flags & ~contactFlagRemoteCli);
+
   Future<void> setContactFlags(
     Contact contact, {
     bool? isFavorite,
     bool? teleBase,
     bool? teleLoc,
     bool? teleEnv,
+    bool? remoteCli,
+  }) async {
+    // Read, change and write must not interleave with another flag or path
+    // write: that one could bring back a permission removed here.
+    final prev = _pathOpLock;
+    final completer = Completer<void>();
+    _pathOpLock = completer.future;
+    await prev;
+    try {
+      await _setContactFlags(
+        contact,
+        isFavorite: isFavorite,
+        teleBase: teleBase,
+        teleLoc: teleLoc,
+        teleEnv: teleEnv,
+        remoteCli: remoteCli,
+      );
+    } finally {
+      completer.complete();
+    }
+  }
+
+  Future<void> _setContactFlags(
+    Contact contact, {
+    bool? isFavorite,
+    bool? teleBase,
+    bool? teleLoc,
+    bool? teleEnv,
+    bool? remoteCli,
   }) async {
     if (!isConnected || !_isKnownContact(contact)) return;
     final latestContact =
-        await _fetchContactSnapshotFromDevice(contact.publicKey) ?? contact;
+        await _fetchContactSnapshotFromDevice(contact.publicKey) ??
+        getContactByPubKeyHex(contact.publicKeyHex);
+    if (latestContact == null) return;
     int updatedFlags = isFavorite != null
         ? (isFavorite
               ? (latestContact.flags | contactFlagFavorite)
@@ -5993,6 +6033,11 @@ class MeshCoreConnector extends ChangeNotifier {
               ? (updatedFlags | contactFlagTeleEnv)
               : (updatedFlags & ~contactFlagTeleEnv))
         : updatedFlags;
+    updatedFlags = remoteCli != null
+        ? (remoteCli
+              ? (updatedFlags | contactFlagRemoteCli)
+              : (updatedFlags & ~contactFlagRemoteCli))
+        : updatedFlags;
 
     final encodedPathLen = _encodePathLenForWidth(
       latestContact.pathLength,
@@ -6010,6 +6055,8 @@ class MeshCoreConnector extends ChangeNotifier {
         name: latestContact.name,
         lastAdvert: latestContact.lastSeen,
       ),
+      // Who may control this radio must not be shown as changed when it isn't.
+      waitForGenericAck: remoteCli != null,
     );
 
     final index = _contacts.indexWhere(
@@ -7338,13 +7385,14 @@ class MeshCoreConnector extends ChangeNotifier {
       contact.pathHashWidth,
     );
     if (encodedPathLen == null) return false;
+    final flags = _flagsToWrite(contact);
     await sendFrame(
       buildUpdateContactPathFrame(
         contact.publicKey,
         contact.path,
         encodedPathLen,
         type: contact.type,
-        flags: contact.flags,
+        flags: flags,
         name: contact.name,
         lat: contact.latitude,
         lon: contact.longitude,
@@ -7376,7 +7424,7 @@ class MeshCoreConnector extends ChangeNotifier {
         latitude: contact.latitude,
         longitude: contact.longitude,
         lastSeen: contact.lastSeen,
-        flags: contact.flags,
+        flags: flags,
       ),
     );
     notifyListeners();
@@ -9354,6 +9402,12 @@ class MeshCoreConnector extends ChangeNotifier {
           pathBytes: contact.pathLength < 0 ? Uint8List(0) : contact.path,
         );
       }
+      // The answer to a command sent to another companion belongs to its
+      // command line (RemoteCompanionCliScreen), not to the chat.
+      if (contact?.type == advTypeChat &&
+          parseContactMessageText(frame)?.textType == txtTypeCliData) {
+        return;
+      }
       if (contact != null) {
         _updateContactLastMessageAt(contact.publicKeyHex, message.timestamp);
       }
@@ -9462,7 +9516,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
       // Companion frames carry the raw TXT_TYPE (0..3); legacy firmware sent
       // it shifted into the upper six bits like the over-the-air flags byte.
-      final type = txtType <= _txtTypeCliCommand ? txtType : txtType >> 2;
+      final type = txtType <= txtTypeCliCommand ? txtType : txtType >> 2;
       final isSigned = type == txtTypeSigned;
       final Uint8List? roomAuthorPrefix;
       if (isSigned) {
@@ -9479,7 +9533,7 @@ class MeshCoreConnector extends ChangeNotifier {
       final isPlain = type == txtTypePlain || isSigned;
       // TXT_TYPE_CLI_COMMAND is a remote CLI command the firmware did not run
       // (sender lacks remote-CLI permission); show it as CLI, never as chat.
-      final isCli = type == txtTypeCliData || type == _txtTypeCliCommand;
+      final isCli = type == txtTypeCliData || type == txtTypeCliCommand;
       if (!isPlain && !isCli) {
         appLogger.warn('Unknown message type received: txtType=$txtType');
         return null;

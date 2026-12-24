@@ -4830,5 +4830,17 @@
   "discoveredContacts_infoOwnerNotSet": "Właściciel: nie podano",
   "discoveredContacts_infoRegions": "Regiony: {regions}",
   "discoveredContacts_infoRegionsNone": "Regiony: brak",
-  "discoveredContacts_infoRegionsNoAnswer": "Regiony: brak odpowiedzi"
+  "discoveredContacts_infoRegionsNoAnswer": "Regiony: brak odpowiedzi",
+  "remoteCli_title": "Wiersz poleceń",
+  "remoteCli_intro": "Polecenia są wykonywane na radiu tego kontaktu, a nie na twoim. Kontakt musi najpierw zezwolić na to w swojej aplikacji: menu czatu, ustawienia kontaktu, Zezwól na zdalny wiersz poleceń. Oba radia wymagają oprogramowania v1.18 lub nowszego.",
+  "remoteCli_noAnswer": "Brak odpowiedzi. {name} może być poza zasięgiem, nie zezwalać ci na polecenia lub mieć starsze oprogramowanie. Polecenie mogło mimo to zostać wykonane.",
+  "remoteCli_sentNoReply": "Wysłano. Radio nie odpowiada na to polecenie.",
+  "remoteCli_powerTitle": "Wysłać „{command}”?",
+  "remoteCli_powerMessage": "Radio kontaktu {name} uruchomi się ponownie lub wyłączy. Wyłączone radio można włączyć tylko ręcznie.",
+  "contact_remoteCli": "Zezwól na zdalny wiersz poleceń",
+  "contact_remoteCliSubtitle": "Ten kontakt może zmieniać ustawienia twojego radia",
+  "contact_remoteCliConfirmTitle": "Przekazać kontrolę nad swoim radiem?",
+  "contact_remoteCliConfirmMessage": "{name} będzie w każdej chwili móc wykonywać polecenia na twoim radiu przez sieć mesh, bez pytania cię o zgodę. Może zmienić jego nazwę, ustawienia radiowe i kod PIN Bluetooth, odczytać zapisane hasło Wi-Fi oraz uruchomić je ponownie lub wyłączyć. Zezwól na to tylko komuś, komu w pełni ufasz, albo swojemu drugiemu radiu.",
+  "contact_remoteCliConfirmAllow": "Zezwól",
+  "contact_remoteCliNotSaved": "Radio nie potwierdziło zmiany. Sprawdź przełącznik i spróbuj ponownie."
 }

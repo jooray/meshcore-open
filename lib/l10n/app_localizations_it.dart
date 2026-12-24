@@ -10265,4 +10265,53 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get discoveredContacts_infoRegionsNoAnswer =>
       'Regioni: nessuna risposta';
+
+  @override
+  String get remoteCli_title => 'Riga di comando';
+
+  @override
+  String get remoteCli_intro =>
+      'I comandi vengono eseguiti sulla radio di questo contatto, non sulla tua. Il contatto deve prima consentirlo nella sua app: menu della chat, impostazioni del contatto, Consenti riga di comando remota. Entrambe le radio richiedono il firmware v1.18 o successivo.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return 'Nessuna risposta. $name potrebbe essere fuori portata, non consentirti di eseguire comandi o avere un firmware precedente. Il comando potrebbe comunque essere stato eseguito.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply =>
+      'Inviato. La radio non risponde a questo comando.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return 'Inviare \"$command\"?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return 'La radio di $name si riavvierà o si spegnerà. Una radio spenta può essere riaccesa solo a mano.';
+  }
+
+  @override
+  String get contact_remoteCli => 'Consenti riga di comando remota';
+
+  @override
+  String get contact_remoteCliSubtitle =>
+      'Questo contatto può modificare le impostazioni della tua radio';
+
+  @override
+  String get contact_remoteCliConfirmTitle =>
+      'Dare il controllo della tua radio?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name potrà eseguire comandi sulla tua radio tramite la mesh in qualsiasi momento, senza chiederti nulla. Potrà cambiarne il nome, le impostazioni radio e il PIN Bluetooth, leggere una password Wi-Fi salvata, riavviarla o spegnerla. Consentilo solo a chi ha tutta la tua fiducia o alla tua seconda radio.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => 'Consenti';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      'La radio non ha confermato la modifica. Controlla l\'interruttore e riprova.';
 }

@@ -10254,4 +10254,52 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get discoveredContacts_infoRegionsNoAnswer => 'Regióny: bez odpovede';
+
+  @override
+  String get remoteCli_title => 'Príkazový riadok';
+
+  @override
+  String get remoteCli_intro =>
+      'Príkazy sa vykonajú na rádiu tohto kontaktu, nie na tvojom. Kontakt to musí najprv povoliť vo svojej aplikácii: menu chatu, nastavenia kontaktu, Povoliť vzdialený príkazový riadok. Obe rádiá potrebujú firmvér v1.18 alebo novší.';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return 'Bez odpovede. $name môže byť mimo dosahu, nemusí ti povoľovať príkazy alebo má starší firmvér. Príkaz sa napriek tomu mohol vykonať.';
+  }
+
+  @override
+  String get remoteCli_sentNoReply =>
+      'Odoslané. Na tento príkaz rádio neodpovedá.';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return 'Odoslať „$command“?';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return 'Rádio kontaktu $name sa reštartuje alebo vypne. Vypnuté rádio sa dá znova zapnúť len ručne.';
+  }
+
+  @override
+  String get contact_remoteCli => 'Povoliť vzdialený príkazový riadok';
+
+  @override
+  String get contact_remoteCliSubtitle =>
+      'Tento kontakt môže meniť nastavenia tvojho rádia';
+
+  @override
+  String get contact_remoteCliConfirmTitle => 'Dať kontrolu nad tvojím rádiom?';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name bude môcť cez mesh kedykoľvek spúšťať príkazy na tvojom rádiu, bez toho, aby sa ťa pýtal. Môže zmeniť jeho meno, nastavenia rádia a Bluetooth PIN, prečítať uložené heslo k Wi-Fi a reštartovať ho alebo vypnúť. Povoľ to len niekomu, komu úplne dôveruješ, alebo svojmu druhému rádiu.';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => 'Povoliť';
+
+  @override
+  String get contact_remoteCliNotSaved =>
+      'Rádio zmenu nepotvrdilo. Skontroluj prepínač a skús to znova.';
 }

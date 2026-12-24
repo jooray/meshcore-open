@@ -9639,4 +9639,49 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get discoveredContacts_infoRegionsNoAnswer => '区域：无回复';
+
+  @override
+  String get remoteCli_title => '命令行';
+
+  @override
+  String get remoteCli_intro =>
+      '命令在此联系人的电台上运行，而不是在您的电台上。对方需要先在其应用中允许：聊天菜单、联系人设置、允许远程命令行。两台电台都需要固件 v1.18 或更高版本。';
+
+  @override
+  String remoteCli_noAnswer(String name) {
+    return '没有回复。$name 可能不在范围内、不允许您运行命令，或固件较旧。命令仍有可能已经执行。';
+  }
+
+  @override
+  String get remoteCli_sentNoReply => '已发送。电台不会回复此命令。';
+
+  @override
+  String remoteCli_powerTitle(String command) {
+    return '发送“$command”？';
+  }
+
+  @override
+  String remoteCli_powerMessage(String name) {
+    return '$name 的电台将重启或关机。已关机的电台只能手动重新开机。';
+  }
+
+  @override
+  String get contact_remoteCli => '允许远程命令行';
+
+  @override
+  String get contact_remoteCliSubtitle => '此联系人可以更改您电台的设置';
+
+  @override
+  String get contact_remoteCliConfirmTitle => '要交出您电台的控制权吗？';
+
+  @override
+  String contact_remoteCliConfirmMessage(String name) {
+    return '$name 将可以随时通过 mesh 在您的电台上运行命令，无需询问您。对方可以更改电台名称、无线设置和蓝牙 PIN，读取已保存的 Wi-Fi 密码，以及重启或关闭电台。请只对您完全信任的人或您自己的第二台电台开启。';
+  }
+
+  @override
+  String get contact_remoteCliConfirmAllow => '允许';
+
+  @override
+  String get contact_remoteCliNotSaved => '电台未确认此更改。请检查开关并重试。';
 }

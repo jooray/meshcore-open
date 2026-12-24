@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
+import 'package:meshcore_open/connector/meshcore_protocol.dart';
 import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/models/path_selection.dart';
 import 'package:meshcore_open/services/repeater_command_service.dart';
@@ -93,6 +94,22 @@ void main() {
       final epoch = int.parse(result.substring('time '.length));
       expect(epoch, inInclusiveRange(before, after));
     });
+  });
+
+  test('another companion answers only with the reply tag', () async {
+    final connector = _ShortTimeoutConnector();
+    final service = RepeaterCommandService(
+      connector,
+      textType: txtTypeCliCommand,
+    );
+    addTearDown(service.dispose);
+    final companion = _repeater(1);
+    final reply = service.sendCommand(companion, 'ver', retries: 1);
+    await Future<void>.delayed(Duration.zero);
+    expect(connector.sentFrames.single[1], txtTypeCliCommand);
+    service.handleResponse(companion, 'an ordinary text');
+    service.handleResponse(companion, '00|v1.18.0');
+    expect(await reply, 'v1.18.0');
   });
 
   group('RepeaterCommandService.handleResponse', () {

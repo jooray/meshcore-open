@@ -36,8 +36,16 @@ class RepeaterCommandService {
 
   /// [prefixSeed] starts the `XX|` reply tags elsewhere, so a background
   /// service doesn't share tags with a screen's own service.
-  RepeaterCommandService(this._connector, {int prefixSeed = 0})
-    : _prefixCounter = prefixSeed & 0xFF;
+  ///
+  /// [textType] is [txtTypeCliCommand] for another companion radio. That one
+  /// is also a chat contact, so only a tagged reply counts as an answer.
+  RepeaterCommandService(
+    this._connector, {
+    int prefixSeed = 0,
+    this.textType = txtTypeCliData,
+  }) : _prefixCounter = prefixSeed & 0xFF;
+
+  final int textType;
 
   /// Send a CLI command to a repeater with automatic retries
   /// Returns a future that completes when a response is received or after max retries.
@@ -113,6 +121,7 @@ class RepeaterCommandService {
         framedCommand,
         attempt: attempt,
         timestampSeconds: timestampSeconds,
+        textType: textType,
       );
       final responseBytes = frame.length > maxFrameSize
           ? frame.length
@@ -147,7 +156,7 @@ class RepeaterCommandService {
   /// sends nothing back (simple_repeater/MyMesh.cpp handleCommand).
   Future<void> sendUnansweredLine(Contact repeater, String line) {
     return _connector.sendFrame(
-      buildSendCliCommandFrame(repeater.publicKey, line),
+      buildSendCliCommandFrame(repeater.publicKey, line, textType: textType),
     );
   }
 
@@ -165,6 +174,8 @@ class RepeaterCommandService {
         return;
       }
       responsePayload = responseText.substring(3).trimLeft();
+    } else if (textType == txtTypeCliCommand) {
+      return;
     }
 
     if (pending == null) {
