@@ -10184,11 +10184,11 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get pathDiscovery_hint =>
-      'Opýta sa kontaktu na cestu v oboch smeroch. Pošle jeden flood a zaberie vysielací čas. Kontakt odpovie, len ak ti povoľuje čítať telemetriu, takže ak neodpovie, neznamená to, že je nedostupný.';
+      'Opýta sa kontaktu na cestu v oboch smeroch. Pošle jeden flood a zaberie vysielací čas. Kontakt odpovie, len ak vám povoľuje čítať telemetriu, takže ak neodpovie, neznamená to, že je nedostupný.';
 
   @override
   String get pathDiscovery_hintLogin =>
-      'Opýta sa uzla na cestu v oboch smeroch. Pošle jeden flood a zaberie vysielací čas. Uzol odpovie, len ak si sa doň už prihlásil, takže ak neodpovie, neznamená to, že je nedostupný.';
+      'Opýta sa uzla na cestu v oboch smeroch. Pošle jeden flood a zaberie vysielací čas. Uzol odpovie, len ak ste sa doň už prihlásili, takže ak neodpovie, neznamená to, že je nedostupný.';
 
   @override
   String get pathDiscovery_action => 'Nájsť cestu';
@@ -10208,7 +10208,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get pathDiscovery_failed =>
-      'Počas požiadavky sa stratilo spojenie s tvojím rádiom';
+      'Počas požiadavky sa stratilo spojenie s vaším rádiom';
 
   @override
   String pathDiscovery_outbound(String name) {
@@ -10262,11 +10262,11 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get remoteCli_intro =>
-      'Príkazy sa vykonajú na rádiu tohto kontaktu, nie na tvojom. Kontakt to musí najprv povoliť vo svojej aplikácii: menu chatu, nastavenia kontaktu, Povoliť vzdialený príkazový riadok. Obe rádiá potrebujú firmvér v1.18 alebo novší.';
+      'Príkazy sa vykonajú na rádiu tohto kontaktu, nie na vašom. Kontakt to musí najprv povoliť vo svojej aplikácii: menu chatu, nastavenia kontaktu, Povoliť vzdialený príkazový riadok. Obe rádiá potrebujú firmvér v1.18 alebo novší.';
 
   @override
   String remoteCli_noAnswer(String name) {
-    return 'Bez odpovede. $name môže byť mimo dosahu, nemusí ti povoľovať príkazy alebo má starší firmvér. Príkaz sa napriek tomu mohol vykonať.';
+    return 'Bez odpovede. $name môže byť mimo dosahu, nemusí vám povoľovať príkazy alebo má starší firmvér. Príkaz sa napriek tomu mohol vykonať.';
   }
 
   @override
@@ -10288,14 +10288,14 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get contact_remoteCliSubtitle =>
-      'Tento kontakt môže meniť nastavenia tvojho rádia';
+      'Tento kontakt môže meniť nastavenia vášho rádia';
 
   @override
-  String get contact_remoteCliConfirmTitle => 'Dať kontrolu nad tvojím rádiom?';
+  String get contact_remoteCliConfirmTitle => 'Dať kontrolu nad vaším rádiom?';
 
   @override
   String contact_remoteCliConfirmMessage(String name) {
-    return '$name bude môcť cez mesh kedykoľvek spúšťať príkazy na tvojom rádiu, bez toho, aby sa ťa pýtal. Môže zmeniť jeho meno, nastavenia rádia a Bluetooth PIN, prečítať uložené heslo k Wi-Fi a reštartovať ho alebo vypnúť. Povoľ to len niekomu, komu úplne dôveruješ, alebo svojmu druhému rádiu.';
+    return '$name bude môcť cez mesh kedykoľvek spúšťať príkazy na vašom rádiu bez toho, aby sa vás pýtal. Môže zmeniť jeho meno, nastavenia rádia a Bluetooth PIN, prečítať uložené heslo k Wi-Fi a reštartovať ho alebo vypnúť. Povoľte to len niekomu, komu úplne dôverujete, alebo svojmu druhému rádiu.';
   }
 
   @override
@@ -10303,7 +10303,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get contact_remoteCliNotSaved =>
-      'Rádio zmenu nepotvrdilo. Skontroluj prepínač a skús to znova.';
+      'Rádio zmenu nepotvrdilo. Skontrolujte prepínač a skúste to znova.';
 
   @override
   String get contacts_customName => 'Vlastný názov';
