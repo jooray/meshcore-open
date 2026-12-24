@@ -10283,4 +10283,56 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get contacts_useOriginalName => 'Oorspronkelijke naam gebruiken';
+
+  @override
+  String get contacts_selectContacts => 'Contacten selecteren';
+
+  @override
+  String get contacts_exportSelected => 'Exporteren naar JSON';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contacten worden',
+      one: '1 contact wordt',
+    );
+    return '$_temp0 van de radio verplaatst naar Ontdekte contacten. De chatgeschiedenis wordt verwijderd.';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return 'Hieronder zijn favorieten: $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names en nog $count';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      'Je radio voegt sommige van deze contacttypen automatisch toe, dus die contacten komen terug zodra ze weer een advert versturen. Zet automatisch toevoegen uit in de Contactinstellingen om ze verwijderd te houden.';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return '$done van $total verwijderd. De radio heeft de rest niet bevestigd.';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contacten',
+      one: '1 contact',
+    );
+    return '$_temp0 geëxporteerd naar $path';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return 'Contacten exporteren mislukt: $error';
+  }
 }

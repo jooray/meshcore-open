@@ -10193,4 +10193,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contacts_useOriginalName => 'Use original name';
+
+  @override
+  String get contacts_selectContacts => 'Select contacts';
+
+  @override
+  String get contacts_exportSelected => 'Export to JSON';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contacts',
+      one: '1 contact',
+    );
+    return '$_temp0 will move from the radio to Discovered contacts. Chat history will be deleted.';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return 'Favorites among them: $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names and $count more';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      'Your radio auto-adds some of these contact types, so those contacts will come back the next time they advertise. Turn off auto-add in Contacts settings to keep them removed.';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return 'Removed $done of $total. The radio did not confirm the rest.';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contacts',
+      one: '1 contact',
+    );
+    return '$_temp0 exported to $path';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return 'Failed to export contacts: $error';
+  }
 }

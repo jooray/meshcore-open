@@ -10293,4 +10293,56 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get contacts_useOriginalName => 'Eredeti név használata';
+
+  @override
+  String get contacts_selectContacts => 'Névjegyek kijelölése';
+
+  @override
+  String get contacts_exportSelected => 'Exportálás JSON-ba';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count névjegy',
+      one: '1 névjegy',
+    );
+    return '$_temp0 átkerül a rádióról a Felfedezett kapcsolatok közé. A csevegési előzmények törlődnek.';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return 'Kedvencek is vannak köztük: $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names és még $count';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      'A rádiód néhányat ezek közül a névjegytípusok közül automatikusan hozzáad, ezért a következő hirdetésükkor visszakerülnek. Az eltávolítás megtartásához kapcsold ki az automatikus hozzáadást a Névjegyek beállításaiban.';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return '$done / $total eltávolítva. A többit a rádió nem erősítette meg.';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count névjegy',
+      one: '1 névjegy',
+    );
+    return '$_temp0 exportálva ide: $path';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return 'A névjegyek exportálása nem sikerült: $error';
+  }
 }

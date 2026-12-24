@@ -10326,4 +10326,52 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get contacts_useOriginalName => 'Uporabi izvirno ime';
+
+  @override
+  String get contacts_selectContacts => 'Izberi stike';
+
+  @override
+  String get contacts_exportSelected => 'Izvozi v JSON';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stikov bo prestavljenih',
+      few: '$count stiki bodo prestavljeni',
+      two: '$count stika bosta prestavljena',
+      one: '$count stik bo prestavljen',
+    );
+    return '$_temp0 iz radia med odkrite stike. Zgodovina klepeta bo izbrisana.';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return 'Med njimi so priljubljeni: $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names in še $count';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      'Vaš radio samodejno doda nekatere od teh vrst stikov, zato se bodo vrnili, ko bodo naslednjič poslali oglas. Izklopite samodejno dodajanje v nastavitvah stikov, da ostanejo odstranjeni.';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return 'Odstranjeno: $done od $total. Preostalih radio ni potrdil.';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    return 'Izvoženi stiki: $count. Datoteka: $path';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return 'Izvoz stikov ni uspel: $error';
+  }
 }

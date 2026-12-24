@@ -4948,5 +4948,14 @@
   "contacts_customNameHelper": "このアプリ内でのみ表示されます。無線機やメッシュには送信されません。",
   "contacts_originalName": "元の名前",
   "contacts_originalNameValue": "元の名前: {name}",
-  "contacts_useOriginalName": "元の名前を使う"
+  "contacts_useOriginalName": "元の名前を使う",
+  "contacts_selectContacts": "連絡先を選択",
+  "contacts_exportSelected": "JSONにエクスポート",
+  "contacts_removeSelectedConfirm": "{count, plural, other{{count} 件の連絡先}}をラジオから発見された連絡先に移動します。チャット履歴は削除されます。",
+  "contacts_removeSelectedFavorites": "お気に入りが含まれています: {names}",
+  "contacts_andMore": "{names}、他 {count} 件",
+  "contacts_removeSelectedAutoAddNote": "これらのタイプの一部はラジオが自動追加するため、次回アドバートを送信すると再び追加されます。削除したままにするには、連絡先設定で自動追加をオフにしてください。",
+  "contacts_removeSelectedIncomplete": "{total} 件中 {done} 件を削除しました。残りはラジオが確認しませんでした。",
+  "contacts_exported": "連絡先 {count} 件を {path} にエクスポートしました",
+  "contacts_exportFailed": "連絡先をエクスポートできませんでした: {error}"
 }

@@ -5197,5 +5197,14 @@
   "contacts_customNameHelper": "Zobrazuje se jen v této aplikaci. Do rádia ani do sítě se nikdy neposílá.",
   "contacts_originalName": "Původní název",
   "contacts_originalNameValue": "Původní název: {name}",
-  "contacts_useOriginalName": "Použít původní název"
+  "contacts_useOriginalName": "Použít původní název",
+  "contacts_selectContacts": "Vybrat kontakty",
+  "contacts_exportSelected": "Exportovat do JSON",
+  "contacts_removeSelectedConfirm": "{count, plural, one{{count} kontakt se přesune} few{{count} kontakty se přesunou} many{{count} kontaktu se přesune} other{{count} kontaktů se přesune}} z rádia mezi objevené kontakty. Historie chatu bude smazána.",
+  "contacts_removeSelectedFavorites": "Jsou mezi nimi oblíbené: {names}",
+  "contacts_andMore": "{names} a další ({count})",
+  "contacts_removeSelectedAutoAddNote": "Vaše rádio některé z těchto typů kontaktů přidává automaticky, takže se vrátí při jejich příštím advertu. Chcete-li je ponechat odebrané, vypněte automatické přidávání v nastavení Kontaktů.",
+  "contacts_removeSelectedIncomplete": "Odebráno: {done} z {total}. Zbytek rádio nepotvrdilo.",
+  "contacts_exported": "Exportované kontakty: {count}. Soubor: {path}",
+  "contacts_exportFailed": "Kontakty se nepodařilo exportovat: {error}"
 }

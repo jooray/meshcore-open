@@ -10332,4 +10332,56 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get contacts_useOriginalName => 'Usa nome originale';
+
+  @override
+  String get contacts_selectContacts => 'Seleziona contatti';
+
+  @override
+  String get contacts_exportSelected => 'Esporta in JSON';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contatti passeranno',
+      one: '1 contatto passerà',
+    );
+    return '$_temp0 dalla radio a Contatti scoperti. La cronologia della chat verrà eliminata.';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return 'Compresi i preferiti: $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names e altri $count';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      'La tua radio aggiunge automaticamente alcuni di questi tipi di contatto, quindi torneranno alla prossima volta che invieranno un annuncio. Disattiva l\'aggiunta automatica nelle impostazioni dei contatti per mantenerli rimossi.';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return 'Rimossi $done di $total. La radio non ha confermato gli altri.';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contatti esportati',
+      one: '1 contatto esportato',
+    );
+    return '$_temp0 in $path';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return 'Esportazione dei contatti non riuscita: $error';
+  }
 }

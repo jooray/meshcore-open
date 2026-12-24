@@ -10314,4 +10314,52 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get contacts_useOriginalName => 'Použít původní název';
+
+  @override
+  String get contacts_selectContacts => 'Vybrat kontakty';
+
+  @override
+  String get contacts_exportSelected => 'Exportovat do JSON';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kontaktů se přesune',
+      many: '$count kontaktu se přesune',
+      few: '$count kontakty se přesunou',
+      one: '$count kontakt se přesune',
+    );
+    return '$_temp0 z rádia mezi objevené kontakty. Historie chatu bude smazána.';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return 'Jsou mezi nimi oblíbené: $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names a další ($count)';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      'Vaše rádio některé z těchto typů kontaktů přidává automaticky, takže se vrátí při jejich příštím advertu. Chcete-li je ponechat odebrané, vypněte automatické přidávání v nastavení Kontaktů.';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return 'Odebráno: $done z $total. Zbytek rádio nepotvrdilo.';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    return 'Exportované kontakty: $count. Soubor: $path';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return 'Kontakty se nepodařilo exportovat: $error';
+  }
 }

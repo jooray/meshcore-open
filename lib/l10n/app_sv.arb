@@ -4633,5 +4633,14 @@
   "contacts_customNameHelper": "Visas bara i den här appen. Namnet skickas aldrig till radion eller mesh-nätet.",
   "contacts_originalName": "Ursprungligt namn",
   "contacts_originalNameValue": "Ursprungligt namn: {name}",
-  "contacts_useOriginalName": "Använd ursprungligt namn"
+  "contacts_useOriginalName": "Använd ursprungligt namn",
+  "contacts_selectContacts": "Markera kontakter",
+  "contacts_exportSelected": "Exportera till JSON",
+  "contacts_removeSelectedConfirm": "{count, plural, =1{1 kontakt} other{{count} kontakter}} flyttas från radion till Upptäckta kontakter. Chatthistoriken tas bort.",
+  "contacts_removeSelectedFavorites": "Bland dem finns favoriter: {names}",
+  "contacts_andMore": "{names} och {count} till",
+  "contacts_removeSelectedAutoAddNote": "Din radio lägger automatiskt till vissa av dessa kontakttyper, så de kommer tillbaka nästa gång de skickar en annons. Stäng av automatiskt tillägg i kontaktinställningarna för att behålla dem borttagna.",
+  "contacts_removeSelectedIncomplete": "{done} av {total} togs bort. Radion bekräftade inte resten.",
+  "contacts_exported": "{count, plural, =1{1 kontakt} other{{count} kontakter}} exporterades till {path}",
+  "contacts_exportFailed": "Det gick inte att exportera kontakter: {error}"
 }

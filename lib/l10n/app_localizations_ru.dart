@@ -10374,4 +10374,52 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get contacts_useOriginalName => 'Вернуть исходное имя';
+
+  @override
+  String get contacts_selectContacts => 'Выбрать контакты';
+
+  @override
+  String get contacts_exportSelected => 'Экспортировать в JSON';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count контакта будут перемещены',
+      many: '$count контактов будут перемещены',
+      few: '$count контакта будут перемещены',
+      one: '$count контакт будет перемещён',
+    );
+    return '$_temp0 с радио в «Обнаруженные контакты». История чата будет удалена.';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return 'Среди них есть избранные: $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names и ещё $count';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      'Ваше радио автоматически добавляет некоторые из этих типов контактов, поэтому они вернутся при следующем анонсировании. Отключите автодобавление в настройках контактов, чтобы они не появлялись.';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return 'Удалено: $done из $total. Остальные радио не подтвердило.';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    return 'Экспортировано контактов: $count. Файл: $path';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return 'Не удалось экспортировать контакты: $error';
+  }
 }

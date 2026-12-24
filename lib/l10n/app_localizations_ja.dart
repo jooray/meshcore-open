@@ -9879,4 +9879,49 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get contacts_useOriginalName => '元の名前を使う';
+
+  @override
+  String get contacts_selectContacts => '連絡先を選択';
+
+  @override
+  String get contacts_exportSelected => 'JSONにエクスポート';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件の連絡先',
+    );
+    return '$_temp0をラジオから発見された連絡先に移動します。チャット履歴は削除されます。';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return 'お気に入りが含まれています: $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names、他 $count 件';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      'これらのタイプの一部はラジオが自動追加するため、次回アドバートを送信すると再び追加されます。削除したままにするには、連絡先設定で自動追加をオフにしてください。';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return '$total 件中 $done 件を削除しました。残りはラジオが確認しませんでした。';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    return '連絡先 $count 件を $path にエクスポートしました';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return '連絡先をエクスポートできませんでした: $error';
+  }
 }

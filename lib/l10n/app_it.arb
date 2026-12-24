@@ -4710,5 +4710,14 @@
   "contacts_customNameHelper": "Visibile solo in questa app. Non viene mai inviato alla radio o alla rete mesh.",
   "contacts_originalName": "Nome originale",
   "contacts_originalNameValue": "Nome originale: {name}",
-  "contacts_useOriginalName": "Usa nome originale"
+  "contacts_useOriginalName": "Usa nome originale",
+  "contacts_selectContacts": "Seleziona contatti",
+  "contacts_exportSelected": "Esporta in JSON",
+  "contacts_removeSelectedConfirm": "{count, plural, =1{1 contatto passerà} other{{count} contatti passeranno}} dalla radio a Contatti scoperti. La cronologia della chat verrà eliminata.",
+  "contacts_removeSelectedFavorites": "Compresi i preferiti: {names}",
+  "contacts_andMore": "{names} e altri {count}",
+  "contacts_removeSelectedAutoAddNote": "La tua radio aggiunge automaticamente alcuni di questi tipi di contatto, quindi torneranno alla prossima volta che invieranno un annuncio. Disattiva l'aggiunta automatica nelle impostazioni dei contatti per mantenerli rimossi.",
+  "contacts_removeSelectedIncomplete": "Rimossi {done} di {total}. La radio non ha confermato gli altri.",
+  "contacts_exported": "{count, plural, =1{1 contatto esportato} other{{count} contatti esportati}} in {path}",
+  "contacts_exportFailed": "Esportazione dei contatti non riuscita: {error}"
 }

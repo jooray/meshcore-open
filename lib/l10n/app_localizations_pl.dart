@@ -10390,4 +10390,52 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get contacts_useOriginalName => 'Użyj oryginalnej nazwy';
+
+  @override
+  String get contacts_selectContacts => 'Wybierz kontakty';
+
+  @override
+  String get contacts_exportSelected => 'Eksportuj do JSON';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kontaktu trafi',
+      many: '$count kontaktów trafi',
+      few: '$count kontakty trafią',
+      one: '$count kontakt trafi',
+    );
+    return '$_temp0 z radia do Odkrytych kontaktów. Historia czatu zostanie usunięta.';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return 'W tym ulubione: $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names i jeszcze $count';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      'Twoje radio automatycznie dodaje niektóre z tych typów kontaktów, więc wrócą przy następnym rozgłoszeniu. Wyłącz automatyczne dodawanie w ustawieniach Kontaktów, aby usunąć je na stałe.';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return 'Usunięto $done z $total. Radio nie potwierdziło pozostałych.';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    return 'Wyeksportowane kontakty: $count. Plik: $path';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return 'Nie udało się wyeksportować kontaktów: $error';
+  }
 }

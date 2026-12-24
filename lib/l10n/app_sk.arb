@@ -4638,5 +4638,14 @@
   "contacts_customNameHelper": "Zobrazuje sa len v tejto aplikácii. Do rádia ani do siete sa nikdy neposiela.",
   "contacts_originalName": "Pôvodný názov",
   "contacts_originalNameValue": "Pôvodný názov: {name}",
-  "contacts_useOriginalName": "Použiť pôvodný názov"
+  "contacts_useOriginalName": "Použiť pôvodný názov",
+  "contacts_selectContacts": "Vybrať kontakty",
+  "contacts_exportSelected": "Exportovať do JSON",
+  "contacts_removeSelectedConfirm": "{count, plural, one{{count} kontakt sa presunie} few{{count} kontakty sa presunú} many{{count} kontaktu sa presunie} other{{count} kontaktov sa presunie}} z rádia medzi objavené kontakty. História chatu bude vymazaná.",
+  "contacts_removeSelectedFavorites": "Sú medzi nimi obľúbené: {names}",
+  "contacts_andMore": "{names} a ďalšie ({count})",
+  "contacts_removeSelectedAutoAddNote": "Vaše rádio niektoré z týchto typov kontaktov pridáva automaticky, preto sa vrátia pri ich ďalšom inzeráte. Ak ich chcete ponechať odstránené, vypnite automatické pridávanie v nastaveniach kontaktov.",
+  "contacts_removeSelectedIncomplete": "Odstránené: {done} z {total}. Zvyšok rádio nepotvrdilo.",
+  "contacts_exported": "Exportované kontakty: {count}. Súbor: {path}",
+  "contacts_exportFailed": "Kontakty sa nepodarilo exportovať: {error}"
 }

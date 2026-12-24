@@ -4477,5 +4477,14 @@
   "contacts_customNameHelper": "Alleen zichtbaar in deze app. De naam wordt nooit naar de radio of het mesh-netwerk gestuurd.",
   "contacts_originalName": "Oorspronkelijke naam",
   "contacts_originalNameValue": "Oorspronkelijke naam: {name}",
-  "contacts_useOriginalName": "Oorspronkelijke naam gebruiken"
+  "contacts_useOriginalName": "Oorspronkelijke naam gebruiken",
+  "contacts_selectContacts": "Contacten selecteren",
+  "contacts_exportSelected": "Exporteren naar JSON",
+  "contacts_removeSelectedConfirm": "{count, plural, =1{1 contact wordt} other{{count} contacten worden}} van de radio verplaatst naar Ontdekte contacten. De chatgeschiedenis wordt verwijderd.",
+  "contacts_removeSelectedFavorites": "Hieronder zijn favorieten: {names}",
+  "contacts_andMore": "{names} en nog {count}",
+  "contacts_removeSelectedAutoAddNote": "Je radio voegt sommige van deze contacttypen automatisch toe, dus die contacten komen terug zodra ze weer een advert versturen. Zet automatisch toevoegen uit in de Contactinstellingen om ze verwijderd te houden.",
+  "contacts_removeSelectedIncomplete": "{done} van {total} verwijderd. De radio heeft de rest niet bevestigd.",
+  "contacts_exported": "{count, plural, =1{1 contact} other{{count} contacten}} geëxporteerd naar {path}",
+  "contacts_exportFailed": "Contacten exporteren mislukt: {error}"
 }

@@ -10303,6 +10303,58 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get contacts_useOriginalName => 'Usar nome original';
+
+  @override
+  String get contacts_selectContacts => 'Selecionar contatos';
+
+  @override
+  String get contacts_exportSelected => 'Exportar para JSON';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contatos passarão',
+      one: '1 contato passará',
+    );
+    return '$_temp0 do rádio para os contatos descobertos. O histórico do chat será excluído.';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return 'Inclui favoritos: $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names e mais $count';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      'O seu rádio adiciona automaticamente alguns destes tipos de contato, por isso eles voltarão na próxima vez que enviarem um anúncio. Desative a adição automática nas configurações de Contatos para mantê-los removidos.';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return 'Removidos $done de $total. O rádio não confirmou o resto.';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contatos exportados',
+      one: '1 contato exportado',
+    );
+    return '$_temp0 para $path';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return 'Falha ao exportar contatos: $error';
+  }
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -20320,4 +20372,56 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get contacts_useOriginalName => 'Usar nome original';
+
+  @override
+  String get contacts_selectContacts => 'Selecionar contactos';
+
+  @override
+  String get contacts_exportSelected => 'Exportar para JSON';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contactos passarão',
+      one: '1 contacto passará',
+    );
+    return '$_temp0 do rádio para os contactos descobertos. O histórico de conversa será eliminado.';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return 'Inclui favoritos: $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names e mais $count';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      'O seu rádio adiciona automaticamente alguns destes tipos de contacto, por isso voltarão na próxima vez que enviarem um anúncio. Desative a adição automática nas definições de Contactos para os manter removidos.';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return 'Removidos $done de $total. O rádio não confirmou o resto.';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contactos exportados',
+      one: '1 contacto exportado',
+    );
+    return '$_temp0 para $path';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return 'Falha ao exportar contactos: $error';
+  }
 }

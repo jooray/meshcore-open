@@ -10384,4 +10384,52 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get contacts_useOriginalName => 'Повернути початкову назву';
+
+  @override
+  String get contacts_selectContacts => 'Вибрати контакти';
+
+  @override
+  String get contacts_exportSelected => 'Експортувати в JSON';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count контакту буде переміщено',
+      many: '$count контактів буде переміщено',
+      few: '$count контакти буде переміщено',
+      one: '$count контакт буде переміщено',
+    );
+    return '$_temp0 з радіо до «Виявлені контакти». Історія чату буде видалена.';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return 'Серед них є вибрані: $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names та ще $count';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      'Ваше радіо автоматично додає деякі з цих типів контактів, тож вони повернуться, коли наступного разу надішлють advert. Вимкніть автододавання в налаштуваннях контактів, щоб вони залишилися видаленими.';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return 'Видалено: $done з $total. Решту радіо не підтвердило.';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    return 'Експортовано контактів: $count. Файл: $path';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return 'Не вдалося експортувати контакти: $error';
+  }
 }

@@ -4772,5 +4772,14 @@
   "contacts_customNameHelper": "Solo se muestra en esta aplicación. Nunca se envía a la radio ni a la malla.",
   "contacts_originalName": "Nombre original",
   "contacts_originalNameValue": "Nombre original: {name}",
-  "contacts_useOriginalName": "Usar nombre original"
+  "contacts_useOriginalName": "Usar nombre original",
+  "contacts_selectContacts": "Seleccionar contactos",
+  "contacts_exportSelected": "Exportar a JSON",
+  "contacts_removeSelectedConfirm": "{count, plural, one{1 contacto pasará} other{{count} contactos pasarán}} de la radio a Contactos descubiertos. Se eliminará el historial del chat.",
+  "contacts_removeSelectedFavorites": "Incluye favoritos: {names}",
+  "contacts_andMore": "{names} y {count} más",
+  "contacts_removeSelectedAutoAddNote": "Tu radio añade automáticamente algunos de estos tipos de contacto, así que volverán la próxima vez que envíen un anuncio. Desactiva la adición automática en los ajustes de Contactos para mantenerlos eliminados.",
+  "contacts_removeSelectedIncomplete": "Eliminados {done} de {total}. La radio no confirmó el resto.",
+  "contacts_exported": "{count, plural, one{1 contacto exportado} other{{count} contactos exportados}} a {path}",
+  "contacts_exportFailed": "No se pudieron exportar los contactos: {error}"
 }

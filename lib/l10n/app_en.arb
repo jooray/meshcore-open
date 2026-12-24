@@ -7557,5 +7557,80 @@
   "contacts_useOriginalName": "Use original name",
   "@contacts_useOriginalName": {
     "description": "Button that removes a contact's custom name"
+  },
+  "contacts_selectContacts": "Select contacts",
+  "@contacts_selectContacts": {
+    "description": "Menu entry that starts selecting several contacts"
+  },
+  "contacts_exportSelected": "Export to JSON",
+  "@contacts_exportSelected": {
+    "description": "Tooltip of the button that exports the selected contacts to a JSON file"
+  },
+  "contacts_removeSelectedConfirm": "{count, plural, =1{1 contact} other{{count} contacts}} will move from the radio to Discovered contacts. Chat history will be deleted.",
+  "@contacts_removeSelectedConfirm": {
+    "description": "Body of the dialog before removing the selected contacts from the radio",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contacts_removeSelectedFavorites": "Favorites among them: {names}",
+  "@contacts_removeSelectedFavorites": {
+    "description": "Warning in the dialog before removing the selected contacts: which of them are favorites",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "contacts_andMore": "{names} and {count} more",
+  "@contacts_andMore": {
+    "description": "A shortened list of names followed by how many were left out",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contacts_removeSelectedAutoAddNote": "Your radio auto-adds some of these contact types, so those contacts will come back the next time they advertise. Turn off auto-add in Contacts settings to keep them removed.",
+  "@contacts_removeSelectedAutoAddNote": {
+    "description": "Warning in the dialog before removing the selected contacts"
+  },
+  "contacts_removeSelectedIncomplete": "Removed {done} of {total}. The radio did not confirm the rest.",
+  "@contacts_removeSelectedIncomplete": {
+    "description": "Shown when the radio stopped confirming while the selected contacts were being removed",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "contacts_exported": "{count, plural, =1{1 contact} other{{count} contacts}} exported to {path}",
+  "@contacts_exported": {
+    "description": "Shown after the selected contacts were exported",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "contacts_exportFailed": "Failed to export contacts: {error}",
+  "@contacts_exportFailed": {
+    "description": "Shown when exporting the selected contacts failed",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   }
 }

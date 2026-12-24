@@ -826,6 +826,28 @@ class MeshCoreConnector extends ChangeNotifier {
     return _discoveryContactStore.exportContactsJson(_discoveredContacts);
   }
 
+  /// Exports saved [contacts] in the discovered-contacts format, so
+  /// [importDiscoveredContactsJson] can read them. Only what the node itself
+  /// advertises is written: no flags (favorite, telemetry permissions), no
+  /// message times, no raw frame (it can hold the path), and no position that
+  /// came from a telemetry reply.
+  String exportContactsJson(List<Contact> contacts) {
+    return _discoveryContactStore.exportContactsJson([
+      for (final c in contacts)
+        Contact(
+          publicKey: c.publicKey,
+          name: c.name,
+          type: c.type,
+          pathLength: -1,
+          path: Uint8List(0),
+          latitude: c.telemetryFixAt == null ? c.latitude : null,
+          longitude: c.telemetryFixAt == null ? c.longitude : null,
+          lastSeen: c.lastSeen,
+          isActive: false,
+        ),
+    ]);
+  }
+
   /// Imports an export file into this radio's discovered contacts. Throws
   /// [FormatException] when the file is not a contacts list.
   Future<DiscoveredContactsImportResult> importDiscoveredContactsJson(

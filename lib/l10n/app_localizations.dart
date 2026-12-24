@@ -17023,6 +17023,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use original name'**
   String get contacts_useOriginalName;
+
+  /// Menu entry that starts selecting several contacts
+  ///
+  /// In en, this message translates to:
+  /// **'Select contacts'**
+  String get contacts_selectContacts;
+
+  /// Tooltip of the button that exports the selected contacts to a JSON file
+  ///
+  /// In en, this message translates to:
+  /// **'Export to JSON'**
+  String get contacts_exportSelected;
+
+  /// Body of the dialog before removing the selected contacts from the radio
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 contact} other{{count} contacts}} will move from the radio to Discovered contacts. Chat history will be deleted.'**
+  String contacts_removeSelectedConfirm(int count);
+
+  /// Warning in the dialog before removing the selected contacts: which of them are favorites
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites among them: {names}'**
+  String contacts_removeSelectedFavorites(String names);
+
+  /// A shortened list of names followed by how many were left out
+  ///
+  /// In en, this message translates to:
+  /// **'{names} and {count} more'**
+  String contacts_andMore(String names, int count);
+
+  /// Warning in the dialog before removing the selected contacts
+  ///
+  /// In en, this message translates to:
+  /// **'Your radio auto-adds some of these contact types, so those contacts will come back the next time they advertise. Turn off auto-add in Contacts settings to keep them removed.'**
+  String get contacts_removeSelectedAutoAddNote;
+
+  /// Shown when the radio stopped confirming while the selected contacts were being removed
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {done} of {total}. The radio did not confirm the rest.'**
+  String contacts_removeSelectedIncomplete(int done, int total);
+
+  /// Shown after the selected contacts were exported
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 contact} other{{count} contacts}} exported to {path}'**
+  String contacts_exported(int count, String path);
+
+  /// Shown when exporting the selected contacts failed
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to export contacts: {error}'**
+  String contacts_exportFailed(String error);
 }
 
 class _AppLocalizationsDelegate

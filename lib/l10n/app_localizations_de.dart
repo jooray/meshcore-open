@@ -10340,4 +10340,56 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get contacts_useOriginalName => 'Originalname verwenden';
+
+  @override
+  String get contacts_selectContacts => 'Kontakte auswählen';
+
+  @override
+  String get contacts_exportSelected => 'Als JSON exportieren';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kontakte werden',
+      one: '1 Kontakt wird',
+    );
+    return '$_temp0 vom Funkgerät zu „Entdeckte Kontakte“ verschoben. Der Chatverlauf wird gelöscht.';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return 'Darunter Favoriten: $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names und $count weitere';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      'Ihr Funkgerät fügt einige dieser Kontakttypen automatisch hinzu, daher kommen diese Kontakte beim nächsten Advert zurück. Deaktivieren Sie in den Kontakteinstellungen das automatische Hinzufügen, um sie entfernt zu lassen.';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return '$done von $total entfernt. Den Rest hat das Funkgerät nicht bestätigt.';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kontakte',
+      one: '1 Kontakt',
+    );
+    return '$_temp0 nach $path exportiert';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return 'Kontakte konnten nicht exportiert werden: $error';
+  }
 }
