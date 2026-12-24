@@ -4480,5 +4480,11 @@
   "channels_gameNoticesDefault": "Enligt appens inställning",
   "chess_moveConfirmTitle": "Spela detta drag?",
   "chess_moveConfirmBody": "Är du säker på att du vill spela {move}?",
-  "chess_moveConfirmPlay": "Spela draget"
+  "chess_moveConfirmPlay": "Spela draget",
+  "link_invalid": "Den här MeshCore-länken är ogiltig",
+  "link_addContactConfirm": "Lägga till kontakten i din radio?",
+  "link_trustHint": "Det här kommer från en länk utanför appen. Lägg bara till det om du litar på källan.",
+  "link_connectToAdd": "Anslut till din radio för att lägga till det.",
+  "link_waitingForRadio": "Väntar på radion...",
+  "link_contactExists": "\"{name}\" finns redan bland dina kontakter"
 }

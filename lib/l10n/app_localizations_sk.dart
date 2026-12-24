@@ -10021,4 +10021,25 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get link_invalid => 'Tento odkaz MeshCore nie je platný';
+
+  @override
+  String get link_addContactConfirm => 'Pridať tento kontakt do rádia?';
+
+  @override
+  String get link_trustHint =>
+      'Prišlo to z odkazu mimo aplikácie. Pridajte to, len ak zdroju dôverujete.';
+
+  @override
+  String get link_connectToAdd => 'Ak to chcete pridať, pripojte sa k rádiu.';
+
+  @override
+  String get link_waitingForRadio => 'Čaká sa na rádio...';
+
+  @override
+  String link_contactExists(String name) {
+    return '„$name“ už máte v kontaktoch';
+  }
 }

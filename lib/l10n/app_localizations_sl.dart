@@ -10026,4 +10026,25 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get link_invalid => 'Ta povezava MeshCore ni veljavna';
+
+  @override
+  String get link_addContactConfirm => 'Želite ta stik dodati v radio?';
+
+  @override
+  String get link_trustHint =>
+      'To je prišlo s povezave zunaj aplikacije. Dodajte le, če zaupate viru.';
+
+  @override
+  String get link_connectToAdd => 'Za dodajanje se povežite z radiem.';
+
+  @override
+  String get link_waitingForRadio => 'Čakanje na radio...';
+
+  @override
+  String link_contactExists(String name) {
+    return '»$name« je že med vašimi stiki';
+  }
 }

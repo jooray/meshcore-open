@@ -10023,4 +10023,26 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get link_invalid => 'Тази MeshCore връзка е невалидна';
+
+  @override
+  String get link_addContactConfirm =>
+      'Да се добави ли този контакт в радиото?';
+
+  @override
+  String get link_trustHint =>
+      'Това идва от връзка извън приложението. Добавете го само ако имате доверие на източника.';
+
+  @override
+  String get link_connectToAdd => 'Свържете се с радиото, за да го добавите.';
+
+  @override
+  String get link_waitingForRadio => 'Изчакване на радиото...';
+
+  @override
+  String link_contactExists(String name) {
+    return '„$name“ вече е в контактите ви';
+  }
 }

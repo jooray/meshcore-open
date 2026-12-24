@@ -9993,4 +9993,25 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get link_invalid => 'Ez a MeshCore hivatkozás érvénytelen';
+
+  @override
+  String get link_addContactConfirm => 'Hozzáadja ezt a névjegyet a rádióhoz?';
+
+  @override
+  String get link_trustHint =>
+      'Ez egy alkalmazáson kívüli hivatkozásból érkezett. Csak akkor adja hozzá, ha megbízik a forrásában.';
+
+  @override
+  String get link_connectToAdd => 'A hozzáadáshoz csatlakozzon a rádióhoz.';
+
+  @override
+  String get link_waitingForRadio => 'Várakozás a rádióra...';
+
+  @override
+  String link_contactExists(String name) {
+    return '„$name” már szerepel a névjegyek között';
+  }
 }

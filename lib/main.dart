@@ -28,6 +28,7 @@ import 'services/received_image_blob_store_factory.dart';
 import 'services/received_image_store.dart';
 import 'services/scroll_capture_service.dart';
 import 'services/storage_service.dart';
+import 'services/meshcore_link_handler.dart';
 import 'services/message_filter/message_filter_service.dart';
 import 'services/message_retry_service.dart';
 import 'services/path_history_service.dart';
@@ -491,6 +492,11 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
         connector: widget.connector,
         notifications: NotificationService(),
       );
+  late final MeshCoreLinkHandler _linkHandler = MeshCoreLinkHandler(
+    navigatorKey: _navigatorKey,
+    connector: widget.connector,
+    links: MeshCoreLinkHandler.platformLinks(),
+  );
 
   // Chosen once: the settings Consumer below rebuilds MaterialApp, and a new
   // home there would replace the route the user is on.
@@ -503,6 +509,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _notificationNavigator.attach();
+    _linkHandler.attach();
     _imageSweepTimer = Timer.periodic(
       _kImageSweepInterval,
       (_) => widget.imageReassembler.evictExpired(),
@@ -512,6 +519,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
   @override
   void dispose() {
     _notificationNavigator.dispose();
+    _linkHandler.dispose();
     _imageSweepTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -588,6 +596,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
           final customTheme = settingsService.activeCustomTheme;
           return MaterialApp(
             navigatorKey: _navigatorKey,
+            navigatorObservers: [_linkHandler.routeObserver],
             title: 'MeshCore Open',
             debugShowCheckedModeBanner: false,
             localizationsDelegates: const [

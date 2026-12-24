@@ -2702,5 +2702,11 @@
   "channels_gameNoticesDefault": "Conforme a definição da aplicação",
   "chess_moveConfirmTitle": "Jogar este lance?",
   "chess_moveConfirmBody": "Tem a certeza de que quer jogar {move}?",
-  "chess_moveConfirmPlay": "Jogar"
+  "chess_moveConfirmPlay": "Jogar",
+  "link_invalid": "Esta ligação MeshCore não é válida",
+  "link_addContactConfirm": "Adicionar este contacto ao seu rádio?",
+  "link_trustHint": "Isto veio de uma ligação exterior à aplicação. Adicione apenas se confiar na origem.",
+  "link_connectToAdd": "Ligue-se ao rádio para adicionar.",
+  "link_waitingForRadio": "A aguardar o rádio...",
+  "link_contactExists": "\"{name}\" já está nos seus contactos"
 }

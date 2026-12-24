@@ -4557,5 +4557,11 @@
   "channels_gameNoticesDefault": "Secondo l'impostazione dell'app",
   "chess_moveConfirmTitle": "Giocare questa mossa?",
   "chess_moveConfirmBody": "Vuoi davvero giocare {move}?",
-  "chess_moveConfirmPlay": "Gioca la mossa"
+  "chess_moveConfirmPlay": "Gioca la mossa",
+  "link_invalid": "Questo link MeshCore non è valido",
+  "link_addContactConfirm": "Aggiungere questo contatto alla radio?",
+  "link_trustHint": "Proviene da un link esterno all'app. Aggiungilo solo se ti fidi della fonte.",
+  "link_connectToAdd": "Connettiti alla radio per aggiungerlo.",
+  "link_waitingForRadio": "In attesa della radio...",
+  "link_contactExists": "\"{name}\" è già nei tuoi contatti"
 }

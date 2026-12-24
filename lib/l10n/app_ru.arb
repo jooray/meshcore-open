@@ -3727,5 +3727,11 @@
   "channels_gameNoticesDefault": "Как в настройках приложения",
   "chess_moveConfirmTitle": "Сделать этот ход?",
   "chess_moveConfirmBody": "Вы уверены, что хотите сыграть {move}?",
-  "chess_moveConfirmPlay": "Сделать ход"
+  "chess_moveConfirmPlay": "Сделать ход",
+  "link_invalid": "Эта ссылка MeshCore недействительна",
+  "link_addContactConfirm": "Добавить этот контакт в радио?",
+  "link_trustHint": "Это пришло по ссылке извне приложения. Добавляйте, только если доверяете источнику.",
+  "link_connectToAdd": "Подключитесь к радио, чтобы добавить.",
+  "link_waitingForRadio": "Ожидание радио...",
+  "link_contactExists": "«{name}» уже есть в ваших контактах"
 }

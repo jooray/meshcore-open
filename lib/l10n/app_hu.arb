@@ -4524,5 +4524,11 @@
   "channels_gameNoticesDefault": "Az alkalmazás alapértelmezése",
   "chess_moveConfirmTitle": "Meglépi ezt a lépést?",
   "chess_moveConfirmBody": "Biztosan ezt szeretnéd lépni: {move}?",
-  "chess_moveConfirmPlay": "Lépés"
+  "chess_moveConfirmPlay": "Lépés",
+  "link_invalid": "Ez a MeshCore hivatkozás érvénytelen",
+  "link_addContactConfirm": "Hozzáadja ezt a névjegyet a rádióhoz?",
+  "link_trustHint": "Ez egy alkalmazáson kívüli hivatkozásból érkezett. Csak akkor adja hozzá, ha megbízik a forrásában.",
+  "link_connectToAdd": "A hozzáadáshoz csatlakozzon a rádióhoz.",
+  "link_waitingForRadio": "Várakozás a rádióra...",
+  "link_contactExists": "„{name}” már szerepel a névjegyek között"
 }

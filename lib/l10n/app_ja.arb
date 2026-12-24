@@ -4795,5 +4795,11 @@
   "channels_gameNoticesDefault": "アプリの初期設定に従う",
   "chess_moveConfirmTitle": "この手を指しますか？",
   "chess_moveConfirmBody": "{move} を指してよろしいですか？",
-  "chess_moveConfirmPlay": "指す"
+  "chess_moveConfirmPlay": "指す",
+  "link_invalid": "このMeshCoreリンクは無効です",
+  "link_addContactConfirm": "この連絡先を無線機に追加しますか？",
+  "link_trustHint": "これはアプリ外のリンクから開かれました。提供元を信頼できる場合のみ追加してください。",
+  "link_connectToAdd": "追加するには無線機に接続してください。",
+  "link_waitingForRadio": "無線機を待っています...",
+  "link_contactExists": "「{name}」はすでに連絡先にあります"
 }

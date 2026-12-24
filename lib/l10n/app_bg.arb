@@ -4423,5 +4423,11 @@
   "channels_gameNoticesDefault": "По настройката на приложението",
   "chess_moveConfirmTitle": "Да изиграете ли този ход?",
   "chess_moveConfirmBody": "Сигурни ли сте, че искате да изиграете {move}?",
-  "chess_moveConfirmPlay": "Изиграй хода"
+  "chess_moveConfirmPlay": "Изиграй хода",
+  "link_invalid": "Тази MeshCore връзка е невалидна",
+  "link_addContactConfirm": "Да се добави ли този контакт в радиото?",
+  "link_trustHint": "Това идва от връзка извън приложението. Добавете го само ако имате доверие на източника.",
+  "link_connectToAdd": "Свържете се с радиото, за да го добавите.",
+  "link_waitingForRadio": "Изчакване на радиото...",
+  "link_contactExists": "„{name}“ вече е в контактите ви"
 }

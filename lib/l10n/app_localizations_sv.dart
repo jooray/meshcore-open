@@ -9941,4 +9941,26 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get link_invalid => 'Den här MeshCore-länken är ogiltig';
+
+  @override
+  String get link_addContactConfirm => 'Lägga till kontakten i din radio?';
+
+  @override
+  String get link_trustHint =>
+      'Det här kommer från en länk utanför appen. Lägg bara till det om du litar på källan.';
+
+  @override
+  String get link_connectToAdd =>
+      'Anslut till din radio för att lägga till det.';
+
+  @override
+  String get link_waitingForRadio => 'Väntar på radion...';
+
+  @override
+  String link_contactExists(String name) {
+    return '\"$name\" finns redan bland dina kontakter';
+  }
 }

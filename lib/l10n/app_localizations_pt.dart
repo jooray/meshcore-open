@@ -10003,6 +10003,27 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get link_invalid => 'Este link do MeshCore não é válido';
+
+  @override
+  String get link_addContactConfirm => 'Adicionar este contato ao seu rádio?';
+
+  @override
+  String get link_trustHint =>
+      'Isto veio de um link de fora do aplicativo. Adicione somente se você confia na origem.';
+
+  @override
+  String get link_connectToAdd => 'Conecte-se ao rádio para adicionar.';
+
+  @override
+  String get link_waitingForRadio => 'Aguardando o rádio...';
+
+  @override
+  String link_contactExists(String name) {
+    return '\"$name\" já está nos seus contatos';
+  }
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -19840,4 +19861,25 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get chess_moveConfirmPlay => 'Jogar';
+
+  @override
+  String get link_invalid => 'Esta ligação MeshCore não é válida';
+
+  @override
+  String get link_addContactConfirm => 'Adicionar este contacto ao seu rádio?';
+
+  @override
+  String get link_trustHint =>
+      'Isto veio de uma ligação exterior à aplicação. Adicione apenas se confiar na origem.';
+
+  @override
+  String get link_connectToAdd => 'Ligue-se ao rádio para adicionar.';
+
+  @override
+  String get link_waitingForRadio => 'A aguardar o rádio...';
+
+  @override
+  String link_contactExists(String name) {
+    return '\"$name\" já está nos seus contactos';
+  }
 }

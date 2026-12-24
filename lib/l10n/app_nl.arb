@@ -4324,5 +4324,11 @@
   "channels_gameNoticesDefault": "Volgens de app-instelling",
   "chess_moveConfirmTitle": "Deze zet spelen?",
   "chess_moveConfirmBody": "Weet je zeker dat je {move} wilt spelen?",
-  "chess_moveConfirmPlay": "Zet spelen"
+  "chess_moveConfirmPlay": "Zet spelen",
+  "link_invalid": "Deze MeshCore-link is ongeldig",
+  "link_addContactConfirm": "Dit contact aan je radio toevoegen?",
+  "link_trustHint": "Dit komt van een link buiten de app. Voeg het alleen toe als je de bron vertrouwt.",
+  "link_connectToAdd": "Maak verbinding met je radio om het toe te voegen.",
+  "link_waitingForRadio": "Wachten op de radio...",
+  "link_contactExists": "\"{name}\" staat al in je contacten"
 }

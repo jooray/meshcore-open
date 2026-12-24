@@ -4619,5 +4619,11 @@
   "channels_gameNoticesDefault": "Según el ajuste de la aplicación",
   "chess_moveConfirmTitle": "¿Jugar esta jugada?",
   "chess_moveConfirmBody": "¿Seguro que quieres jugar {move}?",
-  "chess_moveConfirmPlay": "Jugar"
+  "chess_moveConfirmPlay": "Jugar",
+  "link_invalid": "Este enlace de MeshCore no es válido",
+  "link_addContactConfirm": "¿Añadir este contacto a tu radio?",
+  "link_trustHint": "Esto viene de un enlace externo a la aplicación. Añádelo solo si confías en su origen.",
+  "link_connectToAdd": "Conéctate a tu radio para añadirlo.",
+  "link_waitingForRadio": "Esperando a la radio...",
+  "link_contactExists": "«{name}» ya está en tus contactos"
 }

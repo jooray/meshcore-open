@@ -9589,4 +9589,24 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get link_invalid => 'このMeshCoreリンクは無効です';
+
+  @override
+  String get link_addContactConfirm => 'この連絡先を無線機に追加しますか？';
+
+  @override
+  String get link_trustHint => 'これはアプリ外のリンクから開かれました。提供元を信頼できる場合のみ追加してください。';
+
+  @override
+  String get link_connectToAdd => '追加するには無線機に接続してください。';
+
+  @override
+  String get link_waitingForRadio => '無線機を待っています...';
+
+  @override
+  String link_contactExists(String name) {
+    return '「$name」はすでに連絡先にあります';
+  }
 }

@@ -10038,4 +10038,27 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get link_invalid => 'Dieser MeshCore-Link ist ungültig';
+
+  @override
+  String get link_addContactConfirm =>
+      'Diesen Kontakt zum Funkgerät hinzufügen?';
+
+  @override
+  String get link_trustHint =>
+      'Das kommt von einem Link außerhalb der App. Füge es nur hinzu, wenn du der Quelle vertraust.';
+
+  @override
+  String get link_connectToAdd =>
+      'Verbinde dich zum Hinzufügen mit deinem Funkgerät.';
+
+  @override
+  String get link_waitingForRadio => 'Warten auf das Funkgerät...';
+
+  @override
+  String link_contactExists(String name) {
+    return '„$name“ ist bereits in deinen Kontakten';
+  }
 }

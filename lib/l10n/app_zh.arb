@@ -4490,5 +4490,11 @@
   "channels_gameNoticesDefault": "使用应用默认设置",
   "chess_moveConfirmTitle": "走这一步？",
   "chess_moveConfirmBody": "确定要走 {move} 吗？",
-  "chess_moveConfirmPlay": "走棋"
+  "chess_moveConfirmPlay": "走棋",
+  "link_invalid": "此 MeshCore 链接无效",
+  "link_addContactConfirm": "将此联系人添加到您的电台？",
+  "link_trustHint": "此内容来自应用外部的链接。请仅在信任来源时添加。",
+  "link_connectToAdd": "请连接电台以添加。",
+  "link_waitingForRadio": "正在等待电台...",
+  "link_contactExists": "“{name}”已在您的联系人中"
 }

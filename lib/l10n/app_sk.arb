@@ -4485,5 +4485,11 @@
   "channels_gameNoticesDefault": "Podľa nastavenia aplikácie",
   "chess_moveConfirmTitle": "Zahrať tento ťah?",
   "chess_moveConfirmBody": "Naozaj chcete zahrať {move}?",
-  "chess_moveConfirmPlay": "Zahrať ťah"
+  "chess_moveConfirmPlay": "Zahrať ťah",
+  "link_invalid": "Tento odkaz MeshCore nie je platný",
+  "link_addContactConfirm": "Pridať tento kontakt do rádia?",
+  "link_trustHint": "Prišlo to z odkazu mimo aplikácie. Pridajte to, len ak zdroju dôverujete.",
+  "link_connectToAdd": "Ak to chcete pridať, pripojte sa k rádiu.",
+  "link_waitingForRadio": "Čaká sa na rádio...",
+  "link_contactExists": "„{name}“ už máte v kontaktoch"
 }

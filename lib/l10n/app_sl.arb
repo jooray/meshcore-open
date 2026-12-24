@@ -4662,5 +4662,11 @@
   "channels_gameNoticesDefault": "Po nastavitvi aplikacije",
   "chess_moveConfirmTitle": "Odigrati to potezo?",
   "chess_moveConfirmBody": "Ali res želite odigrati {move}?",
-  "chess_moveConfirmPlay": "Odigraj potezo"
+  "chess_moveConfirmPlay": "Odigraj potezo",
+  "link_invalid": "Ta povezava MeshCore ni veljavna",
+  "link_addContactConfirm": "Želite ta stik dodati v radio?",
+  "link_trustHint": "To je prišlo s povezave zunaj aplikacije. Dodajte le, če zaupate viru.",
+  "link_connectToAdd": "Za dodajanje se povežite z radiem.",
+  "link_waitingForRadio": "Čakanje na radio...",
+  "link_contactExists": "»{name}« je že med vašimi stiki"
 }

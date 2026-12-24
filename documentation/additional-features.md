@@ -98,8 +98,8 @@ A live QR scanner view with instruction text overlay. The picture button in the 
   - Option to "Add public channel to device" on join
   - If already a member: shows an "Already a member" dialog
 - **Channel QR code** (official MeshCore format, `meshcore://channel/add?name=…&secret=…`, as shared by the official app and sites like ipnt.uk):
-  - On valid scan: confirmation dialog asking to add the named channel to the radio
-  - The channel goes into the next free slot; if every slot is used, or the channel list is still syncing from the radio, a snackbar explains why and nothing is written
+  - On valid scan: confirmation sheet asking to add the named channel to the radio. **Add** waits while the channel list is still syncing, and is **Connect** without a radio
+  - The channel goes into the next free slot; if every slot is used, a snackbar says so and nothing is written
   - If a channel with the same secret is already on the radio, a snackbar says so and scanning continues
   - Names longer than the radio's 31-byte limit are shortened
   - The optional `region_scope` parameter is not applied; set the channel's region manually afterwards
