@@ -10580,4 +10580,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return 'Rimosso: $name';
   }
+
+  @override
+  String get settings_buzzer => 'Cicalino';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'La radio stessa emette un segnale acustico quando arriva un messaggio';
 }

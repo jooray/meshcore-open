@@ -4912,5 +4912,7 @@
   "tcpSaved_header": "Zapisane połączenia",
   "tcpSaved_editTitle": "Edytuj połączenie",
   "tcpSaved_nameLabel": "Nazwa (opcjonalnie)",
-  "tcpSaved_removed": "Usunięto: {name}"
+  "tcpSaved_removed": "Usunięto: {name}",
+  "settings_buzzer": "Brzęczyk",
+  "settings_buzzerSubtitle": "Samo radio wydaje dźwięk, gdy przychodzi wiadomość"
 }

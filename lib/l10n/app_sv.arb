@@ -4698,5 +4698,7 @@
   "tcpSaved_header": "Sparade anslutningar",
   "tcpSaved_editTitle": "Redigera anslutning",
   "tcpSaved_nameLabel": "Namn (valfritt)",
-  "tcpSaved_removed": "{name} har tagits bort"
+  "tcpSaved_removed": "{name} har tagits bort",
+  "settings_buzzer": "Summer",
+  "settings_buzzerSubtitle": "Radion själv piper när ett meddelande kommer"
 }

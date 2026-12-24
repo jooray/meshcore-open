@@ -9931,4 +9931,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return '已移除 $name';
   }
+
+  @override
+  String get settings_buzzer => '蜂鸣器';
+
+  @override
+  String get settings_buzzerSubtitle => '收到消息时无线电本身会发出提示音';
 }

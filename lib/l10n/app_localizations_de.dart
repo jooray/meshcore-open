@@ -10592,4 +10592,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return '$name entfernt';
   }
+
+  @override
+  String get settings_buzzer => 'Summer';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'Das Funkgerät selbst piept, wenn eine Nachricht eintrifft';
 }

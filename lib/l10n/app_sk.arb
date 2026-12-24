@@ -4703,5 +4703,7 @@
   "tcpSaved_header": "Uložené pripojenia",
   "tcpSaved_editTitle": "Upraviť pripojenie",
   "tcpSaved_nameLabel": "Názov (nepovinný)",
-  "tcpSaved_removed": "Odstránené: {name}"
+  "tcpSaved_removed": "Odstránené: {name}",
+  "settings_buzzer": "Bzučiak",
+  "settings_buzzerSubtitle": "Rádio samo pípne, keď príde správa"
 }

@@ -4708,5 +4708,7 @@
   "tcpSaved_header": "已保存的连接",
   "tcpSaved_editTitle": "编辑连接",
   "tcpSaved_nameLabel": "名称（可选）",
-  "tcpSaved_removed": "已移除 {name}"
+  "tcpSaved_removed": "已移除 {name}",
+  "settings_buzzer": "蜂鸣器",
+  "settings_buzzerSubtitle": "收到消息时无线电本身会发出提示音"
 }

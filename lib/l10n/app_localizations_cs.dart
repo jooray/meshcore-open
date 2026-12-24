@@ -10555,4 +10555,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return 'Odstraněno: $name';
   }
+
+  @override
+  String get settings_buzzer => 'Bzučák';
+
+  @override
+  String get settings_buzzerSubtitle => 'Rádio samo pípne, když přijde zpráva';
 }

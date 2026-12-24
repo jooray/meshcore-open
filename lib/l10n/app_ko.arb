@@ -5013,5 +5013,7 @@
   "tcpSaved_header": "저장된 연결",
   "tcpSaved_editTitle": "연결 편집",
   "tcpSaved_nameLabel": "이름(선택 사항)",
-  "tcpSaved_removed": "{name} 삭제됨"
+  "tcpSaved_removed": "{name} 삭제됨",
+  "settings_buzzer": "부저",
+  "settings_buzzerSubtitle": "메시지가 도착하면 라디오 자체에서 소리가 납니다"
 }

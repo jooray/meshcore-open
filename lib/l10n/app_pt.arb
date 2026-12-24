@@ -4703,5 +4703,7 @@
   "tcpSaved_header": "Conexões salvas",
   "tcpSaved_editTitle": "Editar conexão",
   "tcpSaved_nameLabel": "Nome (opcional)",
-  "tcpSaved_removed": "Removido: {name}"
+  "tcpSaved_removed": "Removido: {name}",
+  "settings_buzzer": "Campainha",
+  "settings_buzzerSubtitle": "O próprio rádio apita quando chega uma mensagem"
 }

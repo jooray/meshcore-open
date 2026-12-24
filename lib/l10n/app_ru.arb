@@ -3945,5 +3945,7 @@
   "tcpSaved_header": "Сохранённые подключения",
   "tcpSaved_editTitle": "Изменить подключение",
   "tcpSaved_nameLabel": "Имя (необязательно)",
-  "tcpSaved_removed": "Удалено: {name}"
+  "tcpSaved_removed": "Удалено: {name}",
+  "settings_buzzer": "Зуммер",
+  "settings_buzzerSubtitle": "Само радио подаёт сигнал, когда приходит сообщение"
 }

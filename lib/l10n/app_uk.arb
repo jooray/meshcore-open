@@ -4621,5 +4621,7 @@
   "tcpSaved_header": "Збережені підключення",
   "tcpSaved_editTitle": "Змінити підключення",
   "tcpSaved_nameLabel": "Назва (необов'язково)",
-  "tcpSaved_removed": "Видалено: {name}"
+  "tcpSaved_removed": "Видалено: {name}",
+  "settings_buzzer": "Зумер",
+  "settings_buzzerSubtitle": "Саме радіо подає сигнал, коли надходить повідомлення"
 }

@@ -4775,5 +4775,7 @@
   "tcpSaved_header": "Connexions enregistrées",
   "tcpSaved_editTitle": "Modifier la connexion",
   "tcpSaved_nameLabel": "Nom (facultatif)",
-  "tcpSaved_removed": "{name} supprimé"
+  "tcpSaved_removed": "{name} supprimé",
+  "settings_buzzer": "Buzzer",
+  "settings_buzzerSubtitle": "La radio elle-même émet un bip à l'arrivée d'un message"
 }

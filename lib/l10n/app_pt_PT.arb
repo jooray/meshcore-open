@@ -2815,5 +2815,7 @@
   "tcpSaved_header": "Ligações guardadas",
   "tcpSaved_editTitle": "Editar ligação",
   "tcpSaved_nameLabel": "Nome (opcional)",
-  "tcpSaved_removed": "Removido: {name}"
+  "tcpSaved_removed": "Removido: {name}",
+  "settings_buzzer": "Besouro",
+  "settings_buzzerSubtitle": "O próprio rádio apita quando chega uma mensagem"
 }

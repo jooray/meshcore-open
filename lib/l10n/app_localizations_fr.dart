@@ -10595,4 +10595,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return '$name supprimé';
   }
+
+  @override
+  String get settings_buzzer => 'Buzzer';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'La radio elle-même émet un bip à l\'arrivée d\'un message';
 }

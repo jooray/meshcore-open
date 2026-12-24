@@ -7832,5 +7832,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settings_buzzer": "Buzzer",
+  "@settings_buzzer": {
+    "description": "Switch in Settings: the small beeper built into the radio, not the phone"
+  },
+  "settings_buzzerSubtitle": "The radio itself beeps when a message arrives"
 }

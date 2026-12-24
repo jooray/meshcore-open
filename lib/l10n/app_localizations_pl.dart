@@ -10633,4 +10633,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return 'Usunięto: $name';
   }
+
+  @override
+  String get settings_buzzer => 'Brzęczyk';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'Samo radio wydaje dźwięk, gdy przychodzi wiadomość';
 }

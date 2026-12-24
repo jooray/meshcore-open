@@ -10551,6 +10551,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return 'Removido: $name';
   }
+
+  @override
+  String get settings_buzzer => 'Campainha';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'O próprio rádio apita quando chega uma mensagem';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -20816,4 +20823,11 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String tcpSaved_removed(String name) {
     return 'Removido: $name';
   }
+
+  @override
+  String get settings_buzzer => 'Besouro';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'O próprio rádio apita quando chega uma mensagem';
 }

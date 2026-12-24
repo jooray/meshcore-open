@@ -10628,4 +10628,11 @@ class AppLocalizationsUk extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return 'Видалено: $name';
   }
+
+  @override
+  String get settings_buzzer => 'Зумер';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'Саме радіо подає сигнал, коли надходить повідомлення';
 }

@@ -10534,4 +10534,11 @@ class AppLocalizationsNl extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return '$name verwijderd';
   }
+
+  @override
+  String get settings_buzzer => 'Zoemer';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'De radio zelf piept als er een bericht binnenkomt';
 }

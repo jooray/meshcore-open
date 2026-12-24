@@ -10566,4 +10566,11 @@ class AppLocalizationsBg extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return 'Премахнато: $name';
   }
+
+  @override
+  String get settings_buzzer => 'Зумер';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'Самото радио издава звук при ново съобщение';
 }

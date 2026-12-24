@@ -10542,4 +10542,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return 'Eltávolítva: $name';
   }
+
+  @override
+  String get settings_buzzer => 'Hangjelző';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'Maga a rádió sípol, amikor üzenet érkezik';
 }

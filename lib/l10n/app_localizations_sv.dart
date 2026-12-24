@@ -10490,4 +10490,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return '$name har tagits bort';
   }
+
+  @override
+  String get settings_buzzer => 'Summer';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'Radion själv piper när ett meddelande kommer';
 }

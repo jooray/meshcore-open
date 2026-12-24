@@ -4641,5 +4641,7 @@
   "tcpSaved_header": "Запазени връзки",
   "tcpSaved_editTitle": "Редактиране на връзката",
   "tcpSaved_nameLabel": "Име (по избор)",
-  "tcpSaved_removed": "Премахнато: {name}"
+  "tcpSaved_removed": "Премахнато: {name}",
+  "settings_buzzer": "Зумер",
+  "settings_buzzerSubtitle": "Самото радио издава звук при ново съобщение"
 }

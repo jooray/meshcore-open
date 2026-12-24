@@ -10111,4 +10111,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return '$name を削除しました';
   }
+
+  @override
+  String get settings_buzzer => 'ブザー';
+
+  @override
+  String get settings_buzzerSubtitle => 'メッセージが届くとラジオ本体が鳴ります';
 }

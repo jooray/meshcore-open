@@ -10569,4 +10569,11 @@ class AppLocalizationsSl extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return 'Odstranjeno: $name';
   }
+
+  @override
+  String get settings_buzzer => 'Brenčač';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'Radio sam zapiska, ko prispe sporočilo';
 }

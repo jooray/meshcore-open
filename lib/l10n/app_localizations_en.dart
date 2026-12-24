@@ -10440,4 +10440,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return '$name removed';
   }
+
+  @override
+  String get settings_buzzer => 'Buzzer';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'The radio itself beeps when a message arrives';
 }

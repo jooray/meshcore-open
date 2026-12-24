@@ -4542,5 +4542,7 @@
   "tcpSaved_header": "Opgeslagen verbindingen",
   "tcpSaved_editTitle": "Verbinding bewerken",
   "tcpSaved_nameLabel": "Naam (optioneel)",
-  "tcpSaved_removed": "{name} verwijderd"
+  "tcpSaved_removed": "{name} verwijderd",
+  "settings_buzzer": "Zoemer",
+  "settings_buzzerSubtitle": "De radio zelf piept als er een bericht binnenkomt"
 }

@@ -5262,5 +5262,7 @@
   "tcpSaved_header": "Uložená připojení",
   "tcpSaved_editTitle": "Upravit připojení",
   "tcpSaved_nameLabel": "Název (nepovinný)",
-  "tcpSaved_removed": "Odstraněno: {name}"
+  "tcpSaved_removed": "Odstraněno: {name}",
+  "settings_buzzer": "Bzučák",
+  "settings_buzzerSubtitle": "Rádio samo pípne, když přijde zpráva"
 }

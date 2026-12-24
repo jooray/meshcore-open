@@ -4776,5 +4776,7 @@
   "tcpSaved_header": "Gespeicherte Verbindungen",
   "tcpSaved_editTitle": "Verbindung bearbeiten",
   "tcpSaved_nameLabel": "Name (optional)",
-  "tcpSaved_removed": "{name} entfernt"
+  "tcpSaved_removed": "{name} entfernt",
+  "settings_buzzer": "Summer",
+  "settings_buzzerSubtitle": "Das Funkgerät selbst piept, wenn eine Nachricht eintrifft"
 }

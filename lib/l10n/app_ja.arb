@@ -5013,5 +5013,7 @@
   "tcpSaved_header": "保存した接続",
   "tcpSaved_editTitle": "接続を編集",
   "tcpSaved_nameLabel": "名前（任意）",
-  "tcpSaved_removed": "{name} を削除しました"
+  "tcpSaved_removed": "{name} を削除しました",
+  "settings_buzzer": "ブザー",
+  "settings_buzzerSubtitle": "メッセージが届くとラジオ本体が鳴ります"
 }

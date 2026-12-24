@@ -10563,4 +10563,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return 'Se quitó $name';
   }
+
+  @override
+  String get settings_buzzer => 'Zumbador';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'La propia radio pita cuando llega un mensaje';
 }

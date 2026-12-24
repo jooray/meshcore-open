@@ -4742,5 +4742,7 @@
   "tcpSaved_header": "Mentett kapcsolatok",
   "tcpSaved_editTitle": "Kapcsolat szerkesztése",
   "tcpSaved_nameLabel": "Név (nem kötelező)",
-  "tcpSaved_removed": "Eltávolítva: {name}"
+  "tcpSaved_removed": "Eltávolítva: {name}",
+  "settings_buzzer": "Hangjelző",
+  "settings_buzzerSubtitle": "Maga a rádió sípol, amikor üzenet érkezik"
 }

@@ -4775,5 +4775,7 @@
   "tcpSaved_header": "Connessioni salvate",
   "tcpSaved_editTitle": "Modifica connessione",
   "tcpSaved_nameLabel": "Nome (facoltativo)",
-  "tcpSaved_removed": "Rimosso: {name}"
+  "tcpSaved_removed": "Rimosso: {name}",
+  "settings_buzzer": "Cicalino",
+  "settings_buzzerSubtitle": "La radio stessa emette un segnale acustico quando arriva un messaggio"
 }

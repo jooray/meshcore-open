@@ -4880,5 +4880,7 @@
   "tcpSaved_header": "Shranjene povezave",
   "tcpSaved_editTitle": "Uredi povezavo",
   "tcpSaved_nameLabel": "Ime (neobvezno)",
-  "tcpSaved_removed": "Odstranjeno: {name}"
+  "tcpSaved_removed": "Odstranjeno: {name}",
+  "settings_buzzer": "Brenčač",
+  "settings_buzzerSubtitle": "Radio sam zapiska, ko prispe sporočilo"
 }

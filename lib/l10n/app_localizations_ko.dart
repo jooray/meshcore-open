@@ -10123,4 +10123,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return '$name 삭제됨';
   }
+
+  @override
+  String get settings_buzzer => '부저';
+
+  @override
+  String get settings_buzzerSubtitle => '메시지가 도착하면 라디오 자체에서 소리가 납니다';
 }

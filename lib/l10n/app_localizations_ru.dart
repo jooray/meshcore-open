@@ -10617,4 +10617,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String tcpSaved_removed(String name) {
     return 'Удалено: $name';
   }
+
+  @override
+  String get settings_buzzer => 'Зуммер';
+
+  @override
+  String get settings_buzzerSubtitle =>
+      'Само радио подаёт сигнал, когда приходит сообщение';
 }
