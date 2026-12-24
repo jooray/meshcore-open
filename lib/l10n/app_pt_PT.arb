@@ -2702,5 +2702,16 @@
   "channels_gameNoticesDefault": "Conforme a definição da aplicação",
   "chess_moveConfirmTitle": "Jogar este lance?",
   "chess_moveConfirmBody": "Tem a certeza de que quer jogar {move}?",
-  "chess_moveConfirmPlay": "Jogar"
+  "chess_moveConfirmPlay": "Jogar",
+  "settings_rebootToApply": "O rádio usa as alterações guardadas depois de reiniciar",
+  "settings_blePinSubtitle": "O PIN de que um telemóvel precisa para emparelhar com o rádio",
+  "blePin_info": "O rádio usa um novo PIN depois do próximo reinício.",
+  "blePin_fixed": "PIN fixo",
+  "blePin_fixedOnSubtitle": "O rádio pede sempre este PIN",
+  "blePin_fixedOffSubtitle": "Um rádio com ecrã mostra um novo PIN em cada arranque, os outros usam o PIN do firmware, muitas vezes 123456",
+  "blePin_field": "PIN",
+  "blePin_rule": "6 dígitos, o primeiro não pode ser 0",
+  "blePin_saved": "PIN guardado. Reinicie o rádio para o usar.",
+  "blePin_pairingInfo": "Os telemóveis já emparelhados podem continuar a ligar-se. Se o emparelhamento falhar depois da alteração, remova o rádio nas definições de Bluetooth do telemóvel e emparelhe de novo com o novo PIN.",
+  "blePin_forgottenInfo": "Se se esquecer do PIN, um rádio com ecrã mostra-o. Um rádio sem ecrã precisa de um cabo USB para definir um novo."
 }

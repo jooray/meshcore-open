@@ -4694,5 +4694,16 @@
   "channels_gameNoticesDefault": "Zgodnie z ustawieniem aplikacji",
   "chess_moveConfirmTitle": "Zagrać ten ruch?",
   "chess_moveConfirmBody": "Na pewno chcesz zagrać {move}?",
-  "chess_moveConfirmPlay": "Zagraj"
+  "chess_moveConfirmPlay": "Zagraj",
+  "settings_rebootToApply": "Radio użyje zapisanych zmian po restarcie",
+  "settings_blePinSubtitle": "PIN potrzebny telefonowi do sparowania z radiem",
+  "blePin_info": "Radio użyje nowego PIN-u po następnym restarcie.",
+  "blePin_fixed": "Stały PIN",
+  "blePin_fixedOnSubtitle": "Radio zawsze pyta o ten PIN",
+  "blePin_fixedOffSubtitle": "Radio z ekranem pokazuje nowy PIN po każdym uruchomieniu, inne używają PIN-u z firmware'u, często 123456",
+  "blePin_field": "PIN",
+  "blePin_rule": "6 cyfr, pierwsza nie może być 0",
+  "blePin_saved": "PIN zapisany. Zrestartuj radio, aby go używać.",
+  "blePin_pairingInfo": "Już sparowane telefony mogą się nadal łączyć. Jeśli parowanie po zmianie się nie powiedzie, usuń radio w ustawieniach Bluetooth telefonu i sparuj je ponownie z nowym PIN-em.",
+  "blePin_forgottenInfo": "Jeśli zapomnisz PIN-u, radio z ekranem go pokaże. W radiu bez ekranu do ustawienia nowego potrzebny jest kabel USB."
 }

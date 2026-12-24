@@ -32,6 +32,7 @@ import 'package:meshcore_open/screens/app_settings_screen.dart';
 import 'package:meshcore_open/screens/backup_create_screen.dart';
 import 'package:meshcore_open/screens/backup_restore_screen.dart';
 import 'package:meshcore_open/screens/ble_debug_log_screen.dart';
+import 'package:meshcore_open/screens/bluetooth_pin_screen.dart';
 import 'package:meshcore_open/screens/channel_chat_screen.dart';
 import 'package:meshcore_open/screens/channel_message_path_screen.dart';
 import 'package:meshcore_open/screens/channels_screen.dart';
@@ -371,6 +372,7 @@ final Map<String, _ScreenBuilder> _screens = {
   ),
   'AppSettings': (_) => const AppSettingsScreen(),
   'NodeName': (_) => const NodeNameScreen(),
+  'BluetoothPin': (_) => const BluetoothPinScreen(),
   'RadioSettings': (c) => RadioSettingsScreen(connector: c),
   'LocationSettings': (_) => const LocationSettingsScreen(),
   'LocationPicker': (_) =>
@@ -503,6 +505,7 @@ void main() {
             'Settings',
             'DeviceInfo',
             'NodeName',
+            'BluetoothPin',
             'RadioSettings',
             'LocationSettings',
             'ContactSettings',
