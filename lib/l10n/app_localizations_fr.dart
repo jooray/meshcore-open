@@ -10042,4 +10042,56 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get contacts_selectContacts => 'Sélectionner des contacts';
+
+  @override
+  String get contacts_exportSelected => 'Exporter en JSON';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contacts seront déplacés',
+      one: '$count contact sera déplacé',
+    );
+    return '$_temp0 de la radio vers Contacts découverts. L\'historique du chat sera supprimé.';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return 'Dont des favoris : $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names et $count de plus';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      'Votre radio ajoute automatiquement certains de ces types de contacts, ils reviendront donc à leur prochaine annonce. Désactivez l\'ajout automatique dans les paramètres des contacts pour les garder supprimés.';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return '$done sur $total supprimés. La radio n\'a pas confirmé le reste.';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contacts exportés',
+      one: '$count contact exporté',
+    );
+    return '$_temp0 vers $path';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return 'Échec de l\'exportation des contacts : $error';
+  }
 }

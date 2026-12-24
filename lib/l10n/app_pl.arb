@@ -4694,5 +4694,14 @@
   "channels_gameNoticesDefault": "Zgodnie z ustawieniem aplikacji",
   "chess_moveConfirmTitle": "Zagrać ten ruch?",
   "chess_moveConfirmBody": "Na pewno chcesz zagrać {move}?",
-  "chess_moveConfirmPlay": "Zagraj"
+  "chess_moveConfirmPlay": "Zagraj",
+  "contacts_selectContacts": "Wybierz kontakty",
+  "contacts_exportSelected": "Eksportuj do JSON",
+  "contacts_removeSelectedConfirm": "{count, plural, one{{count} kontakt trafi} few{{count} kontakty trafią} many{{count} kontaktów trafi} other{{count} kontaktu trafi}} z radia do Odkrytych kontaktów. Historia czatu zostanie usunięta.",
+  "contacts_removeSelectedFavorites": "W tym ulubione: {names}",
+  "contacts_andMore": "{names} i jeszcze {count}",
+  "contacts_removeSelectedAutoAddNote": "Twoje radio automatycznie dodaje niektóre z tych typów kontaktów, więc wrócą przy następnym rozgłoszeniu. Wyłącz automatyczne dodawanie w ustawieniach Kontaktów, aby usunąć je na stałe.",
+  "contacts_removeSelectedIncomplete": "Usunięto {done} z {total}. Radio nie potwierdziło pozostałych.",
+  "contacts_exported": "Wyeksportowane kontakty: {count}. Plik: {path}",
+  "contacts_exportFailed": "Nie udało się wyeksportować kontaktów: {error}"
 }

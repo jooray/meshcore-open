@@ -9415,4 +9415,49 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get contacts_selectContacts => '选择联系人';
+
+  @override
+  String get contacts_exportSelected => '导出为 JSON';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个联系人',
+    );
+    return '$_temp0将从无线电移至已发现的联系人。聊天记录将被删除。';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return '其中包含收藏：$names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names 等另外 $count 个';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      '你的无线电会自动添加其中部分类型的联系人，因此它们下次发送广播时会重新出现。如需保持移除，请在联系人设置中关闭自动添加。';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return '已移除 $done/$total。无线电未确认其余联系人。';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    return '已将 $count 个联系人导出到 $path';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return '导出联系人失败：$error';
+  }
 }

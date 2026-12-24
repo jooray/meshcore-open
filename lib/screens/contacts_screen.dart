@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:meshcore_open/screens/path_trace_map.dart';
@@ -24,7 +25,9 @@ import '../storage/contact_group_store.dart';
 import '../widgets/connect_sheet.dart';
 import '../utils/radio_guard.dart';
 import '../utils/emoji_utils.dart';
+import '../utils/file_save.dart';
 import '../utils/route_transitions.dart';
+import '../utils/share_origin.dart';
 import '../widgets/contact_group_editor_dialog.dart';
 import '../widgets/contact_visuals.dart';
 import '../widgets/list_filter_widget.dart';
@@ -83,6 +86,13 @@ class _ContactsScreenState extends State<ContactsScreen> {
   final DerivedListCache<Contact> _filteredCache = DerivedListCache<Contact>();
   final Map<String, _ContactTileEntrance> _rowCache = {};
   MeshCoreConnector? _rowCacheConnector;
+
+  /// Public keys picked for a bulk action. Selecting while not empty.
+  final Set<String> _selectedKeys = {};
+  bool get _selecting => _selectedKeys.isNotEmpty;
+
+  /// Set while the selected contacts are being removed from the radio.
+  ({int done, int total})? _removal;
 
   StreamSubscription<Uint8List>? _frameSubscription;
 
@@ -236,6 +246,8 @@ class _ContactsScreenState extends State<ContactsScreen> {
         selfPublicKeyHex == _loadedGroupScopeKeyHex) {
       return;
     }
+    // Another radio: its contacts were not the ones picked.
+    _selectedKeys.clear();
     _loadGroups();
   }
 
@@ -342,6 +354,151 @@ class _ContactsScreenState extends State<ContactsScreen> {
     }
   }
 
+  void _toggleSelected(Contact contact) {
+    setState(() {
+      if (!_selectedKeys.remove(contact.publicKeyHex)) {
+        _selectedKeys.add(contact.publicKeyHex);
+      }
+    });
+  }
+
+  void _clearSelection() => setState(_selectedKeys.clear);
+
+  /// Selected contacts that are still in the contact list.
+  List<Contact> _selectedContacts(MeshCoreConnector connector) => [
+    for (final c in connector.contacts)
+      if (_selectedKeys.contains(c.publicKeyHex)) c,
+  ];
+
+  PreferredSizeWidget _buildSelectionAppBar(
+    BuildContext context,
+    MeshCoreConnector connector,
+  ) {
+    final l10n = context.l10n;
+    final selected = _selectedContacts(connector);
+    return AppBar(
+      leading: IconButton(
+        tooltip: l10n.chat_clearSelection,
+        icon: const Icon(Icons.close),
+        onPressed: _clearSelection,
+      ),
+      title: Text(l10n.chat_selectedCount(selected.length)),
+      bottom: _buildProgress(),
+      actions: [
+        IconButton(
+          tooltip: l10n.chat_selectAll,
+          icon: const Icon(Icons.select_all),
+          onPressed: () => setState(() {
+            _selectedKeys.addAll(
+              _filterAndSortContacts(
+                connector.contacts,
+                connector,
+                context.read<UiViewStateService>(),
+              ).map((c) => c.publicKeyHex),
+            );
+          }),
+        ),
+        // Its own context, so the share sheet of an iPad points at it.
+        Builder(
+          builder: (buttonContext) => IconButton(
+            tooltip: l10n.contacts_exportSelected,
+            icon: const Icon(Icons.ios_share),
+            onPressed: selected.isEmpty
+                ? null
+                : () => _exportSelected(buttonContext, connector, selected),
+          ),
+        ),
+        IconButton(
+          tooltip: l10n.contacts_removeFromContacts,
+          icon: const Icon(Icons.delete_outline),
+          onPressed:
+              selected.isEmpty || isRadioReadOnly(connector) || _removal != null
+              ? null
+              : () => _removeSelected(connector, selected),
+        ),
+      ],
+    );
+  }
+
+  PreferredSizeWidget _buildProgress() {
+    final removal = _removal;
+    return SyncProgressAppBarBottom(
+      busy: removal != null,
+      busyValue: removal == null ? null : removal.done / removal.total,
+    );
+  }
+
+  Future<void> _exportSelected(
+    BuildContext buttonContext,
+    MeshCoreConnector connector,
+    List<Contact> contacts,
+  ) async {
+    final shareOrigin = shareOriginOf(buttonContext);
+    String message;
+    try {
+      const filename = 'meshcore_contacts.json';
+      final saved = await saveTextFile(
+        connector.exportContactsJson(contacts),
+        fileName: filename,
+        mimeType: 'application/json',
+        typeGroup: const XTypeGroup(label: 'JSON', extensions: ['json']),
+        subject: filename,
+        sharePositionOrigin: shareOrigin,
+      );
+      if (saved == null || !mounted) return;
+      _clearSelection();
+      message = context.l10n.contacts_exported(contacts.length, saved);
+    } catch (e) {
+      if (!mounted) return;
+      message = context.l10n.contacts_exportFailed(e.toString());
+    }
+    showDismissibleSnackBar(context, content: Text(message));
+  }
+
+  Future<void> _removeSelected(
+    MeshCoreConnector connector,
+    List<Contact> contacts,
+  ) async {
+    final radioKey = connector.storageKeyHex;
+    final keepHistory = await _confirmRemoveContacts(
+      context,
+      connector,
+      contacts,
+    );
+    if (keepHistory == null || !mounted) return;
+    if (!ensureRadioConnected(context)) return;
+    final total = contacts.length;
+    var done = 0;
+    setState(() {
+      _selectedKeys.clear();
+      _removal = (done: 0, total: total);
+    });
+    // One at a time, each confirmed by the radio. Stops when the radio does
+    // not answer or was replaced by another one.
+    try {
+      for (final contact in contacts) {
+        if (!connector.isConnected || connector.storageKeyHex != radioKey) {
+          break;
+        }
+        await connector.removeContact(contact, keepMessages: keepHistory);
+        done++;
+        if (mounted) setState(() => _removal = (done: done, total: total));
+      }
+    } catch (e) {
+      appLogger.warn('Remove contacts failed: $e', tag: 'ContactsScreen');
+    }
+    if (!mounted) return;
+    setState(() => _removal = null);
+    showDismissibleSnackBar(
+      context,
+      content: Text(
+        done == total
+            ? context.l10n.settings_allContactsDeleted(done)
+            : context.l10n.contacts_removeSelectedIncomplete(done, total),
+      ),
+    );
+  }
+
   void _openAddContact() {
     Navigator.push(
       context,
@@ -355,87 +512,105 @@ class _ContactsScreenState extends State<ContactsScreen> {
 
     final readOnly = isRadioReadOnly(connector);
     final allowBack = !connector.isConnected;
+    final removal = _removal;
     return PopScope(
-      canPop: allowBack,
+      canPop: allowBack && !_selecting,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _selecting) _clearSelection();
+      },
       child: Scaffold(
-        appBar: AppBar(
-          title: AppBarTitle(context.l10n.contacts_title),
-          automaticallyImplyLeading: !widget.hideBackButton,
-          bottom: const SyncProgressAppBarBottom(),
-          actions: [
-            PopupMenuButton(
-              tooltip: context.l10n.contacts_moreOptions,
-              // onTap handlers run after the menu route pops, so they must
-              // capture the screen's context — not the itemBuilder's menu
-              // context, which is deactivated by then.
-              itemBuilder: (menuContext) => <PopupMenuEntry<dynamic>>[
-                PopupMenuItem(
-                  enabled: !readOnly,
-                  onTap: _openAddContact,
-                  child: MeshMenuItemRow(
-                    icon: Icons.person_add,
-                    label: menuContext.l10n.addContact_title,
-                  ),
+        appBar: _selecting
+            ? _buildSelectionAppBar(context, connector)
+            : AppBar(
+                title: AppBarTitle(
+                  removal == null
+                      ? context.l10n.contacts_title
+                      : context.l10n.settings_deleteAllContactsProgress(
+                          removal.done,
+                          removal.total,
+                        ),
                 ),
-                PopupMenuItem(
-                  child: MeshMenuItemRow(
-                    icon: Icons.person_add_rounded,
-                    label: menuContext.l10n.discoveredContacts_Title,
+                automaticallyImplyLeading: !widget.hideBackButton,
+                bottom: _buildProgress(),
+                actions: [
+                  PopupMenuButton(
+                    tooltip: context.l10n.contacts_moreOptions,
+                    // onTap handlers run after the menu route pops, so they must
+                    // capture the screen's context — not the itemBuilder's menu
+                    // context, which is deactivated by then.
+                    itemBuilder: (menuContext) => <PopupMenuEntry<dynamic>>[
+                      PopupMenuItem(
+                        enabled: !readOnly,
+                        onTap: _openAddContact,
+                        child: MeshMenuItemRow(
+                          icon: Icons.person_add,
+                          label: menuContext.l10n.addContact_title,
+                        ),
+                      ),
+                      PopupMenuItem(
+                        child: MeshMenuItemRow(
+                          icon: Icons.person_add_rounded,
+                          label: menuContext.l10n.discoveredContacts_Title,
+                        ),
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const DiscoveryScreen(),
+                          ),
+                        ),
+                      ),
+                      PopupMenuItem(
+                        child: MeshMenuItemRow(
+                          icon: Icons.bookmark_border,
+                          label: menuContext.l10n.bookmarks_title,
+                        ),
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const BookmarksScreen(),
+                          ),
+                        ),
+                      ),
+                      const PopupMenuDivider(),
+                      PopupMenuItem(
+                        enabled: !readOnly,
+                        child: MeshMenuItemRow(
+                          icon: Icons.connect_without_contact,
+                          label: menuContext.l10n.contacts_zeroHopAdvert,
+                        ),
+                        onTap: () => _sendSelfAdvert(connector, flood: false),
+                      ),
+                      PopupMenuItem(
+                        enabled: !readOnly,
+                        child: MeshMenuItemRow(
+                          icon: Icons.cell_tower,
+                          label: menuContext.l10n.contacts_floodAdvert,
+                        ),
+                        onTap: () => _sendSelfAdvert(connector, flood: true),
+                      ),
+                      PopupMenuItem(
+                        enabled: !readOnly,
+                        child: MeshMenuItemRow(
+                          icon: Icons.copy,
+                          label:
+                              menuContext.l10n.contacts_copyAdvertToClipboard,
+                        ),
+                        onTap: () => _contactExport(Uint8List.fromList([])),
+                      ),
+                      PopupMenuItem(
+                        enabled: !readOnly,
+                        child: MeshMenuItemRow(
+                          icon: Icons.radar,
+                          label: menuContext.l10n.manualTrace_menuItem,
+                        ),
+                        onTap: () => ManualPathTraceScreen.open(context),
+                      ),
+                      ...mainOverflowTrailingItems(context, menuContext),
+                    ],
+                    icon: const Icon(Icons.more_vert),
                   ),
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const DiscoveryScreen()),
-                  ),
-                ),
-                PopupMenuItem(
-                  child: MeshMenuItemRow(
-                    icon: Icons.bookmark_border,
-                    label: menuContext.l10n.bookmarks_title,
-                  ),
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const BookmarksScreen()),
-                  ),
-                ),
-                const PopupMenuDivider(),
-                PopupMenuItem(
-                  enabled: !readOnly,
-                  child: MeshMenuItemRow(
-                    icon: Icons.connect_without_contact,
-                    label: menuContext.l10n.contacts_zeroHopAdvert,
-                  ),
-                  onTap: () => _sendSelfAdvert(connector, flood: false),
-                ),
-                PopupMenuItem(
-                  enabled: !readOnly,
-                  child: MeshMenuItemRow(
-                    icon: Icons.cell_tower,
-                    label: menuContext.l10n.contacts_floodAdvert,
-                  ),
-                  onTap: () => _sendSelfAdvert(connector, flood: true),
-                ),
-                PopupMenuItem(
-                  enabled: !readOnly,
-                  child: MeshMenuItemRow(
-                    icon: Icons.copy,
-                    label: menuContext.l10n.contacts_copyAdvertToClipboard,
-                  ),
-                  onTap: () => _contactExport(Uint8List.fromList([])),
-                ),
-                PopupMenuItem(
-                  enabled: !readOnly,
-                  child: MeshMenuItemRow(
-                    icon: Icons.radar,
-                    label: menuContext.l10n.manualTrace_menuItem,
-                  ),
-                  onTap: () => ManualPathTraceScreen.open(context),
-                ),
-                ...mainOverflowTrailingItems(context, menuContext),
-              ],
-              icon: const Icon(Icons.more_vert),
-            ),
-          ],
-        ),
+                ],
+              ),
         body: Column(
           children: [
             const ReviewModeBanner(),
@@ -443,7 +618,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
             Expanded(child: _buildContactsBody(context, connector)),
           ],
         ),
-        floatingActionButton: readOnly
+        floatingActionButton: readOnly || _selecting
             ? null
             : FloatingActionButton(
                 tooltip: context.l10n.addContact_title,
@@ -786,6 +961,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
     // text or an open keyboard on a short screen can't squeeze the list out.
     final discoveredTile = ListTile(
       dense: true,
+      enabled: !_selecting,
       leading: const Icon(Icons.person_add_rounded),
       title: Text(
         context.l10n.contacts_discoveredNearby(
@@ -995,11 +1171,15 @@ class _ContactsScreenState extends State<ContactsScreen> {
       context.l10n,
       resolveContactLastSeen(contact),
     );
+    final selected = _selecting
+        ? _selectedKeys.contains(contact.publicKeyHex)
+        : null;
     final cached = _rowCache[contact.publicKeyHex];
     if (cached != null &&
         identical(cached.contact, contact) &&
         cached.index == index &&
         cached.unreadCount == unreadCount &&
+        cached.selected == selected &&
         cached.pathHashByteWidth == pathHashByteWidth &&
         cached.lastSeenLabel == lastSeenLabel) {
       return cached;
@@ -1013,10 +1193,15 @@ class _ContactsScreenState extends State<ContactsScreen> {
       lastSeenLabel: lastSeenLabel,
       unreadCount: unreadCount,
       isFavorite: contact.isFavorite,
+      selected: selected,
       // The State's context: rows outlive the list's item context while the
       // list is swapped for an empty state.
-      onTap: () => _openChat(this.context, contact),
-      onLongPress: () => _showContactOptions(this.context, connector, contact),
+      onTap: selected != null
+          ? () => _toggleSelected(contact)
+          : () => _openChat(this.context, contact),
+      onLongPress: selected != null
+          ? () => _toggleSelected(contact)
+          : () => _showContactOptions(this.context, connector, contact),
       onManage: _manageAction(this.context, contact),
     );
   }
@@ -1357,7 +1542,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
     final isRepeater = contact.type == advTypeRepeater;
     final isRoom = contact.type == advTypeRoom;
     final isFavorite = contact.isFavorite;
-    // Everything here except the header talks to the radio.
+    // Everything here except the header and Select talks to the radio.
     final readOnly = isRadioReadOnly(connector);
     Color? tint(Color color) => readOnly ? null : color;
 
@@ -1532,6 +1717,14 @@ class _ContactsScreenState extends State<ContactsScreen> {
                 },
               ),
               ListTile(
+                leading: const Icon(Icons.checklist),
+                title: Text(context.l10n.contacts_selectContacts),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  _toggleSelected(contact);
+                },
+              ),
+              ListTile(
                 enabled: !readOnly,
                 leading: Icon(
                   Icons.delete,
@@ -1645,12 +1838,106 @@ void confirmRemoveContact(
   );
 }
 
+/// How many favorites the bulk remove dialog names before "and N more".
+const int _maxNamedFavorites = 5;
+
+/// Asks before removing several contacts from the radio. Returns whether to
+/// keep their chat history, or null when cancelled.
+Future<bool?> _confirmRemoveContacts(
+  BuildContext context,
+  MeshCoreConnector connector,
+  List<Contact> contacts,
+) {
+  final l10n = context.l10n;
+  final favorites = [
+    for (final c in contacts)
+      if (c.isFavorite) c.name,
+  ];
+  var favoriteNames = favorites.take(_maxNamedFavorites).join(', ');
+  if (favorites.length > _maxNamedFavorites) {
+    favoriteNames = l10n.contacts_andMore(
+      favoriteNames,
+      favorites.length - _maxNamedFavorites,
+    );
+  }
+  final comesBack = contacts.any((c) => connector.autoAddsContactType(c.type));
+  var keepHistory = false;
+  return showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => StatefulBuilder(
+      builder: (dialogContext, setDialogState) {
+        final scheme = Theme.of(dialogContext).colorScheme;
+        final warning = TextStyle(
+          color: scheme.error,
+          fontWeight: FontWeight.w600,
+        );
+        return AlertDialog(
+          scrollable: true,
+          title: Text(l10n.contacts_removeFromContacts),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.contacts_removeSelectedConfirm(contacts.length)),
+              if (favorites.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(Icons.star, size: 20, color: MeshPalette.warn),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.contacts_removeSelectedFavorites(favoriteNames),
+                        style: warning,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+              if (comesBack) ...[
+                const SizedBox(height: 12),
+                Text(l10n.contacts_removeSelectedAutoAddNote, style: warning),
+              ],
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: keepHistory,
+                title: Text(l10n.contacts_keepChatHistory),
+                onChanged: (value) =>
+                    setDialogState(() => keepHistory = value ?? false),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text(l10n.common_cancel),
+            ),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: scheme.error,
+                foregroundColor: scheme.onError,
+              ),
+              onPressed: () => Navigator.pop(dialogContext, keepHistory),
+              child: Text(l10n.contacts_remove),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+}
+
 class _ContactTile extends StatelessWidget {
   final Contact contact;
   final int pathHashByteWidth;
   final String lastSeenLabel;
   final int unreadCount;
   final bool isFavorite;
+
+  /// Whether the row is picked, or null when nothing is being selected.
+  final bool? selected;
   final VoidCallback onTap;
   final VoidCallback onLongPress;
   final VoidCallback? onManage;
@@ -1661,6 +1948,7 @@ class _ContactTile extends StatelessWidget {
     required this.lastSeenLabel,
     required this.unreadCount,
     required this.isFavorite,
+    required this.selected,
     required this.onTap,
     required this.onLongPress,
     this.onManage,
@@ -1671,14 +1959,17 @@ class _ContactTile extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final emoji = firstEmoji(contact.name);
     final isChat = contact.type == advTypeChat;
+    final selecting = selected != null;
+    final picked = selected ?? false;
 
-    final tile = GestureDetector(
+    Widget tile = GestureDetector(
       onSecondaryTapUp: PlatformInfo.usesDesktopInput
           ? (_) => onLongPress()
           : null,
       child: MeshCard(
         onTap: onTap,
         onLongPress: onLongPress,
+        color: picked ? scheme.primary.withValues(alpha: 0.16) : null,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         child: Row(
           children: [
@@ -1811,7 +2102,7 @@ class _ContactTile extends StatelessWidget {
               const SizedBox(width: 10),
               UnreadBadge(count: unreadCount),
             ],
-            if (onManage != null)
+            if (onManage != null && !selecting)
               IconButton(
                 icon: const Icon(Icons.admin_panel_settings_outlined),
                 tooltip: contact.type == advTypeRoom
@@ -1824,6 +2115,30 @@ class _ContactTile extends StatelessWidget {
         ),
       ),
     );
+    if (selecting) {
+      tile = Semantics(
+        selected: picked,
+        // The check circle sits outside the card, so it toggles the row too.
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          excludeFromSemantics: true,
+          onTap: onTap,
+          child: Row(
+            children: [
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 12),
+                child: Icon(
+                  picked ? Icons.check_circle : Icons.radio_button_unchecked,
+                  size: 28,
+                  color: picked ? scheme.primary : scheme.onSurfaceVariant,
+                ),
+              ),
+              Expanded(child: tile),
+            ],
+          ),
+        ),
+      );
+    }
     return RightClickMenuArea(child: tile);
   }
 }
@@ -1873,6 +2188,9 @@ class _ContactTileEntrance extends StatelessWidget {
   final String lastSeenLabel;
   final int unreadCount;
   final bool isFavorite;
+
+  /// Whether the row is picked, or null when nothing is being selected.
+  final bool? selected;
   final VoidCallback onTap;
   final VoidCallback onLongPress;
   final VoidCallback? onManage;
@@ -1884,6 +2202,7 @@ class _ContactTileEntrance extends StatelessWidget {
     required this.lastSeenLabel,
     required this.unreadCount,
     required this.isFavorite,
+    required this.selected,
     required this.onTap,
     required this.onLongPress,
     this.onManage,
@@ -1899,6 +2218,7 @@ class _ContactTileEntrance extends StatelessWidget {
         lastSeenLabel: lastSeenLabel,
         unreadCount: unreadCount,
         isFavorite: isFavorite,
+        selected: selected,
         onTap: onTap,
         onLongPress: onLongPress,
         onManage: onManage,

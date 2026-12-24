@@ -4490,5 +4490,14 @@
   "channels_gameNoticesDefault": "使用应用默认设置",
   "chess_moveConfirmTitle": "走这一步？",
   "chess_moveConfirmBody": "确定要走 {move} 吗？",
-  "chess_moveConfirmPlay": "走棋"
+  "chess_moveConfirmPlay": "走棋",
+  "contacts_selectContacts": "选择联系人",
+  "contacts_exportSelected": "导出为 JSON",
+  "contacts_removeSelectedConfirm": "{count, plural, other{{count} 个联系人}}将从无线电移至已发现的联系人。聊天记录将被删除。",
+  "contacts_removeSelectedFavorites": "其中包含收藏：{names}",
+  "contacts_andMore": "{names} 等另外 {count} 个",
+  "contacts_removeSelectedAutoAddNote": "你的无线电会自动添加其中部分类型的联系人，因此它们下次发送广播时会重新出现。如需保持移除，请在联系人设置中关闭自动添加。",
+  "contacts_removeSelectedIncomplete": "已移除 {done}/{total}。无线电未确认其余联系人。",
+  "contacts_exported": "已将 {count} 个联系人导出到 {path}",
+  "contacts_exportFailed": "导出联系人失败：{error}"
 }

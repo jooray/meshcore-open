@@ -4524,5 +4524,14 @@
   "channels_gameNoticesDefault": "Az alkalmazás alapértelmezése",
   "chess_moveConfirmTitle": "Meglépi ezt a lépést?",
   "chess_moveConfirmBody": "Biztosan ezt szeretnéd lépni: {move}?",
-  "chess_moveConfirmPlay": "Lépés"
+  "chess_moveConfirmPlay": "Lépés",
+  "contacts_selectContacts": "Névjegyek kijelölése",
+  "contacts_exportSelected": "Exportálás JSON-ba",
+  "contacts_removeSelectedConfirm": "{count, plural, one{1 névjegy} other{{count} névjegy}} átkerül a rádióról a Felfedezett kapcsolatok közé. A csevegési előzmények törlődnek.",
+  "contacts_removeSelectedFavorites": "Kedvencek is vannak köztük: {names}",
+  "contacts_andMore": "{names} és még {count}",
+  "contacts_removeSelectedAutoAddNote": "A rádiód néhányat ezek közül a névjegytípusok közül automatikusan hozzáad, ezért a következő hirdetésükkor visszakerülnek. Az eltávolítás megtartásához kapcsold ki az automatikus hozzáadást a Névjegyek beállításaiban.",
+  "contacts_removeSelectedIncomplete": "{done} / {total} eltávolítva. A többit a rádió nem erősítette meg.",
+  "contacts_exported": "{count, plural, one{1 névjegy} other{{count} névjegy}} exportálva ide: {path}",
+  "contacts_exportFailed": "A névjegyek exportálása nem sikerült: {error}"
 }

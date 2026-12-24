@@ -4423,5 +4423,14 @@
   "channels_gameNoticesDefault": "По настройката на приложението",
   "chess_moveConfirmTitle": "Да изиграете ли този ход?",
   "chess_moveConfirmBody": "Сигурни ли сте, че искате да изиграете {move}?",
-  "chess_moveConfirmPlay": "Изиграй хода"
+  "chess_moveConfirmPlay": "Изиграй хода",
+  "contacts_selectContacts": "Избор на контакти",
+  "contacts_exportSelected": "Експортиране в JSON",
+  "contacts_removeSelectedConfirm": "{count, plural, one{1 контакт ще бъде преместен} other{{count} контакта ще бъдат преместени}} от радиото в „Открити контакти“. Историята на чата ще бъде изтрита.",
+  "contacts_removeSelectedFavorites": "Сред тях има любими: {names}",
+  "contacts_andMore": "{names} и още {count}",
+  "contacts_removeSelectedAutoAddNote": "Радиото ви автоматично добавя някои от тези типове контакти, така че те ще се върнат при следващия си advert. Изключете автоматичното добавяне в настройките на контактите, за да останат премахнати.",
+  "contacts_removeSelectedIncomplete": "Премахнати: {done} от {total}. Радиото не потвърди останалите.",
+  "contacts_exported": "Експортирани контакти: {count}. Файл: {path}",
+  "contacts_exportFailed": "Неуспешно експортиране на контакти: {error}"
 }

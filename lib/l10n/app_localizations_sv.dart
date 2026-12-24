@@ -9941,4 +9941,56 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get contacts_selectContacts => 'Markera kontakter';
+
+  @override
+  String get contacts_exportSelected => 'Exportera till JSON';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kontakter',
+      one: '1 kontakt',
+    );
+    return '$_temp0 flyttas från radion till Upptäckta kontakter. Chatthistoriken tas bort.';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return 'Bland dem finns favoriter: $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names och $count till';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      'Din radio lägger automatiskt till vissa av dessa kontakttyper, så de kommer tillbaka nästa gång de skickar en annons. Stäng av automatiskt tillägg i kontaktinställningarna för att behålla dem borttagna.';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return '$done av $total togs bort. Radion bekräftade inte resten.';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kontakter',
+      one: '1 kontakt',
+    );
+    return '$_temp0 exporterades till $path';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return 'Det gick inte att exportera kontakter: $error';
+  }
 }

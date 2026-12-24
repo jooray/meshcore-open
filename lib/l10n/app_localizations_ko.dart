@@ -9602,4 +9602,49 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get contacts_selectContacts => '연락처 선택';
+
+  @override
+  String get contacts_exportSelected => 'JSON으로 내보내기';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '연락처 $count개',
+    );
+    return '$_temp0를 라디오에서 발견된 연락처로 이동합니다. 채팅 기록은 삭제됩니다.';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return '즐겨찾기 포함: $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names 외 $count개';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      '라디오가 이 연락처 유형 중 일부를 자동으로 추가하므로 다음에 어드버트를 보내면 다시 추가됩니다. 삭제된 상태로 두려면 연락처 설정에서 자동 추가를 끄세요.';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return '$total개 중 $done개를 제거했습니다. 나머지는 라디오가 확인하지 않았습니다.';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    return '연락처 $count개를 $path(으)로 내보냈습니다';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return '연락처를 내보내지 못했습니다: $error';
+  }
 }

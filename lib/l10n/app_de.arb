@@ -4558,5 +4558,14 @@
   "channels_gameNoticesDefault": "Entspricht der App-Einstellung",
   "chess_moveConfirmTitle": "Diesen Zug spielen?",
   "chess_moveConfirmBody": "Möchten Sie {move} wirklich spielen?",
-  "chess_moveConfirmPlay": "Zug spielen"
+  "chess_moveConfirmPlay": "Zug spielen",
+  "contacts_selectContacts": "Kontakte auswählen",
+  "contacts_exportSelected": "Als JSON exportieren",
+  "contacts_removeSelectedConfirm": "{count, plural, one{1 Kontakt wird} other{{count} Kontakte werden}} vom Funkgerät zu „Entdeckte Kontakte“ verschoben. Der Chatverlauf wird gelöscht.",
+  "contacts_removeSelectedFavorites": "Darunter Favoriten: {names}",
+  "contacts_andMore": "{names} und {count} weitere",
+  "contacts_removeSelectedAutoAddNote": "Ihr Funkgerät fügt einige dieser Kontakttypen automatisch hinzu, daher kommen diese Kontakte beim nächsten Advert zurück. Deaktivieren Sie in den Kontakteinstellungen das automatische Hinzufügen, um sie entfernt zu lassen.",
+  "contacts_removeSelectedIncomplete": "{done} von {total} entfernt. Den Rest hat das Funkgerät nicht bestätigt.",
+  "contacts_exported": "{count, plural, one{1 Kontakt} other{{count} Kontakte}} nach {path} exportiert",
+  "contacts_exportFailed": "Kontakte konnten nicht exportiert werden: {error}"
 }

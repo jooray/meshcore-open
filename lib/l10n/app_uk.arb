@@ -4403,5 +4403,14 @@
   "channels_gameNoticesDefault": "Як у налаштуваннях застосунку",
   "chess_moveConfirmTitle": "Зіграти цей хід?",
   "chess_moveConfirmBody": "Ви впевнені, що хочете зіграти {move}?",
-  "chess_moveConfirmPlay": "Зіграти хід"
+  "chess_moveConfirmPlay": "Зіграти хід",
+  "contacts_selectContacts": "Вибрати контакти",
+  "contacts_exportSelected": "Експортувати в JSON",
+  "contacts_removeSelectedConfirm": "{count, plural, one{{count} контакт буде переміщено} few{{count} контакти буде переміщено} many{{count} контактів буде переміщено} other{{count} контакту буде переміщено}} з радіо до «Виявлені контакти». Історія чату буде видалена.",
+  "contacts_removeSelectedFavorites": "Серед них є вибрані: {names}",
+  "contacts_andMore": "{names} та ще {count}",
+  "contacts_removeSelectedAutoAddNote": "Ваше радіо автоматично додає деякі з цих типів контактів, тож вони повернуться, коли наступного разу надішлють advert. Вимкніть автододавання в налаштуваннях контактів, щоб вони залишилися видаленими.",
+  "contacts_removeSelectedIncomplete": "Видалено: {done} з {total}. Решту радіо не підтвердило.",
+  "contacts_exported": "Експортовано контактів: {count}. Файл: {path}",
+  "contacts_exportFailed": "Не вдалося експортувати контакти: {error}"
 }

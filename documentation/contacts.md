@@ -85,7 +85,18 @@ The group editor lists **Current members (N)** first, each with a remove button.
 | Add/Remove Favorite | All types | Toggles the favorite flag |
 | Share Contact | All types | Requests advert from device → copies `meshcore://<hex>` URI to clipboard |
 | Share Contact Zero-Hop | All types | Broadcasts the contact's advertisement one hop |
+| Select contacts | All types | Starts selecting several contacts with this one picked; see [Selecting Several Contacts](#selecting-several-contacts). Works offline |
 | Delete Contact | All types | Confirmation dialog → removes from device and clears messages. If auto-add is on for that type, the radio adds it back the next time it advertises; the dialog warns about this. The map node card offers the same action for a saved contact |
+
+## Selecting Several Contacts
+
+Long-press a contact and choose **Select contacts**. While selecting, tapping or long-pressing a row toggles it, and the back button or ✕ clears the selection. Search, filters, sort and groups keep working, and picked contacts stay picked when they no longer match. Connecting to another radio clears the selection.
+
+The selection bar offers:
+
+- **Select all**: adds the contacts currently listed, so only the matches of the search, filter and group.
+- **Export to JSON**: writes `meshcore_contacts.json` in the [discovered contacts format](#export-and-import-discovered-contacts), which **Import discovered contacts** reads on any radio. The file holds each contact's public key, name, type, advertised GPS position and last advert time. Favorite marks, telemetry permissions, message times, routing paths and positions learned from telemetry are left out, and there are no private keys or passwords in it. Works offline.
+- **Remove from contacts**: after a confirmation, removes the contacts from the radio one at a time. The dialog names the favorites among them, warns when the radio auto-adds one of the types, and has the same **Keep chat history** option as removing one contact. The app bar shows the progress. If the radio stops answering, the rest stay and a message says how many were removed.
 
 ## App Bar Menus
 

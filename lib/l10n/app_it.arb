@@ -4557,5 +4557,14 @@
   "channels_gameNoticesDefault": "Secondo l'impostazione dell'app",
   "chess_moveConfirmTitle": "Giocare questa mossa?",
   "chess_moveConfirmBody": "Vuoi davvero giocare {move}?",
-  "chess_moveConfirmPlay": "Gioca la mossa"
+  "chess_moveConfirmPlay": "Gioca la mossa",
+  "contacts_selectContacts": "Seleziona contatti",
+  "contacts_exportSelected": "Esporta in JSON",
+  "contacts_removeSelectedConfirm": "{count, plural, =1{1 contatto passerà} other{{count} contatti passeranno}} dalla radio a Contatti scoperti. La cronologia della chat verrà eliminata.",
+  "contacts_removeSelectedFavorites": "Compresi i preferiti: {names}",
+  "contacts_andMore": "{names} e altri {count}",
+  "contacts_removeSelectedAutoAddNote": "La tua radio aggiunge automaticamente alcuni di questi tipi di contatto, quindi torneranno alla prossima volta che invieranno un annuncio. Disattiva l'aggiunta automatica nelle impostazioni dei contatti per mantenerli rimossi.",
+  "contacts_removeSelectedIncomplete": "Rimossi {done} di {total}. La radio non ha confermato gli altri.",
+  "contacts_exported": "{count, plural, =1{1 contatto esportato} other{{count} contatti esportati}} in {path}",
+  "contacts_exportFailed": "Esportazione dei contatti non riuscita: {error}"
 }

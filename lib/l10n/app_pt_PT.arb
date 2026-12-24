@@ -2702,5 +2702,14 @@
   "channels_gameNoticesDefault": "Conforme a definição da aplicação",
   "chess_moveConfirmTitle": "Jogar este lance?",
   "chess_moveConfirmBody": "Tem a certeza de que quer jogar {move}?",
-  "chess_moveConfirmPlay": "Jogar"
+  "chess_moveConfirmPlay": "Jogar",
+  "contacts_selectContacts": "Selecionar contactos",
+  "contacts_exportSelected": "Exportar para JSON",
+  "contacts_removeSelectedConfirm": "{count, plural, =1{1 contacto passará} other{{count} contactos passarão}} do rádio para os contactos descobertos. O histórico de conversa será eliminado.",
+  "contacts_removeSelectedFavorites": "Inclui favoritos: {names}",
+  "contacts_andMore": "{names} e mais {count}",
+  "contacts_removeSelectedAutoAddNote": "O seu rádio adiciona automaticamente alguns destes tipos de contacto, por isso voltarão na próxima vez que enviarem um anúncio. Desative a adição automática nas definições de Contactos para os manter removidos.",
+  "contacts_removeSelectedIncomplete": "Removidos {done} de {total}. O rádio não confirmou o resto.",
+  "contacts_exported": "{count, plural, =1{1 contacto exportado} other{{count} contactos exportados}} para {path}",
+  "contacts_exportFailed": "Falha ao exportar contactos: {error}"
 }

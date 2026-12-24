@@ -3727,5 +3727,14 @@
   "channels_gameNoticesDefault": "Как в настройках приложения",
   "chess_moveConfirmTitle": "Сделать этот ход?",
   "chess_moveConfirmBody": "Вы уверены, что хотите сыграть {move}?",
-  "chess_moveConfirmPlay": "Сделать ход"
+  "chess_moveConfirmPlay": "Сделать ход",
+  "contacts_selectContacts": "Выбрать контакты",
+  "contacts_exportSelected": "Экспортировать в JSON",
+  "contacts_removeSelectedConfirm": "{count, plural, one{{count} контакт будет перемещён} few{{count} контакта будут перемещены} many{{count} контактов будут перемещены} other{{count} контакта будут перемещены}} с радио в «Обнаруженные контакты». История чата будет удалена.",
+  "contacts_removeSelectedFavorites": "Среди них есть избранные: {names}",
+  "contacts_andMore": "{names} и ещё {count}",
+  "contacts_removeSelectedAutoAddNote": "Ваше радио автоматически добавляет некоторые из этих типов контактов, поэтому они вернутся при следующем анонсировании. Отключите автодобавление в настройках контактов, чтобы они не появлялись.",
+  "contacts_removeSelectedIncomplete": "Удалено: {done} из {total}. Остальные радио не подтвердило.",
+  "contacts_exported": "Экспортировано контактов: {count}. Файл: {path}",
+  "contacts_exportFailed": "Не удалось экспортировать контакты: {error}"
 }

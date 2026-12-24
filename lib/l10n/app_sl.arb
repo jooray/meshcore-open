@@ -4662,5 +4662,14 @@
   "channels_gameNoticesDefault": "Po nastavitvi aplikacije",
   "chess_moveConfirmTitle": "Odigrati to potezo?",
   "chess_moveConfirmBody": "Ali res želite odigrati {move}?",
-  "chess_moveConfirmPlay": "Odigraj potezo"
+  "chess_moveConfirmPlay": "Odigraj potezo",
+  "contacts_selectContacts": "Izberi stike",
+  "contacts_exportSelected": "Izvozi v JSON",
+  "contacts_removeSelectedConfirm": "{count, plural, one{{count} stik bo prestavljen} two{{count} stika bosta prestavljena} few{{count} stiki bodo prestavljeni} other{{count} stikov bo prestavljenih}} iz radia med odkrite stike. Zgodovina klepeta bo izbrisana.",
+  "contacts_removeSelectedFavorites": "Med njimi so priljubljeni: {names}",
+  "contacts_andMore": "{names} in še {count}",
+  "contacts_removeSelectedAutoAddNote": "Vaš radio samodejno doda nekatere od teh vrst stikov, zato se bodo vrnili, ko bodo naslednjič poslali oglas. Izklopite samodejno dodajanje v nastavitvah stikov, da ostanejo odstranjeni.",
+  "contacts_removeSelectedIncomplete": "Odstranjeno: {done} od {total}. Preostalih radio ni potrdil.",
+  "contacts_exported": "Izvoženi stiki: {count}. Datoteka: {path}",
+  "contacts_exportFailed": "Izvoz stikov ni uspel: {error}"
 }

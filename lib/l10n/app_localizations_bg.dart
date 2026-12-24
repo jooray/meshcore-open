@@ -10023,4 +10023,50 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get contacts_selectContacts => 'Избор на контакти';
+
+  @override
+  String get contacts_exportSelected => 'Експортиране в JSON';
+
+  @override
+  String contacts_removeSelectedConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count контакта ще бъдат преместени',
+      one: '1 контакт ще бъде преместен',
+    );
+    return '$_temp0 от радиото в „Открити контакти“. Историята на чата ще бъде изтрита.';
+  }
+
+  @override
+  String contacts_removeSelectedFavorites(String names) {
+    return 'Сред тях има любими: $names';
+  }
+
+  @override
+  String contacts_andMore(String names, int count) {
+    return '$names и още $count';
+  }
+
+  @override
+  String get contacts_removeSelectedAutoAddNote =>
+      'Радиото ви автоматично добавя някои от тези типове контакти, така че те ще се върнат при следващия си advert. Изключете автоматичното добавяне в настройките на контактите, за да останат премахнати.';
+
+  @override
+  String contacts_removeSelectedIncomplete(int done, int total) {
+    return 'Премахнати: $done от $total. Радиото не потвърди останалите.';
+  }
+
+  @override
+  String contacts_exported(int count, String path) {
+    return 'Експортирани контакти: $count. Файл: $path';
+  }
+
+  @override
+  String contacts_exportFailed(String error) {
+    return 'Неуспешно експортиране на контакти: $error';
+  }
 }
