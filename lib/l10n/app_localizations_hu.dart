@@ -10193,4 +10193,38 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get pathDiscovery_use => 'Útvonal használata';
+
+  @override
+  String get discoveredContacts_infoGet => 'Név és tulajdonos lekérése';
+
+  @override
+  String get discoveredContacts_infoWaiting => 'Az átjátszó lekérdezése…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      'Nincs válasz. Az átjátszónak v1.12-es vagy újabb firmware kell, és 3 percenként csak néhány ilyen kérdésre válaszol.';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return 'Név: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return 'Tulajdonos: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => 'Tulajdonos: nincs megadva';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return 'Régiók: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => 'Régiók: nincs';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer => 'Régiók: nincs válasz';
 }

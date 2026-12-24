@@ -4746,5 +4746,14 @@
   "pathDiscovery_failed": "Se perdió la conexión con tu radio durante la solicitud",
   "pathDiscovery_outbound": "Hacia {name}",
   "pathDiscovery_inbound": "De vuelta desde {name}",
-  "pathDiscovery_use": "Usar esta ruta"
+  "pathDiscovery_use": "Usar esta ruta",
+  "discoveredContacts_infoGet": "Obtener nombre y propietario",
+  "discoveredContacts_infoWaiting": "Preguntando al repetidor…",
+  "discoveredContacts_infoNoAnswer": "Sin respuesta. El repetidor necesita el firmware v1.12 o posterior y solo responde a unas pocas preguntas de este tipo cada 3 minutos.",
+  "discoveredContacts_infoName": "Nombre: {name}",
+  "discoveredContacts_infoOwner": "Propietario: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Propietario: sin indicar",
+  "discoveredContacts_infoRegions": "Regiones: {regions}",
+  "discoveredContacts_infoRegionsNone": "Regiones: ninguna",
+  "discoveredContacts_infoRegionsNoAnswer": "Regiones: sin respuesta"
 }

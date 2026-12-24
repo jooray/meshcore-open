@@ -10229,4 +10229,40 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pathDiscovery_use => 'Usa questo percorso';
+
+  @override
+  String get discoveredContacts_infoGet => 'Ottieni nome e proprietario';
+
+  @override
+  String get discoveredContacts_infoWaiting => 'Interrogazione del ripetitore…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      'Nessuna risposta. Il ripetitore richiede il firmware v1.12 o successivo e risponde solo a poche domande di questo tipo ogni 3 minuti.';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return 'Nome: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return 'Proprietario: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet =>
+      'Proprietario: non impostato';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return 'Regioni: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => 'Regioni: nessuna';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer =>
+      'Regioni: nessuna risposta';
 }

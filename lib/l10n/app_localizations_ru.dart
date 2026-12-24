@@ -10274,4 +10274,38 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get pathDiscovery_use => 'Использовать этот путь';
+
+  @override
+  String get discoveredContacts_infoGet => 'Узнать имя и владельца';
+
+  @override
+  String get discoveredContacts_infoWaiting => 'Запрос к ретранслятору…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      'Нет ответа. Ретранслятору нужна прошивка v1.12 или новее, и он отвечает лишь на несколько таких запросов за 3 минуты.';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return 'Имя: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return 'Владелец: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => 'Владелец: не указан';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return 'Регионы: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => 'Регионы: нет';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer => 'Регионы: нет ответа';
 }

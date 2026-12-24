@@ -10182,4 +10182,39 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get pathDiscovery_use => 'Dit pad gebruiken';
+
+  @override
+  String get discoveredContacts_infoGet => 'Naam en eigenaar opvragen';
+
+  @override
+  String get discoveredContacts_infoWaiting => 'Repeater wordt gevraagd…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      'Geen antwoord. De repeater heeft firmware v1.12 of nieuwer nodig en beantwoordt maar een paar van zulke vragen per 3 minuten.';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return 'Naam: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return 'Eigenaar: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => 'Eigenaar: niet ingesteld';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return 'Regio\'s: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => 'Regio\'s: geen';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer =>
+      'Regio\'s: geen antwoord';
 }

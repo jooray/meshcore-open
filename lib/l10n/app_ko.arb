@@ -4922,5 +4922,14 @@
   "pathDiscovery_failed": "요청 중 무전기와의 연결이 끊어졌습니다",
   "pathDiscovery_outbound": "{name}(으)로 가는 경로",
   "pathDiscovery_inbound": "{name}에서 돌아오는 경로",
-  "pathDiscovery_use": "이 경로 사용"
+  "pathDiscovery_use": "이 경로 사용",
+  "discoveredContacts_infoGet": "이름과 소유자 가져오기",
+  "discoveredContacts_infoWaiting": "리피터에 묻는 중…",
+  "discoveredContacts_infoNoAnswer": "응답이 없습니다. 리피터에는 펌웨어 v1.12 이상이 필요하며, 이런 질문에는 3분에 몇 번만 응답합니다.",
+  "discoveredContacts_infoName": "이름: {name}",
+  "discoveredContacts_infoOwner": "소유자: {info}",
+  "discoveredContacts_infoOwnerNotSet": "소유자: 설정되지 않음",
+  "discoveredContacts_infoRegions": "지역: {regions}",
+  "discoveredContacts_infoRegionsNone": "지역: 없음",
+  "discoveredContacts_infoRegionsNoAnswer": "지역: 응답 없음"
 }

@@ -5171,5 +5171,14 @@
   "pathDiscovery_failed": "Během požadavku se ztratilo spojení s tvým rádiem",
   "pathDiscovery_outbound": "Tam: {name}",
   "pathDiscovery_inbound": "Zpět: {name}",
-  "pathDiscovery_use": "Použít tuto cestu"
+  "pathDiscovery_use": "Použít tuto cestu",
+  "discoveredContacts_infoGet": "Zjistit jméno a vlastníka",
+  "discoveredContacts_infoWaiting": "Ptám se opakovače…",
+  "discoveredContacts_infoNoAnswer": "Bez odpovědi. Opakovač potřebuje firmware v1.12 nebo novější a každé 3 minuty odpoví jen na pár takových dotazů.",
+  "discoveredContacts_infoName": "Jméno: {name}",
+  "discoveredContacts_infoOwner": "Vlastník: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Vlastník: neuveden",
+  "discoveredContacts_infoRegions": "Regiony: {regions}",
+  "discoveredContacts_infoRegionsNone": "Regiony: žádné",
+  "discoveredContacts_infoRegionsNoAnswer": "Regiony: bez odpovědi"
 }

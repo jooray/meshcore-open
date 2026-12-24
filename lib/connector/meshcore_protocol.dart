@@ -241,6 +241,7 @@ Uint8List buildTelemetryBinaryPayload() {
 }
 
 const int anonReqTypeRegions = 0x01;
+const int anonReqTypeOwner = 0x02;
 
 // Control data sub-types used by MeshCore discovery packets.
 const int controlSubtypeDiscoverReq = 0x08;

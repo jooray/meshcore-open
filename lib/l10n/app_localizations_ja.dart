@@ -9782,4 +9782,38 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pathDiscovery_use => 'この経路を使う';
+
+  @override
+  String get discoveredContacts_infoGet => '名前と所有者を取得';
+
+  @override
+  String get discoveredContacts_infoWaiting => 'リピーターに問い合わせ中…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      '応答がありません。リピーターにはファームウェアv1.12以降が必要で、このような質問には3分間に数回しか応答しません。';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return '名前: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return '所有者: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => '所有者: 未設定';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return 'リージョン: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => 'リージョン: なし';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer => 'リージョン: 応答なし';
 }

@@ -10215,4 +10215,39 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pathDiscovery_use => 'Usar esta ruta';
+
+  @override
+  String get discoveredContacts_infoGet => 'Obtener nombre y propietario';
+
+  @override
+  String get discoveredContacts_infoWaiting => 'Preguntando al repetidor…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      'Sin respuesta. El repetidor necesita el firmware v1.12 o posterior y solo responde a unas pocas preguntas de este tipo cada 3 minutos.';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return 'Nombre: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return 'Propietario: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => 'Propietario: sin indicar';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return 'Regiones: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => 'Regiones: ninguna';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer =>
+      'Regiones: sin respuesta';
 }

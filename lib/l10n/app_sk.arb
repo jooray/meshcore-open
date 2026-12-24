@@ -4612,5 +4612,14 @@
   "pathDiscovery_failed": "Počas požiadavky sa stratilo spojenie s tvojím rádiom",
   "pathDiscovery_outbound": "Tam: {name}",
   "pathDiscovery_inbound": "Späť: {name}",
-  "pathDiscovery_use": "Použiť túto cestu"
+  "pathDiscovery_use": "Použiť túto cestu",
+  "discoveredContacts_infoGet": "Zistiť meno a vlastníka",
+  "discoveredContacts_infoWaiting": "Pýtam sa opakovača…",
+  "discoveredContacts_infoNoAnswer": "Bez odpovede. Opakovač potrebuje firmvér v1.12 alebo novší a každé 3 minúty odpovie len na pár takýchto otázok.",
+  "discoveredContacts_infoName": "Meno: {name}",
+  "discoveredContacts_infoOwner": "Vlastník: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Vlastník: neuvedený",
+  "discoveredContacts_infoRegions": "Regióny: {regions}",
+  "discoveredContacts_infoRegionsNone": "Regióny: žiadne",
+  "discoveredContacts_infoRegionsNoAnswer": "Regióny: bez odpovede"
 }

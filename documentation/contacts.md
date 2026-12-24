@@ -130,6 +130,12 @@ On the Discovered Contacts screen, tap the radar icon (**Scan for nearby nodes**
 - A node you haven't heard an advert from yet is added with a placeholder name; its real name appears after its next advert.
 - Repeaters limit how often they reply. If nothing answers, wait a minute and tap **Scan again**.
 
+A repeater also has **Get name and owner**. It asks that repeater, without logging in, for its name, the owner info its operator set, and the regions it forwards. If you then add the repeater, it is saved with this name instead of the placeholder one.
+
+- The questions are sent only when you tap, one repeater at a time and without retries. The repeater needs firmware v1.12 or newer and answers at most 4 such questions every 3 minutes, counting everyone who asks. One tap uses two of them.
+- For a repeater that is not in your contacts, your own radio needs firmware v1.18 or newer. With older firmware, add the repeater first.
+- The route of a saved repeater is set to direct while it is being asked and then put back.
+
 ### Export and Import Discovered Contacts
 
 Use the Discovered Contacts overflow menu to move the list of heard-but-not-added nodes between devices or radios.

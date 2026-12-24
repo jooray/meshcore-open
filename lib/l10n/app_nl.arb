@@ -4451,5 +4451,14 @@
   "pathDiscovery_failed": "De verbinding met je radio viel weg tijdens het verzoek",
   "pathDiscovery_outbound": "Naar {name}",
   "pathDiscovery_inbound": "Terug van {name}",
-  "pathDiscovery_use": "Dit pad gebruiken"
+  "pathDiscovery_use": "Dit pad gebruiken",
+  "discoveredContacts_infoGet": "Naam en eigenaar opvragen",
+  "discoveredContacts_infoWaiting": "Repeater wordt gevraagd…",
+  "discoveredContacts_infoNoAnswer": "Geen antwoord. De repeater heeft firmware v1.12 of nieuwer nodig en beantwoordt maar een paar van zulke vragen per 3 minuten.",
+  "discoveredContacts_infoName": "Naam: {name}",
+  "discoveredContacts_infoOwner": "Eigenaar: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Eigenaar: niet ingesteld",
+  "discoveredContacts_infoRegions": "Regio's: {regions}",
+  "discoveredContacts_infoRegionsNone": "Regio's: geen",
+  "discoveredContacts_infoRegionsNoAnswer": "Regio's: geen antwoord"
 }

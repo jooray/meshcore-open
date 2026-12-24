@@ -4530,5 +4530,14 @@
   "pathDiscovery_failed": "Під час запиту втрачено зв'язок із вашим радіо",
   "pathDiscovery_outbound": "До {name}",
   "pathDiscovery_inbound": "Назад від {name}",
-  "pathDiscovery_use": "Використати цей шлях"
+  "pathDiscovery_use": "Використати цей шлях",
+  "discoveredContacts_infoGet": "Дізнатися назву й власника",
+  "discoveredContacts_infoWaiting": "Запит до ретранслятора…",
+  "discoveredContacts_infoNoAnswer": "Немає відповіді. Ретранслятору потрібна прошивка v1.12 або новіша, і він відповідає лише на кілька таких запитів за 3 хвилини.",
+  "discoveredContacts_infoName": "Назва: {name}",
+  "discoveredContacts_infoOwner": "Власник: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Власник: не вказано",
+  "discoveredContacts_infoRegions": "Регіони: {regions}",
+  "discoveredContacts_infoRegionsNone": "Регіони: немає",
+  "discoveredContacts_infoRegionsNoAnswer": "Регіони: немає відповіді"
 }

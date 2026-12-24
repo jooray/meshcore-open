@@ -4607,5 +4607,14 @@
   "pathDiscovery_failed": "Anslutningen till din radio bröts under förfrågan",
   "pathDiscovery_outbound": "Till {name}",
   "pathDiscovery_inbound": "Tillbaka från {name}",
-  "pathDiscovery_use": "Använd den här vägen"
+  "pathDiscovery_use": "Använd den här vägen",
+  "discoveredContacts_infoGet": "Hämta namn och ägare",
+  "discoveredContacts_infoWaiting": "Frågar repeatern…",
+  "discoveredContacts_infoNoAnswer": "Inget svar. Repeatern behöver firmware v1.12 eller senare och svarar bara på några sådana frågor var tredje minut.",
+  "discoveredContacts_infoName": "Namn: {name}",
+  "discoveredContacts_infoOwner": "Ägare: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Ägare: inte angiven",
+  "discoveredContacts_infoRegions": "Regioner: {regions}",
+  "discoveredContacts_infoRegionsNone": "Regioner: inga",
+  "discoveredContacts_infoRegionsNoAnswer": "Regioner: inget svar"
 }

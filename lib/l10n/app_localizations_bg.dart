@@ -10222,4 +10222,38 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get pathDiscovery_use => 'Използвай този път';
+
+  @override
+  String get discoveredContacts_infoGet => 'Вземи име и собственик';
+
+  @override
+  String get discoveredContacts_infoWaiting => 'Запитване към ретранслатора…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      'Няма отговор. Ретранслаторът се нуждае от фърмуер v1.12 или по-нов и отговаря само на няколко такива въпроса на всеки 3 минути.';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return 'Име: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return 'Собственик: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => 'Собственик: не е зададен';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return 'Региони: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => 'Региони: няма';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer => 'Региони: няма отговор';
 }

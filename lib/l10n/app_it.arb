@@ -4684,5 +4684,14 @@
   "pathDiscovery_failed": "Persa la connessione con la tua radio durante la richiesta",
   "pathDiscovery_outbound": "Verso {name}",
   "pathDiscovery_inbound": "Ritorno da {name}",
-  "pathDiscovery_use": "Usa questo percorso"
+  "pathDiscovery_use": "Usa questo percorso",
+  "discoveredContacts_infoGet": "Ottieni nome e proprietario",
+  "discoveredContacts_infoWaiting": "Interrogazione del ripetitore…",
+  "discoveredContacts_infoNoAnswer": "Nessuna risposta. Il ripetitore richiede il firmware v1.12 o successivo e risponde solo a poche domande di questo tipo ogni 3 minuti.",
+  "discoveredContacts_infoName": "Nome: {name}",
+  "discoveredContacts_infoOwner": "Proprietario: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Proprietario: non impostato",
+  "discoveredContacts_infoRegions": "Regioni: {regions}",
+  "discoveredContacts_infoRegionsNone": "Regioni: nessuna",
+  "discoveredContacts_infoRegionsNoAnswer": "Regioni: nessuna risposta"
 }

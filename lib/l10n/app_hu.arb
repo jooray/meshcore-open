@@ -4651,5 +4651,14 @@
   "pathDiscovery_failed": "A kérés közben megszakadt a kapcsolat a rádióddal",
   "pathDiscovery_outbound": "Oda: {name}",
   "pathDiscovery_inbound": "Vissza: {name}",
-  "pathDiscovery_use": "Útvonal használata"
+  "pathDiscovery_use": "Útvonal használata",
+  "discoveredContacts_infoGet": "Név és tulajdonos lekérése",
+  "discoveredContacts_infoWaiting": "Az átjátszó lekérdezése…",
+  "discoveredContacts_infoNoAnswer": "Nincs válasz. Az átjátszónak v1.12-es vagy újabb firmware kell, és 3 percenként csak néhány ilyen kérdésre válaszol.",
+  "discoveredContacts_infoName": "Név: {name}",
+  "discoveredContacts_infoOwner": "Tulajdonos: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Tulajdonos: nincs megadva",
+  "discoveredContacts_infoRegions": "Régiók: {regions}",
+  "discoveredContacts_infoRegionsNone": "Régiók: nincs",
+  "discoveredContacts_infoRegionsNoAnswer": "Régiók: nincs válasz"
 }

@@ -1,10 +1,10 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/connector/meshcore_protocol.dart';
+import 'package:meshcore_open/helpers/repeater_anon_request.dart';
 import 'package:meshcore_open/helpers/snack_bar_builder.dart';
 import 'package:meshcore_open/l10n/l10n.dart';
 import 'package:meshcore_open/models/contact.dart';
@@ -32,8 +32,6 @@ class RegionManagementScreen extends StatefulWidget {
 }
 
 class _RegionManagementScreenState extends State<RegionManagementScreen> {
-  static final RegExp _validFetchedRegion = RegExp(r'^[a-z0-9-]{1,30}$');
-
   final RegionStore _regionStore = RegionStore();
   List<Region> _regions = [];
   bool _isFetchingRegions = false;
@@ -597,132 +595,13 @@ class _RegionManagementScreenState extends State<RegionManagementScreen> {
     Contact repeater,
     Completer<void> cancel,
   ) async {
-    StreamSubscription<Uint8List>? subscription;
-    Timer? timeout;
-    final completer = Completer<Set<Region>>();
-    int? expectedTag;
-    final originalPath = Uint8List.fromList(repeater.path);
-    final originalPathLength = repeater.pathLength;
-    var pathChangedForRequest = false;
-
-    void complete(Set<Region> regions) {
-      if (completer.isCompleted) return;
-      timeout?.cancel();
-      subscription?.cancel();
-      completer.complete(regions);
-    }
-
-    void restartTimeout(Duration duration) {
-      timeout?.cancel();
-      timeout = Timer(duration, () => complete(<Region>{}));
-    }
-
-    unawaited(cancel.future.then((_) => complete(<Region>{})));
-
-    try {
-      final replyPath = Uint8List(0);
-      const replyHopCount = 0;
-      await connector.setContactPath(repeater, replyPath, replyHopCount);
-      pathChangedForRequest = true;
-
-      subscription = connector.receivedFrames.listen((frame) {
-        if (frame.isEmpty || completer.isCompleted) return;
-
-        final reader = BufferReader(frame);
-        try {
-          final cmd = reader.readByte();
-          if (cmd == respCodeSent) {
-            reader.skipBytes(1);
-            expectedTag = reader.readUInt32LE();
-            final estimatedTimeoutMs = reader.readUInt32LE();
-            restartTimeout(
-              Duration(
-                milliseconds: estimatedTimeoutMs > 0
-                    ? estimatedTimeoutMs + 2000
-                    : 10000,
-              ),
-            );
-            return;
-          }
-
-          if (cmd == respCodeErr) {
-            complete(<Region>{});
-            return;
-          }
-
-          if (cmd != pushCodeBinaryResponse || expectedTag == null) return;
-
-          reader.skipBytes(1);
-          final tag = reader.readUInt32LE();
-          if (tag != expectedTag) return;
-
-          complete(_parseRegionsResponse(reader.readRemainingBytes()));
-        } catch (_) {
-          complete(<Region>{});
-        }
-      });
-
-      restartTimeout(const Duration(seconds: 10));
-      final frame = buildSendAnonReqFrame(
-        repeater.publicKey,
-        requestType: anonReqTypeRegions,
-        replyPath: replyPath,
-        replyHopCount: replyHopCount,
-        pathHashWidth: connector.pathHashByteWidth,
-      );
-      await connector.sendFrame(frame);
-      return await completer.future;
-    } catch (_) {
-      return <Region>{};
-    } finally {
-      timeout?.cancel();
-      await subscription?.cancel();
-      // Always put the user's route back, whatever happened above. (The
-      // connector ignores path writes while disconnected, so nothing can be
-      // restored if the link dropped mid-request.)
-      if (pathChangedForRequest) {
-        try {
-          await _restoreRepeaterPath(
-            connector,
-            repeater,
-            originalPathLength,
-            originalPath,
-          );
-        } catch (_) {
-          // Best effort; the original path is still in the contact store.
-        }
-      }
-    }
-  }
-
-  Future<void> _restoreRepeaterPath(
-    MeshCoreConnector connector,
-    Contact repeater,
-    int originalPathLength,
-    Uint8List originalPath,
-  ) async {
-    if (originalPathLength < 0) {
-      await connector.clearContactPath(repeater);
-      return;
-    }
-    await connector.setContactPath(
+    final reply = await requestFromRepeaterWithoutLogin(
+      connector,
       repeater,
-      originalPath,
-      originalPathLength,
-      pathHashWidth: repeater.pathHashWidth,
+      requestType: anonReqTypeRegions,
+      cancel: cancel.future,
     );
-  }
-
-  Set<Region> _parseRegionsResponse(Uint8List frame) {
-    if (frame.length <= 4) return <Region>{};
-    final names = utf8
-        .decode(frame.sublist(4), allowMalformed: true)
-        .replaceAll('\x00', '')
-        .split(',');
-    return names
-        .map((name) => name.trim())
-        .where((name) => _validFetchedRegion.hasMatch(name))
-        .toSet();
+    return reply == null ? <Region>{} : parseRepeaterRegions(reply);
   }
 
   void _handleAddRegion(Region region) {

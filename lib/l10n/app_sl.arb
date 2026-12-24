@@ -4789,5 +4789,14 @@
   "pathDiscovery_failed": "Med zahtevo se je prekinila povezava s tvojim radiem",
   "pathDiscovery_outbound": "Tja: {name}",
   "pathDiscovery_inbound": "Nazaj: {name}",
-  "pathDiscovery_use": "Uporabi to pot"
+  "pathDiscovery_use": "Uporabi to pot",
+  "discoveredContacts_infoGet": "Pridobi ime in lastnika",
+  "discoveredContacts_infoWaiting": "Poizvedba pri repetitorju…",
+  "discoveredContacts_infoNoAnswer": "Ni odgovora. Repetitor potrebuje strojno programsko opremo v1.12 ali novejšo in vsake 3 minute odgovori le na nekaj takih vprašanj.",
+  "discoveredContacts_infoName": "Ime: {name}",
+  "discoveredContacts_infoOwner": "Lastnik: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Lastnik: ni naveden",
+  "discoveredContacts_infoRegions": "Regije: {regions}",
+  "discoveredContacts_infoRegionsNone": "Regije: nobene",
+  "discoveredContacts_infoRegionsNoAnswer": "Regije: ni odgovora"
 }

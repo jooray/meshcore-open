@@ -488,7 +488,9 @@
   "appSettings_batteryFullReferenceValue": "{millivolts} mV equivale a 100%",
   "@appSettings_batteryFullReferenceValue": {
     "placeholders": {
-      "millivolts": {"type": "int"}
+      "millivolts": {
+        "type": "int"
+      }
     }
   },
   "appSettings_batteryFullReferenceSet": "Usar a leitura atual",
@@ -2722,5 +2724,14 @@
   "pathDiscovery_failed": "A ligação ao seu rádio perdeu-se durante o pedido",
   "pathDiscovery_outbound": "Para {name}",
   "pathDiscovery_inbound": "De volta de {name}",
-  "pathDiscovery_use": "Usar este caminho"
+  "pathDiscovery_use": "Usar este caminho",
+  "discoveredContacts_infoGet": "Obter nome e proprietário",
+  "discoveredContacts_infoWaiting": "A consultar o repetidor…",
+  "discoveredContacts_infoNoAnswer": "Sem resposta. O repetidor precisa do firmware v1.12 ou mais recente e só responde a algumas perguntas deste tipo a cada 3 minutos.",
+  "discoveredContacts_infoName": "Nome: {name}",
+  "discoveredContacts_infoOwner": "Proprietário: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Proprietário: não definido",
+  "discoveredContacts_infoRegions": "Regiões: {regions}",
+  "discoveredContacts_infoRegionsNone": "Regiões: nenhuma",
+  "discoveredContacts_infoRegionsNoAnswer": "Regiões: sem resposta"
 }

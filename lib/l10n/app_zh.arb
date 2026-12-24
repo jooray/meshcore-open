@@ -4617,5 +4617,14 @@
   "pathDiscovery_failed": "请求期间与您的电台失去连接",
   "pathDiscovery_outbound": "前往 {name}",
   "pathDiscovery_inbound": "从 {name} 返回",
-  "pathDiscovery_use": "使用此路径"
+  "pathDiscovery_use": "使用此路径",
+  "discoveredContacts_infoGet": "获取名称和所有者",
+  "discoveredContacts_infoWaiting": "正在询问中继器…",
+  "discoveredContacts_infoNoAnswer": "没有回复。中继器需要固件 v1.12 或更高版本，并且每 3 分钟只回答少量此类询问。",
+  "discoveredContacts_infoName": "名称：{name}",
+  "discoveredContacts_infoOwner": "所有者：{info}",
+  "discoveredContacts_infoOwnerNotSet": "所有者：未设置",
+  "discoveredContacts_infoRegions": "区域：{regions}",
+  "discoveredContacts_infoRegionsNone": "区域：无",
+  "discoveredContacts_infoRegionsNoAnswer": "区域：无回复"
 }

@@ -4612,5 +4612,14 @@
   "pathDiscovery_failed": "A conexão com seu rádio caiu durante o pedido",
   "pathDiscovery_outbound": "Para {name}",
   "pathDiscovery_inbound": "De volta de {name}",
-  "pathDiscovery_use": "Usar este caminho"
+  "pathDiscovery_use": "Usar este caminho",
+  "discoveredContacts_infoGet": "Obter nome e proprietário",
+  "discoveredContacts_infoWaiting": "Consultando o repetidor…",
+  "discoveredContacts_infoNoAnswer": "Sem resposta. O repetidor precisa do firmware v1.12 ou mais recente e só responde a algumas perguntas desse tipo a cada 3 minutos.",
+  "discoveredContacts_infoName": "Nome: {name}",
+  "discoveredContacts_infoOwner": "Proprietário: {info}",
+  "discoveredContacts_infoOwnerNotSet": "Proprietário: não definido",
+  "discoveredContacts_infoRegions": "Regiões: {regions}",
+  "discoveredContacts_infoRegionsNone": "Regiões: nenhuma",
+  "discoveredContacts_infoRegionsNoAnswer": "Regiões: sem resposta"
 }

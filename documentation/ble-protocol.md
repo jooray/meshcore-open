@@ -128,7 +128,7 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 | 54 | CMD_SET_FLOOD_SCOPE_KEY | Set flood routing scope (v8+; `cmdSetFloodScope` in the app). `[54,0,key16]` sets, `[54,0]` clears the override (radio default scope then applies), `[54,1]` sends unscoped (firmware code 12+) |
 | 55 | CMD_SEND_CONTROL_DATA | Send control data (e.g. zero-hop discovery, v8+) |
 | 56 | CMD_GET_STATS | Request companion radio stats |
-| 57 | CMD_SEND_ANON_REQ | Send anonymous request |
+| 57 | CMD_SEND_ANON_REQ | Ask a repeater without a login (v1.12.0+): `[57][pubkey 32][type][reply_path_len][reply_path]`, type 1 = regions, 2 = name and owner. Repeaters answer types 1 and 2 only over a direct route, at most 4 every 3 minutes. The key must be a contact before version code 13; later firmware sends to other keys at zero hops. Answered with RESP_CODE_SENT, then PUSH_CODE_BINARY_RESPONSE with `[repeater clock 4]` and text: comma-separated region names, or `name\nowner info` |
 | 58 | CMD_SET_AUTO_ADD_CONFIG | Set auto-add configuration |
 | 59 | CMD_GET_AUTO_ADD_CONFIG | Get auto-add configuration |
 | 61 | CMD_SET_PATH_HASH_MODE | Set path hash width (bytes per hop) |
@@ -175,7 +175,7 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 | 0x89 | PUSH_CODE_TRACE_DATA | Path trace result |
 | 0x8A | PUSH_CODE_NEW_ADVERT | New node discovered |
 | 0x8B | PUSH_CODE_TELEMETRY_RESPONSE | Sensor telemetry data |
-| 0x8C | PUSH_CODE_BINARY_RESPONSE | Binary data response |
+| 0x8C | PUSH_CODE_BINARY_RESPONSE | Binary data response: `[0x8C][0][tag 4][data]`, with the tag from RESP_CODE_SENT |
 | 0x8D | PUSH_CODE_PATH_DISCOVERY_RESPONSE | Answer to command 52: `[0x8D][0][pubkey prefix 6][out_path_len][out_path][in_path_len][in_path]`. Both lengths are [packed](routing-paths.md#encoded-paths-and-model-fields) and no padding follows a path. The radio does not store the paths |
 | 0x8E | PUSH_CODE_CONTROL_DATA | Control data push (e.g. zero-hop discovery response) |
 

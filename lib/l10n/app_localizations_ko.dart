@@ -9793,4 +9793,38 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pathDiscovery_use => '이 경로 사용';
+
+  @override
+  String get discoveredContacts_infoGet => '이름과 소유자 가져오기';
+
+  @override
+  String get discoveredContacts_infoWaiting => '리피터에 묻는 중…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      '응답이 없습니다. 리피터에는 펌웨어 v1.12 이상이 필요하며, 이런 질문에는 3분에 몇 번만 응답합니다.';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return '이름: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return '소유자: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => '소유자: 설정되지 않음';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return '지역: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => '지역: 없음';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer => '지역: 응답 없음';
 }

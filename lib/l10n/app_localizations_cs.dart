@@ -10213,4 +10213,38 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get pathDiscovery_use => 'Použít tuto cestu';
+
+  @override
+  String get discoveredContacts_infoGet => 'Zjistit jméno a vlastníka';
+
+  @override
+  String get discoveredContacts_infoWaiting => 'Ptám se opakovače…';
+
+  @override
+  String get discoveredContacts_infoNoAnswer =>
+      'Bez odpovědi. Opakovač potřebuje firmware v1.12 nebo novější a každé 3 minuty odpoví jen na pár takových dotazů.';
+
+  @override
+  String discoveredContacts_infoName(String name) {
+    return 'Jméno: $name';
+  }
+
+  @override
+  String discoveredContacts_infoOwner(String info) {
+    return 'Vlastník: $info';
+  }
+
+  @override
+  String get discoveredContacts_infoOwnerNotSet => 'Vlastník: neuveden';
+
+  @override
+  String discoveredContacts_infoRegions(String regions) {
+    return 'Regiony: $regions';
+  }
+
+  @override
+  String get discoveredContacts_infoRegionsNone => 'Regiony: žádné';
+
+  @override
+  String get discoveredContacts_infoRegionsNoAnswer => 'Regiony: bez odpovědi';
 }
