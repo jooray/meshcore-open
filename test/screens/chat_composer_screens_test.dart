@@ -143,6 +143,44 @@ void main() {
       await _tearDown(tester);
     });
   }
+
+  testWidgets('leaving a chat keeps its draft until it is sent or the chat is '
+      'deleted', (tester) async {
+    final (connector, providers) = _shared ??= await _connect(tester);
+    final contact = connector.contacts.firstWhere((c) => c.type == advTypeChat);
+    final channel = connector.channels[0];
+
+    Future<String> open(Widget screen) async {
+      await tester.pumpWidget(const SizedBox());
+      await _pump(tester, providers, screen);
+      return tester.widget<TextField>(find.byType(TextField)).controller!.text;
+    }
+
+    await open(ChatScreen(contact: contact));
+    await tester.enterText(find.byType(TextField), 'to a friend');
+    expect(await open(ChannelChatScreen(channel: channel)), isEmpty);
+    await tester.enterText(find.byType(TextField), 'to everyone');
+    expect(await open(ChatScreen(contact: contact)), 'to a friend');
+    expect(await open(ChannelChatScreen(channel: channel)), 'to everyone');
+
+    await tester.tap(find.byTooltip(_l10n.chat_sendMessage));
+    await _settle(tester);
+    expect(await open(ChannelChatScreen(channel: channel)), isEmpty);
+    await _tearDown(tester);
+
+    final drafts = connector.messageDrafts;
+    final contactKey = drafts.contactKey(contact.publicKeyHex)!;
+    final channelKey = drafts.channelKey(channel.storageId)!;
+    drafts.save(channelKey, 'left over');
+    expect(drafts.load(contactKey), 'to a friend');
+    await tester.runAsync(() async {
+      await connector.removeContact(contact);
+      await connector.deleteChannel(channel.index);
+    });
+    expect(drafts.load(contactKey), isEmpty);
+    expect(drafts.load(channelKey), isEmpty);
+    await _tearDown(tester);
+  });
 }
 
 Future<void> _pump(

@@ -68,7 +68,7 @@ Name limits count the `#` and any community prefix, so the name stored on the ra
 | Notification settings | Choose all messages, mentions only or muted for this channel. Hidden on web in a browser that cannot show notifications; see [Notifications on web](notifications.md#web) |
 | Delete | Remove the channel from the device and delete its messages, settings, region and images (confirmation required) |
 
-Channel history and settings belong to the channel's key, not its slot on the radio. A slot reused for another channel (here or in another app) starts empty, editing a channel's PSK starts a fresh history, and adding a channel again with its old PSK brings its history back.
+Channel history and settings belong to the channel's key, not its slot on the radio. A slot reused for another channel (here or in another app) starts empty, editing a channel's PSK starts a fresh history, and adding a channel again with its old PSK brings its history back. The same goes for an unsent [draft](chat-and-messaging.md#drafts).
 
 ## Channel Chat
 

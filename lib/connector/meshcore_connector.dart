@@ -79,6 +79,7 @@ import '../storage/contact_discovery_store.dart';
 import '../storage/contact_settings_store.dart';
 import '../storage/contact_store.dart';
 import '../storage/last_radio_store.dart';
+import '../storage/message_draft_store.dart';
 import '../storage/message_store.dart';
 import '../storage/unread_store.dart';
 import '../review_mode/review_mode_storage.dart';
@@ -580,6 +581,9 @@ class MeshCoreConnector extends ChangeNotifier {
   final ChannelSettingsStore _channelSettingsStore = ChannelSettingsStore();
   final ChannelRegionStore _channelRegionStore = ChannelRegionStore();
   final ContactSettingsStore _contactSettingsStore = ContactSettingsStore();
+
+  /// Unsent text of each chat.
+  final MessageDraftStore messageDrafts = MessageDraftStore();
   final ContactStore _contactStore = ContactStore();
   final ContactAddedAtStore _contactAddedAtStore = ContactAddedAtStore();
   final Map<String, DateTime> _contactAddedAt = {};
@@ -1783,6 +1787,7 @@ class MeshCoreConnector extends ChangeNotifier {
     await Future.wait([
       _coalescedWrites.flush(),
       _unreadStore.flush(),
+      messageDrafts.flush(),
       if (_pathHistoryService != null)
         _pathHistoryService!.flushPendingWrites(),
     ]);
@@ -6562,7 +6567,10 @@ class MeshCoreConnector extends ChangeNotifier {
     _unreadStore.saveContactUnreadCount(
       Map<String, int>.from(_contactUnreadCount),
     );
-    if (!keepMessages) _messageStore.clearMessages(contact.publicKeyHex);
+    if (!keepMessages) {
+      _messageStore.clearMessages(contact.publicKeyHex);
+      messageDrafts.remove(messageDrafts.contactKey(contact.publicKeyHex));
+    }
     notifyListeners();
   }
 
@@ -7515,6 +7523,7 @@ class MeshCoreConnector extends ChangeNotifier {
     await _channelMessageStore.clearChannelMessages(channelId);
     await _channelSettingsStore.clearChannel(channelId);
     await _channelRegionStore.clearRegion(channelId);
+    messageDrafts.remove(messageDrafts.channelKey(channelId));
     await _receivedImageStore?.deleteImagesForChannelId(channelId);
     await _onChannelStorageCleared?.call(channelId);
     if (_channelOrder.remove(channelId)) {
@@ -10577,6 +10586,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _channelSettingsStore.setPublicKeyHex = keyHex;
     _channelRegionStore.setPublicKeyHex = keyHex;
     _contactSettingsStore.setPublicKeyHex = keyHex;
+    messageDrafts.setPublicKeyHex = keyHex;
     _contactStore.setPublicKeyHex = keyHex;
     _contactAddedAtStore.setPublicKeyHex = keyHex;
     _channelStore.setPublicKeyHex = keyHex;

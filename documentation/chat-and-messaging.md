@@ -58,6 +58,15 @@ The composer is a rounded bubble at the bottom of the chat with one round button
 - When a GIF is selected, the bubble shows a GIF preview with a remove button; Enter sends it
 - With no radio connected, the bubble says so and a **Connect** button takes the place of the round button
 
+### Drafts
+
+Text you leave unsent in a direct, room or channel chat is there again when you come back, also after the app restarts. It is saved within a second of typing and when you leave the chat or the app, so an app killed in the background loses at most the last second.
+
+- Each radio has its own drafts. A channel's draft belongs to its key, not to its slot on the radio.
+- The draft is deleted when you send it, empty the text field, clear the chat, or remove the contact or channel. It is not sent by itself.
+- A quoted reply is not kept, only the text.
+- Drafts stay on this device and are not part of a [backup](settings.md).
+
 ## Message Types
 
 | Type | Wire Format | Display |
