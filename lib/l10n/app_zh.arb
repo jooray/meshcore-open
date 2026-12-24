@@ -4490,5 +4490,8 @@
   "channels_gameNoticesDefault": "使用应用默认设置",
   "chess_moveConfirmTitle": "走这一步？",
   "chess_moveConfirmBody": "确定要走 {move} 吗？",
-  "chess_moveConfirmPlay": "走棋"
+  "chess_moveConfirmPlay": "走棋",
+  "channelPath_copyPath": "复制路径",
+  "channelPath_copyPathReversed": "复制反向路径",
+  "channelPath_pathCopied": "路径已复制"
 }

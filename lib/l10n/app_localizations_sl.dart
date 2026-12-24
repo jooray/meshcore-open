@@ -10026,4 +10026,13 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get channelPath_copyPath => 'Kopiraj pot';
+
+  @override
+  String get channelPath_copyPathReversed => 'Kopiraj obrnjeno pot';
+
+  @override
+  String get channelPath_pathCopied => 'Pot kopirana';
 }

@@ -9983,4 +9983,13 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get channelPath_copyPath => 'Pad kopiëren';
+
+  @override
+  String get channelPath_copyPathReversed => 'Omgekeerd pad kopiëren';
+
+  @override
+  String get channelPath_pathCopied => 'Pad gekopieerd';
 }

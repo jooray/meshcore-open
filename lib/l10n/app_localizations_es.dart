@@ -10015,4 +10015,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get channelPath_copyPath => 'Copiar ruta';
+
+  @override
+  String get channelPath_copyPathReversed => 'Copiar ruta inversa';
+
+  @override
+  String get channelPath_pathCopied => 'Ruta copiada';
 }

@@ -5946,5 +5946,14 @@
   "companionCli_title": "Companion CLI",
   "companionCli_noReply": "No reply received.",
   "companionCli_requiresFirmware": "Requires firmware v1.18+ (ver code 14+)",
-  "settings_companionCliSubtitle": "Run commands on this companion radio"
+  "settings_companionCliSubtitle": "Run commands on this companion radio",
+  "channelPath_copyPath": "Copy path",
+  "@channelPath_copyPath": {
+    "description": "Copies the repeaters a message went through as comma-separated hex prefixes, sender first"
+  },
+  "channelPath_copyPathReversed": "Copy reversed path",
+  "@channelPath_copyPathReversed": {
+    "description": "Copies the same list last repeater first, as a reply travels"
+  },
+  "channelPath_pathCopied": "Path copied"
 }

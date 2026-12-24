@@ -10075,4 +10075,13 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get channelPath_copyPath => 'Копировать путь';
+
+  @override
+  String get channelPath_copyPathReversed => 'Копировать обратный путь';
+
+  @override
+  String get channelPath_pathCopied => 'Путь скопирован';
 }

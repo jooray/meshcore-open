@@ -4558,5 +4558,8 @@
   "channels_gameNoticesDefault": "Entspricht der App-Einstellung",
   "chess_moveConfirmTitle": "Diesen Zug spielen?",
   "chess_moveConfirmBody": "Möchten Sie {move} wirklich spielen?",
-  "chess_moveConfirmPlay": "Zug spielen"
+  "chess_moveConfirmPlay": "Zug spielen",
+  "channelPath_copyPath": "Pfad kopieren",
+  "channelPath_copyPathReversed": "Umgekehrten Pfad kopieren",
+  "channelPath_pathCopied": "Pfad kopiert"
 }

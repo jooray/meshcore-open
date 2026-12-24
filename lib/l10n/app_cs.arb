@@ -5044,5 +5044,8 @@
   "channels_gameNoticesDefault": "Podle nastavení aplikace",
   "chess_moveConfirmTitle": "Zahrát tento tah?",
   "chess_moveConfirmBody": "Opravdu chcete zahrát {move}?",
-  "chess_moveConfirmPlay": "Zahrát tah"
+  "chess_moveConfirmPlay": "Zahrát tah",
+  "channelPath_copyPath": "Kopírovat cestu",
+  "channelPath_copyPathReversed": "Kopírovat obrácenou cestu",
+  "channelPath_pathCopied": "Cesta zkopírována"
 }

@@ -9589,4 +9589,13 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get channelPath_copyPath => 'パスをコピー';
+
+  @override
+  String get channelPath_copyPathReversed => '逆順のパスをコピー';
+
+  @override
+  String get channelPath_pathCopied => 'パスをコピーしました';
 }

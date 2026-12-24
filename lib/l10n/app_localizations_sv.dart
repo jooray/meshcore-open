@@ -9941,4 +9941,13 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get channelPath_copyPath => 'Kopiera rutt';
+
+  @override
+  String get channelPath_copyPathReversed => 'Kopiera omvänd rutt';
+
+  @override
+  String get channelPath_pathCopied => 'Rutten kopierad';
 }

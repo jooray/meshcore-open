@@ -10023,4 +10023,13 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get channelPath_copyPath => 'Копиране на пътя';
+
+  @override
+  String get channelPath_copyPathReversed => 'Копиране на обърнатия път';
+
+  @override
+  String get channelPath_pathCopied => 'Пътят е копиран';
 }

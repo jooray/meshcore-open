@@ -9895,4 +9895,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get channelPath_copyPath => 'Copy path';
+
+  @override
+  String get channelPath_copyPathReversed => 'Copy reversed path';
+
+  @override
+  String get channelPath_pathCopied => 'Path copied';
 }

@@ -9602,4 +9602,13 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get channelPath_copyPath => '경로 복사';
+
+  @override
+  String get channelPath_copyPathReversed => '역방향 경로 복사';
+
+  @override
+  String get channelPath_pathCopied => '경로가 복사되었습니다';
 }

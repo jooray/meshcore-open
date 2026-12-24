@@ -10083,4 +10083,13 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get channelPath_copyPath => 'Копіювати шлях';
+
+  @override
+  String get channelPath_copyPathReversed => 'Копіювати зворотний шлях';
+
+  @override
+  String get channelPath_pathCopied => 'Шлях скопійовано';
 }

@@ -122,6 +122,11 @@ In a channel chat, long-press a message (or right-click in a desktop app or desk
 - **Radar icon**: Opens path trace map for live trace
 - **Map icon**: Opens a map with hop markers and polyline
 - **Path dropdown**: Switch between observed path variants (if multiple)
+- **Copy button** (beside "Repeater Hops" and on each other observed path):
+  - **Copy path** copies the hop prefixes in the order the message travelled, for example `A1,B2,C3`. For a message you received, the sender's side comes first
+  - **Copy reversed path** starts at the other end. That is the way a reply to a received message travels, so use it to trace or set a route to the sender
+
+Both can be pasted into **Path trace by hashes** and into the manual path editor. The hop width (1, 2 or 3 bytes) is the message's own. The path editor accepts only your radio's current path hash size, so it reports an error for a path of another width. A single hop is copied with a comma at the end (`A1B2,`), which tells it apart from two one-byte hops.
 
 ---
 

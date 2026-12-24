@@ -4324,5 +4324,8 @@
   "channels_gameNoticesDefault": "Volgens de app-instelling",
   "chess_moveConfirmTitle": "Deze zet spelen?",
   "chess_moveConfirmBody": "Weet je zeker dat je {move} wilt spelen?",
-  "chess_moveConfirmPlay": "Zet spelen"
+  "chess_moveConfirmPlay": "Zet spelen",
+  "channelPath_copyPath": "Pad kopiëren",
+  "channelPath_copyPathReversed": "Omgekeerd pad kopiëren",
+  "channelPath_pathCopied": "Pad gekopieerd"
 }

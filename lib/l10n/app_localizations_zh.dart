@@ -9415,4 +9415,13 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get channelPath_copyPath => '复制路径';
+
+  @override
+  String get channelPath_copyPathReversed => '复制反向路径';
+
+  @override
+  String get channelPath_pathCopied => '路径已复制';
 }

@@ -9993,4 +9993,13 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get channelPath_copyPath => 'Útvonal másolása';
+
+  @override
+  String get channelPath_copyPathReversed => 'Fordított útvonal másolása';
+
+  @override
+  String get channelPath_pathCopied => 'Útvonal másolva';
 }

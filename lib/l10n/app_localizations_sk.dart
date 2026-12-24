@@ -10021,4 +10021,13 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get channelPath_copyPath => 'Kopírovať cestu';
+
+  @override
+  String get channelPath_copyPathReversed => 'Kopírovať obrátenú cestu';
+
+  @override
+  String get channelPath_pathCopied => 'Cesta skopírovaná';
 }

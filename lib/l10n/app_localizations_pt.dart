@@ -10003,6 +10003,15 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get channelPath_copyPath => 'Copiar caminho';
+
+  @override
+  String get channelPath_copyPathReversed => 'Copiar caminho inverso';
+
+  @override
+  String get channelPath_pathCopied => 'Caminho copiado';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -19840,4 +19849,13 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get chess_moveConfirmPlay => 'Jogar';
+
+  @override
+  String get channelPath_copyPath => 'Copiar caminho';
+
+  @override
+  String get channelPath_copyPathReversed => 'Copiar caminho inverso';
+
+  @override
+  String get channelPath_pathCopied => 'Caminho copiado';
 }
