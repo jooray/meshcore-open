@@ -26,6 +26,7 @@ import '../utils/radio_guard.dart';
 import '../utils/emoji_utils.dart';
 import '../utils/route_transitions.dart';
 import '../widgets/contact_group_editor_dialog.dart';
+import '../widgets/contact_name_dialog.dart';
 import '../widgets/contact_visuals.dart';
 import '../widgets/list_filter_widget.dart';
 import '../widgets/empty_state.dart';
@@ -1122,9 +1123,13 @@ class _ContactsScreenState extends State<ContactsScreen> {
         case ContactSortOption.recentMessages:
           final timeCompare = lastMessageAt![b]!.compareTo(lastMessageAt[a]!);
           if (timeCompare != 0) return timeCompare;
-          return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          return a.displayName.toLowerCase().compareTo(
+            b.displayName.toLowerCase(),
+          );
         case ContactSortOption.name:
-          return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          return a.displayName.toLowerCase().compareTo(
+            b.displayName.toLowerCase(),
+          );
       }
     }
 
@@ -1357,7 +1362,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
     final isRepeater = contact.type == advTypeRepeater;
     final isRoom = contact.type == advTypeRoom;
     final isFavorite = contact.isFavorite;
-    // Everything here except the header talks to the radio.
+    // Everything here except the header and custom name talks to the radio.
     final readOnly = isRadioReadOnly(connector);
     Color? tint(Color color) => readOnly ? null : color;
 
@@ -1369,8 +1374,12 @@ class _ContactsScreenState extends State<ContactsScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               BottomSheetHeader(
-                title: contact.name,
-                subtitle: contact.typeLabel(context.l10n),
+                title: contact.displayName,
+                subtitle: [
+                  contact.typeLabel(context.l10n),
+                  if (contact.customName != null)
+                    context.l10n.contacts_originalNameValue(contact.name),
+                ].join(' · '),
               ),
               if (isRepeater) ...[
                 ListTile(
@@ -1482,7 +1491,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
                         MaterialPageRoute(
                           builder: (context) => PathTraceMapScreen(
                             title: context.l10n.contacts_pathTraceTo(
-                              contact.name,
+                              contact.displayName,
                             ),
                             path: contact.pathBytesForDisplay,
                             flipPathAround: true,
@@ -1511,6 +1520,14 @@ class _ContactsScreenState extends State<ContactsScreen> {
                     contact,
                     isFavorite: !isFavorite,
                   );
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.edit),
+                title: Text(context.l10n.contacts_customName),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  showContactNameDialog(context, contact);
                 },
               ),
               ListTile(
@@ -1586,7 +1603,11 @@ void confirmRemoveContact(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(context.l10n.contacts_removeFromContactsConfirm(contact.name)),
+            Text(
+              context.l10n.contacts_removeFromContactsConfirm(
+                contact.displayName,
+              ),
+            ),
             if (connector.autoAddsContactType(contact.type)) ...[
               const SizedBox(height: 12),
               Text(
@@ -1669,7 +1690,7 @@ class _ContactTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final emoji = firstEmoji(contact.name);
+    final emoji = firstEmoji(contact.displayName);
     final isChat = contact.type == advTypeChat;
 
     final tile = GestureDetector(
@@ -1697,7 +1718,7 @@ class _ContactTile extends StatelessWidget {
               )
             else
               AvatarCircle(
-                name: contact.name,
+                name: contact.displayName,
                 size: 42,
                 color: isChat ? null : contactTypeColor(contact.type),
                 iconSlot: contactTypeIconSlot(contact.type),
@@ -1714,7 +1735,7 @@ class _ContactTile extends StatelessWidget {
                 children: [
                   Text.rich(
                     TextSpan(
-                      text: contact.name,
+                      text: contact.displayName,
                       children: [
                         if (isFavorite)
                           WidgetSpan(

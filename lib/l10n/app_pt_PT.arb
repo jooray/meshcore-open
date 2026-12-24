@@ -2745,5 +2745,10 @@
   "contact_remoteCliConfirmTitle": "Dar controlo do seu rádio?",
   "contact_remoteCliConfirmMessage": "{name} poderá executar comandos no seu rádio através da malha a qualquer momento, sem lhe perguntar. Poderá mudar o nome, as definições de rádio e o PIN do Bluetooth, ler uma palavra-passe de Wi-Fi guardada, e reiniciar ou desligar o rádio. Permita isto só a alguém em quem confia totalmente ou ao seu próprio segundo rádio.",
   "contact_remoteCliConfirmAllow": "Permitir",
-  "contact_remoteCliNotSaved": "O rádio não confirmou a alteração. Verifique o interruptor e tente novamente."
+  "contact_remoteCliNotSaved": "O rádio não confirmou a alteração. Verifique o interruptor e tente novamente.",
+  "contacts_customName": "Nome personalizado",
+  "contacts_customNameHelper": "Mostrado apenas nesta aplicação. Nunca é enviado para o rádio nem para a rede mesh.",
+  "contacts_originalName": "Nome original",
+  "contacts_originalNameValue": "Nome original: {name}",
+  "contacts_useOriginalName": "Usar nome original"
 }

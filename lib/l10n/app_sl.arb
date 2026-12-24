@@ -4810,5 +4810,10 @@
   "contact_remoteCliConfirmTitle": "Predati nadzor nad tvojim radiem?",
   "contact_remoteCliConfirmMessage": "{name} bo lahko kadar koli prek mesha izvajal ukaze na tvojem radiu, ne da bi te vprašal. Lahko spremeni ime, radijske nastavitve in PIN za Bluetooth, prebere shranjeno geslo za Wi-Fi ter radio znova zažene ali izklopi. Dovoli to samo nekomu, ki mu popolnoma zaupaš, ali svojemu drugemu radiu.",
   "contact_remoteCliConfirmAllow": "Dovoli",
-  "contact_remoteCliNotSaved": "Radio spremembe ni potrdil. Preveri stikalo in poskusi znova."
+  "contact_remoteCliNotSaved": "Radio spremembe ni potrdil. Preveri stikalo in poskusi znova.",
+  "contacts_customName": "Ime po meri",
+  "contacts_customNameHelper": "Prikazano samo v tej aplikaciji. Nikoli se ne pošlje v radio ali omrežje mesh.",
+  "contacts_originalName": "Izvirno ime",
+  "contacts_originalNameValue": "Izvirno ime: {name}",
+  "contacts_useOriginalName": "Uporabi izvirno ime"
 }

@@ -4705,5 +4705,10 @@
   "contact_remoteCliConfirmTitle": "Dare il controllo della tua radio?",
   "contact_remoteCliConfirmMessage": "{name} potrà eseguire comandi sulla tua radio tramite la mesh in qualsiasi momento, senza chiederti nulla. Potrà cambiarne il nome, le impostazioni radio e il PIN Bluetooth, leggere una password Wi-Fi salvata, riavviarla o spegnerla. Consentilo solo a chi ha tutta la tua fiducia o alla tua seconda radio.",
   "contact_remoteCliConfirmAllow": "Consenti",
-  "contact_remoteCliNotSaved": "La radio non ha confermato la modifica. Controlla l'interruttore e riprova."
+  "contact_remoteCliNotSaved": "La radio non ha confermato la modifica. Controlla l'interruttore e riprova.",
+  "contacts_customName": "Nome personalizzato",
+  "contacts_customNameHelper": "Visibile solo in questa app. Non viene mai inviato alla radio o alla rete mesh.",
+  "contacts_originalName": "Nome originale",
+  "contacts_originalNameValue": "Nome originale: {name}",
+  "contacts_useOriginalName": "Usa nome originale"
 }

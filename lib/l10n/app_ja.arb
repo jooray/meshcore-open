@@ -4943,5 +4943,10 @@
   "contact_remoteCliConfirmTitle": "無線機の操作を許可しますか？",
   "contact_remoteCliConfirmMessage": "{name}は、いつでも確認なしにメッシュ経由で自分の無線機のコマンドを実行できるようになります。名前、無線設定、Bluetooth PINの変更、保存されたWi-Fiパスワードの読み取り、再起動や電源オフができます。完全に信頼できる相手か、自分の2台目の無線機にだけ許可してください。",
   "contact_remoteCliConfirmAllow": "許可",
-  "contact_remoteCliNotSaved": "無線機が変更を確認しませんでした。スイッチを確認して、もう一度お試しください。"
+  "contact_remoteCliNotSaved": "無線機が変更を確認しませんでした。スイッチを確認して、もう一度お試しください。",
+  "contacts_customName": "カスタム名",
+  "contacts_customNameHelper": "このアプリ内でのみ表示されます。無線機やメッシュには送信されません。",
+  "contacts_originalName": "元の名前",
+  "contacts_originalNameValue": "元の名前: {name}",
+  "contacts_useOriginalName": "元の名前を使う"
 }

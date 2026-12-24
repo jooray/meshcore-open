@@ -4628,5 +4628,10 @@
   "contact_remoteCliConfirmTitle": "Ge kontroll över din radio?",
   "contact_remoteCliConfirmMessage": "{name} kan då när som helst köra kommandon på din radio via mesh, utan att fråga dig. Det går att ändra namn, radioinställningar och Bluetooth-PIN, läsa ett sparat wifi-lösenord och starta om eller stänga av radion. Tillåt det bara för någon du litar helt på, eller för din egen andra radio.",
   "contact_remoteCliConfirmAllow": "Tillåt",
-  "contact_remoteCliNotSaved": "Radion bekräftade inte ändringen. Kontrollera reglaget och försök igen."
+  "contact_remoteCliNotSaved": "Radion bekräftade inte ändringen. Kontrollera reglaget och försök igen.",
+  "contacts_customName": "Eget namn",
+  "contacts_customNameHelper": "Visas bara i den här appen. Namnet skickas aldrig till radion eller mesh-nätet.",
+  "contacts_originalName": "Ursprungligt namn",
+  "contacts_originalNameValue": "Ursprungligt namn: {name}",
+  "contacts_useOriginalName": "Använd ursprungligt namn"
 }

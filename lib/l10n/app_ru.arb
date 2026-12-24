@@ -3875,5 +3875,10 @@
   "contact_remoteCliConfirmTitle": "Дать управление вашим радио?",
   "contact_remoteCliConfirmMessage": "{name} сможет в любое время выполнять команды на вашем радио через mesh-сеть, не спрашивая вас: менять имя, настройки радио и PIN-код Bluetooth, читать сохранённый пароль Wi-Fi, перезапускать и выключать радио. Разрешайте это только тому, кому полностью доверяете, или своему второму радио.",
   "contact_remoteCliConfirmAllow": "Разрешить",
-  "contact_remoteCliNotSaved": "Радио не подтвердило изменение. Проверьте переключатель и попробуйте снова."
+  "contact_remoteCliNotSaved": "Радио не подтвердило изменение. Проверьте переключатель и попробуйте снова.",
+  "contacts_customName": "Своё имя",
+  "contacts_customNameHelper": "Видно только в этом приложении. Никогда не отправляется на радио или в сеть.",
+  "contacts_originalName": "Исходное имя",
+  "contacts_originalNameValue": "Исходное имя: {name}",
+  "contacts_useOriginalName": "Вернуть исходное имя"
 }

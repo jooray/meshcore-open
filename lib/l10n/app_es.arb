@@ -4767,5 +4767,10 @@
   "contact_remoteCliConfirmTitle": "¿Dar el control de tu radio?",
   "contact_remoteCliConfirmMessage": "{name} podrá ejecutar comandos en tu radio a través de la malla en cualquier momento, sin preguntarte. Podrá cambiar el nombre, los ajustes de radio y el PIN de Bluetooth, leer una contraseña de Wi-Fi guardada, y reiniciarla o apagarla. Permítelo solo a alguien de plena confianza o a tu propia segunda radio.",
   "contact_remoteCliConfirmAllow": "Permitir",
-  "contact_remoteCliNotSaved": "La radio no confirmó el cambio. Revisa el interruptor e inténtalo de nuevo."
+  "contact_remoteCliNotSaved": "La radio no confirmó el cambio. Revisa el interruptor e inténtalo de nuevo.",
+  "contacts_customName": "Nombre personalizado",
+  "contacts_customNameHelper": "Solo se muestra en esta aplicación. Nunca se envía a la radio ni a la malla.",
+  "contacts_originalName": "Nombre original",
+  "contacts_originalNameValue": "Nombre original: {name}",
+  "contacts_useOriginalName": "Usar nombre original"
 }

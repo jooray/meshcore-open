@@ -10222,4 +10222,22 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get contact_remoteCliNotSaved =>
       'Radion bekräftade inte ändringen. Kontrollera reglaget och försök igen.';
+
+  @override
+  String get contacts_customName => 'Eget namn';
+
+  @override
+  String get contacts_customNameHelper =>
+      'Visas bara i den här appen. Namnet skickas aldrig till radion eller mesh-nätet.';
+
+  @override
+  String get contacts_originalName => 'Ursprungligt namn';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return 'Ursprungligt namn: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => 'Använd ursprungligt namn';
 }

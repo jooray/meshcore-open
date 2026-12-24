@@ -10175,4 +10175,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get contact_remoteCliNotSaved =>
       'The radio did not confirm the change. Check the switch and try again.';
+
+  @override
+  String get contacts_customName => 'Custom name';
+
+  @override
+  String get contacts_customNameHelper =>
+      'Shown only in this app. It is never sent to the radio or the mesh.';
+
+  @override
+  String get contacts_originalName => 'Original name';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return 'Original name: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => 'Use original name';
 }

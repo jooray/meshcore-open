@@ -10285,6 +10285,24 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get contact_remoteCliNotSaved =>
       'O rádio não confirmou a alteração. Verifique o botão e tente de novo.';
+
+  @override
+  String get contacts_customName => 'Nome personalizado';
+
+  @override
+  String get contacts_customNameHelper =>
+      'Mostrado apenas nesta aplicação. Nunca é enviado para o rádio nem para a rede mesh.';
+
+  @override
+  String get contacts_originalName => 'Nome original';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return 'Nome original: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => 'Usar nome original';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -20284,4 +20302,22 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get contact_remoteCliNotSaved =>
       'O rádio não confirmou a alteração. Verifique o interruptor e tente novamente.';
+
+  @override
+  String get contacts_customName => 'Nome personalizado';
+
+  @override
+  String get contacts_customNameHelper =>
+      'Mostrado apenas nesta aplicação. Nunca é enviado para o rádio nem para a rede mesh.';
+
+  @override
+  String get contacts_originalName => 'Nome original';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return 'Nome original: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => 'Usar nome original';
 }

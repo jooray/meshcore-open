@@ -4706,5 +4706,10 @@
   "contact_remoteCliConfirmTitle": "Kontrolle über dein Funkgerät geben?",
   "contact_remoteCliConfirmMessage": "{name} kann dann jederzeit über das Mesh Befehle auf deinem Funkgerät ausführen, ohne dich zu fragen. Das umfasst Name, Funkeinstellungen und Bluetooth-PIN ändern, ein gespeichertes WLAN-Passwort lesen sowie Neustart und Ausschalten. Erlaube das nur jemandem, dem du voll vertraust, oder deinem eigenen zweiten Funkgerät.",
   "contact_remoteCliConfirmAllow": "Erlauben",
-  "contact_remoteCliNotSaved": "Das Funkgerät hat die Änderung nicht bestätigt. Prüfe den Schalter und versuche es erneut."
+  "contact_remoteCliNotSaved": "Das Funkgerät hat die Änderung nicht bestätigt. Prüfe den Schalter und versuche es erneut.",
+  "contacts_customName": "Eigener Name",
+  "contacts_customNameHelper": "Wird nur in dieser App angezeigt. Er wird nie an das Funkgerät oder ins Mesh gesendet.",
+  "contacts_originalName": "Originalname",
+  "contacts_originalNameValue": "Originalname: {name}",
+  "contacts_useOriginalName": "Originalname verwenden"
 }

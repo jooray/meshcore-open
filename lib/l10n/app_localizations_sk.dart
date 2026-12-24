@@ -10302,4 +10302,22 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get contact_remoteCliNotSaved =>
       'Rádio zmenu nepotvrdilo. Skontroluj prepínač a skús to znova.';
+
+  @override
+  String get contacts_customName => 'Vlastný názov';
+
+  @override
+  String get contacts_customNameHelper =>
+      'Zobrazuje sa len v tejto aplikácii. Do rádia ani do siete sa nikdy neposiela.';
+
+  @override
+  String get contacts_originalName => 'Pôvodný názov';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return 'Pôvodný názov: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => 'Použiť pôvodný názov';
 }

@@ -7532,5 +7532,30 @@
   "contact_remoteCliNotSaved": "The radio did not confirm the change. Check the switch and try again.",
   "@contact_remoteCliNotSaved": {
     "description": "The radio did not confirm the change of the remote command line permission"
+  },
+  "contacts_customName": "Custom name",
+  "@contacts_customName": {
+    "description": "Menu entry, dialog title and field label for naming a contact in this app only"
+  },
+  "contacts_customNameHelper": "Shown only in this app. It is never sent to the radio or the mesh.",
+  "@contacts_customNameHelper": {
+    "description": "Explains that a contact's custom name stays in the app"
+  },
+  "contacts_originalName": "Original name",
+  "@contacts_originalName": {
+    "description": "Label for the name a node advertises, shown when the contact has a custom name"
+  },
+  "contacts_originalNameValue": "Original name: {name}",
+  "@contacts_originalNameValue": {
+    "description": "The name a node advertises, shown when the contact has a custom name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contacts_useOriginalName": "Use original name",
+  "@contacts_useOriginalName": {
+    "description": "Button that removes a contact's custom name"
   }
 }

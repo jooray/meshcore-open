@@ -10327,4 +10327,22 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get contact_remoteCliNotSaved =>
       'La radio n\'a pas confirmé la modification. Vérifiez l\'interrupteur et réessayez.';
+
+  @override
+  String get contacts_customName => 'Nom personnalisé';
+
+  @override
+  String get contacts_customNameHelper =>
+      'Affiché uniquement dans cette application. Il n\'est jamais envoyé à la radio ni au réseau mesh.';
+
+  @override
+  String get contacts_originalName => 'Nom d\'origine';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return 'Nom d\'origine : $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => 'Utiliser le nom d\'origine';
 }

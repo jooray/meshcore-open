@@ -22,6 +22,7 @@ const List<String> _contactPreferencePrefixes = [
   'contacts',
   'contact_groups',
   'contact_added_at_',
+  'contact_names_',
   'contact_smaz_',
   'contact_cyr2lat_',
   'contact_url_images_',
@@ -501,6 +502,10 @@ class BackupService {
     }
     if (selectedItems.contains(BackupItem.appSettings)) {
       await appSettingsService.loadSettings();
+    }
+    if (!importingIdentity &&
+        selectedItems.contains(BackupItem.perContactSettings)) {
+      connector.reloadContactCustomNames();
     }
     if (selectedItems.contains(BackupItem.channelSettings)) {
       await connector.reloadChannelOrder();
@@ -1077,7 +1082,8 @@ class BackupService {
       return true;
     }
     if (items.contains(BackupItem.perContactSettings) &&
-        (key.startsWith('contact_smaz_$devicePrefix') ||
+        (key.startsWith('contact_names_$devicePrefix') ||
+            key.startsWith('contact_smaz_$devicePrefix') ||
             key.startsWith('contact_cyr2lat_$devicePrefix') ||
             key.startsWith('contact_url_images_$devicePrefix'))) {
       return true;

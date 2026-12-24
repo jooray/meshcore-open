@@ -237,7 +237,9 @@ class _NodeScanSheetState extends State<NodeScanSheet> {
     final inContacts = _isContact(response);
     final adding = _adding.contains(response.publicKeyHex);
     final info = _info[response.publicKeyHex];
-    final name = known ? contact.name : info?.owner.name ?? contact.name;
+    final name = known || contact.customName != null
+        ? contact.displayName
+        : info?.owner.name ?? contact.displayName;
     final color = contactTypeColor(response.nodeType);
 
     return Padding(

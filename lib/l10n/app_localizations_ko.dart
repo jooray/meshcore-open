@@ -9873,4 +9873,22 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get contact_remoteCliNotSaved =>
       '무전기가 변경을 확인하지 않았습니다. 스위치를 확인하고 다시 시도하세요.';
+
+  @override
+  String get contacts_customName => '사용자 지정 이름';
+
+  @override
+  String get contacts_customNameHelper =>
+      '이 앱에서만 표시됩니다. 무전기나 메시 네트워크로 전송되지 않습니다.';
+
+  @override
+  String get contacts_originalName => '원래 이름';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return '원래 이름: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => '원래 이름 사용';
 }

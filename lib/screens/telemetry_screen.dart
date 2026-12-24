@@ -430,7 +430,7 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             Text(
-              widget.contact.name,
+              widget.contact.displayName,
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.normal,
@@ -976,7 +976,7 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
             // Cayenne payloads from creating an invalid FlutterMap center.
             latitude: latitude!,
             longitude: longitude!,
-            label: widget.contact.name,
+            label: widget.contact.displayName,
             contactType: widget.contact.type,
             contactPublicKeyHex: widget.contact.publicKeyHex,
           ),

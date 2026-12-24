@@ -4472,5 +4472,10 @@
   "contact_remoteCliConfirmTitle": "Controle over je radio geven?",
   "contact_remoteCliConfirmMessage": "{name} kan dan op elk moment via de mesh opdrachten op je radio uitvoeren, zonder het je te vragen. Zo kunnen de naam, radio-instellingen en Bluetooth-pincode worden gewijzigd, een opgeslagen wifi-wachtwoord worden gelezen, en de radio worden herstart of uitgezet. Sta dit alleen toe voor iemand die je volledig vertrouwt, of voor je eigen tweede radio.",
   "contact_remoteCliConfirmAllow": "Toestaan",
-  "contact_remoteCliNotSaved": "De radio heeft de wijziging niet bevestigd. Controleer de schakelaar en probeer het opnieuw."
+  "contact_remoteCliNotSaved": "De radio heeft de wijziging niet bevestigd. Controleer de schakelaar en probeer het opnieuw.",
+  "contacts_customName": "Eigen naam",
+  "contacts_customNameHelper": "Alleen zichtbaar in deze app. De naam wordt nooit naar de radio of het mesh-netwerk gestuurd.",
+  "contacts_originalName": "Oorspronkelijke naam",
+  "contacts_originalNameValue": "Oorspronkelijke naam: {name}",
+  "contacts_useOriginalName": "Oorspronkelijke naam gebruiken"
 }

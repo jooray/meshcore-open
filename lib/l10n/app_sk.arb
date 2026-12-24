@@ -4633,5 +4633,10 @@
   "contact_remoteCliConfirmTitle": "Dať kontrolu nad tvojím rádiom?",
   "contact_remoteCliConfirmMessage": "{name} bude môcť cez mesh kedykoľvek spúšťať príkazy na tvojom rádiu, bez toho, aby sa ťa pýtal. Môže zmeniť jeho meno, nastavenia rádia a Bluetooth PIN, prečítať uložené heslo k Wi-Fi a reštartovať ho alebo vypnúť. Povoľ to len niekomu, komu úplne dôveruješ, alebo svojmu druhému rádiu.",
   "contact_remoteCliConfirmAllow": "Povoliť",
-  "contact_remoteCliNotSaved": "Rádio zmenu nepotvrdilo. Skontroluj prepínač a skús to znova."
+  "contact_remoteCliNotSaved": "Rádio zmenu nepotvrdilo. Skontroluj prepínač a skús to znova.",
+  "contacts_customName": "Vlastný názov",
+  "contacts_customNameHelper": "Zobrazuje sa len v tejto aplikácii. Do rádia ani do siete sa nikdy neposiela.",
+  "contacts_originalName": "Pôvodný názov",
+  "contacts_originalNameValue": "Pôvodný názov: {name}",
+  "contacts_useOriginalName": "Použiť pôvodný názov"
 }

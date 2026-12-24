@@ -10322,4 +10322,22 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get contact_remoteCliNotSaved =>
       'Das Funkgerät hat die Änderung nicht bestätigt. Prüfe den Schalter und versuche es erneut.';
+
+  @override
+  String get contacts_customName => 'Eigener Name';
+
+  @override
+  String get contacts_customNameHelper =>
+      'Wird nur in dieser App angezeigt. Er wird nie an das Funkgerät oder ins Mesh gesendet.';
+
+  @override
+  String get contacts_originalName => 'Originalname';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return 'Originalname: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => 'Originalname verwenden';
 }

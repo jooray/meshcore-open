@@ -4551,5 +4551,10 @@
   "contact_remoteCliConfirmTitle": "Надати керування вашим радіо?",
   "contact_remoteCliConfirmMessage": "{name} зможе будь-коли виконувати команди на вашому радіо через mesh-мережу, не питаючи вас: змінювати назву, налаштування радіо й PIN-код Bluetooth, читати збережений пароль Wi-Fi, перезапускати й вимикати радіо. Дозволяйте це лише тому, кому повністю довіряєте, або власному другому радіо.",
   "contact_remoteCliConfirmAllow": "Дозволити",
-  "contact_remoteCliNotSaved": "Радіо не підтвердило зміну. Перевірте перемикач і спробуйте ще раз."
+  "contact_remoteCliNotSaved": "Радіо не підтвердило зміну. Перевірте перемикач і спробуйте ще раз.",
+  "contacts_customName": "Власна назва",
+  "contacts_customNameHelper": "Видно лише в цьому застосунку. Ніколи не надсилається на радіо чи в мережу.",
+  "contacts_originalName": "Початкова назва",
+  "contacts_originalNameValue": "Початкова назва: {name}",
+  "contacts_useOriginalName": "Повернути початкову назву"
 }

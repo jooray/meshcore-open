@@ -4672,5 +4672,10 @@
   "contact_remoteCliConfirmTitle": "Átadod a rádiód irányítását?",
   "contact_remoteCliConfirmMessage": "{name} bármikor futtathat majd parancsokat a rádiódon a meshen keresztül, anélkül hogy megkérdezne. Módosíthatja a nevét, a rádióbeállításokat és a Bluetooth PIN-kódot, kiolvashatja a mentett Wi-Fi-jelszót, és újraindíthatja vagy kikapcsolhatja. Csak olyannak engedélyezd, akiben teljesen megbízol, vagy a saját második rádiódnak.",
   "contact_remoteCliConfirmAllow": "Engedélyezés",
-  "contact_remoteCliNotSaved": "A rádió nem erősítette meg a módosítást. Ellenőrizd a kapcsolót, és próbáld újra."
+  "contact_remoteCliNotSaved": "A rádió nem erősítette meg a módosítást. Ellenőrizd a kapcsolót, és próbáld újra.",
+  "contacts_customName": "Egyéni név",
+  "contacts_customNameHelper": "Csak ebben az alkalmazásban látszik. Soha nem kerül a rádióra vagy a mesh hálózatra.",
+  "contacts_originalName": "Eredeti név",
+  "contacts_originalNameValue": "Eredeti név: {name}",
+  "contacts_useOriginalName": "Eredeti név használata"
 }

@@ -10265,4 +10265,22 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get contact_remoteCliNotSaved =>
       'De radio heeft de wijziging niet bevestigd. Controleer de schakelaar en probeer het opnieuw.';
+
+  @override
+  String get contacts_customName => 'Eigen naam';
+
+  @override
+  String get contacts_customNameHelper =>
+      'Alleen zichtbaar in deze app. De naam wordt nooit naar de radio of het mesh-netwerk gestuurd.';
+
+  @override
+  String get contacts_originalName => 'Oorspronkelijke naam';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return 'Oorspronkelijke naam: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => 'Oorspronkelijke naam gebruiken';
 }
