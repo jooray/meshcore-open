@@ -1464,7 +1464,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       final confirmed = await showConfirmClearDialog(
         context,
         title: l10n.contact_remoteCliConfirmTitle,
-        message: l10n.contact_remoteCliConfirmMessage(contact.name),
+        message: l10n.contact_remoteCliConfirmMessage(contact.displayName),
         confirmLabel: l10n.contact_remoteCliConfirmAllow,
       );
       if (!confirmed || !mounted) return;

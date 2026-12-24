@@ -50,7 +50,7 @@ class _PathDiscoveryCardState extends State<PathDiscoveryCard> {
   Future<void> _discover() async {
     if (_running || !ensureRadioConnected(context)) return;
     final l10n = context.l10n;
-    final name = widget.contact.name;
+    final name = widget.contact.displayName;
     setState(() {
       _running = true;
       _result = null;
@@ -188,13 +188,13 @@ class _PathDiscoveryCardState extends State<PathDiscoveryCard> {
               const SizedBox(height: 12),
               _direction(
                 Icons.arrow_forward,
-                l10n.pathDiscovery_outbound(contact.name),
+                l10n.pathDiscovery_outbound(contact.displayName),
                 result.outbound,
               ),
               const SizedBox(height: 12),
               _direction(
                 Icons.arrow_back,
-                l10n.pathDiscovery_inbound(contact.name),
+                l10n.pathDiscovery_inbound(contact.displayName),
                 result.inbound,
               ),
               const SizedBox(height: 12),

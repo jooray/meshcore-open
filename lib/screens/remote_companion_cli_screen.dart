@@ -102,7 +102,7 @@ class _RemoteCompanionCliScreenState extends State<RemoteCompanionCliScreen> {
       final confirmed = await showConfirmClearDialog(
         context,
         title: l10n.remoteCli_powerTitle(command),
-        message: l10n.remoteCli_powerMessage(contact.name),
+        message: l10n.remoteCli_powerMessage(contact.displayName),
         confirmLabel: command,
       );
       if (!confirmed || !mounted) return;
@@ -133,7 +133,7 @@ class _RemoteCompanionCliScreenState extends State<RemoteCompanionCliScreen> {
       result = (_EntryKind.error, l10n.repeater_cliCommandError('$error'));
     } catch (_) {
       // The service reports a timeout with a plain string.
-      result = (_EntryKind.error, l10n.remoteCli_noAnswer(contact.name));
+      result = (_EntryKind.error, l10n.remoteCli_noAnswer(contact.displayName));
     }
     if (!mounted) return;
     setState(() {
@@ -179,7 +179,7 @@ class _RemoteCompanionCliScreenState extends State<RemoteCompanionCliScreen> {
           children: [
             Text(l10n.remoteCli_title),
             Text(
-              _liveContact(connector).name,
+              _liveContact(connector).displayName,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 14, color: scheme.onSurfaceVariant),

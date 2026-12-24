@@ -78,8 +78,8 @@ class _AdvertPathScreenState extends State<AdvertPathScreen> {
         message: ChannelMessage(
           senderKey: contact.publicKey,
           // Nodes can advertise without a name.
-          senderName: contact.name.isNotEmpty
-              ? contact.name
+          senderName: contact.displayName.isNotEmpty
+              ? contact.displayName
               : contact.publicKeyHex.substring(0, 8),
           text: '',
           timestamp: path.receivedAt,
