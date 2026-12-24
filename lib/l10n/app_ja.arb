@@ -4795,5 +4795,11 @@
   "channels_gameNoticesDefault": "アプリの初期設定に従う",
   "chess_moveConfirmTitle": "この手を指しますか？",
   "chess_moveConfirmBody": "{move} を指してよろしいですか？",
-  "chess_moveConfirmPlay": "指す"
+  "chess_moveConfirmPlay": "指す",
+  "advertPath_title": "最後のアドバートの経路",
+  "advertPath_details": "アドバートの詳細",
+  "advertPath_direct": "リピータを介さず直接受信しました。",
+  "advertPath_notFound": "記録された経路がありません",
+  "advertPath_notFoundHint": "ラジオが覚えているのは最近アドバートを受信したノードだけで、再起動すると消えます。このノードが次にアドバートを送信した後に、もう一度お試しください。",
+  "advertPath_failed": "ラジオが応答しませんでした。もう一度お試しください。"
 }

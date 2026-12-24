@@ -4480,5 +4480,11 @@
   "channels_gameNoticesDefault": "Enligt appens inställning",
   "chess_moveConfirmTitle": "Spela detta drag?",
   "chess_moveConfirmBody": "Är du säker på att du vill spela {move}?",
-  "chess_moveConfirmPlay": "Spela draget"
+  "chess_moveConfirmPlay": "Spela draget",
+  "advertPath_title": "Senaste annonsens väg",
+  "advertPath_details": "Annonsdetaljer",
+  "advertPath_direct": "Hördes direkt, utan repeater emellan.",
+  "advertPath_notFound": "Ingen väg registrerad",
+  "advertPath_notFoundHint": "Radion minns bara de noder vars annonser den hörde senast och glömmer dem vid omstart. Försök igen när noden har skickat en ny annons.",
+  "advertPath_failed": "Radion svarade inte. Försök igen."
 }

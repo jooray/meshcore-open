@@ -10083,4 +10083,23 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get advertPath_title => 'Шлях останнього оголошення';
+
+  @override
+  String get advertPath_details => 'Відомості про оголошення';
+
+  @override
+  String get advertPath_direct => 'Почуто напряму, без ретрансляторів.';
+
+  @override
+  String get advertPath_notFound => 'Шлях не записано';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'Радіо пам\'ятає лише вузли, оголошення яких чуло останніми, і забуває їх після перезапуску. Спробуйте ще раз після наступного оголошення цього вузла.';
+
+  @override
+  String get advertPath_failed => 'Радіо не відповіло. Спробуйте ще раз.';
 }

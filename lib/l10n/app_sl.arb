@@ -4662,5 +4662,11 @@
   "channels_gameNoticesDefault": "Po nastavitvi aplikacije",
   "chess_moveConfirmTitle": "Odigrati to potezo?",
   "chess_moveConfirmBody": "Ali res želite odigrati {move}?",
-  "chess_moveConfirmPlay": "Odigraj potezo"
+  "chess_moveConfirmPlay": "Odigraj potezo",
+  "advertPath_title": "Pot zadnjega oglasa",
+  "advertPath_details": "Podrobnosti oglasa",
+  "advertPath_direct": "Slišan neposredno, brez vmesnega ponavljalnika.",
+  "advertPath_notFound": "Ni zabeležene poti",
+  "advertPath_notFoundHint": "Radio si zapomni le vozlišča, katerih oglase je slišal nazadnje, in jih ob ponovnem zagonu pozabi. Poskusite znova, ko se to vozlišče oglasi.",
+  "advertPath_failed": "Radio se ni odzval. Poskusite znova."
 }

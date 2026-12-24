@@ -4557,5 +4557,11 @@
   "channels_gameNoticesDefault": "Réglage de l'application",
   "chess_moveConfirmTitle": "Jouer ce coup ?",
   "chess_moveConfirmBody": "Voulez-vous vraiment jouer {move} ?",
-  "chess_moveConfirmPlay": "Jouer le coup"
+  "chess_moveConfirmPlay": "Jouer le coup",
+  "advertPath_title": "Chemin de la dernière annonce",
+  "advertPath_details": "Détails de l'annonce",
+  "advertPath_direct": "Reçue directement, sans répéteur intermédiaire.",
+  "advertPath_notFound": "Aucun chemin enregistré",
+  "advertPath_notFoundHint": "La radio ne retient que les nœuds dont elle a entendu les annonces le plus récemment et les oublie au redémarrage. Réessayez après la prochaine annonce de ce nœud.",
+  "advertPath_failed": "La radio n'a pas répondu. Réessayez."
 }

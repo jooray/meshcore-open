@@ -4490,5 +4490,11 @@
   "channels_gameNoticesDefault": "使用应用默认设置",
   "chess_moveConfirmTitle": "走这一步？",
   "chess_moveConfirmBody": "确定要走 {move} 吗？",
-  "chess_moveConfirmPlay": "走棋"
+  "chess_moveConfirmPlay": "走棋",
+  "advertPath_title": "最近一次广播的路径",
+  "advertPath_details": "广播详情",
+  "advertPath_direct": "直接收到，中间没有中继器。",
+  "advertPath_notFound": "没有记录的路径",
+  "advertPath_notFoundHint": "无线电只记住最近听到其广播的节点，重启后会清除。请在该节点再次广播后重试。",
+  "advertPath_failed": "无线电没有响应。请重试。"
 }

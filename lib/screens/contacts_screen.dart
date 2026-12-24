@@ -39,6 +39,7 @@ import '../widgets/sync_progress_overlay.dart';
 import '../widgets/unread_badge.dart';
 import '../helpers/snack_bar_builder.dart';
 import 'add_contact_screen.dart';
+import 'advert_path_screen.dart';
 import 'bookmarks_screen.dart';
 import 'channels_screen.dart';
 import 'chat_screen.dart';
@@ -1494,6 +1495,15 @@ class _ContactsScreenState extends State<ContactsScreen> {
                     },
                   ),
               ],
+              ListTile(
+                enabled: !readOnly,
+                leading: const Icon(Icons.route_outlined),
+                title: Text(context.l10n.advertPath_title),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  AdvertPathScreen.open(context, contact);
+                },
+              ),
               ListTile(
                 enabled: !readOnly,
                 leading: Icon(

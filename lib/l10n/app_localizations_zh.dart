@@ -9415,4 +9415,22 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get advertPath_title => '最近一次广播的路径';
+
+  @override
+  String get advertPath_details => '广播详情';
+
+  @override
+  String get advertPath_direct => '直接收到，中间没有中继器。';
+
+  @override
+  String get advertPath_notFound => '没有记录的路径';
+
+  @override
+  String get advertPath_notFoundHint => '无线电只记住最近听到其广播的节点，重启后会清除。请在该节点再次广播后重试。';
+
+  @override
+  String get advertPath_failed => '无线电没有响应。请重试。';
 }

@@ -9895,4 +9895,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get advertPath_title => 'Last Advert Path';
+
+  @override
+  String get advertPath_details => 'Advert Details';
+
+  @override
+  String get advertPath_direct =>
+      'Heard directly, with no repeater in between.';
+
+  @override
+  String get advertPath_notFound => 'No path recorded';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'The radio remembers only the nodes whose adverts it heard most recently, and forgets them when it restarts. Try again after this node advertises.';
+
+  @override
+  String get advertPath_failed => 'The radio did not answer. Try again.';
 }

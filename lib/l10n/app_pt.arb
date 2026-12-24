@@ -4485,5 +4485,11 @@
   "channels_gameNoticesDefault": "Conforme o ajuste do aplicativo",
   "chess_moveConfirmTitle": "Jogar este lance?",
   "chess_moveConfirmBody": "Tem certeza de que quer jogar {move}?",
-  "chess_moveConfirmPlay": "Jogar"
+  "chess_moveConfirmPlay": "Jogar",
+  "advertPath_title": "Caminho do último anúncio",
+  "advertPath_details": "Detalhes do anúncio",
+  "advertPath_direct": "Recebido diretamente, sem repetidores pelo meio.",
+  "advertPath_notFound": "Nenhum caminho registado",
+  "advertPath_notFoundHint": "O rádio só se lembra dos nós cujos anúncios ouviu mais recentemente e esquece-os ao reiniciar. Tente novamente depois de este nó se anunciar.",
+  "advertPath_failed": "O rádio não respondeu. Tente novamente."
 }

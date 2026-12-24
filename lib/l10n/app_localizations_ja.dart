@@ -9589,4 +9589,23 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get advertPath_title => '最後のアドバートの経路';
+
+  @override
+  String get advertPath_details => 'アドバートの詳細';
+
+  @override
+  String get advertPath_direct => 'リピータを介さず直接受信しました。';
+
+  @override
+  String get advertPath_notFound => '記録された経路がありません';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'ラジオが覚えているのは最近アドバートを受信したノードだけで、再起動すると消えます。このノードが次にアドバートを送信した後に、もう一度お試しください。';
+
+  @override
+  String get advertPath_failed => 'ラジオが応答しませんでした。もう一度お試しください。';
 }

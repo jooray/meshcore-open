@@ -10014,4 +10014,23 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get advertPath_title => 'Cesta posledního advertu';
+
+  @override
+  String get advertPath_details => 'Podrobnosti o advertu';
+
+  @override
+  String get advertPath_direct => 'Zachycen přímo, bez opakovače mezi vámi.';
+
+  @override
+  String get advertPath_notFound => 'Žádná zaznamenaná cesta';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'Rádio si pamatuje jen uzly, jejichž adverty slyšelo naposledy, a po restartu je zapomene. Zkuste to znovu, až se tento uzel ohlásí.';
+
+  @override
+  String get advertPath_failed => 'Rádio neodpovědělo. Zkuste to znovu.';
 }

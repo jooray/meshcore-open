@@ -33,10 +33,15 @@ import '../widgets/right_click_menu_area.dart';
 class ChannelMessagePathScreen extends StatefulWidget {
   final ChannelMessage message;
   final bool channelMessage;
+
+  /// [message] stands for an advert: the page is worded for one.
+  final bool advert;
+
   const ChannelMessagePathScreen({
     super.key,
     required this.message,
     this.channelMessage = false,
+    this.advert = false,
   });
 
   @override
@@ -163,24 +168,29 @@ class _ChannelMessagePathScreenState extends State<ChannelMessagePathScreen> {
         );
         return Scaffold(
           appBar: AppBar(
-            title: AdaptiveAppBarTitle(l10n.channelPath_title),
+            title: AdaptiveAppBarTitle(
+              widget.advert ? l10n.advertPath_title : l10n.channelPath_title,
+            ),
             actions: [
               IconButton(
                 icon: const Icon(Icons.radar_outlined),
                 tooltip: l10n.channelPath_viewMap,
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => PathTraceMapScreen(
-                      title: context.l10n.contacts_repeaterPathTrace,
-                      path: primaryPath,
-                      flipPathAround: true,
-                      reversePathAround: false,
-                      pathHashByteWidth: hashByteWidth,
-                      pathContacts: _pathContacts(connector),
-                    ),
-                  ),
-                ),
+                // An advert heard directly has no repeater to trace.
+                onPressed: widget.advert && !hasHopDetails
+                    ? null
+                    : () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => PathTraceMapScreen(
+                            title: context.l10n.contacts_repeaterPathTrace,
+                            path: primaryPath,
+                            flipPathAround: true,
+                            reversePathAround: false,
+                            pathHashByteWidth: hashByteWidth,
+                            pathContacts: _pathContacts(connector),
+                          ),
+                        ),
+                      ),
               ),
               IconButton(
                 icon: const Icon(Icons.map_outlined),
@@ -256,7 +266,9 @@ class _ChannelMessagePathScreenState extends State<ChannelMessagePathScreen> {
             children: [
               Expanded(
                 child: SectionHeader(
-                  l10n.channelPath_messageDetails,
+                  widget.advert
+                      ? l10n.advertPath_details
+                      : l10n.channelPath_messageDetails,
                   padding: EdgeInsets.zero,
                 ),
               ),
@@ -380,7 +392,9 @@ class _ChannelMessagePathScreenState extends State<ChannelMessagePathScreen> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              l10n.channelPath_noHopDetails,
+              widget.advert
+                  ? l10n.advertPath_direct
+                  : l10n.channelPath_noHopDetails,
               style: TextStyle(color: scheme.onSurfaceVariant),
             ),
           ),

@@ -9993,4 +9993,24 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get advertPath_title => 'Utolsó hirdetés útvonala';
+
+  @override
+  String get advertPath_details => 'Hirdetés részletei';
+
+  @override
+  String get advertPath_direct =>
+      'Közvetlenül érkezett, közbenső átjátszó nélkül.';
+
+  @override
+  String get advertPath_notFound => 'Nincs rögzített útvonal';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'A rádió csak azokra a csomópontokra emlékszik, amelyek hirdetését legutóbb hallotta, és újraindításkor elfelejti őket. Próbáld újra a csomópont következő hirdetése után.';
+
+  @override
+  String get advertPath_failed => 'A rádió nem válaszolt. Próbáld újra.';
 }

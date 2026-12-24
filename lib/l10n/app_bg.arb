@@ -4423,5 +4423,11 @@
   "channels_gameNoticesDefault": "По настройката на приложението",
   "chess_moveConfirmTitle": "Да изиграете ли този ход?",
   "chess_moveConfirmBody": "Сигурни ли сте, че искате да изиграете {move}?",
-  "chess_moveConfirmPlay": "Изиграй хода"
+  "chess_moveConfirmPlay": "Изиграй хода",
+  "advertPath_title": "Път на последната обява",
+  "advertPath_details": "Данни за обявата",
+  "advertPath_direct": "Чута директно, без повторител по пътя.",
+  "advertPath_notFound": "Няма записан път",
+  "advertPath_notFoundHint": "Радиото помни само възлите, чиито обяви е чуло последно, и ги забравя при рестартиране. Опитайте отново след следващата обява на този възел.",
+  "advertPath_failed": "Радиото не отговори. Опитайте отново."
 }

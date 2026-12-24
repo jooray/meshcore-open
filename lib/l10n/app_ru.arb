@@ -3727,5 +3727,11 @@
   "channels_gameNoticesDefault": "Как в настройках приложения",
   "chess_moveConfirmTitle": "Сделать этот ход?",
   "chess_moveConfirmBody": "Вы уверены, что хотите сыграть {move}?",
-  "chess_moveConfirmPlay": "Сделать ход"
+  "chess_moveConfirmPlay": "Сделать ход",
+  "advertPath_title": "Путь последнего анонса",
+  "advertPath_details": "Сведения об анонсе",
+  "advertPath_direct": "Принят напрямую, без ретрансляторов.",
+  "advertPath_notFound": "Путь не записан",
+  "advertPath_notFoundHint": "Радио помнит только узлы, анонсы которых слышало последними, и забывает их при перезапуске. Повторите попытку после следующего анонса этого узла.",
+  "advertPath_failed": "Радио не ответило. Повторите попытку."
 }

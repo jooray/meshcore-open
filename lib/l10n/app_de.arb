@@ -4558,5 +4558,11 @@
   "channels_gameNoticesDefault": "Entspricht der App-Einstellung",
   "chess_moveConfirmTitle": "Diesen Zug spielen?",
   "chess_moveConfirmBody": "Möchten Sie {move} wirklich spielen?",
-  "chess_moveConfirmPlay": "Zug spielen"
+  "chess_moveConfirmPlay": "Zug spielen",
+  "advertPath_title": "Pfad des letzten Adverts",
+  "advertPath_details": "Advert-Details",
+  "advertPath_direct": "Direkt empfangen, ohne Repeater dazwischen.",
+  "advertPath_notFound": "Kein Pfad aufgezeichnet",
+  "advertPath_notFoundHint": "Das Funkgerät merkt sich nur die Knoten, deren Adverts es zuletzt gehört hat, und vergisst sie beim Neustart. Versuchen Sie es nach dem nächsten Advert dieses Knotens erneut.",
+  "advertPath_failed": "Das Funkgerät hat nicht geantwortet. Versuchen Sie es erneut."
 }

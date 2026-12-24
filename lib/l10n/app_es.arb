@@ -4619,5 +4619,11 @@
   "channels_gameNoticesDefault": "Según el ajuste de la aplicación",
   "chess_moveConfirmTitle": "¿Jugar esta jugada?",
   "chess_moveConfirmBody": "¿Seguro que quieres jugar {move}?",
-  "chess_moveConfirmPlay": "Jugar"
+  "chess_moveConfirmPlay": "Jugar",
+  "advertPath_title": "Ruta del último anuncio",
+  "advertPath_details": "Detalles del anuncio",
+  "advertPath_direct": "Recibido directamente, sin repetidores intermedios.",
+  "advertPath_notFound": "No hay ninguna ruta registrada",
+  "advertPath_notFoundHint": "La radio solo recuerda los nodos cuyos anuncios ha oído más recientemente y los olvida al reiniciarse. Inténtalo de nuevo cuando este nodo se anuncie.",
+  "advertPath_failed": "La radio no respondió. Inténtalo de nuevo."
 }

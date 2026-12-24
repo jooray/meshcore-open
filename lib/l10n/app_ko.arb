@@ -4795,5 +4795,11 @@
   "channels_gameNoticesDefault": "앱 기본값 사용",
   "chess_moveConfirmTitle": "이 수를 둘까요?",
   "chess_moveConfirmBody": "{move}를 두시겠습니까?",
-  "chess_moveConfirmPlay": "두기"
+  "chess_moveConfirmPlay": "두기",
+  "advertPath_title": "마지막 어드버트 경로",
+  "advertPath_details": "어드버트 세부 정보",
+  "advertPath_direct": "리피터 없이 직접 수신했습니다.",
+  "advertPath_notFound": "기록된 경로 없음",
+  "advertPath_notFoundHint": "라디오는 최근에 어드버트를 수신한 노드만 기억하며, 다시 시작하면 지워집니다. 이 노드가 다시 어드버트를 보낸 후 다시 시도하세요.",
+  "advertPath_failed": "라디오가 응답하지 않았습니다. 다시 시도하세요."
 }

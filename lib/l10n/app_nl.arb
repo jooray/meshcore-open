@@ -4324,5 +4324,11 @@
   "channels_gameNoticesDefault": "Volgens de app-instelling",
   "chess_moveConfirmTitle": "Deze zet spelen?",
   "chess_moveConfirmBody": "Weet je zeker dat je {move} wilt spelen?",
-  "chess_moveConfirmPlay": "Zet spelen"
+  "chess_moveConfirmPlay": "Zet spelen",
+  "advertPath_title": "Pad van laatste advert",
+  "advertPath_details": "Advertdetails",
+  "advertPath_direct": "Rechtstreeks ontvangen, zonder repeater ertussen.",
+  "advertPath_notFound": "Geen pad vastgelegd",
+  "advertPath_notFoundHint": "De radio onthoudt alleen de knooppunten waarvan hij het laatst adverts hoorde en vergeet ze bij een herstart. Probeer het opnieuw nadat dit knooppunt een advert heeft verstuurd.",
+  "advertPath_failed": "De radio antwoordde niet. Probeer het opnieuw."
 }

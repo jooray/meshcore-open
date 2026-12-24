@@ -4485,5 +4485,11 @@
   "channels_gameNoticesDefault": "Podľa nastavenia aplikácie",
   "chess_moveConfirmTitle": "Zahrať tento ťah?",
   "chess_moveConfirmBody": "Naozaj chcete zahrať {move}?",
-  "chess_moveConfirmPlay": "Zahrať ťah"
+  "chess_moveConfirmPlay": "Zahrať ťah",
+  "advertPath_title": "Cesta posledného inzerátu",
+  "advertPath_details": "Podrobnosti o inzeráte",
+  "advertPath_direct": "Zachytený priamo, bez opakovača medzi vami.",
+  "advertPath_notFound": "Žiadna zaznamenaná cesta",
+  "advertPath_notFoundHint": "Rádio si pamätá len uzly, ktorých inzeráty počulo naposledy, a po reštarte ich zabudne. Skúste to znova, keď sa tento uzol ohlási.",
+  "advertPath_failed": "Rádio neodpovedalo. Skúste to znova."
 }

@@ -10038,4 +10038,24 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get advertPath_title => 'Pfad des letzten Adverts';
+
+  @override
+  String get advertPath_details => 'Advert-Details';
+
+  @override
+  String get advertPath_direct => 'Direkt empfangen, ohne Repeater dazwischen.';
+
+  @override
+  String get advertPath_notFound => 'Kein Pfad aufgezeichnet';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'Das Funkgerät merkt sich nur die Knoten, deren Adverts es zuletzt gehört hat, und vergisst sie beim Neustart. Versuchen Sie es nach dem nächsten Advert dieses Knotens erneut.';
+
+  @override
+  String get advertPath_failed =>
+      'Das Funkgerät hat nicht geantwortet. Versuchen Sie es erneut.';
 }

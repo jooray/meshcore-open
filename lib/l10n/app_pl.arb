@@ -4694,5 +4694,11 @@
   "channels_gameNoticesDefault": "Zgodnie z ustawieniem aplikacji",
   "chess_moveConfirmTitle": "Zagrać ten ruch?",
   "chess_moveConfirmBody": "Na pewno chcesz zagrać {move}?",
-  "chess_moveConfirmPlay": "Zagraj"
+  "chess_moveConfirmPlay": "Zagraj",
+  "advertPath_title": "Ścieżka ostatniego rozgłoszenia",
+  "advertPath_details": "Szczegóły rozgłoszenia",
+  "advertPath_direct": "Odebrano bezpośrednio, bez przekaźnika po drodze.",
+  "advertPath_notFound": "Brak zapisanej ścieżki",
+  "advertPath_notFoundHint": "Radio pamięta tylko węzły, których rozgłoszenia słyszało ostatnio, i zapomina je po restarcie. Spróbuj ponownie po następnym rozgłoszeniu tego węzła.",
+  "advertPath_failed": "Radio nie odpowiedziało. Spróbuj ponownie."
 }
