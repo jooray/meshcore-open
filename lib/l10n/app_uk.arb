@@ -4565,5 +4565,6 @@
   "contacts_removeSelectedAutoAddNote": "Ваше радіо автоматично додає деякі з цих типів контактів, тож вони повернуться, коли наступного разу надішлють advert. Вимкніть автододавання в налаштуваннях контактів, щоб вони залишилися видаленими.",
   "contacts_removeSelectedIncomplete": "Видалено: {done} з {total}. Решту радіо не підтвердило.",
   "contacts_exported": "Експортовано контактів: {count}. Файл: {path}",
-  "contacts_exportFailed": "Не вдалося експортувати контакти: {error}"
+  "contacts_exportFailed": "Не вдалося експортувати контакти: {error}",
+  "listFilter_fewestHops": "Найменше переходів"
 }

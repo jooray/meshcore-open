@@ -1873,7 +1873,7 @@ Future<bool?> _confirmRemoveContacts(
   final l10n = context.l10n;
   final favorites = [
     for (final c in contacts)
-      if (c.isFavorite) c.name,
+      if (c.isFavorite) c.displayName,
   ];
   var favoriteNames = favorites.take(_maxNamedFavorites).join(', ');
   if (favorites.length > _maxNamedFavorites) {

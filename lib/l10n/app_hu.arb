@@ -4686,5 +4686,6 @@
   "contacts_removeSelectedAutoAddNote": "A rádiód néhányat ezek közül a névjegytípusok közül automatikusan hozzáad, ezért a következő hirdetésükkor visszakerülnek. Az eltávolítás megtartásához kapcsold ki az automatikus hozzáadást a Névjegyek beállításaiban.",
   "contacts_removeSelectedIncomplete": "{done} / {total} eltávolítva. A többit a rádió nem erősítette meg.",
   "contacts_exported": "{count, plural, one{1 névjegy} other{{count} névjegy}} exportálva ide: {path}",
-  "contacts_exportFailed": "A névjegyek exportálása nem sikerült: {error}"
+  "contacts_exportFailed": "A névjegyek exportálása nem sikerült: {error}",
+  "listFilter_fewestHops": "Legkevesebb ugrás"
 }

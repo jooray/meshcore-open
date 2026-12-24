@@ -621,7 +621,7 @@
   "chat_pathHistoryFull": "História ciest je plná. Odstráňte záznamy, aby ste mohli pridať nové.",
   "chat_hopSingular": "skok",
   "chat_hopPlural": "skoky",
-  "chat_hopsCount": "{count} {count, plural, =1{skok} other{skoky}}",
+  "chat_hopsCount": "{count} {count, plural, one{skok} few{skoky} many{skoku} other{skokov}}",
   "@chat_hopsCount": {
     "placeholders": {
       "count": {
@@ -4647,5 +4647,6 @@
   "contacts_removeSelectedAutoAddNote": "Vaše rádio niektoré z týchto typov kontaktov pridáva automaticky, preto sa vrátia pri ich ďalšom inzeráte. Ak ich chcete ponechať odstránené, vypnite automatické pridávanie v nastaveniach kontaktov.",
   "contacts_removeSelectedIncomplete": "Odstránené: {done} z {total}. Zvyšok rádio nepotvrdilo.",
   "contacts_exported": "Exportované kontakty: {count}. Súbor: {path}",
-  "contacts_exportFailed": "Kontakty sa nepodarilo exportovať: {error}"
+  "contacts_exportFailed": "Kontakty sa nepodarilo exportovať: {error}",
+  "listFilter_fewestHops": "Najmenej skokov"
 }

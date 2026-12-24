@@ -5206,5 +5206,6 @@
   "contacts_removeSelectedAutoAddNote": "Vaše rádio některé z těchto typů kontaktů přidává automaticky, takže se vrátí při jejich příštím advertu. Chcete-li je ponechat odebrané, vypněte automatické přidávání v nastavení Kontaktů.",
   "contacts_removeSelectedIncomplete": "Odebráno: {done} z {total}. Zbytek rádio nepotvrdilo.",
   "contacts_exported": "Exportované kontakty: {count}. Soubor: {path}",
-  "contacts_exportFailed": "Kontakty se nepodařilo exportovat: {error}"
+  "contacts_exportFailed": "Kontakty se nepodařilo exportovat: {error}",
+  "listFilter_fewestHops": "Nejméně skoků"
 }

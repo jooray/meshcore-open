@@ -10362,4 +10362,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String contacts_exportFailed(String error) {
     return 'Kontakty se nepodařilo exportovat: $error';
   }
+
+  @override
+  String get listFilter_fewestHops => 'Nejméně skoků';
 }

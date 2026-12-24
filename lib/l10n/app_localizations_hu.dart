@@ -10345,4 +10345,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String contacts_exportFailed(String error) {
     return 'A névjegyek exportálása nem sikerült: $error';
   }
+
+  @override
+  String get listFilter_fewestHops => 'Legkevesebb ugrás';
 }

@@ -4720,5 +4720,6 @@
   "contacts_removeSelectedAutoAddNote": "Ihr Funkgerät fügt einige dieser Kontakttypen automatisch hinzu, daher kommen diese Kontakte beim nächsten Advert zurück. Deaktivieren Sie in den Kontakteinstellungen das automatische Hinzufügen, um sie entfernt zu lassen.",
   "contacts_removeSelectedIncomplete": "{done} von {total} entfernt. Den Rest hat das Funkgerät nicht bestätigt.",
   "contacts_exported": "{count, plural, one{1 Kontakt} other{{count} Kontakte}} nach {path} exportiert",
-  "contacts_exportFailed": "Kontakte konnten nicht exportiert werden: {error}"
+  "contacts_exportFailed": "Kontakte konnten nicht exportiert werden: {error}",
+  "listFilter_fewestHops": "Wenigste Sprünge"
 }

@@ -17077,6 +17077,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to export contacts: {error}'**
   String contacts_exportFailed(String error);
+
+  /// Sort option for discovered contacts: nodes heard over the fewest hops first
+  ///
+  /// In en, this message translates to:
+  /// **'Fewest hops'**
+  String get listFilter_fewestHops;
 }
 
 class _AppLocalizationsDelegate

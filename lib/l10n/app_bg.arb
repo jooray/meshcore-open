@@ -4585,5 +4585,6 @@
   "contacts_removeSelectedAutoAddNote": "Радиото ви автоматично добавя някои от тези типове контакти, така че те ще се върнат при следващия си advert. Изключете автоматичното добавяне в настройките на контактите, за да останат премахнати.",
   "contacts_removeSelectedIncomplete": "Премахнати: {done} от {total}. Радиото не потвърди останалите.",
   "contacts_exported": "Експортирани контакти: {count}. Файл: {path}",
-  "contacts_exportFailed": "Неуспешно експортиране на контакти: {error}"
+  "contacts_exportFailed": "Неуспешно експортиране на контакти: {error}",
+  "listFilter_fewestHops": "Най-малко скокове"
 }

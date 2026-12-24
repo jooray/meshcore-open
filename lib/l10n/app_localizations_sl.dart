@@ -10374,4 +10374,7 @@ class AppLocalizationsSl extends AppLocalizations {
   String contacts_exportFailed(String error) {
     return 'Izvoz stikov ni uspel: $error';
   }
+
+  @override
+  String get listFilter_fewestHops => 'Najmanj skokov';
 }

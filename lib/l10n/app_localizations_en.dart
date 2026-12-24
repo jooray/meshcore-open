@@ -10245,4 +10245,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String contacts_exportFailed(String error) {
     return 'Failed to export contacts: $error';
   }
+
+  @override
+  String get listFilter_fewestHops => 'Fewest hops';
 }

@@ -9746,4 +9746,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String contacts_exportFailed(String error) {
     return '导出联系人失败：$error';
   }
+
+  @override
+  String get listFilter_fewestHops => '跳数最少';
 }

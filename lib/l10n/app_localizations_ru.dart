@@ -10422,4 +10422,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String contacts_exportFailed(String error) {
     return 'Не удалось экспортировать контакты: $error';
   }
+
+  @override
+  String get listFilter_fewestHops => 'Меньше хопов';
 }

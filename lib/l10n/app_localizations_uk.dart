@@ -10432,4 +10432,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String contacts_exportFailed(String error) {
     return 'Не вдалося експортувати контакти: $error';
   }
+
+  @override
+  String get listFilter_fewestHops => 'Найменше переходів';
 }

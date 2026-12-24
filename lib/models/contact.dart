@@ -22,6 +22,11 @@ class Contact {
   final bool isActive;
   final Uint8List? rawPacket;
 
+  /// Repeaters the node's last advert passed on its way to this radio, 0 when
+  /// it was heard directly, null when unknown. Not [pathLength], which is the
+  /// route the radio sends on. Set for discovered contacts.
+  final int? advertHops;
+
   /// When [latitude]/[longitude] came from a telemetry reply rather than the
   /// advert, the phone time of that reply. [lastSeen] stays the node's advert
   /// timestamp (it is written back to the radio), so a radio refresh carrying
@@ -45,6 +50,7 @@ class Contact {
     DateTime? lastMessageAt,
     this.isActive = true,
     this.rawPacket,
+    this.advertHops,
     this.telemetryFixAt,
   }) : lastMessageAt = lastMessageAt ?? lastSeen;
 
@@ -129,6 +135,8 @@ class Contact {
     DateTime? lastModified,
     bool? isActive,
     Uint8List? rawPacket,
+    int? advertHops,
+    bool clearAdvertHops = false,
     DateTime? telemetryFixAt,
     bool clearTelemetryFix = false,
   }) {
@@ -153,6 +161,7 @@ class Contact {
       lastModified: lastModified ?? this.lastModified,
       isActive: isActive ?? this.isActive,
       rawPacket: rawPacket ?? this.rawPacket,
+      advertHops: clearAdvertHops ? null : (advertHops ?? this.advertHops),
       telemetryFixAt: clearTelemetryFix
           ? null
           : (telemetryFixAt ?? this.telemetryFixAt),

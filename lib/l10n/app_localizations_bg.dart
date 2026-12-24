@@ -10369,4 +10369,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String contacts_exportFailed(String error) {
     return 'Неуспешно експортиране на контакти: $error';
   }
+
+  @override
+  String get listFilter_fewestHops => 'Най-малко скокове';
 }

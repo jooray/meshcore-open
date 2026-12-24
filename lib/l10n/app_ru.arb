@@ -3889,5 +3889,6 @@
   "contacts_removeSelectedAutoAddNote": "Ваше радио автоматически добавляет некоторые из этих типов контактов, поэтому они вернутся при следующем анонсировании. Отключите автодобавление в настройках контактов, чтобы они не появлялись.",
   "contacts_removeSelectedIncomplete": "Удалено: {done} из {total}. Остальные радио не подтвердило.",
   "contacts_exported": "Экспортировано контактов: {count}. Файл: {path}",
-  "contacts_exportFailed": "Не удалось экспортировать контакты: {error}"
+  "contacts_exportFailed": "Не удалось экспортировать контакты: {error}",
+  "listFilter_fewestHops": "Меньше хопов"
 }

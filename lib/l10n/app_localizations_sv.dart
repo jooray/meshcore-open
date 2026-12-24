@@ -10292,4 +10292,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String contacts_exportFailed(String error) {
     return 'Det gick inte att exportera kontakter: $error';
   }
+
+  @override
+  String get listFilter_fewestHops => 'Färst hopp';
 }

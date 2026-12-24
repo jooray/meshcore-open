@@ -10392,4 +10392,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String contacts_exportFailed(String error) {
     return 'Kontakte konnten nicht exportiert werden: $error';
   }
+
+  @override
+  String get listFilter_fewestHops => 'Wenigste Sprünge';
 }

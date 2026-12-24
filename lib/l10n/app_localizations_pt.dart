@@ -10355,6 +10355,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String contacts_exportFailed(String error) {
     return 'Falha ao exportar contatos: $error';
   }
+
+  @override
+  String get listFilter_fewestHops => 'Menos saltos';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -20424,4 +20427,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String contacts_exportFailed(String error) {
     return 'Falha ao exportar contactos: $error';
   }
+
+  @override
+  String get listFilter_fewestHops => 'Menos hops';
 }

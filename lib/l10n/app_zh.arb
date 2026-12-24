@@ -4652,5 +4652,6 @@
   "contacts_removeSelectedAutoAddNote": "你的无线电会自动添加其中部分类型的联系人，因此它们下次发送广播时会重新出现。如需保持移除，请在联系人设置中关闭自动添加。",
   "contacts_removeSelectedIncomplete": "已移除 {done}/{total}。无线电未确认其余联系人。",
   "contacts_exported": "已将 {count} 个联系人导出到 {path}",
-  "contacts_exportFailed": "导出联系人失败：{error}"
+  "contacts_exportFailed": "导出联系人失败：{error}",
+  "listFilter_fewestHops": "跳数最少"
 }

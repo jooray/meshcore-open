@@ -2886,7 +2886,9 @@ class AppLocalizationsSk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'skoky',
+      other: 'skokov',
+      many: 'skoku',
+      few: 'skoky',
       one: 'skok',
     );
     return '$count $_temp0';
@@ -10368,4 +10370,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String contacts_exportFailed(String error) {
     return 'Kontakty sa nepodarilo exportovať: $error';
   }
+
+  @override
+  String get listFilter_fewestHops => 'Najmenej skokov';
 }

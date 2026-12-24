@@ -4719,5 +4719,6 @@
   "contacts_removeSelectedAutoAddNote": "Votre radio ajoute automatiquement certains de ces types de contacts, ils reviendront donc à leur prochaine annonce. Désactivez l'ajout automatique dans les paramètres des contacts pour les garder supprimés.",
   "contacts_removeSelectedIncomplete": "{done} sur {total} supprimés. La radio n'a pas confirmé le reste.",
   "contacts_exported": "{count, plural, one{{count} contact exporté} other{{count} contacts exportés}} vers {path}",
-  "contacts_exportFailed": "Échec de l'exportation des contacts : {error}"
+  "contacts_exportFailed": "Échec de l'exportation des contacts : {error}",
+  "listFilter_fewestHops": "Moins de sauts"
 }

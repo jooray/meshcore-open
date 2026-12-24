@@ -4856,5 +4856,6 @@
   "contacts_removeSelectedAutoAddNote": "Twoje radio automatycznie dodaje niektóre z tych typów kontaktów, więc wrócą przy następnym rozgłoszeniu. Wyłącz automatyczne dodawanie w ustawieniach Kontaktów, aby usunąć je na stałe.",
   "contacts_removeSelectedIncomplete": "Usunięto {done} z {total}. Radio nie potwierdziło pozostałych.",
   "contacts_exported": "Wyeksportowane kontakty: {count}. Plik: {path}",
-  "contacts_exportFailed": "Nie udało się wyeksportować kontaktów: {error}"
+  "contacts_exportFailed": "Nie udało się wyeksportować kontaktów: {error}",
+  "listFilter_fewestHops": "Najmniej skoków"
 }

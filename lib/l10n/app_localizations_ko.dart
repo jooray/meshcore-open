@@ -9936,4 +9936,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String contacts_exportFailed(String error) {
     return '연락처를 내보내지 못했습니다: $error';
   }
+
+  @override
+  String get listFilter_fewestHops => '홉 수 적은 순';
 }

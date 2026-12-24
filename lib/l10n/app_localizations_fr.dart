@@ -10397,4 +10397,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String contacts_exportFailed(String error) {
     return 'Échec de l\'exportation des contacts : $error';
   }
+
+  @override
+  String get listFilter_fewestHops => 'Moins de sauts';
 }

@@ -4824,5 +4824,6 @@
   "contacts_removeSelectedAutoAddNote": "Vaš radio samodejno doda nekatere od teh vrst stikov, zato se bodo vrnili, ko bodo naslednjič poslali oglas. Izklopite samodejno dodajanje v nastavitvah stikov, da ostanejo odstranjeni.",
   "contacts_removeSelectedIncomplete": "Odstranjeno: {done} od {total}. Preostalih radio ni potrdil.",
   "contacts_exported": "Izvoženi stiki: {count}. Datoteka: {path}",
-  "contacts_exportFailed": "Izvoz stikov ni uspel: {error}"
+  "contacts_exportFailed": "Izvoz stikov ni uspel: {error}",
+  "listFilter_fewestHops": "Najmanj skokov"
 }

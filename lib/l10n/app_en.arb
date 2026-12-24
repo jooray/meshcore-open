@@ -7632,5 +7632,9 @@
         "type": "String"
       }
     }
+  },
+  "listFilter_fewestHops": "Fewest hops",
+  "@listFilter_fewestHops": {
+    "description": "Sort option for discovered contacts: nodes heard over the fewest hops first"
   }
 }

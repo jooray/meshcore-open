@@ -4957,5 +4957,6 @@
   "contacts_removeSelectedAutoAddNote": "これらのタイプの一部はラジオが自動追加するため、次回アドバートを送信すると再び追加されます。削除したままにするには、連絡先設定で自動追加をオフにしてください。",
   "contacts_removeSelectedIncomplete": "{total} 件中 {done} 件を削除しました。残りはラジオが確認しませんでした。",
   "contacts_exported": "連絡先 {count} 件を {path} にエクスポートしました",
-  "contacts_exportFailed": "連絡先をエクスポートできませんでした: {error}"
+  "contacts_exportFailed": "連絡先をエクスポートできませんでした: {error}",
+  "listFilter_fewestHops": "ホップ数が少ない順"
 }

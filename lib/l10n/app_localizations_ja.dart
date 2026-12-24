@@ -9924,4 +9924,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String contacts_exportFailed(String error) {
     return '連絡先をエクスポートできませんでした: $error';
   }
+
+  @override
+  String get listFilter_fewestHops => 'ホップ数が少ない順';
 }
