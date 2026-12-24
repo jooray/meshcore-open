@@ -17119,6 +17119,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The radio did not answer. Try again.'**
   String get advertPath_failed;
+
+  /// Shown when a meshcore:// link opened from another app can't be read
+  ///
+  /// In en, this message translates to:
+  /// **'This MeshCore link is not valid'**
+  String get link_invalid;
+
+  /// No description provided for @link_addContactConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this contact to your radio?'**
+  String get link_addContactConfirm;
+
+  /// Warning in the confirmation for a channel or contact opened from a meshcore:// link
+  ///
+  /// In en, this message translates to:
+  /// **'This came from a link outside the app. Add it only if you trust where it came from.'**
+  String get link_trustHint;
+
+  /// Shown above the Connect button while no radio is connected; 'it' is the channel or contact
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to your radio to add it.'**
+  String get link_connectToAdd;
+
+  /// No description provided for @link_waitingForRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the radio...'**
+  String get link_waitingForRadio;
+
+  /// No description provided for @link_contactExists.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" is already in your contacts'**
+  String link_contactExists(String name);
 }
 
 class _AppLocalizationsDelegate

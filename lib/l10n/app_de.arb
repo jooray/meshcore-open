@@ -4727,5 +4727,11 @@
   "advertPath_direct": "Direkt empfangen, ohne Repeater dazwischen.",
   "advertPath_notFound": "Kein Pfad aufgezeichnet",
   "advertPath_notFoundHint": "Das Funkgerät merkt sich nur die Knoten, deren Adverts es zuletzt gehört hat, und vergisst sie beim Neustart. Versuchen Sie es nach dem nächsten Advert dieses Knotens erneut.",
-  "advertPath_failed": "Das Funkgerät hat nicht geantwortet. Versuchen Sie es erneut."
+  "advertPath_failed": "Das Funkgerät hat nicht geantwortet. Versuchen Sie es erneut.",
+  "link_invalid": "Dieser MeshCore-Link ist ungültig",
+  "link_addContactConfirm": "Diesen Kontakt zum Funkgerät hinzufügen?",
+  "link_trustHint": "Das kommt von einem Link außerhalb der App. Füge es nur hinzu, wenn du der Quelle vertraust.",
+  "link_connectToAdd": "Verbinde dich zum Hinzufügen mit deinem Funkgerät.",
+  "link_waitingForRadio": "Warten auf das Funkgerät...",
+  "link_contactExists": "„{name}“ ist bereits in deinen Kontakten"
 }

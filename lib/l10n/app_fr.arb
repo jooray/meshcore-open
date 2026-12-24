@@ -4726,5 +4726,11 @@
   "advertPath_direct": "Reçue directement, sans répéteur intermédiaire.",
   "advertPath_notFound": "Aucun chemin enregistré",
   "advertPath_notFoundHint": "La radio ne retient que les nœuds dont elle a entendu les annonces le plus récemment et les oublie au redémarrage. Réessayez après la prochaine annonce de ce nœud.",
-  "advertPath_failed": "La radio n'a pas répondu. Réessayez."
+  "advertPath_failed": "La radio n'a pas répondu. Réessayez.",
+  "link_invalid": "Ce lien MeshCore n'est pas valide",
+  "link_addContactConfirm": "Ajouter ce contact à votre radio ?",
+  "link_trustHint": "Ceci provient d'un lien extérieur à l'application. Ne l'ajoutez que si vous faites confiance à sa source.",
+  "link_connectToAdd": "Connectez-vous à votre radio pour l'ajouter.",
+  "link_waitingForRadio": "En attente de la radio...",
+  "link_contactExists": "« {name} » est déjà dans vos contacts"
 }

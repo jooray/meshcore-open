@@ -7660,5 +7660,27 @@
   "advertPath_failed": "The radio did not answer. Try again.",
   "@advertPath_failed": {
     "description": "Shown when asking the radio for the last advert path failed"
+  },
+  "link_invalid": "This MeshCore link is not valid",
+  "@link_invalid": {
+    "description": "Shown when a meshcore:// link opened from another app can't be read"
+  },
+  "link_addContactConfirm": "Add this contact to your radio?",
+  "link_trustHint": "This came from a link outside the app. Add it only if you trust where it came from.",
+  "@link_trustHint": {
+    "description": "Warning in the confirmation for a channel or contact opened from a meshcore:// link"
+  },
+  "link_connectToAdd": "Connect to your radio to add it.",
+  "@link_connectToAdd": {
+    "description": "Shown above the Connect button while no radio is connected; 'it' is the channel or contact"
+  },
+  "link_waitingForRadio": "Waiting for the radio...",
+  "link_contactExists": "\"{name}\" is already in your contacts",
+  "@link_contactExists": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -10454,4 +10454,25 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get advertPath_failed => 'Радіо не відповіло. Спробуйте ще раз.';
+
+  @override
+  String get link_invalid => 'Це посилання MeshCore недійсне';
+
+  @override
+  String get link_addContactConfirm => 'Додати цей контакт до радіо?';
+
+  @override
+  String get link_trustHint =>
+      'Це надійшло з посилання поза застосунком. Додавайте, лише якщо довіряєте джерелу.';
+
+  @override
+  String get link_connectToAdd => 'Підключіться до радіо, щоб додати.';
+
+  @override
+  String get link_waitingForRadio => 'Очікування радіо...';
+
+  @override
+  String link_contactExists(String name) {
+    return '«$name» уже є у ваших контактах';
+  }
 }

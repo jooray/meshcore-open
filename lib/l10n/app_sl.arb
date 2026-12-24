@@ -4831,5 +4831,11 @@
   "advertPath_direct": "Slišan neposredno, brez vmesnega ponavljalnika.",
   "advertPath_notFound": "Ni zabeležene poti",
   "advertPath_notFoundHint": "Radio si zapomni le vozlišča, katerih oglase je slišal nazadnje, in jih ob ponovnem zagonu pozabi. Poskusite znova, ko se to vozlišče oglasi.",
-  "advertPath_failed": "Radio se ni odzval. Poskusite znova."
+  "advertPath_failed": "Radio se ni odzval. Poskusite znova.",
+  "link_invalid": "Ta povezava MeshCore ni veljavna",
+  "link_addContactConfirm": "Želite ta stik dodati v radio?",
+  "link_trustHint": "To je prišlo s povezave zunaj aplikacije. Dodajte le, če zaupate viru.",
+  "link_connectToAdd": "Za dodajanje se povežite z radiem.",
+  "link_waitingForRadio": "Čakanje na radio...",
+  "link_contactExists": "»{name}« je že med vašimi stiki"
 }

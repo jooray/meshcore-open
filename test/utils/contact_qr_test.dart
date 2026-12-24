@@ -192,6 +192,18 @@ void main() {
       expect(result, isNull);
     });
 
+    test('percent-encoding that is not UTF-8 is rejected, not thrown', () {
+      for (final name in ['%FF', 'a%C3%28']) {
+        expect(
+          parseContactQr(
+            'meshcore://contact/add?name=$name&public_key=${'ab' * 32}',
+          ),
+          isNull,
+          reason: name,
+        );
+      }
+    });
+
     test('empty string is rejected', () {
       expect(parseContactQr(''), isNull);
     });

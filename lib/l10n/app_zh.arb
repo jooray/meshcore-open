@@ -4659,5 +4659,11 @@
   "advertPath_direct": "直接收到，中间没有中继器。",
   "advertPath_notFound": "没有记录的路径",
   "advertPath_notFoundHint": "无线电只记住最近听到其广播的节点，重启后会清除。请在该节点再次广播后重试。",
-  "advertPath_failed": "无线电没有响应。请重试。"
+  "advertPath_failed": "无线电没有响应。请重试。",
+  "link_invalid": "此 MeshCore 链接无效",
+  "link_addContactConfirm": "将此联系人添加到您的电台？",
+  "link_trustHint": "此内容来自应用外部的链接。请仅在信任来源时添加。",
+  "link_connectToAdd": "请连接电台以添加。",
+  "link_waitingForRadio": "正在等待电台...",
+  "link_contactExists": "“{name}”已在您的联系人中"
 }

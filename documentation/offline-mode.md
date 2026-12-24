@@ -39,6 +39,7 @@ Routing overrides in the routing sheet can still be chosen offline; they are sav
 ## Notes
 
 - Notification taps open the saved chat even while offline.
+- A `meshcore://` link opened while offline offers **Connect**, and asks again once the radio is ready. See [Open a MeshCore link](contacts.md#open-a-meshcore-link).
 - Only one radio is remembered: the last one that completed a connection. Review mode never replaces it, and the remembered radio's data is shown again when a review session ends.
 - Connecting to a different radio replaces the shown data with that radio's.
 - The remembered radio is stored in the app-wide preference `last_radio`.

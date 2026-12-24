@@ -57,6 +57,8 @@ Tap the "+" FAB to open a dialog with six options:
 5. **Scan a QR Code** — Opens the QR scanner to join a community, or to add a channel from an official MeshCore channel QR code (`meshcore://channel/add?name=…&secret=…`, as shared by the official app and community sites)
 6. **Create Community** — Enter a name; generates a random 32-byte secret; optionally adds a community public channel; shows QR code for sharing
 
+On Android, iOS and macOS a channel link also opens the app from a browser or the phone's camera; see [Open a MeshCore link](contacts.md#open-a-meshcore-link).
+
 Name limits count the `#` and any community prefix, so the name stored on the radio matches what you typed and others derive the same key. Adding a channel is blocked until the channel list has finished syncing from the radio (a snackbar says the channels are still loading), and the free slot is picked when you confirm, so an existing channel is never overwritten.
 
 ## Channel Actions (Long-Press / Right-Click)

@@ -73,6 +73,7 @@ dependencies:
   koni_jxl_flutter: ^0.1.4 # Chat background pictures stored as JPEG XL
   image: ^4.13.1          # Encodes pictures saved on web as WebP
   qr_flutter: ^4.1.0      # QR code generation
+  app_links: ^7.2.2       # Opens meshcore:// links handed over by the system (Apache-2.0)
   url_launcher: ^6.3.0    # Launch URLs in system browser
   flutter_linkify: ^6.0.0 # Auto-detect and linkify URLs in text
   gpx: ^2.3.0

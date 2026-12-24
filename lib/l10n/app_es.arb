@@ -4788,5 +4788,11 @@
   "advertPath_direct": "Recibido directamente, sin repetidores intermedios.",
   "advertPath_notFound": "No hay ninguna ruta registrada",
   "advertPath_notFoundHint": "La radio solo recuerda los nodos cuyos anuncios ha oído más recientemente y los olvida al reiniciarse. Inténtalo de nuevo cuando este nodo se anuncie.",
-  "advertPath_failed": "La radio no respondió. Inténtalo de nuevo."
+  "advertPath_failed": "La radio no respondió. Inténtalo de nuevo.",
+  "link_invalid": "Este enlace de MeshCore no es válido",
+  "link_addContactConfirm": "¿Añadir este contacto a tu radio?",
+  "link_trustHint": "Esto viene de un enlace externo a la aplicación. Añádelo solo si confías en su origen.",
+  "link_connectToAdd": "Conéctate a tu radio para añadirlo.",
+  "link_waitingForRadio": "Esperando a la radio...",
+  "link_contactExists": "«{name}» ya está en tus contactos"
 }

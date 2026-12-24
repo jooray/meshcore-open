@@ -10444,4 +10444,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get advertPath_failed => 'Радио не ответило. Повторите попытку.';
+
+  @override
+  String get link_invalid => 'Эта ссылка MeshCore недействительна';
+
+  @override
+  String get link_addContactConfirm => 'Добавить этот контакт в радио?';
+
+  @override
+  String get link_trustHint =>
+      'Это пришло по ссылке извне приложения. Добавляйте, только если доверяете источнику.';
+
+  @override
+  String get link_connectToAdd => 'Подключитесь к радио, чтобы добавить.';
+
+  @override
+  String get link_waitingForRadio => 'Ожидание радио...';
+
+  @override
+  String link_contactExists(String name) {
+    return '«$name» уже есть в ваших контактах';
+  }
 }

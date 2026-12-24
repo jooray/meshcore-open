@@ -10391,4 +10391,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get advertPath_failed => 'La radio no respondió. Inténtalo de nuevo.';
+
+  @override
+  String get link_invalid => 'Este enlace de MeshCore no es válido';
+
+  @override
+  String get link_addContactConfirm => '¿Añadir este contacto a tu radio?';
+
+  @override
+  String get link_trustHint =>
+      'Esto viene de un enlace externo a la aplicación. Añádelo solo si confías en su origen.';
+
+  @override
+  String get link_connectToAdd => 'Conéctate a tu radio para añadirlo.';
+
+  @override
+  String get link_waitingForRadio => 'Esperando a la radio...';
+
+  @override
+  String link_contactExists(String name) {
+    return '«$name» ya está en tus contactos';
+  }
 }

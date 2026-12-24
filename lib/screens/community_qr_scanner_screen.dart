@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
 import '../connector/meshcore_connector.dart';
+import '../helpers/scanned_channel_join.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../helpers/utf8_length_limiter.dart';
 import '../l10n/l10n.dart';
@@ -15,6 +15,7 @@ import '../theme/mesh_theme.dart';
 import '../utils/channel_qr.dart';
 import '../utils/radio_guard.dart';
 import '../widgets/adaptive_app_bar_title.dart';
+import '../widgets/connect_sheet.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/qr_scanner_widget.dart';
 
@@ -187,117 +188,17 @@ class _CommunityQrScannerScreenState extends State<CommunityQrScannerScreen> {
     String data,
   ) async {
     final connector = context.read<MeshCoreConnector>();
-    final name = truncateUtf8(channel.name, maxRadioNameBytes);
-    final alreadyOnRadio = connector.channels.any(
-      (c) => listEquals(c.psk, channel.psk),
-    );
-    if (alreadyOnRadio) {
-      showDismissibleSnackBar(
-        context,
-        content: Text(context.l10n.channels_alreadyOnRadio(name)),
-      );
-      _markCancelled(data);
-      return false;
-    }
-
-    final confirmed = await showMeshSheet<bool>(
-      context,
-      builder: (sheetContext) {
-        final sheetScheme = Theme.of(sheetContext).colorScheme;
-        return SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              BottomSheetHeader(title: context.l10n.channels_joinChannelTitle),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
-                child: Text(
-                  context.l10n.channels_joinChannelConfirm(name),
-                  style: TextStyle(color: sheetScheme.onSurfaceVariant),
-                ),
-              ),
-              MeshCard(
-                child: Row(
-                  children: [
-                    AvatarCircle(
-                      name: name,
-                      icon: Icons.lock,
-                      color: MeshPalette.blue,
-                      size: 44,
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Text(
-                        name,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 15,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () => Navigator.pop(sheetContext, false),
-                        child: Text(context.l10n.common_cancel),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: FilledButton(
-                        onPressed: () => Navigator.pop(sheetContext, true),
-                        child: Text(context.l10n.common_add),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-    if (confirmed != true || !context.mounted) {
-      _markCancelled(data);
-      return false;
-    }
-
-    // Only trust free slots after a complete channel sync; mid-sync, unfetched
-    // slots look empty and writing one would overwrite an existing channel.
-    final slotsKnown =
-        connector.hasLoadedChannels && !connector.isSyncingChannels;
-    final nextIndex = slotsKnown
-        ? _findNextAvailableChannelIndex(connector)
-        : null;
-    if (nextIndex == null) {
-      showDismissibleSnackBar(
-        context,
-        content: Text(
-          slotsKnown
-              ? context.l10n.channels_noFreeSlots
-              : context.l10n.channels_waitForSync,
-        ),
-      );
-      _markCancelled(data);
-      return false;
-    }
-
-    await connector.setChannel(nextIndex, name, channel.psk);
+    final result = await joinScannedChannel(context, connector, channel);
     if (!context.mounted) return false;
-    showDismissibleSnackBar(
-      context,
-      content: Text(context.l10n.channels_channelAdded(name)),
-      backgroundColor: MeshPalette.signal,
-    );
-    Navigator.pop(context);
-    return true;
+    if (result == ChannelJoinResult.added) {
+      Navigator.pop(context);
+      return true;
+    }
+    if (result == ChannelJoinResult.connectFirst) {
+      await showConnectSheet(context);
+    }
+    _markCancelled(data);
+    return false;
   }
 
   /// Returns true when the screen popped itself (OK pressed).

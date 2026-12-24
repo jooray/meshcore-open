@@ -4493,5 +4493,11 @@
   "advertPath_direct": "Rechtstreeks ontvangen, zonder repeater ertussen.",
   "advertPath_notFound": "Geen pad vastgelegd",
   "advertPath_notFoundHint": "De radio onthoudt alleen de knooppunten waarvan hij het laatst adverts hoorde en vergeet ze bij een herstart. Probeer het opnieuw nadat dit knooppunt een advert heeft verstuurd.",
-  "advertPath_failed": "De radio antwoordde niet. Probeer het opnieuw."
+  "advertPath_failed": "De radio antwoordde niet. Probeer het opnieuw.",
+  "link_invalid": "Deze MeshCore-link is ongeldig",
+  "link_addContactConfirm": "Dit contact aan je radio toevoegen?",
+  "link_trustHint": "Dit komt van een link buiten de app. Voeg het alleen toe als je de bron vertrouwt.",
+  "link_connectToAdd": "Maak verbinding met je radio om het toe te voegen.",
+  "link_waitingForRadio": "Wachten op de radio...",
+  "link_contactExists": "\"{name}\" staat al in je contacten"
 }

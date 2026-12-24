@@ -4654,5 +4654,11 @@
   "advertPath_direct": "Recebido diretamente, sem repetidores pelo meio.",
   "advertPath_notFound": "Nenhum caminho registado",
   "advertPath_notFoundHint": "O rádio só se lembra dos nós cujos anúncios ouviu mais recentemente e esquece-os ao reiniciar. Tente novamente depois de este nó se anunciar.",
-  "advertPath_failed": "O rádio não respondeu. Tente novamente."
+  "advertPath_failed": "O rádio não respondeu. Tente novamente.",
+  "link_invalid": "Este link do MeshCore não é válido",
+  "link_addContactConfirm": "Adicionar este contato ao seu rádio?",
+  "link_trustHint": "Isto veio de um link de fora do aplicativo. Adicione somente se você confia na origem.",
+  "link_connectToAdd": "Conecte-se ao rádio para adicionar.",
+  "link_waitingForRadio": "Aguardando o rádio...",
+  "link_contactExists": "\"{name}\" já está nos seus contatos"
 }

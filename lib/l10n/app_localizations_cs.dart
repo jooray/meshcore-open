@@ -10384,4 +10384,25 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get advertPath_failed => 'Rádio neodpovědělo. Zkuste to znovu.';
+
+  @override
+  String get link_invalid => 'Tento odkaz MeshCore není platný';
+
+  @override
+  String get link_addContactConfirm => 'Přidat tento kontakt do rádia?';
+
+  @override
+  String get link_trustHint =>
+      'Přišlo to z odkazu mimo aplikaci. Přidejte to, jen pokud zdroji důvěřujete.';
+
+  @override
+  String get link_connectToAdd => 'Pro přidání se připojte k rádiu.';
+
+  @override
+  String get link_waitingForRadio => 'Čeká se na rádio...';
+
+  @override
+  String link_contactExists(String name) {
+    return '„$name“ už máte v kontaktech';
+  }
 }

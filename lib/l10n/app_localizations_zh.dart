@@ -9767,4 +9767,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get advertPath_failed => '无线电没有响应。请重试。';
+
+  @override
+  String get link_invalid => '此 MeshCore 链接无效';
+
+  @override
+  String get link_addContactConfirm => '将此联系人添加到您的电台？';
+
+  @override
+  String get link_trustHint => '此内容来自应用外部的链接。请仅在信任来源时添加。';
+
+  @override
+  String get link_connectToAdd => '请连接电台以添加。';
+
+  @override
+  String get link_waitingForRadio => '正在等待电台...';
+
+  @override
+  String link_contactExists(String name) {
+    return '“$name”已在您的联系人中';
+  }
 }

@@ -175,6 +175,22 @@ Use the Discovered Contacts overflow menu to move the list of heard-but-not-adde
 - **Import discovered contacts** opens a file picker for a `.json` export (up to 2 MB) and requires a connected radio; imports go to that radio's discovered list. Nodes already in your contact list or discovered list, duplicates within the file, and your own node are skipped. Entries that can't be read (for example a public key that isn't 32 bytes) are skipped individually instead of failing the whole file. Imported nodes get no routing path, and future timestamps are clamped to now. When discovered-contact eviction is on, the list is trimmed back to its limit afterwards. A snackbar reports how many were imported, skipped, and unreadable, or that the file isn't a discovered-contacts export.
 - Imported nodes go into the discovered list of the radio you're connected to. When eviction of discovered contacts is on, the list is trimmed back to the 500 most recently seen nodes the next time it loads.
 
+### Open a MeshCore link
+
+On Android, iOS and macOS, opening a `meshcore://` link in a browser or another app, or scanning such a QR code with the phone's camera, opens MeshCore Open. If other apps handle these links too, the system may ask which one to use, or pick one itself (iOS). It reads:
+
+- contact links: `meshcore://contact/add?name=…&public_key=…&type=…` and the older `meshcore://<hex advert>`
+- channel links: `meshcore://channel/add?name=…&secret=…` (see [Channels](channels.md#adding-a-channel))
+
+A link never adds anything by itself. The app shows what the link holds and asks; you confirm with **Add**. For an advert link the signature is checked first, so the name is the one the node signed. A contact or channel you already have is left unchanged.
+
+- **No radio connected:** the button is **Connect**. After you connect, the app asks about the link again, for up to 10 minutes.
+- **Radio still loading** its channels or contacts: **Add** becomes available when that ends.
+- **A dialog, sheet or menu is open:** the question comes after you close it. If several links arrive meanwhile, only the last one is asked about.
+- **Damaged or oversized links** show "This MeshCore link is not valid".
+
+Windows, Linux and the web version do not open these links. Scan the QR code from a picture there, or add the contact from the clipboard.
+
 ### Import from a QR Code
 
 Choose **Scan QR Code** from the Add Contact page. Allow camera access and scan a compatible contact QR code, or use **Scan QR from Gallery** (the picture button in the app bar) to import a QR code from a saved picture. Contact QR import is separate from community QR scanning; use Channels for community codes.

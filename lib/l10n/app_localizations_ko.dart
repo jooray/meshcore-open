@@ -9958,4 +9958,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get advertPath_failed => '라디오가 응답하지 않았습니다. 다시 시도하세요.';
+
+  @override
+  String get link_invalid => '유효하지 않은 MeshCore 링크입니다';
+
+  @override
+  String get link_addContactConfirm => '이 연락처를 무전기에 추가할까요?';
+
+  @override
+  String get link_trustHint => '앱 외부의 링크에서 온 항목입니다. 출처를 신뢰하는 경우에만 추가하세요.';
+
+  @override
+  String get link_connectToAdd => '추가하려면 무전기에 연결하세요.';
+
+  @override
+  String get link_waitingForRadio => '무전기를 기다리는 중...';
+
+  @override
+  String link_contactExists(String name) {
+    return '\"$name\"은(는) 이미 연락처에 있습니다';
+  }
 }

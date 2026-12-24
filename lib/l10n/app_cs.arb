@@ -5213,5 +5213,11 @@
   "advertPath_direct": "Zachycen přímo, bez opakovače mezi vámi.",
   "advertPath_notFound": "Žádná zaznamenaná cesta",
   "advertPath_notFoundHint": "Rádio si pamatuje jen uzly, jejichž adverty slyšelo naposledy, a po restartu je zapomene. Zkuste to znovu, až se tento uzel ohlásí.",
-  "advertPath_failed": "Rádio neodpovědělo. Zkuste to znovu."
+  "advertPath_failed": "Rádio neodpovědělo. Zkuste to znovu.",
+  "link_invalid": "Tento odkaz MeshCore není platný",
+  "link_addContactConfirm": "Přidat tento kontakt do rádia?",
+  "link_trustHint": "Přišlo to z odkazu mimo aplikaci. Přidejte to, jen pokud zdroji důvěřujete.",
+  "link_connectToAdd": "Pro přidání se připojte k rádiu.",
+  "link_waitingForRadio": "Čeká se na rádio...",
+  "link_contactExists": "„{name}“ už máte v kontaktech"
 }

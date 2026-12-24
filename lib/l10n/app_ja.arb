@@ -4964,5 +4964,11 @@
   "advertPath_direct": "リピータを介さず直接受信しました。",
   "advertPath_notFound": "記録された経路がありません",
   "advertPath_notFoundHint": "ラジオが覚えているのは最近アドバートを受信したノードだけで、再起動すると消えます。このノードが次にアドバートを送信した後に、もう一度お試しください。",
-  "advertPath_failed": "ラジオが応答しませんでした。もう一度お試しください。"
+  "advertPath_failed": "ラジオが応答しませんでした。もう一度お試しください。",
+  "link_invalid": "このMeshCoreリンクは無効です",
+  "link_addContactConfirm": "この連絡先を無線機に追加しますか？",
+  "link_trustHint": "これはアプリ外のリンクから開かれました。提供元を信頼できる場合のみ追加してください。",
+  "link_connectToAdd": "追加するには無線機に接続してください。",
+  "link_waitingForRadio": "無線機を待っています...",
+  "link_contactExists": "「{name}」はすでに連絡先にあります"
 }
