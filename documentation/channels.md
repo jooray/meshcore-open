@@ -79,7 +79,7 @@ When the channel has its own region, **Include region** (on by default) adds it 
 
 A channel of a community can be shared this way as well. Its key is derived one-way from the community's secret, so the code opens that one channel and reveals nothing about the community's other channels. The page says so and points to the community's own QR code for inviting someone to all of it.
 
-Channel history and settings belong to the channel's key, not its slot on the radio. A slot reused for another channel (here or in another app) starts empty, editing a channel's PSK starts a fresh history, and adding a channel again with its old PSK brings its history back.
+Channel history and settings belong to the channel's key, not its slot on the radio. A slot reused for another channel (here or in another app) starts empty, editing a channel's PSK starts a fresh history, and adding a channel again with its old PSK brings its history back. The same goes for an unsent [draft](chat-and-messaging.md#drafts).
 
 ## Channel Chat
 

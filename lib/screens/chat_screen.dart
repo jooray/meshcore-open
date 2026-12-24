@@ -13,6 +13,7 @@ import '../utils/radio_guard.dart';
 
 import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
+import '../helpers/chat_draft.dart';
 import '../helpers/chat_jump.dart';
 import '../helpers/hashtag_channel_join.dart';
 import '../helpers/cyr2lat.dart';
@@ -107,6 +108,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   final _holidayWatcher = HolidayTriggerWatcher();
   final _messageAreaKey = GlobalKey();
   final _textController = TextEditingController();
+  ChatDraft? _draft;
   final _scrollController = ChatScrollController();
   final _scrollAnchor = ChatScrollAnchor();
   String? _newestRowId;
@@ -166,6 +168,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     if (!mounted) return;
     if (status == AnimationStatus.dismissed) {
       _registerActive();
+      _draft?.reload();
     } else {
       // Not just `forward`: a page pushed without a transition jumps
       // straight to `completed`.
@@ -177,6 +180,11 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    final drafts = context.read<MeshCoreConnector>().messageDrafts;
+    final draftKey = drafts.contactKey(widget.contact.publicKeyHex);
+    if (draftKey != null) {
+      _draft = ChatDraft(drafts, draftKey, _textController);
+    }
     _textFieldFocusNode.addListener(_onTextFieldFocusChange);
     _scrollController.onScrollNearTop = _loadOlderMessages;
     _scrollController.showJumpToBottom.addListener(_clearDividerAtBottom);
@@ -288,6 +296,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     _scrollController.showJumpToBottom.removeListener(_clearDividerAtBottom);
     _textFieldFocusNode.removeListener(_onTextFieldFocusChange);
     _textFieldFocusNode.dispose();
+    _draft?.dispose();
     _textController.dispose();
     _searchController.dispose();
     _highlightTimer?.cancel();
@@ -1139,6 +1148,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     if (!context.mounted) return;
     if (confirmed && ensureRadioConnected(context)) {
       connector.clearMessagesForContact(widget.contact);
+      _textController.clear();
     }
   }
 

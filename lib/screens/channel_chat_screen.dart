@@ -20,6 +20,7 @@ import '../games/chess/ui/chess_games_sheet.dart';
 import '../models/community.dart';
 import '../storage/community_store.dart';
 import '../utils/platform_info.dart';
+import '../helpers/chat_draft.dart';
 import '../helpers/chat_jump.dart';
 import '../helpers/hashtag_channel_join.dart';
 import '../helpers/chat_scroll_controller.dart';
@@ -183,6 +184,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
   final _holidayWatcher = HolidayTriggerWatcher();
   final _messageAreaKey = GlobalKey();
   final TextEditingController _textController = TextEditingController();
+  ChatDraft? _draft;
   final ChatScrollController _scrollController = ChatScrollController();
   final FocusNode _textFieldFocusNode = FocusNode();
   bool _focusLostWhileAway = false;
@@ -269,6 +271,11 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    final drafts = context.read<MeshCoreConnector>().messageDrafts;
+    final draftKey = drafts.channelKey(widget.channel.storageId);
+    if (draftKey != null) {
+      _draft = ChatDraft(drafts, draftKey, _textController);
+    }
     _textFieldFocusNode.addListener(_onTextFieldFocusChange);
     _scrollController.onScrollNearTop = _loadOlderMessages;
     _scrollController.showJumpToBottom.addListener(_clearDividerAtBottom);
@@ -490,6 +497,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     if (!mounted) return;
     if (status == AnimationStatus.dismissed) {
       _registerActive();
+      _draft?.reload();
       _loadCommunities();
     } else {
       // Not just `forward`: a page pushed without a transition jumps
@@ -507,6 +515,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     _scrollController.showJumpToBottom.removeListener(_clearDividerAtBottom);
     _textFieldFocusNode.removeListener(_onTextFieldFocusChange);
     _textFieldFocusNode.dispose();
+    _draft?.dispose();
     _textController.dispose();
     _searchController.dispose();
     _highlightTimer?.cancel();
@@ -4302,6 +4311,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       context.read<MeshCoreConnector>().clearMessagesForChannel(
         widget.channel.index,
       );
+      _textController.clear();
       final channelId = widget.channel.storageId;
       if (channelId == null) return;
       try {
