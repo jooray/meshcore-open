@@ -10476,4 +10476,18 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get factoryReset_doneInfo =>
       'Radion raderar sig själv och startar om med en ny identitet. Om du använder Bluetooth tar du först bort radion i telefonens Bluetooth-inställningar. Anslut sedan och ställ in den igen.';
+
+  @override
+  String get tcpSaved_header => 'Sparade anslutningar';
+
+  @override
+  String get tcpSaved_editTitle => 'Redigera anslutning';
+
+  @override
+  String get tcpSaved_nameLabel => 'Namn (valfritt)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return '$name har tagits bort';
+  }
 }

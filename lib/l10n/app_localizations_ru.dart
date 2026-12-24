@@ -10603,4 +10603,18 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get factoryReset_doneInfo =>
       'Радио сотрёт данные и запустится с новой идентичностью. Если вы используете Bluetooth, сначала удалите радио в настройках Bluetooth телефона. Затем подключитесь и настройте его заново.';
+
+  @override
+  String get tcpSaved_header => 'Сохранённые подключения';
+
+  @override
+  String get tcpSaved_editTitle => 'Изменить подключение';
+
+  @override
+  String get tcpSaved_nameLabel => 'Имя (необязательно)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Удалено: $name';
+  }
 }

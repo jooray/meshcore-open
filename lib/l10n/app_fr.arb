@@ -4771,5 +4771,9 @@
   "factoryReset_confirmMessage": "Cela efface la clé d'identité, les contacts, les canaux et les réglages de {name}. Cette action est irréversible.",
   "factoryReset_confirmField": "Saisissez {word} pour confirmer",
   "factoryReset_doneTitle": "Réinitialisation envoyée",
-  "factoryReset_doneInfo": "La radio s'efface et redémarre avec une nouvelle identité. Si vous utilisez le Bluetooth, supprimez d'abord la radio dans les réglages Bluetooth du téléphone. Connectez-vous ensuite et configurez-la à nouveau."
+  "factoryReset_doneInfo": "La radio s'efface et redémarre avec une nouvelle identité. Si vous utilisez le Bluetooth, supprimez d'abord la radio dans les réglages Bluetooth du téléphone. Connectez-vous ensuite et configurez-la à nouveau.",
+  "tcpSaved_header": "Connexions enregistrées",
+  "tcpSaved_editTitle": "Modifier la connexion",
+  "tcpSaved_nameLabel": "Nom (facultatif)",
+  "tcpSaved_removed": "{name} supprimé"
 }

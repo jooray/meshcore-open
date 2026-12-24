@@ -10555,4 +10555,18 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get factoryReset_doneInfo =>
       'Radio se izbriše in znova zažene z novo identiteto. Če uporabljate Bluetooth, najprej odstranite radio v nastavitvah Bluetooth telefona. Nato se povežite in ga znova nastavite.';
+
+  @override
+  String get tcpSaved_header => 'Shranjene povezave';
+
+  @override
+  String get tcpSaved_editTitle => 'Uredi povezavo';
+
+  @override
+  String get tcpSaved_nameLabel => 'Ime (neobvezno)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Odstranjeno: $name';
+  }
 }

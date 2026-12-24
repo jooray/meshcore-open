@@ -4738,5 +4738,9 @@
   "factoryReset_confirmMessage": "Ez törli a(z) {name} identitáskulcsát, névjegyeit, csatornáit és beállításait. Nem vonható vissza.",
   "factoryReset_confirmField": "A megerősítéshez írja be: {word}",
   "factoryReset_doneTitle": "Visszaállítás elküldve",
-  "factoryReset_doneInfo": "A rádió törli magát, és új identitással indul újra. Ha Bluetootht használ, először távolítsa el a rádiót a telefon Bluetooth-beállításaiban. Ezután csatlakozzon, és állítsa be újra."
+  "factoryReset_doneInfo": "A rádió törli magát, és új identitással indul újra. Ha Bluetootht használ, először távolítsa el a rádiót a telefon Bluetooth-beállításaiban. Ezután csatlakozzon, és állítsa be újra.",
+  "tcpSaved_header": "Mentett kapcsolatok",
+  "tcpSaved_editTitle": "Kapcsolat szerkesztése",
+  "tcpSaved_nameLabel": "Név (nem kötelező)",
+  "tcpSaved_removed": "Eltávolítva: {name}"
 }

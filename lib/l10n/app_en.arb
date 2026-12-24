@@ -7811,5 +7811,26 @@
   "factoryReset_doneInfo": "The radio erases itself and restarts with a new identity. If you use Bluetooth, first remove the radio in the phone's Bluetooth settings. Then connect and set it up again.",
   "@factoryReset_doneInfo": {
     "description": "What to do after the reset"
+  },
+  "tcpSaved_header": "Saved connections",
+  "@tcpSaved_header": {
+    "description": "Section on the TCP tab: radios connected to before"
+  },
+  "tcpSaved_editTitle": "Edit connection",
+  "@tcpSaved_editTitle": {
+    "description": "Dialog title: edit the name, host and port of a saved TCP connection"
+  },
+  "tcpSaved_nameLabel": "Name (optional)",
+  "@tcpSaved_nameLabel": {
+    "description": "Field: a friendly name for the saved connection"
+  },
+  "tcpSaved_removed": "{name} removed",
+  "@tcpSaved_removed": {
+    "description": "After removing a saved TCP connection, next to Undo",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

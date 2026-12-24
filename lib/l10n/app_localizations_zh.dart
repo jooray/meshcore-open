@@ -9917,4 +9917,18 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get factoryReset_doneInfo =>
       '无线电会清除内容并以新身份重启。如果使用蓝牙，请先在手机的蓝牙设置中移除该无线电，然后重新连接并设置。';
+
+  @override
+  String get tcpSaved_header => '已保存的连接';
+
+  @override
+  String get tcpSaved_editTitle => '编辑连接';
+
+  @override
+  String get tcpSaved_nameLabel => '名称（可选）';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return '已移除 $name';
+  }
 }

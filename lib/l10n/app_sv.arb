@@ -4694,5 +4694,9 @@
   "factoryReset_confirmMessage": "Det här raderar identitetsnyckeln, kontakterna, kanalerna och inställningarna för {name}. Det går inte att ångra.",
   "factoryReset_confirmField": "Skriv {word} för att bekräfta",
   "factoryReset_doneTitle": "Återställning skickad",
-  "factoryReset_doneInfo": "Radion raderar sig själv och startar om med en ny identitet. Om du använder Bluetooth tar du först bort radion i telefonens Bluetooth-inställningar. Anslut sedan och ställ in den igen."
+  "factoryReset_doneInfo": "Radion raderar sig själv och startar om med en ny identitet. Om du använder Bluetooth tar du först bort radion i telefonens Bluetooth-inställningar. Anslut sedan och ställ in den igen.",
+  "tcpSaved_header": "Sparade anslutningar",
+  "tcpSaved_editTitle": "Redigera anslutning",
+  "tcpSaved_nameLabel": "Namn (valfritt)",
+  "tcpSaved_removed": "{name} har tagits bort"
 }

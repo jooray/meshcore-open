@@ -10528,4 +10528,18 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get factoryReset_doneInfo =>
       'A rádió törli magát, és új identitással indul újra. Ha Bluetootht használ, először távolítsa el a rádiót a telefon Bluetooth-beállításaiban. Ezután csatlakozzon, és állítsa be újra.';
+
+  @override
+  String get tcpSaved_header => 'Mentett kapcsolatok';
+
+  @override
+  String get tcpSaved_editTitle => 'Kapcsolat szerkesztése';
+
+  @override
+  String get tcpSaved_nameLabel => 'Név (nem kötelező)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Eltávolítva: $name';
+  }
 }

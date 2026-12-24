@@ -4771,5 +4771,9 @@
   "factoryReset_confirmMessage": "Questo cancella la chiave di identità, i contatti, i canali e le impostazioni di {name}. L'operazione non può essere annullata.",
   "factoryReset_confirmField": "Scrivi {word} per confermare",
   "factoryReset_doneTitle": "Ripristino inviato",
-  "factoryReset_doneInfo": "La radio si cancella e si riavvia con una nuova identità. Se usi il Bluetooth, prima rimuovi la radio nelle impostazioni Bluetooth del telefono. Poi connettiti e configurala di nuovo."
+  "factoryReset_doneInfo": "La radio si cancella e si riavvia con una nuova identità. Se usi il Bluetooth, prima rimuovi la radio nelle impostazioni Bluetooth del telefono. Poi connettiti e configurala di nuovo.",
+  "tcpSaved_header": "Connessioni salvate",
+  "tcpSaved_editTitle": "Modifica connessione",
+  "tcpSaved_nameLabel": "Nome (facoltativo)",
+  "tcpSaved_removed": "Rimosso: {name}"
 }

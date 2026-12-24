@@ -10550,4 +10550,18 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get factoryReset_doneInfo =>
       'Rádio sa vymaže a spustí sa s novou identitou. Ak používate Bluetooth, najprv odstráňte rádio v nastaveniach Bluetooth v telefóne. Potom sa pripojte a nastavte ho znova.';
+
+  @override
+  String get tcpSaved_header => 'Uložené pripojenia';
+
+  @override
+  String get tcpSaved_editTitle => 'Upraviť pripojenie';
+
+  @override
+  String get tcpSaved_nameLabel => 'Názov (nepovinný)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Odstránené: $name';
+  }
 }

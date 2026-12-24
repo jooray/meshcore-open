@@ -10109,4 +10109,18 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get factoryReset_doneInfo =>
       '라디오가 내용을 지우고 새 ID로 다시 시작합니다. 블루투스를 사용한다면 먼저 휴대전화의 블루투스 설정에서 라디오를 삭제하세요. 그런 다음 연결하고 다시 설정하세요.';
+
+  @override
+  String get tcpSaved_header => '저장된 연결';
+
+  @override
+  String get tcpSaved_editTitle => '연결 편집';
+
+  @override
+  String get tcpSaved_nameLabel => '이름(선택 사항)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return '$name 삭제됨';
+  }
 }

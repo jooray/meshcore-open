@@ -10537,6 +10537,20 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get factoryReset_doneInfo =>
       'O rádio se apaga e reinicia com uma nova identidade. Se você usa Bluetooth, primeiro remova o rádio nas configurações de Bluetooth do telefone. Depois conecte e configure-o de novo.';
+
+  @override
+  String get tcpSaved_header => 'Conexões salvas';
+
+  @override
+  String get tcpSaved_editTitle => 'Editar conexão';
+
+  @override
+  String get tcpSaved_nameLabel => 'Nome (opcional)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Removido: $name';
+  }
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -20788,4 +20802,18 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String get factoryReset_doneInfo =>
       'O rádio apaga-se e reinicia com uma nova identidade. Se usa Bluetooth, remova primeiro o rádio nas definições de Bluetooth do telemóvel. Depois ligue-se e configure-o de novo.';
+
+  @override
+  String get tcpSaved_header => 'Ligações guardadas';
+
+  @override
+  String get tcpSaved_editTitle => 'Editar ligação';
+
+  @override
+  String get tcpSaved_nameLabel => 'Nome (opcional)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Removido: $name';
+  }
 }

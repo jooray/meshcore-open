@@ -5258,5 +5258,9 @@
   "factoryReset_confirmMessage": "Vymaže se klíč identity, kontakty, kanály a nastavení rádia {name}. Tuto akci nelze vrátit.",
   "factoryReset_confirmField": "Pro potvrzení napište {word}",
   "factoryReset_doneTitle": "Reset odeslán",
-  "factoryReset_doneInfo": "Rádio se vymaže a spustí se s novou identitou. Pokud používáte Bluetooth, nejdřív odeberte rádio v nastavení Bluetooth v telefonu. Potom se připojte a nastavte ho znovu."
+  "factoryReset_doneInfo": "Rádio se vymaže a spustí se s novou identitou. Pokud používáte Bluetooth, nejdřív odeberte rádio v nastavení Bluetooth v telefonu. Potom se připojte a nastavte ho znovu.",
+  "tcpSaved_header": "Uložená připojení",
+  "tcpSaved_editTitle": "Upravit připojení",
+  "tcpSaved_nameLabel": "Název (nepovinný)",
+  "tcpSaved_removed": "Odstraněno: {name}"
 }

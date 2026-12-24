@@ -4704,5 +4704,9 @@
   "factoryReset_confirmMessage": "这将清除 {name} 的身份密钥、联系人、频道和设置，且无法撤销。",
   "factoryReset_confirmField": "输入 {word} 以确认",
   "factoryReset_doneTitle": "已发送重置命令",
-  "factoryReset_doneInfo": "无线电会清除内容并以新身份重启。如果使用蓝牙，请先在手机的蓝牙设置中移除该无线电，然后重新连接并设置。"
+  "factoryReset_doneInfo": "无线电会清除内容并以新身份重启。如果使用蓝牙，请先在手机的蓝牙设置中移除该无线电，然后重新连接并设置。",
+  "tcpSaved_header": "已保存的连接",
+  "tcpSaved_editTitle": "编辑连接",
+  "tcpSaved_nameLabel": "名称（可选）",
+  "tcpSaved_removed": "已移除 {name}"
 }

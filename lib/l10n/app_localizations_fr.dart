@@ -10581,4 +10581,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get factoryReset_doneInfo =>
       'La radio s\'efface et redémarre avec une nouvelle identité. Si vous utilisez le Bluetooth, supprimez d\'abord la radio dans les réglages Bluetooth du téléphone. Connectez-vous ensuite et configurez-la à nouveau.';
+
+  @override
+  String get tcpSaved_header => 'Connexions enregistrées';
+
+  @override
+  String get tcpSaved_editTitle => 'Modifier la connexion';
+
+  @override
+  String get tcpSaved_nameLabel => 'Nom (facultatif)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return '$name supprimé';
+  }
 }

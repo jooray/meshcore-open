@@ -10097,4 +10097,18 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get factoryReset_doneInfo =>
       'ラジオは内容を消去し、新しい ID で再起動します。Bluetooth を使う場合は、先にスマートフォンの Bluetooth 設定からラジオを削除してください。その後、接続して設定し直してください。';
+
+  @override
+  String get tcpSaved_header => '保存した接続';
+
+  @override
+  String get tcpSaved_editTitle => '接続を編集';
+
+  @override
+  String get tcpSaved_nameLabel => '名前（任意）';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return '$name を削除しました';
+  }
 }

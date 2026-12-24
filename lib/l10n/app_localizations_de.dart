@@ -10578,4 +10578,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get factoryReset_doneInfo =>
       'Das Funkgerät löscht sich und startet mit einer neuen Identität neu. Wenn Sie Bluetooth verwenden, entfernen Sie das Funkgerät zuerst in den Bluetooth-Einstellungen des Telefons. Verbinden Sie es dann und richten Sie es neu ein.';
+
+  @override
+  String get tcpSaved_header => 'Gespeicherte Verbindungen';
+
+  @override
+  String get tcpSaved_editTitle => 'Verbindung bearbeiten';
+
+  @override
+  String get tcpSaved_nameLabel => 'Name (optional)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return '$name entfernt';
+  }
 }

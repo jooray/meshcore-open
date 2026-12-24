@@ -4833,5 +4833,9 @@
   "factoryReset_confirmMessage": "Esto borra la clave de identidad, los contactos, los canales y los ajustes de {name}. No se puede deshacer.",
   "factoryReset_confirmField": "Escriba {word} para confirmar",
   "factoryReset_doneTitle": "Restablecimiento enviado",
-  "factoryReset_doneInfo": "La radio se borra y se reinicia con una identidad nueva. Si usa Bluetooth, primero quite la radio en los ajustes de Bluetooth del teléfono. Después conéctese y configúrela de nuevo."
+  "factoryReset_doneInfo": "La radio se borra y se reinicia con una identidad nueva. Si usa Bluetooth, primero quite la radio en los ajustes de Bluetooth del teléfono. Después conéctese y configúrela de nuevo.",
+  "tcpSaved_header": "Conexiones guardadas",
+  "tcpSaved_editTitle": "Editar conexión",
+  "tcpSaved_nameLabel": "Nombre (opcional)",
+  "tcpSaved_removed": "Se quitó {name}"
 }

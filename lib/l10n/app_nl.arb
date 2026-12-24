@@ -4538,5 +4538,9 @@
   "factoryReset_confirmMessage": "Dit wist de identiteitssleutel, contacten, kanalen en instellingen van {name}. Het kan niet ongedaan worden gemaakt.",
   "factoryReset_confirmField": "Typ {word} om te bevestigen",
   "factoryReset_doneTitle": "Reset verzonden",
-  "factoryReset_doneInfo": "De radio wist zichzelf en start opnieuw op met een nieuwe identiteit. Gebruik je Bluetooth, verwijder de radio dan eerst in de Bluetooth-instellingen van de telefoon. Maak daarna verbinding en stel hem opnieuw in."
+  "factoryReset_doneInfo": "De radio wist zichzelf en start opnieuw op met een nieuwe identiteit. Gebruik je Bluetooth, verwijder de radio dan eerst in de Bluetooth-instellingen van de telefoon. Maak daarna verbinding en stel hem opnieuw in.",
+  "tcpSaved_header": "Opgeslagen verbindingen",
+  "tcpSaved_editTitle": "Verbinding bewerken",
+  "tcpSaved_nameLabel": "Naam (optioneel)",
+  "tcpSaved_removed": "{name} verwijderd"
 }

@@ -2811,5 +2811,9 @@
   "factoryReset_confirmMessage": "Isto apaga a chave de identidade, os contactos, os canais e as definições de {name}. Não pode ser anulado.",
   "factoryReset_confirmField": "Escreva {word} para confirmar",
   "factoryReset_doneTitle": "Reposição enviada",
-  "factoryReset_doneInfo": "O rádio apaga-se e reinicia com uma nova identidade. Se usa Bluetooth, remova primeiro o rádio nas definições de Bluetooth do telemóvel. Depois ligue-se e configure-o de novo."
+  "factoryReset_doneInfo": "O rádio apaga-se e reinicia com uma nova identidade. Se usa Bluetooth, remova primeiro o rádio nas definições de Bluetooth do telemóvel. Depois ligue-se e configure-o de novo.",
+  "tcpSaved_header": "Ligações guardadas",
+  "tcpSaved_editTitle": "Editar ligação",
+  "tcpSaved_nameLabel": "Nome (opcional)",
+  "tcpSaved_removed": "Removido: {name}"
 }

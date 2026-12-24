@@ -4908,5 +4908,9 @@
   "factoryReset_confirmMessage": "To usunie klucz tożsamości, kontakty, kanały i ustawienia radia {name}. Tej operacji nie można cofnąć.",
   "factoryReset_confirmField": "Wpisz {word}, aby potwierdzić",
   "factoryReset_doneTitle": "Wysłano reset",
-  "factoryReset_doneInfo": "Radio wyczyści się i uruchomi z nową tożsamością. Jeśli używasz Bluetooth, najpierw usuń radio w ustawieniach Bluetooth telefonu. Potem połącz się i skonfiguruj je ponownie."
+  "factoryReset_doneInfo": "Radio wyczyści się i uruchomi z nową tożsamością. Jeśli używasz Bluetooth, najpierw usuń radio w ustawieniach Bluetooth telefonu. Potem połącz się i skonfiguruj je ponownie.",
+  "tcpSaved_header": "Zapisane połączenia",
+  "tcpSaved_editTitle": "Edytuj połączenie",
+  "tcpSaved_nameLabel": "Nazwa (opcjonalnie)",
+  "tcpSaved_removed": "Usunięto: {name}"
 }

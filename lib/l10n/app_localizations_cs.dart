@@ -10541,4 +10541,18 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get factoryReset_doneInfo =>
       'Rádio se vymaže a spustí se s novou identitou. Pokud používáte Bluetooth, nejdřív odeberte rádio v nastavení Bluetooth v telefonu. Potom se připojte a nastavte ho znovu.';
+
+  @override
+  String get tcpSaved_header => 'Uložená připojení';
+
+  @override
+  String get tcpSaved_editTitle => 'Upravit připojení';
+
+  @override
+  String get tcpSaved_nameLabel => 'Název (nepovinný)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Odstraněno: $name';
+  }
 }

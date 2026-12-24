@@ -5009,5 +5009,9 @@
   "factoryReset_confirmMessage": "{name} の ID キー、連絡先、チャンネル、設定を消去します。元に戻せません。",
   "factoryReset_confirmField": "確認のため {word} と入力",
   "factoryReset_doneTitle": "リセットを送信しました",
-  "factoryReset_doneInfo": "ラジオは内容を消去し、新しい ID で再起動します。Bluetooth を使う場合は、先にスマートフォンの Bluetooth 設定からラジオを削除してください。その後、接続して設定し直してください。"
+  "factoryReset_doneInfo": "ラジオは内容を消去し、新しい ID で再起動します。Bluetooth を使う場合は、先にスマートフォンの Bluetooth 設定からラジオを削除してください。その後、接続して設定し直してください。",
+  "tcpSaved_header": "保存した接続",
+  "tcpSaved_editTitle": "接続を編集",
+  "tcpSaved_nameLabel": "名前（任意）",
+  "tcpSaved_removed": "{name} を削除しました"
 }

@@ -10520,4 +10520,18 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get factoryReset_doneInfo =>
       'De radio wist zichzelf en start opnieuw op met een nieuwe identiteit. Gebruik je Bluetooth, verwijder de radio dan eerst in de Bluetooth-instellingen van de telefoon. Maak daarna verbinding en stel hem opnieuw in.';
+
+  @override
+  String get tcpSaved_header => 'Opgeslagen verbindingen';
+
+  @override
+  String get tcpSaved_editTitle => 'Verbinding bewerken';
+
+  @override
+  String get tcpSaved_nameLabel => 'Naam (optioneel)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return '$name verwijderd';
+  }
 }

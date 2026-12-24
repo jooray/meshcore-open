@@ -10619,4 +10619,18 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get factoryReset_doneInfo =>
       'Radio wyczyści się i uruchomi z nową tożsamością. Jeśli używasz Bluetooth, najpierw usuń radio w ustawieniach Bluetooth telefonu. Potem połącz się i skonfiguruj je ponownie.';
+
+  @override
+  String get tcpSaved_header => 'Zapisane połączenia';
+
+  @override
+  String get tcpSaved_editTitle => 'Edytuj połączenie';
+
+  @override
+  String get tcpSaved_nameLabel => 'Nazwa (opcjonalnie)';
+
+  @override
+  String tcpSaved_removed(String name) {
+    return 'Usunięto: $name';
+  }
 }

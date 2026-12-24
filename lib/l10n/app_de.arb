@@ -4772,5 +4772,9 @@
   "factoryReset_confirmMessage": "Dies löscht den Identitätsschlüssel, die Kontakte, Kanäle und Einstellungen von {name}. Das kann nicht rückgängig gemacht werden.",
   "factoryReset_confirmField": "Zum Bestätigen {word} eingeben",
   "factoryReset_doneTitle": "Zurücksetzen gesendet",
-  "factoryReset_doneInfo": "Das Funkgerät löscht sich und startet mit einer neuen Identität neu. Wenn Sie Bluetooth verwenden, entfernen Sie das Funkgerät zuerst in den Bluetooth-Einstellungen des Telefons. Verbinden Sie es dann und richten Sie es neu ein."
+  "factoryReset_doneInfo": "Das Funkgerät löscht sich und startet mit einer neuen Identität neu. Wenn Sie Bluetooth verwenden, entfernen Sie das Funkgerät zuerst in den Bluetooth-Einstellungen des Telefons. Verbinden Sie es dann und richten Sie es neu ein.",
+  "tcpSaved_header": "Gespeicherte Verbindungen",
+  "tcpSaved_editTitle": "Verbindung bearbeiten",
+  "tcpSaved_nameLabel": "Name (optional)",
+  "tcpSaved_removed": "{name} entfernt"
 }

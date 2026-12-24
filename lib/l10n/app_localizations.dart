@@ -17389,6 +17389,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The radio erases itself and restarts with a new identity. If you use Bluetooth, first remove the radio in the phone\'s Bluetooth settings. Then connect and set it up again.'**
   String get factoryReset_doneInfo;
+
+  /// Section on the TCP tab: radios connected to before
+  ///
+  /// In en, this message translates to:
+  /// **'Saved connections'**
+  String get tcpSaved_header;
+
+  /// Dialog title: edit the name, host and port of a saved TCP connection
+  ///
+  /// In en, this message translates to:
+  /// **'Edit connection'**
+  String get tcpSaved_editTitle;
+
+  /// Field: a friendly name for the saved connection
+  ///
+  /// In en, this message translates to:
+  /// **'Name (optional)'**
+  String get tcpSaved_nameLabel;
+
+  /// After removing a saved TCP connection, next to Undo
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed'**
+  String tcpSaved_removed(String name);
 }
 
 class _AppLocalizationsDelegate
