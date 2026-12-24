@@ -4480,5 +4480,10 @@
   "channels_gameNoticesDefault": "Enligt appens inställning",
   "chess_moveConfirmTitle": "Spela detta drag?",
   "chess_moveConfirmBody": "Är du säker på att du vill spela {move}?",
-  "chess_moveConfirmPlay": "Spela draget"
+  "chess_moveConfirmPlay": "Spela draget",
+  "contacts_customName": "Eget namn",
+  "contacts_customNameHelper": "Visas bara i den här appen. Namnet skickas aldrig till radion eller mesh-nätet.",
+  "contacts_originalName": "Ursprungligt namn",
+  "contacts_originalNameValue": "Ursprungligt namn: {name}",
+  "contacts_useOriginalName": "Använd ursprungligt namn"
 }

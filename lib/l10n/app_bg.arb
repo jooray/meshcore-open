@@ -4423,5 +4423,10 @@
   "channels_gameNoticesDefault": "По настройката на приложението",
   "chess_moveConfirmTitle": "Да изиграете ли този ход?",
   "chess_moveConfirmBody": "Сигурни ли сте, че искате да изиграете {move}?",
-  "chess_moveConfirmPlay": "Изиграй хода"
+  "chess_moveConfirmPlay": "Изиграй хода",
+  "contacts_customName": "Собствено име",
+  "contacts_customNameHelper": "Показва се само в това приложение. Никога не се изпраща към радиото или мрежата.",
+  "contacts_originalName": "Оригинално име",
+  "contacts_originalNameValue": "Оригинално име: {name}",
+  "contacts_useOriginalName": "Използвай оригиналното име"
 }

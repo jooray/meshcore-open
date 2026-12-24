@@ -75,6 +75,7 @@ import '../storage/channel_region_store.dart';
 import '../storage/channel_storage_migration.dart';
 import '../storage/channel_store.dart';
 import '../storage/contact_added_at_store.dart';
+import '../storage/contact_name_store.dart';
 import '../storage/contact_discovery_store.dart';
 import '../storage/contact_settings_store.dart';
 import '../storage/contact_store.dart';
@@ -582,6 +583,7 @@ class MeshCoreConnector extends ChangeNotifier {
   final ContactSettingsStore _contactSettingsStore = ContactSettingsStore();
   final ContactStore _contactStore = ContactStore();
   final ContactAddedAtStore _contactAddedAtStore = ContactAddedAtStore();
+  final ContactNameStore _contactNameStore = ContactNameStore();
   final Map<String, DateTime> _contactAddedAt = {};
   final ContactDiscoveryStore _discoveryContactStore = ContactDiscoveryStore();
   final ChannelStore _channelStore = ChannelStore();
@@ -711,6 +713,39 @@ class MeshCoreConnector extends ChangeNotifier {
   /// while the radio has no advert time for the contact.
   DateTime? contactAddedAt(String contactPubKeyHex) =>
       _contactAddedAt[contactPubKeyHex];
+
+  /// Gives a contact a name shown only in this app, or removes it when [name]
+  /// is null or blank. Never sent to the radio.
+  Future<void> setContactCustomName(String contactKeyHex, String? name) async {
+    if (storageKeyHex.isEmpty) return;
+    final names = Map.of(Contact.customNames);
+    final trimmed = name?.trim() ?? '';
+    if (trimmed.isEmpty) {
+      names.remove(contactKeyHex);
+    } else {
+      names[contactKeyHex] = trimmed;
+    }
+    Contact.customNames = names;
+    _refreshContactInstances((c) => c.publicKeyHex == contactKeyHex);
+    await _contactNameStore.save(names);
+  }
+
+  /// Reads the custom names again after a backup restore replaced them.
+  void reloadContactCustomNames() {
+    Contact.customNames = _contactNameStore.load();
+    _refreshContactInstances((_) => true);
+  }
+
+  /// Lists cache their rows and sort order by contact instance, so a changed
+  /// custom name needs new instances to be seen.
+  void _refreshContactInstances(bool Function(Contact) test) {
+    for (final list in [_contacts, _discoveredContacts]) {
+      for (var i = 0; i < list.length; i++) {
+        if (test(list[i])) list[i] = list[i].copyWith();
+      }
+    }
+    notifyListeners();
+  }
 
   Contact? getContactByPubKeyHex(String contactPubKeyHex) {
     return _contacts.cast<Contact?>().firstWhere(
@@ -8463,7 +8498,7 @@ class MeshCoreConnector extends ChangeNotifier {
         final settings = _appSettingsService!.settings;
         if (settings.notificationsEnabled && settings.notifyOnNewAdvert) {
           _notificationService.showAdvertNotification(
-            contactName: contact.name,
+            contactName: contact.displayName,
             contactType: contact.typeLabelRaw,
             contactId: contact.publicKeyHex,
           );
@@ -8536,7 +8571,7 @@ class MeshCoreConnector extends ChangeNotifier {
       final settings = _appSettingsService!.settings;
       if (settings.notificationsEnabled && settings.notifyOnNewAdvert) {
         _notificationService.showAdvertNotification(
-          contactName: contact.name,
+          contactName: contact.displayName,
           contactType: contact.typeLabelRaw,
           contactId: contact.publicKeyHex,
         );
@@ -8772,7 +8807,7 @@ class MeshCoreConnector extends ChangeNotifier {
                   ? translationResult.translatedText.trim()
                   : msg.text.trim();
               await _notificationService.showMessageNotification(
-                contactName: c?.name ?? 'Unknown',
+                contactName: c?.displayName ?? 'Unknown',
                 message: resolvedText,
                 urlImagesEnabled:
                     c != null && isContactUrlImagesEnabled(c.publicKeyHex),
@@ -8788,7 +8823,7 @@ class MeshCoreConnector extends ChangeNotifier {
                   ? translationResult.translatedText.trim()
                   : msg.text.trim();
               await _notificationService.showMessageNotification(
-                contactName: c?.name ?? 'Unknown Room',
+                contactName: c?.displayName ?? 'Unknown Room',
                 message: resolvedText,
                 urlImagesEnabled:
                     c != null && isContactUrlImagesEnabled(c.publicKeyHex),
@@ -10579,6 +10614,8 @@ class MeshCoreConnector extends ChangeNotifier {
     _contactSettingsStore.setPublicKeyHex = keyHex;
     _contactStore.setPublicKeyHex = keyHex;
     _contactAddedAtStore.setPublicKeyHex = keyHex;
+    _contactNameStore.setPublicKeyHex = keyHex;
+    Contact.customNames = _contactNameStore.load();
     _channelStore.setPublicKeyHex = keyHex;
     _unreadStore.setPublicKeyHex = keyHex;
     _discoveryContactStore.setPublicKeyHex = keyHex;
@@ -11437,7 +11474,7 @@ class MeshCoreConnector extends ChangeNotifier {
       final settings = _appSettingsService!.settings;
       if (settings.notificationsEnabled && settings.notifyOnNewAdvert) {
         _notificationService.showAdvertNotification(
-          contactName: contact.name,
+          contactName: contact.displayName,
           contactType: contact.typeLabelRaw,
           contactId: contact.publicKeyHex,
         );

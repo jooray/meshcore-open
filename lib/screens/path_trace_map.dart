@@ -1109,7 +1109,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
         continue;
       }
       points.add(pos);
-      labels.add(contact?.name ?? '~$hex');
+      labels.add(contact?.displayName ?? '~$hex');
       confirmed.add(isGps);
       hopOrdinals.add(i);
       gapBefore.add(pendingGap);
@@ -1123,7 +1123,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
         target != null && target.type == advTypeChat && targetPos != null;
     if (hasTargetEndpoint) {
       points.add(targetPos);
-      labels.add(target.name);
+      labels.add(target.displayName);
       confirmed.add(!_targetContactIsGuessed);
       hopOrdinals.add(hops.length);
       gapBefore.add(pendingGap);
@@ -1326,8 +1326,10 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
       final label = PathHelper.formatHopHex(hop);
       final shortLabel = label.length > 2 ? label.substring(0, 2) : label;
       final fullLabel = label.length > 2
-          ? (contact?.name != null ? '$label: ${contact!.name}' : label)
-          : (contact?.name ?? label);
+          ? (contact?.displayName != null
+                ? '$label: ${contact!.displayName}'
+                : label)
+          : (contact?.displayName ?? label);
 
       markers.add(
         Marker(
@@ -1445,7 +1447,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
     final targetPos = _targetContactPosition;
     if (targetPos != null && target != null && target.type == advTypeChat) {
       final isGuessed = _targetContactIsGuessed;
-      final targetName = target.name;
+      final targetName = target.displayName;
       markers.add(
         Marker(
           point: targetPos,
@@ -1614,7 +1616,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
         markers.add(
           buildPathNodeLabelMarker(
             point: point,
-            label: contact?.name ?? '~$label',
+            label: contact?.displayName ?? '~$label',
           ),
         );
       }
@@ -1634,7 +1636,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
     showSharedNodeSheet(
       context,
       title:
-          '$hex: ${contact?.name ?? context.l10n.channelPath_unknownRepeater}',
+          '$hex: ${contact?.displayName ?? context.l10n.channelPath_unknownRepeater}',
       paths: paths,
       onSelect: _selectPath,
     );
@@ -1653,7 +1655,8 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
         return context.l10n.pathTrace_you;
       } else {
         final hop = pathTraceData.pathData.last;
-        final contactName = pathTraceData.pathContacts[_hopKey(hop)]?.name;
+        final contactName =
+            pathTraceData.pathContacts[_hopKey(hop)]?.displayName;
         final hex = PathHelper.formatHopHex(hop);
         return contactName != null
             ? "$hex: $contactName"
@@ -1661,7 +1664,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
       }
     } else {
       final hop = pathTraceData.pathData[index - 1];
-      final contactName = pathTraceData.pathContacts[_hopKey(hop)]?.name;
+      final contactName = pathTraceData.pathContacts[_hopKey(hop)]?.displayName;
       final hex = PathHelper.formatHopHex(hop);
       return contactName != null
           ? "$hex: $contactName"
@@ -1680,7 +1683,8 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
     if (index == 0 || index == pathTraceData.pathData.length) {
       if (index == 0) {
         final hop = pathTraceData.pathData.first;
-        final contactName = pathTraceData.pathContacts[_hopKey(hop)]?.name;
+        final contactName =
+            pathTraceData.pathContacts[_hopKey(hop)]?.displayName;
         final hex = PathHelper.formatHopHex(hop);
         return contactName != null
             ? "$hex: $contactName"
@@ -1690,7 +1694,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
       }
     } else {
       final hop = pathTraceData.pathData[index];
-      final contactName = pathTraceData.pathContacts[_hopKey(hop)]?.name;
+      final contactName = pathTraceData.pathContacts[_hopKey(hop)]?.displayName;
       final hex = PathHelper.formatHopHex(hop);
       return contactName != null
           ? "$hex: $contactName"
@@ -1975,7 +1979,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
                 ? resolved.contacts[index]
                 : null;
             title = contact != null
-                ? '$hex: ${contact.name}'
+                ? '$hex: ${contact.displayName}'
                 : '$hex: ${l10n.channelPath_unknownRepeater}';
             final hasGps = contact != null && contact.hasLocation;
             final inferred =
@@ -2009,7 +2013,7 @@ class _PathTraceMapScreenState extends State<PathTraceMapScreen>
               );
             }
           } else {
-            title = widget.targetContact?.name ?? '';
+            title = widget.targetContact?.displayName ?? '';
             subtitle = _targetContactIsGuessed
                 ? l10n.pathTrace_legendInferred
                 : l10n.pathTrace_legendGpsConfirmed;

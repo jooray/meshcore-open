@@ -4324,5 +4324,10 @@
   "channels_gameNoticesDefault": "Volgens de app-instelling",
   "chess_moveConfirmTitle": "Deze zet spelen?",
   "chess_moveConfirmBody": "Weet je zeker dat je {move} wilt spelen?",
-  "chess_moveConfirmPlay": "Zet spelen"
+  "chess_moveConfirmPlay": "Zet spelen",
+  "contacts_customName": "Eigen naam",
+  "contacts_customNameHelper": "Alleen zichtbaar in deze app. De naam wordt nooit naar de radio of het mesh-netwerk gestuurd.",
+  "contacts_originalName": "Oorspronkelijke naam",
+  "contacts_originalNameValue": "Oorspronkelijke naam: {name}",
+  "contacts_useOriginalName": "Oorspronkelijke naam gebruiken"
 }

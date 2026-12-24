@@ -4662,5 +4662,10 @@
   "channels_gameNoticesDefault": "Po nastavitvi aplikacije",
   "chess_moveConfirmTitle": "Odigrati to potezo?",
   "chess_moveConfirmBody": "Ali res želite odigrati {move}?",
-  "chess_moveConfirmPlay": "Odigraj potezo"
+  "chess_moveConfirmPlay": "Odigraj potezo",
+  "contacts_customName": "Ime po meri",
+  "contacts_customNameHelper": "Prikazano samo v tej aplikaciji. Nikoli se ne pošlje v radio ali omrežje mesh.",
+  "contacts_originalName": "Izvirno ime",
+  "contacts_originalNameValue": "Izvirno ime: {name}",
+  "contacts_useOriginalName": "Uporabi izvirno ime"
 }

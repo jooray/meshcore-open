@@ -4557,5 +4557,10 @@
   "channels_gameNoticesDefault": "Secondo l'impostazione dell'app",
   "chess_moveConfirmTitle": "Giocare questa mossa?",
   "chess_moveConfirmBody": "Vuoi davvero giocare {move}?",
-  "chess_moveConfirmPlay": "Gioca la mossa"
+  "chess_moveConfirmPlay": "Gioca la mossa",
+  "contacts_customName": "Nome personalizzato",
+  "contacts_customNameHelper": "Visibile solo in questa app. Non viene mai inviato alla radio o alla rete mesh.",
+  "contacts_originalName": "Nome originale",
+  "contacts_originalNameValue": "Nome originale: {name}",
+  "contacts_useOriginalName": "Usa nome originale"
 }

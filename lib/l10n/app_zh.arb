@@ -4490,5 +4490,10 @@
   "channels_gameNoticesDefault": "使用应用默认设置",
   "chess_moveConfirmTitle": "走这一步？",
   "chess_moveConfirmBody": "确定要走 {move} 吗？",
-  "chess_moveConfirmPlay": "走棋"
+  "chess_moveConfirmPlay": "走棋",
+  "contacts_customName": "自定义名称",
+  "contacts_customNameHelper": "仅在此应用中显示，绝不会发送到电台或网状网络。",
+  "contacts_originalName": "原始名称",
+  "contacts_originalNameValue": "原始名称：{name}",
+  "contacts_useOriginalName": "使用原始名称"
 }

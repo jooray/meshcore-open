@@ -4795,5 +4795,10 @@
   "channels_gameNoticesDefault": "앱 기본값 사용",
   "chess_moveConfirmTitle": "이 수를 둘까요?",
   "chess_moveConfirmBody": "{move}를 두시겠습니까?",
-  "chess_moveConfirmPlay": "두기"
+  "chess_moveConfirmPlay": "두기",
+  "contacts_customName": "사용자 지정 이름",
+  "contacts_customNameHelper": "이 앱에서만 표시됩니다. 무전기나 메시 네트워크로 전송되지 않습니다.",
+  "contacts_originalName": "원래 이름",
+  "contacts_originalNameValue": "원래 이름: {name}",
+  "contacts_useOriginalName": "원래 이름 사용"
 }

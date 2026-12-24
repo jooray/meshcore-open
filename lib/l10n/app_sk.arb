@@ -4485,5 +4485,10 @@
   "channels_gameNoticesDefault": "Podľa nastavenia aplikácie",
   "chess_moveConfirmTitle": "Zahrať tento ťah?",
   "chess_moveConfirmBody": "Naozaj chcete zahrať {move}?",
-  "chess_moveConfirmPlay": "Zahrať ťah"
+  "chess_moveConfirmPlay": "Zahrať ťah",
+  "contacts_customName": "Vlastný názov",
+  "contacts_customNameHelper": "Zobrazuje sa len v tejto aplikácii. Do rádia ani do siete sa nikdy neposiela.",
+  "contacts_originalName": "Pôvodný názov",
+  "contacts_originalNameValue": "Pôvodný názov: {name}",
+  "contacts_useOriginalName": "Použiť pôvodný názov"
 }

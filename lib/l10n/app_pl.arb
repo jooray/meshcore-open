@@ -4694,5 +4694,10 @@
   "channels_gameNoticesDefault": "Zgodnie z ustawieniem aplikacji",
   "chess_moveConfirmTitle": "Zagrać ten ruch?",
   "chess_moveConfirmBody": "Na pewno chcesz zagrać {move}?",
-  "chess_moveConfirmPlay": "Zagraj"
+  "chess_moveConfirmPlay": "Zagraj",
+  "contacts_customName": "Własna nazwa",
+  "contacts_customNameHelper": "Widoczna tylko w tej aplikacji. Nigdy nie jest wysyłana do radia ani do sieci mesh.",
+  "contacts_originalName": "Oryginalna nazwa",
+  "contacts_originalNameValue": "Oryginalna nazwa: {name}",
+  "contacts_useOriginalName": "Użyj oryginalnej nazwy"
 }

@@ -3727,5 +3727,10 @@
   "channels_gameNoticesDefault": "Как в настройках приложения",
   "chess_moveConfirmTitle": "Сделать этот ход?",
   "chess_moveConfirmBody": "Вы уверены, что хотите сыграть {move}?",
-  "chess_moveConfirmPlay": "Сделать ход"
+  "chess_moveConfirmPlay": "Сделать ход",
+  "contacts_customName": "Своё имя",
+  "contacts_customNameHelper": "Видно только в этом приложении. Никогда не отправляется на радио или в сеть.",
+  "contacts_originalName": "Исходное имя",
+  "contacts_originalNameValue": "Исходное имя: {name}",
+  "contacts_useOriginalName": "Вернуть исходное имя"
 }

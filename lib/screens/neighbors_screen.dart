@@ -469,7 +469,7 @@ class _NeighborsScreenState extends State<NeighborsScreen> {
                 overflow: TextOverflow.ellipsis,
               ),
               Text(
-                repeater.name,
+                repeater.displayName,
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.normal,
@@ -652,7 +652,7 @@ class _NeighborsScreenState extends State<NeighborsScreen> {
     final int lastHeardSeconds = data['lastHeard'] as int;
 
     final name = contact != null
-        ? contact.name
+        ? contact.displayName
         : l10n.neighbors_unknownContact(
             '<${pubKeyToHex(data['publicKey'] as Uint8List)}>',
           );

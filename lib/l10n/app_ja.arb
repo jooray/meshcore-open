@@ -4795,5 +4795,10 @@
   "channels_gameNoticesDefault": "アプリの初期設定に従う",
   "chess_moveConfirmTitle": "この手を指しますか？",
   "chess_moveConfirmBody": "{move} を指してよろしいですか？",
-  "chess_moveConfirmPlay": "指す"
+  "chess_moveConfirmPlay": "指す",
+  "contacts_customName": "カスタム名",
+  "contacts_customNameHelper": "このアプリ内でのみ表示されます。無線機やメッシュには送信されません。",
+  "contacts_originalName": "元の名前",
+  "contacts_originalNameValue": "元の名前: {name}",
+  "contacts_useOriginalName": "元の名前を使う"
 }

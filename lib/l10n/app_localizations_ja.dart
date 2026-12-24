@@ -9589,4 +9589,21 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get contacts_customName => 'カスタム名';
+
+  @override
+  String get contacts_customNameHelper => 'このアプリ内でのみ表示されます。無線機やメッシュには送信されません。';
+
+  @override
+  String get contacts_originalName => '元の名前';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return '元の名前: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => '元の名前を使う';
 }

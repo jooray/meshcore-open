@@ -4524,5 +4524,10 @@
   "channels_gameNoticesDefault": "Az alkalmazás alapértelmezése",
   "chess_moveConfirmTitle": "Meglépi ezt a lépést?",
   "chess_moveConfirmBody": "Biztosan ezt szeretnéd lépni: {move}?",
-  "chess_moveConfirmPlay": "Lépés"
+  "chess_moveConfirmPlay": "Lépés",
+  "contacts_customName": "Egyéni név",
+  "contacts_customNameHelper": "Csak ebben az alkalmazásban látszik. Soha nem kerül a rádióra vagy a mesh hálózatra.",
+  "contacts_originalName": "Eredeti név",
+  "contacts_originalNameValue": "Eredeti név: {name}",
+  "contacts_useOriginalName": "Eredeti név használata"
 }

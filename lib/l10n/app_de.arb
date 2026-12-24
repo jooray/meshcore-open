@@ -4558,5 +4558,10 @@
   "channels_gameNoticesDefault": "Entspricht der App-Einstellung",
   "chess_moveConfirmTitle": "Diesen Zug spielen?",
   "chess_moveConfirmBody": "Möchten Sie {move} wirklich spielen?",
-  "chess_moveConfirmPlay": "Zug spielen"
+  "chess_moveConfirmPlay": "Zug spielen",
+  "contacts_customName": "Eigener Name",
+  "contacts_customNameHelper": "Wird nur in dieser App angezeigt. Er wird nie an das Funkgerät oder ins Mesh gesendet.",
+  "contacts_originalName": "Originalname",
+  "contacts_originalNameValue": "Originalname: {name}",
+  "contacts_useOriginalName": "Originalname verwenden"
 }

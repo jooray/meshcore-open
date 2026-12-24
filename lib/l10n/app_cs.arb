@@ -5044,5 +5044,10 @@
   "channels_gameNoticesDefault": "Podle nastavení aplikace",
   "chess_moveConfirmTitle": "Zahrát tento tah?",
   "chess_moveConfirmBody": "Opravdu chcete zahrát {move}?",
-  "chess_moveConfirmPlay": "Zahrát tah"
+  "chess_moveConfirmPlay": "Zahrát tah",
+  "contacts_customName": "Vlastní název",
+  "contacts_customNameHelper": "Zobrazuje se jen v této aplikaci. Do rádia ani do sítě se nikdy neposílá.",
+  "contacts_originalName": "Původní název",
+  "contacts_originalNameValue": "Původní název: {name}",
+  "contacts_useOriginalName": "Použít původní název"
 }

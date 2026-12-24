@@ -4619,5 +4619,10 @@
   "channels_gameNoticesDefault": "Según el ajuste de la aplicación",
   "chess_moveConfirmTitle": "¿Jugar esta jugada?",
   "chess_moveConfirmBody": "¿Seguro que quieres jugar {move}?",
-  "chess_moveConfirmPlay": "Jugar"
+  "chess_moveConfirmPlay": "Jugar",
+  "contacts_customName": "Nombre personalizado",
+  "contacts_customNameHelper": "Solo se muestra en esta aplicación. Nunca se envía a la radio ni a la malla.",
+  "contacts_originalName": "Nombre original",
+  "contacts_originalNameValue": "Nombre original: {name}",
+  "contacts_useOriginalName": "Usar nombre original"
 }

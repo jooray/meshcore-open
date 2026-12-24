@@ -246,7 +246,7 @@ class _RoomLoginDialogState extends State<RoomLoginDialog> {
       title: Row(
         children: [
           AvatarCircle(
-            name: repeater.name,
+            name: repeater.displayName,
             size: 40,
             color: MeshPalette.magenta,
             icon: Icons.group,
@@ -264,7 +264,7 @@ class _RoomLoginDialogState extends State<RoomLoginDialog> {
                   ),
                 ),
                 Text(
-                  repeater.name,
+                  repeater.displayName,
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.normal,

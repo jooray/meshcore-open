@@ -10088,4 +10088,22 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get contacts_customName => 'Własna nazwa';
+
+  @override
+  String get contacts_customNameHelper =>
+      'Widoczna tylko w tej aplikacji. Nigdy nie jest wysyłana do radia ani do sieci mesh.';
+
+  @override
+  String get contacts_originalName => 'Oryginalna nazwa';
+
+  @override
+  String contacts_originalNameValue(String name) {
+    return 'Oryginalna nazwa: $name';
+  }
+
+  @override
+  String get contacts_useOriginalName => 'Użyj oryginalnej nazwy';
 }

@@ -229,7 +229,7 @@ void showNodeInfoSheet(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               BottomSheetHeader(
-                title: contact.name,
+                title: contact.displayName,
                 subtitle: contact.typeLabel(l10n),
                 trailing: mapMarkerSlotForNodeType(contact.type) == null
                     ? Icon(
@@ -248,6 +248,11 @@ void showNodeInfoSheet(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if (contact.customName != null)
+                      NodeInfoRow(
+                        label: l10n.contacts_originalName,
+                        value: contact.name,
+                      ),
                     NodeInfoRow(
                       label: l10n.map_path,
                       value: contact.pathLabel(
