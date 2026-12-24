@@ -4598,5 +4598,13 @@
   "link_trustHint": "Това идва от връзка извън приложението. Добавете го само ако имате доверие на източника.",
   "link_connectToAdd": "Свържете се с радиото, за да го добавите.",
   "link_waitingForRadio": "Изчакване на радиото...",
-  "link_contactExists": "„{name}“ вече е в контактите ви"
+  "link_contactExists": "„{name}“ вече е в контактите ви",
+  "shareChannel_title": "Сподели канал",
+  "shareChannel_warning": "Всеки с този код или връзка може да чете и пише в този канал.",
+  "shareChannel_scanHint": "Сканирайте, за да добавите този канал",
+  "shareChannel_includeRegion": "Включване на региона",
+  "shareChannel_copyLink": "Копирай връзката",
+  "shareChannel_linkCopied": "Връзката е копирана",
+  "shareChannel_shareFailed": "Каналът не можа да бъде споделен",
+  "shareChannel_communityNote": "Този канал принадлежи към общността {community}. Кодът отваря само този канал. За да поканите някого в цялата общност, споделете нейния QR код от „Управление на общности“."
 }

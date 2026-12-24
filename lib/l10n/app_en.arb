@@ -7682,5 +7682,27 @@
         "type": "String"
       }
     }
+  },
+  "shareChannel_title": "Share Channel",
+  "shareChannel_warning": "Anyone with this code or link can read and write in this channel.",
+  "@shareChannel_warning": {
+    "description": "Shown above the QR code of a channel. The code contains the channel's secret key"
+  },
+  "shareChannel_scanHint": "Scan to add this channel",
+  "shareChannel_includeRegion": "Include region",
+  "@shareChannel_includeRegion": {
+    "description": "Switch that adds the channel's region to the QR code and link"
+  },
+  "shareChannel_copyLink": "Copy Link",
+  "shareChannel_linkCopied": "Link copied",
+  "shareChannel_shareFailed": "Couldn't share the channel",
+  "shareChannel_communityNote": "This channel belongs to the community {community}. The code opens only this channel. To invite someone to the whole community, share its QR code from Manage Communities.",
+  "@shareChannel_communityNote": {
+    "description": "Shown when the shared channel's key is derived from a community",
+    "placeholders": {
+      "community": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -4699,5 +4699,13 @@
   "link_trustHint": "Ez egy alkalmazáson kívüli hivatkozásból érkezett. Csak akkor adja hozzá, ha megbízik a forrásában.",
   "link_connectToAdd": "A hozzáadáshoz csatlakozzon a rádióhoz.",
   "link_waitingForRadio": "Várakozás a rádióra...",
-  "link_contactExists": "„{name}” már szerepel a névjegyek között"
+  "link_contactExists": "„{name}” már szerepel a névjegyek között",
+  "shareChannel_title": "Csatorna megosztása",
+  "shareChannel_warning": "Ezzel a kóddal vagy hivatkozással bárki olvashat és írhat ebben a csatornában.",
+  "shareChannel_scanHint": "Beolvasással hozzáadható ez a csatorna",
+  "shareChannel_includeRegion": "Régió megadása",
+  "shareChannel_copyLink": "Hivatkozás másolása",
+  "shareChannel_linkCopied": "Hivatkozás másolva",
+  "shareChannel_shareFailed": "Nem sikerült megosztani a csatornát",
+  "shareChannel_communityNote": "Ez a csatorna a(z) {community} közösséghez tartozik. A kód csak ezt a csatornát nyitja meg. Ha valakit a teljes közösségbe szeretne meghívni, ossza meg annak QR-kódját a Közösségek kezelése menüből."
 }

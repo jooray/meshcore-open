@@ -10438,4 +10438,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String link_contactExists(String name) {
     return '„$name“ ist bereits in deinen Kontakten';
   }
+
+  @override
+  String get shareChannel_title => 'Kanal teilen';
+
+  @override
+  String get shareChannel_warning =>
+      'Jeder mit diesem Code oder Link kann in diesem Kanal lesen und schreiben.';
+
+  @override
+  String get shareChannel_scanHint => 'Scannen, um diesen Kanal hinzuzufügen';
+
+  @override
+  String get shareChannel_includeRegion => 'Region mitgeben';
+
+  @override
+  String get shareChannel_copyLink => 'Link kopieren';
+
+  @override
+  String get shareChannel_linkCopied => 'Link kopiert';
+
+  @override
+  String get shareChannel_shareFailed => 'Kanal konnte nicht geteilt werden';
+
+  @override
+  String shareChannel_communityNote(String community) {
+    return 'Dieser Kanal gehört zur Community $community. Der Code öffnet nur diesen Kanal. Um jemanden in die ganze Community einzuladen, teile ihren QR-Code unter „Verwalten von Communities“.';
+  }
 }

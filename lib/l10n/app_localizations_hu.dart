@@ -10389,4 +10389,31 @@ class AppLocalizationsHu extends AppLocalizations {
   String link_contactExists(String name) {
     return '„$name” már szerepel a névjegyek között';
   }
+
+  @override
+  String get shareChannel_title => 'Csatorna megosztása';
+
+  @override
+  String get shareChannel_warning =>
+      'Ezzel a kóddal vagy hivatkozással bárki olvashat és írhat ebben a csatornában.';
+
+  @override
+  String get shareChannel_scanHint => 'Beolvasással hozzáadható ez a csatorna';
+
+  @override
+  String get shareChannel_includeRegion => 'Régió megadása';
+
+  @override
+  String get shareChannel_copyLink => 'Hivatkozás másolása';
+
+  @override
+  String get shareChannel_linkCopied => 'Hivatkozás másolva';
+
+  @override
+  String get shareChannel_shareFailed => 'Nem sikerült megosztani a csatornát';
+
+  @override
+  String shareChannel_communityNote(String community) {
+    return 'Ez a csatorna a(z) $community közösséghez tartozik. A kód csak ezt a csatornát nyitja meg. Ha valakit a teljes közösségbe szeretne meghívni, ossza meg annak QR-kódját a Közösségek kezelése menüből.';
+  }
 }

@@ -4665,5 +4665,13 @@
   "link_trustHint": "此内容来自应用外部的链接。请仅在信任来源时添加。",
   "link_connectToAdd": "请连接电台以添加。",
   "link_waitingForRadio": "正在等待电台...",
-  "link_contactExists": "“{name}”已在您的联系人中"
+  "link_contactExists": "“{name}”已在您的联系人中",
+  "shareChannel_title": "分享频道",
+  "shareChannel_warning": "任何拥有此二维码或链接的人都可以在此频道中阅读和发送消息。",
+  "shareChannel_scanHint": "扫描以添加此频道",
+  "shareChannel_includeRegion": "包含地区",
+  "shareChannel_copyLink": "复制链接",
+  "shareChannel_linkCopied": "链接已复制",
+  "shareChannel_shareFailed": "无法分享频道",
+  "shareChannel_communityNote": "此频道属于社区“{community}”。此二维码只能打开该频道。如需邀请他人加入整个社区，请在“管理社区”中分享社区二维码。"
 }

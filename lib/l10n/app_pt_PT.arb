@@ -2772,5 +2772,13 @@
   "link_trustHint": "Isto veio de uma ligação exterior à aplicação. Adicione apenas se confiar na origem.",
   "link_connectToAdd": "Ligue-se ao rádio para adicionar.",
   "link_waitingForRadio": "A aguardar o rádio...",
-  "link_contactExists": "\"{name}\" já está nos seus contactos"
+  "link_contactExists": "\"{name}\" já está nos seus contactos",
+  "shareChannel_title": "Partilhar canal",
+  "shareChannel_warning": "Qualquer pessoa com este código ou ligação pode ler e escrever neste canal.",
+  "shareChannel_scanHint": "Leia para adicionar este canal",
+  "shareChannel_includeRegion": "Incluir a região",
+  "shareChannel_copyLink": "Copiar ligação",
+  "shareChannel_linkCopied": "Ligação copiada",
+  "shareChannel_shareFailed": "Não foi possível partilhar o canal",
+  "shareChannel_communityNote": "Este canal pertence à comunidade {community}. O código abre apenas este canal. Para convidar alguém para toda a comunidade, partilhe o respetivo código QR em Gerir comunidades."
 }

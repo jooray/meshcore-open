@@ -10465,4 +10465,31 @@ class AppLocalizationsRu extends AppLocalizations {
   String link_contactExists(String name) {
     return '«$name» уже есть в ваших контактах';
   }
+
+  @override
+  String get shareChannel_title => 'Поделиться каналом';
+
+  @override
+  String get shareChannel_warning =>
+      'Любой, у кого есть этот код или ссылка, может читать и писать в этом канале.';
+
+  @override
+  String get shareChannel_scanHint => 'Отсканируйте, чтобы добавить этот канал';
+
+  @override
+  String get shareChannel_includeRegion => 'Добавить регион';
+
+  @override
+  String get shareChannel_copyLink => 'Копировать ссылку';
+
+  @override
+  String get shareChannel_linkCopied => 'Ссылка скопирована';
+
+  @override
+  String get shareChannel_shareFailed => 'Не удалось поделиться каналом';
+
+  @override
+  String shareChannel_communityNote(String community) {
+    return 'Этот канал принадлежит сообществу $community. Код открывает только этот канал. Чтобы пригласить кого-то во всё сообщество, поделитесь его QR-кодом в разделе «Управление сообществами».';
+  }
 }

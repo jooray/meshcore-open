@@ -17155,6 +17155,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'\"{name}\" is already in your contacts'**
   String link_contactExists(String name);
+
+  /// No description provided for @shareChannel_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Channel'**
+  String get shareChannel_title;
+
+  /// Shown above the QR code of a channel. The code contains the channel's secret key
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with this code or link can read and write in this channel.'**
+  String get shareChannel_warning;
+
+  /// No description provided for @shareChannel_scanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to add this channel'**
+  String get shareChannel_scanHint;
+
+  /// Switch that adds the channel's region to the QR code and link
+  ///
+  /// In en, this message translates to:
+  /// **'Include region'**
+  String get shareChannel_includeRegion;
+
+  /// No description provided for @shareChannel_copyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Link'**
+  String get shareChannel_copyLink;
+
+  /// No description provided for @shareChannel_linkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get shareChannel_linkCopied;
+
+  /// No description provided for @shareChannel_shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t share the channel'**
+  String get shareChannel_shareFailed;
+
+  /// Shown when the shared channel's key is derived from a community
+  ///
+  /// In en, this message translates to:
+  /// **'This channel belongs to the community {community}. The code opens only this channel. To invite someone to the whole community, share its QR code from Manage Communities.'**
+  String shareChannel_communityNote(String community);
 }
 
 class _AppLocalizationsDelegate

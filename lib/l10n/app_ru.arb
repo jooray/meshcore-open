@@ -3902,5 +3902,13 @@
   "link_trustHint": "Это пришло по ссылке извне приложения. Добавляйте, только если доверяете источнику.",
   "link_connectToAdd": "Подключитесь к радио, чтобы добавить.",
   "link_waitingForRadio": "Ожидание радио...",
-  "link_contactExists": "«{name}» уже есть в ваших контактах"
+  "link_contactExists": "«{name}» уже есть в ваших контактах",
+  "shareChannel_title": "Поделиться каналом",
+  "shareChannel_warning": "Любой, у кого есть этот код или ссылка, может читать и писать в этом канале.",
+  "shareChannel_scanHint": "Отсканируйте, чтобы добавить этот канал",
+  "shareChannel_includeRegion": "Добавить регион",
+  "shareChannel_copyLink": "Копировать ссылку",
+  "shareChannel_linkCopied": "Ссылка скопирована",
+  "shareChannel_shareFailed": "Не удалось поделиться каналом",
+  "shareChannel_communityNote": "Этот канал принадлежит сообществу {community}. Код открывает только этот канал. Чтобы пригласить кого-то во всё сообщество, поделитесь его QR-кодом в разделе «Управление сообществами»."
 }

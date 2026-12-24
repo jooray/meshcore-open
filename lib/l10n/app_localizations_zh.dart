@@ -9787,4 +9787,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String link_contactExists(String name) {
     return '“$name”已在您的联系人中';
   }
+
+  @override
+  String get shareChannel_title => '分享频道';
+
+  @override
+  String get shareChannel_warning => '任何拥有此二维码或链接的人都可以在此频道中阅读和发送消息。';
+
+  @override
+  String get shareChannel_scanHint => '扫描以添加此频道';
+
+  @override
+  String get shareChannel_includeRegion => '包含地区';
+
+  @override
+  String get shareChannel_copyLink => '复制链接';
+
+  @override
+  String get shareChannel_linkCopied => '链接已复制';
+
+  @override
+  String get shareChannel_shareFailed => '无法分享频道';
+
+  @override
+  String shareChannel_communityNote(String community) {
+    return '此频道属于社区“$community”。此二维码只能打开该频道。如需邀请他人加入整个社区，请在“管理社区”中分享社区二维码。';
+  }
 }

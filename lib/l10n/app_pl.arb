@@ -4869,5 +4869,13 @@
   "link_trustHint": "To pochodzi z linku spoza aplikacji. Dodaj tylko wtedy, gdy ufasz jego źródłu.",
   "link_connectToAdd": "Połącz się z radiem, aby dodać.",
   "link_waitingForRadio": "Oczekiwanie na radio...",
-  "link_contactExists": "„{name}” jest już w Twoich kontaktach"
+  "link_contactExists": "„{name}” jest już w Twoich kontaktach",
+  "shareChannel_title": "Udostępnij kanał",
+  "shareChannel_warning": "Każdy, kto ma ten kod lub link, może czytać i pisać na tym kanale.",
+  "shareChannel_scanHint": "Zeskanuj, aby dodać ten kanał",
+  "shareChannel_includeRegion": "Dołącz region",
+  "shareChannel_copyLink": "Kopiuj link",
+  "shareChannel_linkCopied": "Skopiowano link",
+  "shareChannel_shareFailed": "Nie udało się udostępnić kanału",
+  "shareChannel_communityNote": "Ten kanał należy do społeczności {community}. Kod otwiera tylko ten kanał. Aby zaprosić kogoś do całej społeczności, udostępnij jej kod QR w sekcji Zarządzaj Grupami."
 }

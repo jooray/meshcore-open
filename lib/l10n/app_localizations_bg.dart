@@ -10413,4 +10413,31 @@ class AppLocalizationsBg extends AppLocalizations {
   String link_contactExists(String name) {
     return '„$name“ вече е в контактите ви';
   }
+
+  @override
+  String get shareChannel_title => 'Сподели канал';
+
+  @override
+  String get shareChannel_warning =>
+      'Всеки с този код или връзка може да чете и пише в този канал.';
+
+  @override
+  String get shareChannel_scanHint => 'Сканирайте, за да добавите този канал';
+
+  @override
+  String get shareChannel_includeRegion => 'Включване на региона';
+
+  @override
+  String get shareChannel_copyLink => 'Копирай връзката';
+
+  @override
+  String get shareChannel_linkCopied => 'Връзката е копирана';
+
+  @override
+  String get shareChannel_shareFailed => 'Каналът не можа да бъде споделен';
+
+  @override
+  String shareChannel_communityNote(String community) {
+    return 'Този канал принадлежи към общността $community. Кодът отваря само този канал. За да поканите някого в цялата общност, споделете нейния QR код от „Управление на общности“.';
+  }
 }

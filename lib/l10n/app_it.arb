@@ -4732,5 +4732,13 @@
   "link_trustHint": "Proviene da un link esterno all'app. Aggiungilo solo se ti fidi della fonte.",
   "link_connectToAdd": "Connettiti alla radio per aggiungerlo.",
   "link_waitingForRadio": "In attesa della radio...",
-  "link_contactExists": "\"{name}\" è già nei tuoi contatti"
+  "link_contactExists": "\"{name}\" è già nei tuoi contatti",
+  "shareChannel_title": "Condividi canale",
+  "shareChannel_warning": "Chiunque abbia questo codice o link può leggere e scrivere in questo canale.",
+  "shareChannel_scanHint": "Scansiona per aggiungere questo canale",
+  "shareChannel_includeRegion": "Includi la regione",
+  "shareChannel_copyLink": "Copia link",
+  "shareChannel_linkCopied": "Link copiato",
+  "shareChannel_shareFailed": "Impossibile condividere il canale",
+  "shareChannel_communityNote": "Questo canale appartiene alla comunità {community}. Il codice apre solo questo canale. Per invitare qualcuno nell'intera comunità, condividi il suo codice QR da Gestisci Comunità."
 }

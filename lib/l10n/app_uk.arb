@@ -4578,5 +4578,13 @@
   "link_trustHint": "Це надійшло з посилання поза застосунком. Додавайте, лише якщо довіряєте джерелу.",
   "link_connectToAdd": "Підключіться до радіо, щоб додати.",
   "link_waitingForRadio": "Очікування радіо...",
-  "link_contactExists": "«{name}» уже є у ваших контактах"
+  "link_contactExists": "«{name}» уже є у ваших контактах",
+  "shareChannel_title": "Поділитись каналом",
+  "shareChannel_warning": "Будь-хто, хто має цей код або посилання, може читати й писати в цьому каналі.",
+  "shareChannel_scanHint": "Відскануйте, щоб додати цей канал",
+  "shareChannel_includeRegion": "Додати регіон",
+  "shareChannel_copyLink": "Копіювати посилання",
+  "shareChannel_linkCopied": "Посилання скопійовано",
+  "shareChannel_shareFailed": "Не вдалося поділитись каналом",
+  "shareChannel_communityNote": "Цей канал належить спільноті {community}. Код відкриває лише цей канал. Щоб запросити когось до всієї спільноти, поділіться її QR-кодом у розділі «Керувати спільнотами»."
 }

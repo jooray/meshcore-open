@@ -10413,4 +10413,31 @@ class AppLocalizationsSk extends AppLocalizations {
   String link_contactExists(String name) {
     return '„$name“ už máte v kontaktoch';
   }
+
+  @override
+  String get shareChannel_title => 'Zdieľať kanál';
+
+  @override
+  String get shareChannel_warning =>
+      'Ktokoľvek s týmto kódom alebo odkazom môže v kanáli čítať aj písať.';
+
+  @override
+  String get shareChannel_scanHint => 'Naskenujte a pridajte tento kanál';
+
+  @override
+  String get shareChannel_includeRegion => 'Pridať región';
+
+  @override
+  String get shareChannel_copyLink => 'Kopírovať odkaz';
+
+  @override
+  String get shareChannel_linkCopied => 'Odkaz skopírovaný';
+
+  @override
+  String get shareChannel_shareFailed => 'Kanál sa nepodarilo zdieľať';
+
+  @override
+  String shareChannel_communityNote(String community) {
+    return 'Tento kanál patrí do komunity $community. Kód sprístupní iba tento kanál. Ak chcete niekoho pozvať do celej komunity, zdieľajte jej QR kód v časti Spravovať komunity.';
+  }
 }

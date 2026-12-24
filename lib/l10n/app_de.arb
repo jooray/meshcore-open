@@ -4733,5 +4733,13 @@
   "link_trustHint": "Das kommt von einem Link außerhalb der App. Füge es nur hinzu, wenn du der Quelle vertraust.",
   "link_connectToAdd": "Verbinde dich zum Hinzufügen mit deinem Funkgerät.",
   "link_waitingForRadio": "Warten auf das Funkgerät...",
-  "link_contactExists": "„{name}“ ist bereits in deinen Kontakten"
+  "link_contactExists": "„{name}“ ist bereits in deinen Kontakten",
+  "shareChannel_title": "Kanal teilen",
+  "shareChannel_warning": "Jeder mit diesem Code oder Link kann in diesem Kanal lesen und schreiben.",
+  "shareChannel_scanHint": "Scannen, um diesen Kanal hinzuzufügen",
+  "shareChannel_includeRegion": "Region mitgeben",
+  "shareChannel_copyLink": "Link kopieren",
+  "shareChannel_linkCopied": "Link kopiert",
+  "shareChannel_shareFailed": "Kanal konnte nicht geteilt werden",
+  "shareChannel_communityNote": "Dieser Kanal gehört zur Community {community}. Der Code öffnet nur diesen Kanal. Um jemanden in die ganze Community einzuladen, teile ihren QR-Code unter „Verwalten von Communities“."
 }

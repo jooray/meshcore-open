@@ -4837,5 +4837,13 @@
   "link_trustHint": "To je prišlo s povezave zunaj aplikacije. Dodajte le, če zaupate viru.",
   "link_connectToAdd": "Za dodajanje se povežite z radiem.",
   "link_waitingForRadio": "Čakanje na radio...",
-  "link_contactExists": "»{name}« je že med vašimi stiki"
+  "link_contactExists": "»{name}« je že med vašimi stiki",
+  "shareChannel_title": "Deli kanal",
+  "shareChannel_warning": "Vsak, ki ima to kodo ali povezavo, lahko v tem kanalu bere in piše.",
+  "shareChannel_scanHint": "Skenirajte za dodajanje tega kanala",
+  "shareChannel_includeRegion": "Vključi regijo",
+  "shareChannel_copyLink": "Kopiraj povezavo",
+  "shareChannel_linkCopied": "Povezava kopirana",
+  "shareChannel_shareFailed": "Kanala ni bilo mogoče deliti",
+  "shareChannel_communityNote": "Ta kanal pripada skupnosti {community}. Koda odpre samo ta kanal. Če želite nekoga povabiti v celotno skupnost, delite njeno kodo QR v razdelku Upravljanje skupnosti."
 }

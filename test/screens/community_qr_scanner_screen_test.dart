@@ -10,8 +10,10 @@ import 'package:shared_preferences_platform_interface/shared_preferences_platfor
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/l10n/app_localizations_en.dart';
+import 'package:meshcore_open/models/channel.dart';
 import 'package:meshcore_open/screens/community_qr_scanner_screen.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
+import 'package:meshcore_open/storage/region_store.dart';
 import 'package:meshcore_open/widgets/qr_scanner_widget.dart';
 
 final _l10n = AppLocalizationsEn();
@@ -32,6 +34,18 @@ class _FakeConnector extends MeshCoreConnector {
   Future<void> setChannel(int index, String name, Uint8List psk) async {
     setChannelNames.add(name);
     throw Exception('write failed');
+  }
+}
+
+class _AddingConnector extends _FakeConnector {
+  final added = <Channel>[];
+
+  @override
+  List<Channel> get channels => added;
+
+  @override
+  Future<void> setChannel(int index, String name, Uint8List psk) async {
+    added.add(Channel(index: index, name: name, psk: psk));
   }
 }
 
@@ -96,6 +110,28 @@ void main() {
     expect(find.text(_l10n.channels_qrAddFailed), findsOneWidget);
     expect(find.byType(QrScannerWidget), findsOneWidget);
     expect(_scanner(tester).validator!(channelQr), isFalse);
+  });
+
+  testWidgets('a scanned region is shown and applied to the new channel', (
+    tester,
+  ) async {
+    final connector = _AddingConnector();
+    await _pumpScanner(tester, connector);
+
+    _scanner(tester).onScanned(
+      'meshcore://channel/add?name=Hiking&secret=${'ab' * 16}'
+      '&region_scope=%23gb-est',
+    );
+    await _pumpFrames(tester);
+    expect(find.text(_l10n.channels_regionSetTo('gb-est')), findsOneWidget);
+    expect(connector.added, isEmpty);
+
+    await tester.tap(find.text(_l10n.common_add));
+    await _pumpFrames(tester);
+
+    final index = connector.added.single.index;
+    expect(connector.getChannelRegion(index), 'gb-est');
+    expect(RegionStore().loadRegions(), ['gb-est']);
   });
 
   testWidgets('a community that fails to save is not called an invalid QR', (

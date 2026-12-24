@@ -10399,6 +10399,34 @@ class AppLocalizationsPt extends AppLocalizations {
   String link_contactExists(String name) {
     return '\"$name\" já está nos seus contatos';
   }
+
+  @override
+  String get shareChannel_title => 'Compartilhar canal';
+
+  @override
+  String get shareChannel_warning =>
+      'Qualquer pessoa com este código ou link pode ler e escrever neste canal.';
+
+  @override
+  String get shareChannel_scanHint => 'Escaneie para adicionar este canal';
+
+  @override
+  String get shareChannel_includeRegion => 'Incluir a região';
+
+  @override
+  String get shareChannel_copyLink => 'Copiar link';
+
+  @override
+  String get shareChannel_linkCopied => 'Link copiado';
+
+  @override
+  String get shareChannel_shareFailed =>
+      'Não foi possível compartilhar o canal';
+
+  @override
+  String shareChannel_communityNote(String community) {
+    return 'Este canal pertence à comunidade $community. O código abre somente este canal. Para convidar alguém para toda a comunidade, compartilhe o código QR dela em Gerenciar Comunidades.';
+  }
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -20511,5 +20539,32 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   @override
   String link_contactExists(String name) {
     return '\"$name\" já está nos seus contactos';
+  }
+
+  @override
+  String get shareChannel_title => 'Partilhar canal';
+
+  @override
+  String get shareChannel_warning =>
+      'Qualquer pessoa com este código ou ligação pode ler e escrever neste canal.';
+
+  @override
+  String get shareChannel_scanHint => 'Leia para adicionar este canal';
+
+  @override
+  String get shareChannel_includeRegion => 'Incluir a região';
+
+  @override
+  String get shareChannel_copyLink => 'Copiar ligação';
+
+  @override
+  String get shareChannel_linkCopied => 'Ligação copiada';
+
+  @override
+  String get shareChannel_shareFailed => 'Não foi possível partilhar o canal';
+
+  @override
+  String shareChannel_communityNote(String community) {
+    return 'Este canal pertence à comunidade $community. O código abre apenas este canal. Para convidar alguém para toda a comunidade, partilhe o respetivo código QR em Gerir comunidades.';
   }
 }

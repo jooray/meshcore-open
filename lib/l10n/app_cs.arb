@@ -5219,5 +5219,13 @@
   "link_trustHint": "Přišlo to z odkazu mimo aplikaci. Přidejte to, jen pokud zdroji důvěřujete.",
   "link_connectToAdd": "Pro přidání se připojte k rádiu.",
   "link_waitingForRadio": "Čeká se na rádio...",
-  "link_contactExists": "„{name}“ už máte v kontaktech"
+  "link_contactExists": "„{name}“ už máte v kontaktech",
+  "shareChannel_title": "Sdílet kanál",
+  "shareChannel_warning": "Kdokoli s tímto kódem nebo odkazem může v kanálu číst i psát.",
+  "shareChannel_scanHint": "Naskenujte a přidejte tento kanál",
+  "shareChannel_includeRegion": "Přidat region",
+  "shareChannel_copyLink": "Kopírovat odkaz",
+  "shareChannel_linkCopied": "Odkaz zkopírován",
+  "shareChannel_shareFailed": "Kanál se nepodařilo sdílet",
+  "shareChannel_communityNote": "Tento kanál patří do komunity {community}. Kód zpřístupní jen tento kanál. Pokud chcete někoho pozvat do celé komunity, sdílejte její QR kód v části Spravovat komunity."
 }

@@ -4655,5 +4655,13 @@
   "link_trustHint": "Det här kommer från en länk utanför appen. Lägg bara till det om du litar på källan.",
   "link_connectToAdd": "Anslut till din radio för att lägga till det.",
   "link_waitingForRadio": "Väntar på radion...",
-  "link_contactExists": "\"{name}\" finns redan bland dina kontakter"
+  "link_contactExists": "\"{name}\" finns redan bland dina kontakter",
+  "shareChannel_title": "Dela kanal",
+  "shareChannel_warning": "Alla som har den här koden eller länken kan läsa och skriva i kanalen.",
+  "shareChannel_scanHint": "Skanna för att lägga till kanalen",
+  "shareChannel_includeRegion": "Ta med region",
+  "shareChannel_copyLink": "Kopiera länk",
+  "shareChannel_linkCopied": "Länken kopierad",
+  "shareChannel_shareFailed": "Det gick inte att dela kanalen",
+  "shareChannel_communityNote": "Kanalen tillhör gemenskapen {community}. Koden öppnar bara den här kanalen. Om du vill bjuda in någon till hela gemenskapen delar du dess QR-kod från Hantera Gemenskaper."
 }

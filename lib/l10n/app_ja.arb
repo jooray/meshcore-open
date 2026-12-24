@@ -4970,5 +4970,13 @@
   "link_trustHint": "これはアプリ外のリンクから開かれました。提供元を信頼できる場合のみ追加してください。",
   "link_connectToAdd": "追加するには無線機に接続してください。",
   "link_waitingForRadio": "無線機を待っています...",
-  "link_contactExists": "「{name}」はすでに連絡先にあります"
+  "link_contactExists": "「{name}」はすでに連絡先にあります",
+  "shareChannel_title": "チャンネルを共有",
+  "shareChannel_warning": "このコードまたはリンクを持つ人は誰でも、このチャンネルを読み書きできます。",
+  "shareChannel_scanHint": "スキャンしてこのチャンネルを追加",
+  "shareChannel_includeRegion": "地域を含める",
+  "shareChannel_copyLink": "リンクをコピー",
+  "shareChannel_linkCopied": "リンクをコピーしました",
+  "shareChannel_shareFailed": "チャンネルを共有できませんでした",
+  "shareChannel_communityNote": "このチャンネルはコミュニティ「{community}」のものです。このコードで開けるのはこのチャンネルだけです。コミュニティ全体に招待するには、「コミュニティを管理」からQRコードを共有してください。"
 }

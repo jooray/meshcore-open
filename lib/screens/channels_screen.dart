@@ -47,6 +47,7 @@ import 'channel_chat_screen.dart';
 import 'community_qr_scanner_screen.dart';
 import 'contacts_screen.dart';
 import 'map_screen.dart';
+import 'share_channel_screen.dart';
 import '../review_mode/review_mode_banner.dart';
 
 class ChannelsScreen extends StatefulWidget {
@@ -703,6 +704,22 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                   }
                 },
               ),
+              if (channel.storageId != null)
+                ListTile(
+                  leading: const Icon(Icons.share_outlined),
+                  title: Text(sheetContext.l10n.shareChannel_title),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    pushShareChannelScreen(
+                      parentContext,
+                      connector,
+                      channel,
+                      community: _communityIndex.getCommunityForChannel(
+                        channel,
+                      ),
+                    );
+                  },
+                ),
               // Hidden in a browser that cannot show notifications, as in
               // App Settings.
               if (NotificationService().isSupported)
