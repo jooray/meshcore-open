@@ -10570,4 +10570,62 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settings_buzzerSubtitle =>
       'La propia radio pita cuando llega un mensaje';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle =>
+      'Conecte la radio a su red para que la app llegue a ella por TCP';
+
+  @override
+  String get wifi_info =>
+      'La radio se conecta a esta red Wi-Fi al arrancar. Los ajustes nuevos se aplican tras reiniciarla. En la app, conéctese a la radio en la pestaña TCP con la dirección que aparece aquí.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'Está conectado por TCP. Si la radio no puede entrar en la red tras el reinicio, solo podrá llegar a ella por Bluetooth o USB, si los tiene.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'El Wi-Fi gasta más batería. Si la radio también tiene Bluetooth, ambos funcionan a la vez.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Conectada como $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Sin conexión a una red';
+
+  @override
+  String get wifi_network => 'Nombre de la red (SSID)';
+
+  @override
+  String get wifi_networkForget => 'La radio olvidará la red guardada';
+
+  @override
+  String get wifi_passwordNew => 'Déjelo vacío si la red no tiene contraseña';
+
+  @override
+  String get wifi_passwordKeep =>
+      'Déjelo vacío para conservar la contraseña guardada';
+
+  @override
+  String get wifi_turnOffTitle => '¿Desactivar la conexión que está usando?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'Está conectado a la radio por Wi-Fi. Tras el reinicio solo podrá llegar a ella por Bluetooth o USB, si los tiene.';
+
+  @override
+  String get wifi_saved =>
+      'Ajustes de Wi-Fi guardados. Se aplican tras reiniciar.';
+
+  @override
+  String get wifi_saveRejected => 'La radio rechazó los ajustes de Wi-Fi';
+
+  @override
+  String get wifi_loadFailed =>
+      'No se pudieron leer los ajustes de Wi-Fi de la radio';
 }

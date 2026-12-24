@@ -10573,4 +10573,63 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get settings_buzzerSubtitle =>
       'Самото радио издава звук при ново съобщение';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle =>
+      'Свържете радиото с вашата мрежа, за да го достига приложението през TCP';
+
+  @override
+  String get wifi_info =>
+      'Радиото се свързва с тази Wi-Fi мрежа при стартиране. Новите настройки важат след рестартиране. В приложението се свържете с радиото от раздела TCP с адреса, показан тук.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'Свързани сте през TCP. Ако след рестартирането радиото не успее да се свърже с мрежата, ще го достигнете само през Bluetooth или USB, ако ги има.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'Wi-Fi изразходва повече батерия. Ако радиото има и Bluetooth, двете работят едновременно.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Свързано като $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Няма връзка с мрежа';
+
+  @override
+  String get wifi_network => 'Име на мрежата (SSID)';
+
+  @override
+  String get wifi_networkForget => 'Радиото ще забрави запазената мрежа';
+
+  @override
+  String get wifi_passwordNew => 'Оставете празно за мрежа без парола';
+
+  @override
+  String get wifi_passwordKeep =>
+      'Оставете празно, за да запазите текущата парола';
+
+  @override
+  String get wifi_turnOffTitle =>
+      'Да се изключи ли връзката, която използвате?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'Свързани сте с радиото през Wi-Fi. След рестартирането ще го достигнете само през Bluetooth или USB, ако ги има.';
+
+  @override
+  String get wifi_saved =>
+      'Настройките за Wi-Fi са запазени. Важат след рестартиране.';
+
+  @override
+  String get wifi_saveRejected => 'Радиото отхвърли настройките за Wi-Fi';
+
+  @override
+  String get wifi_loadFailed =>
+      'Настройките за Wi-Fi не можаха да бъдат прочетени от радиото';
 }

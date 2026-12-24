@@ -4839,5 +4839,21 @@
   "tcpSaved_nameLabel": "Nombre (opcional)",
   "tcpSaved_removed": "Se quitó {name}",
   "settings_buzzer": "Zumbador",
-  "settings_buzzerSubtitle": "La propia radio pita cuando llega un mensaje"
+  "settings_buzzerSubtitle": "La propia radio pita cuando llega un mensaje",
+  "wifi_title": "Wi-Fi",
+  "wifi_subtitle": "Conecte la radio a su red para que la app llegue a ella por TCP",
+  "wifi_info": "La radio se conecta a esta red Wi-Fi al arrancar. Los ajustes nuevos se aplican tras reiniciarla. En la app, conéctese a la radio en la pestaña TCP con la dirección que aparece aquí.",
+  "wifi_overWifiWarning": "Está conectado por TCP. Si la radio no puede entrar en la red tras el reinicio, solo podrá llegar a ella por Bluetooth o USB, si los tiene.",
+  "wifi_batteryInfo": "El Wi-Fi gasta más batería. Si la radio también tiene Bluetooth, ambos funcionan a la vez.",
+  "wifi_connectedAs": "Conectada como {address}",
+  "wifi_notConnected": "Sin conexión a una red",
+  "wifi_network": "Nombre de la red (SSID)",
+  "wifi_networkForget": "La radio olvidará la red guardada",
+  "wifi_passwordNew": "Déjelo vacío si la red no tiene contraseña",
+  "wifi_passwordKeep": "Déjelo vacío para conservar la contraseña guardada",
+  "wifi_turnOffTitle": "¿Desactivar la conexión que está usando?",
+  "wifi_turnOffMessage": "Está conectado a la radio por Wi-Fi. Tras el reinicio solo podrá llegar a ella por Bluetooth o USB, si los tiene.",
+  "wifi_saved": "Ajustes de Wi-Fi guardados. Se aplican tras reiniciar.",
+  "wifi_saveRejected": "La radio rechazó los ajustes de Wi-Fi",
+  "wifi_loadFailed": "No se pudieron leer los ajustes de Wi-Fi de la radio"
 }

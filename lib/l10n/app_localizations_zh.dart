@@ -9937,4 +9937,57 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settings_buzzerSubtitle => '收到消息时无线电本身会发出提示音';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle => '将无线电连接到您的网络，以便应用通过 TCP 访问它';
+
+  @override
+  String get wifi_info =>
+      '无线电在启动时加入此 Wi-Fi 网络。新设置在重启后生效。然后在应用的 TCP 标签页中使用此处显示的地址连接无线电。';
+
+  @override
+  String get wifi_overWifiWarning =>
+      '您正通过 TCP 连接。如果重启后无线电无法加入网络，则只能通过蓝牙或 USB（如果有）访问它。';
+
+  @override
+  String get wifi_batteryInfo => 'Wi-Fi 会消耗更多电量。如果无线电也有蓝牙，两者可以同时使用。';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return '已连接：$address';
+  }
+
+  @override
+  String get wifi_notConnected => '未连接到网络';
+
+  @override
+  String get wifi_network => '网络名称 (SSID)';
+
+  @override
+  String get wifi_networkForget => '无线电将忘记已保存的网络';
+
+  @override
+  String get wifi_passwordNew => '如果网络没有密码，请留空';
+
+  @override
+  String get wifi_passwordKeep => '留空以保留已保存的密码';
+
+  @override
+  String get wifi_turnOffTitle => '要关闭您正在使用的连接吗？';
+
+  @override
+  String get wifi_turnOffMessage =>
+      '您正通过 Wi-Fi 连接到无线电。重启后，只能通过蓝牙或 USB（如果有）访问它。';
+
+  @override
+  String get wifi_saved => 'Wi-Fi 设置已保存，将在重启后生效。';
+
+  @override
+  String get wifi_saveRejected => '无线电拒绝了 Wi-Fi 设置';
+
+  @override
+  String get wifi_loadFailed => '无法从无线电读取 Wi-Fi 设置';
 }

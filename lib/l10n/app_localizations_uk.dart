@@ -10635,4 +10635,62 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get settings_buzzerSubtitle =>
       'Саме радіо подає сигнал, коли надходить повідомлення';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle =>
+      'Підключіть радіо до своєї мережі, щоб застосунок зв\'язувався з ним через TCP';
+
+  @override
+  String get wifi_info =>
+      'Радіо підключається до цієї мережі Wi-Fi під час запуску. Нові налаштування діють після перезавантаження. У застосунку підключіться до радіо на вкладці TCP за адресою, показаною тут.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'Ви підключені через TCP. Якщо після перезавантаження радіо не зможе увійти в мережу, зв\'язатися з ним можна буде лише через Bluetooth або USB, якщо вони є.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'Wi-Fi витрачає більше заряду. Якщо радіо має й Bluetooth, вони працюють одночасно.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Підключено як $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Немає підключення до мережі';
+
+  @override
+  String get wifi_network => 'Назва мережі (SSID)';
+
+  @override
+  String get wifi_networkForget => 'Радіо забуде збережену мережу';
+
+  @override
+  String get wifi_passwordNew => 'Залиште порожнім для мережі без пароля';
+
+  @override
+  String get wifi_passwordKeep =>
+      'Залиште порожнім, щоб зберегти наявний пароль';
+
+  @override
+  String get wifi_turnOffTitle => 'Вимкнути підключення, яким ви користуєтеся?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'Ви підключені до радіо через Wi-Fi. Після перезавантаження зв\'язатися з ним можна буде лише через Bluetooth або USB, якщо вони є.';
+
+  @override
+  String get wifi_saved =>
+      'Налаштування Wi-Fi збережено. Вони почнуть діяти після перезавантаження.';
+
+  @override
+  String get wifi_saveRejected => 'Радіо відхилило налаштування Wi-Fi';
+
+  @override
+  String get wifi_loadFailed =>
+      'Не вдалося прочитати налаштування Wi-Fi з радіо';
 }

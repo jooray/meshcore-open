@@ -10576,4 +10576,61 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get settings_buzzerSubtitle =>
       'Radio sam zapiska, ko prispe sporočilo';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle =>
+      'Povežite radio s svojim omrežjem, da ga aplikacija doseže prek TCP';
+
+  @override
+  String get wifi_info =>
+      'Radio se s tem omrežjem Wi-Fi poveže ob zagonu. Nove nastavitve veljajo po ponovnem zagonu. V aplikaciji se nato z radiem povežete na zavihku TCP z naslovom, ki bo prikazan tukaj.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'Povezani ste prek TCP. Če se radio po ponovnem zagonu ne more povezati z omrežjem, ga boste dosegli le prek Bluetootha ali USB, če ju ima.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'Wi-Fi porabi več baterije. Če ima radio tudi Bluetooth, oba delujeta hkrati.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Povezan kot $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Ni povezan z omrežjem';
+
+  @override
+  String get wifi_network => 'Ime omrežja (SSID)';
+
+  @override
+  String get wifi_networkForget => 'Radio bo pozabil shranjeno omrežje';
+
+  @override
+  String get wifi_passwordNew => 'Pri omrežju brez gesla pustite prazno';
+
+  @override
+  String get wifi_passwordKeep => 'Pustite prazno, da ohranite shranjeno geslo';
+
+  @override
+  String get wifi_turnOffTitle => 'Izklopim povezavo, ki jo uporabljate?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'Z radiem ste povezani prek Wi-Fi. Po ponovnem zagonu ga boste dosegli le prek Bluetootha ali USB, če ju ima.';
+
+  @override
+  String get wifi_saved =>
+      'Nastavitve Wi-Fi so shranjene. Veljale bodo po ponovnem zagonu.';
+
+  @override
+  String get wifi_saveRejected => 'Radio je zavrnil nastavitve Wi-Fi';
+
+  @override
+  String get wifi_loadFailed =>
+      'Nastavitev Wi-Fi ni bilo mogoče prebrati z radia';
 }

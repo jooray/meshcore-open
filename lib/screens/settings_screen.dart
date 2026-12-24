@@ -36,6 +36,8 @@ import 'bluetooth_pin_screen.dart';
 import 'export_screen.dart';
 import '../utils/radio_actions.dart';
 import '../utils/radio_guard.dart';
+import '../widgets/companion_setting_tile.dart';
+import 'wifi_settings_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -297,6 +299,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
           title: l10n.settings_regionSettings,
           subtitle: l10n.settings_regionSettingsSubtitle,
           onTap: () => pushRegionManagementScreen(context),
+        ),
+        CompanionSettingTile(
+          name: 'wifi.enabled',
+          builder: (context, _, _) => MeshNavTile(
+            icon: Icons.wifi,
+            title: l10n.wifi_title,
+            subtitle: l10n.wifi_subtitle,
+            onTap: () => _push(context, const WifiSettingsScreen()),
+          ),
         ),
         const Divider(height: 1, indent: 16),
         MeshNavTile(

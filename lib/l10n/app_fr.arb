@@ -4777,5 +4777,21 @@
   "tcpSaved_nameLabel": "Nom (facultatif)",
   "tcpSaved_removed": "{name} supprimé",
   "settings_buzzer": "Buzzer",
-  "settings_buzzerSubtitle": "La radio elle-même émet un bip à l'arrivée d'un message"
+  "settings_buzzerSubtitle": "La radio elle-même émet un bip à l'arrivée d'un message",
+  "wifi_title": "Wi-Fi",
+  "wifi_subtitle": "Connecter la radio à votre réseau pour que l'application la joigne en TCP",
+  "wifi_info": "La radio rejoint ce réseau Wi-Fi à son démarrage. Les nouveaux réglages s'appliquent après un redémarrage. Dans l'application, connectez-vous à la radio dans l'onglet TCP avec l'adresse affichée ici.",
+  "wifi_overWifiWarning": "Vous êtes connecté en TCP. Si la radio ne parvient pas à rejoindre le réseau après le redémarrage, vous ne pourrez la joindre que par Bluetooth ou USB, si elle en dispose.",
+  "wifi_batteryInfo": "Le Wi-Fi consomme plus de batterie. Si la radio a aussi le Bluetooth, les deux fonctionnent en même temps.",
+  "wifi_connectedAs": "Connectée : {address}",
+  "wifi_notConnected": "Non connectée à un réseau",
+  "wifi_network": "Nom du réseau (SSID)",
+  "wifi_networkForget": "La radio oubliera le réseau enregistré",
+  "wifi_passwordNew": "Laissez vide pour un réseau sans mot de passe",
+  "wifi_passwordKeep": "Laissez vide pour garder le mot de passe enregistré",
+  "wifi_turnOffTitle": "Couper la connexion que vous utilisez ?",
+  "wifi_turnOffMessage": "Vous êtes connecté à la radio en Wi-Fi. Après le redémarrage, vous ne pourrez la joindre que par Bluetooth ou USB, si elle en dispose.",
+  "wifi_saved": "Réglages Wi-Fi enregistrés. Ils s'appliquent après un redémarrage.",
+  "wifi_saveRejected": "La radio a refusé les réglages Wi-Fi",
+  "wifi_loadFailed": "Impossible de lire les réglages Wi-Fi de la radio"
 }

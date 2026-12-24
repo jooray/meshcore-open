@@ -10497,4 +10497,62 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get settings_buzzerSubtitle =>
       'Radion själv piper när ett meddelande kommer';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle =>
+      'Anslut radion till ditt nätverk så att appen når den via TCP';
+
+  @override
+  String get wifi_info =>
+      'Radion ansluter till det här Wi-Fi-nätverket när den startar. Nya inställningar gäller efter en omstart. Anslut sedan till radion på fliken TCP i appen med adressen som visas här.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'Du är ansluten via TCP. Om radion inte kommer in på nätverket efter omstarten når du den bara via Bluetooth eller USB, om den har det.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'Wi-Fi drar mer batteri. Om radion också har Bluetooth fungerar båda samtidigt.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Ansluten som $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Inte ansluten till något nätverk';
+
+  @override
+  String get wifi_network => 'Nätverksnamn (SSID)';
+
+  @override
+  String get wifi_networkForget => 'Radion glömmer det sparade nätverket';
+
+  @override
+  String get wifi_passwordNew => 'Lämna tomt för ett nätverk utan lösenord';
+
+  @override
+  String get wifi_passwordKeep =>
+      'Lämna tomt för att behålla det sparade lösenordet';
+
+  @override
+  String get wifi_turnOffTitle => 'Stänga av anslutningen du använder?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'Du är ansluten till radion via Wi-Fi. Efter omstarten når du den bara via Bluetooth eller USB, om den har det.';
+
+  @override
+  String get wifi_saved =>
+      'Wi-Fi-inställningarna är sparade. De gäller efter en omstart.';
+
+  @override
+  String get wifi_saveRejected => 'Radion avvisade Wi-Fi-inställningarna';
+
+  @override
+  String get wifi_loadFailed =>
+      'Det gick inte att läsa Wi-Fi-inställningarna från radion';
 }

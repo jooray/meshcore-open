@@ -10541,4 +10541,63 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get settings_buzzerSubtitle =>
       'De radio zelf piept als er een bericht binnenkomt';
+
+  @override
+  String get wifi_title => 'Wifi';
+
+  @override
+  String get wifi_subtitle =>
+      'Verbind de radio met je netwerk, zodat de app hem via TCP kan bereiken';
+
+  @override
+  String get wifi_info =>
+      'De radio maakt bij het opstarten verbinding met dit wifi-netwerk. Nieuwe instellingen gelden na een herstart. Verbind in de app op het tabblad TCP met het adres dat hier staat.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'Je bent via TCP verbonden. Als de radio na de herstart niet op het netwerk komt, kun je hem alleen nog via Bluetooth of USB bereiken, als hij dat heeft.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'Wifi verbruikt meer batterij. Heeft de radio ook Bluetooth, dan werken beide tegelijk.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Verbonden als $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Niet verbonden met een netwerk';
+
+  @override
+  String get wifi_network => 'Netwerknaam (SSID)';
+
+  @override
+  String get wifi_networkForget => 'De radio vergeet het opgeslagen netwerk';
+
+  @override
+  String get wifi_passwordNew => 'Laat leeg voor een netwerk zonder wachtwoord';
+
+  @override
+  String get wifi_passwordKeep =>
+      'Laat leeg om het opgeslagen wachtwoord te houden';
+
+  @override
+  String get wifi_turnOffTitle => 'De verbinding die je gebruikt uitschakelen?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'Je bent via wifi met de radio verbonden. Na de herstart kun je hem alleen nog via Bluetooth of USB bereiken, als hij dat heeft.';
+
+  @override
+  String get wifi_saved =>
+      'Wifi-instellingen opgeslagen. Ze gelden na een herstart.';
+
+  @override
+  String get wifi_saveRejected =>
+      'De radio heeft de wifi-instellingen geweigerd';
+
+  @override
+  String get wifi_loadFailed =>
+      'De wifi-instellingen konden niet van de radio worden gelezen';
 }

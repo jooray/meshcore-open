@@ -10447,4 +10447,61 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settings_buzzerSubtitle =>
       'The radio itself beeps when a message arrives';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle =>
+      'Connect the radio to your network, so the app can reach it over TCP';
+
+  @override
+  String get wifi_info =>
+      'The radio joins this Wi-Fi network when it starts. New settings are used after a reboot. In the app, connect to the radio on the TCP tab with the address shown here.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'You\'re connected over TCP. If the radio can\'t join the network after the reboot, you can reach it only over Bluetooth or USB, if it has them.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'Wi-Fi uses more battery. If the radio also has Bluetooth, both work at the same time.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Connected as $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Not connected to a network';
+
+  @override
+  String get wifi_network => 'Network name (SSID)';
+
+  @override
+  String get wifi_networkForget => 'The radio will forget the saved network';
+
+  @override
+  String get wifi_passwordNew => 'Leave empty for a network without a password';
+
+  @override
+  String get wifi_passwordKeep => 'Leave empty to keep the saved password';
+
+  @override
+  String get wifi_turnOffTitle => 'Turn off the connection you\'re using?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'You\'re connected to the radio over Wi-Fi. After the reboot you can reach it only over Bluetooth or USB, if it has them.';
+
+  @override
+  String get wifi_saved =>
+      'Wi-Fi settings saved. They are used after a reboot.';
+
+  @override
+  String get wifi_saveRejected => 'The radio rejected the Wi-Fi settings';
+
+  @override
+  String get wifi_loadFailed =>
+      'Couldn\'t read the Wi-Fi settings from the radio';
 }

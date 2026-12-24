@@ -10587,4 +10587,62 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settings_buzzerSubtitle =>
       'La radio stessa emette un segnale acustico quando arriva un messaggio';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle =>
+      'Collega la radio alla tua rete, così l\'app può raggiungerla via TCP';
+
+  @override
+  String get wifi_info =>
+      'La radio si collega a questa rete Wi-Fi all\'avvio. Le nuove impostazioni valgono dopo un riavvio. Nell\'app connettiti alla radio nella scheda TCP con l\'indirizzo mostrato qui.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'Sei connesso via TCP. Se dopo il riavvio la radio non riesce a entrare nella rete, potrai raggiungerla solo via Bluetooth o USB, se li ha.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'Il Wi-Fi consuma più batteria. Se la radio ha anche il Bluetooth, funzionano entrambi insieme.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Connessa come $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Non connessa a una rete';
+
+  @override
+  String get wifi_network => 'Nome della rete (SSID)';
+
+  @override
+  String get wifi_networkForget => 'La radio dimenticherà la rete salvata';
+
+  @override
+  String get wifi_passwordNew => 'Lascia vuoto per una rete senza password';
+
+  @override
+  String get wifi_passwordKeep =>
+      'Lascia vuoto per mantenere la password salvata';
+
+  @override
+  String get wifi_turnOffTitle => 'Disattivare la connessione che stai usando?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'Sei connesso alla radio via Wi-Fi. Dopo il riavvio potrai raggiungerla solo via Bluetooth o USB, se li ha.';
+
+  @override
+  String get wifi_saved =>
+      'Impostazioni Wi-Fi salvate. Valgono dopo un riavvio.';
+
+  @override
+  String get wifi_saveRejected => 'La radio ha rifiutato le impostazioni Wi-Fi';
+
+  @override
+  String get wifi_loadFailed =>
+      'Impossibile leggere le impostazioni Wi-Fi dalla radio';
 }

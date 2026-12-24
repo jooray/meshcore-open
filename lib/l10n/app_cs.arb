@@ -5264,5 +5264,21 @@
   "tcpSaved_nameLabel": "Název (nepovinný)",
   "tcpSaved_removed": "Odstraněno: {name}",
   "settings_buzzer": "Bzučák",
-  "settings_buzzerSubtitle": "Rádio samo pípne, když přijde zpráva"
+  "settings_buzzerSubtitle": "Rádio samo pípne, když přijde zpráva",
+  "wifi_title": "Wi-Fi",
+  "wifi_subtitle": "Připojte rádio do své sítě, aby se k němu aplikace dostala přes TCP",
+  "wifi_info": "Rádio se do této sítě Wi-Fi připojí při startu. Nová nastavení začnou platit po restartu. V aplikaci se pak k rádiu připojíte na kartě TCP pomocí adresy, kterou tu uvidíte.",
+  "wifi_overWifiWarning": "Jste připojeni přes TCP. Pokud se rádio po restartu nedokáže připojit do sítě, dostanete se k němu jen přes Bluetooth nebo USB, pokud je má.",
+  "wifi_batteryInfo": "Wi-Fi víc vybíjí baterii. Pokud má rádio i Bluetooth, fungují obě najednou.",
+  "wifi_connectedAs": "Připojeno jako {address}",
+  "wifi_notConnected": "Nepřipojeno k síti",
+  "wifi_network": "Název sítě (SSID)",
+  "wifi_networkForget": "Rádio uloženou síť zapomene",
+  "wifi_passwordNew": "U sítě bez hesla nechte prázdné",
+  "wifi_passwordKeep": "Pokud chcete ponechat uložené heslo, nechte prázdné",
+  "wifi_turnOffTitle": "Vypnout připojení, které používáte?",
+  "wifi_turnOffMessage": "K rádiu jste připojeni přes Wi-Fi. Po restartu se k němu dostanete jen přes Bluetooth nebo USB, pokud je má.",
+  "wifi_saved": "Nastavení Wi-Fi je uloženo. Začne platit po restartu.",
+  "wifi_saveRejected": "Rádio odmítlo nastavení Wi-Fi",
+  "wifi_loadFailed": "Nastavení Wi-Fi se nepodařilo načíst z rádia"
 }

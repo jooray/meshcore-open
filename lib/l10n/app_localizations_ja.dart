@@ -10117,4 +10117,58 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settings_buzzerSubtitle => 'メッセージが届くとラジオ本体が鳴ります';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle => 'ラジオをネットワークに接続し、アプリから TCP で使えるようにします';
+
+  @override
+  String get wifi_info =>
+      'ラジオは起動時にこの Wi-Fi ネットワークに接続します。新しい設定は再起動後に有効になります。アプリの TCP タブで、ここに表示されるアドレスを使って接続してください。';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'TCP で接続しています。再起動後にラジオがネットワークに接続できない場合は、Bluetooth か USB（搭載機種のみ）でしか接続できなくなります。';
+
+  @override
+  String get wifi_batteryInfo =>
+      'Wi-Fi はバッテリーを多く消費します。Bluetooth も搭載している場合は、両方を同時に使えます。';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return '接続中: $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'ネットワークに接続していません';
+
+  @override
+  String get wifi_network => 'ネットワーク名（SSID）';
+
+  @override
+  String get wifi_networkForget => '保存されたネットワークをラジオから削除します';
+
+  @override
+  String get wifi_passwordNew => 'パスワードのないネットワークでは空欄にしてください';
+
+  @override
+  String get wifi_passwordKeep => '保存済みのパスワードを使う場合は空欄にしてください';
+
+  @override
+  String get wifi_turnOffTitle => '使用中の接続をオフにしますか？';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'Wi-Fi でラジオに接続しています。再起動後は Bluetooth か USB（搭載機種のみ）でしか接続できなくなります。';
+
+  @override
+  String get wifi_saved => 'Wi-Fi 設定を保存しました。再起動後に有効になります。';
+
+  @override
+  String get wifi_saveRejected => 'ラジオが Wi-Fi 設定を拒否しました';
+
+  @override
+  String get wifi_loadFailed => 'ラジオから Wi-Fi 設定を読み取れませんでした';
 }

@@ -10599,4 +10599,64 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settings_buzzerSubtitle =>
       'Das Funkgerät selbst piept, wenn eine Nachricht eintrifft';
+
+  @override
+  String get wifi_title => 'WLAN';
+
+  @override
+  String get wifi_subtitle =>
+      'Funkgerät mit Ihrem Netzwerk verbinden, damit die App es über TCP erreicht';
+
+  @override
+  String get wifi_info =>
+      'Das Funkgerät verbindet sich beim Start mit diesem WLAN. Neue Einstellungen gelten nach einem Neustart. In der App verbinden Sie sich dann im Tab TCP mit der hier angezeigten Adresse.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'Sie sind über TCP verbunden. Wenn das Funkgerät nach dem Neustart nicht ins Netzwerk kommt, erreichen Sie es nur noch über Bluetooth oder USB, sofern vorhanden.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'WLAN verbraucht mehr Akku. Hat das Funkgerät auch Bluetooth, funktioniert beides gleichzeitig.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Verbunden als $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Mit keinem Netzwerk verbunden';
+
+  @override
+  String get wifi_network => 'Netzwerkname (SSID)';
+
+  @override
+  String get wifi_networkForget =>
+      'Das Funkgerät vergisst das gespeicherte Netzwerk';
+
+  @override
+  String get wifi_passwordNew => 'Für ein Netzwerk ohne Passwort leer lassen';
+
+  @override
+  String get wifi_passwordKeep =>
+      'Leer lassen, um das gespeicherte Passwort zu behalten';
+
+  @override
+  String get wifi_turnOffTitle => 'Die genutzte Verbindung ausschalten?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'Sie sind über WLAN mit dem Funkgerät verbunden. Nach dem Neustart erreichen Sie es nur noch über Bluetooth oder USB, sofern vorhanden.';
+
+  @override
+  String get wifi_saved =>
+      'WLAN-Einstellungen gespeichert. Sie gelten nach einem Neustart.';
+
+  @override
+  String get wifi_saveRejected =>
+      'Das Funkgerät hat die WLAN-Einstellungen abgelehnt';
+
+  @override
+  String get wifi_loadFailed =>
+      'Die WLAN-Einstellungen konnten nicht vom Funkgerät gelesen werden';
 }

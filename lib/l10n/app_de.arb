@@ -4778,5 +4778,21 @@
   "tcpSaved_nameLabel": "Name (optional)",
   "tcpSaved_removed": "{name} entfernt",
   "settings_buzzer": "Summer",
-  "settings_buzzerSubtitle": "Das Funkgerät selbst piept, wenn eine Nachricht eintrifft"
+  "settings_buzzerSubtitle": "Das Funkgerät selbst piept, wenn eine Nachricht eintrifft",
+  "wifi_title": "WLAN",
+  "wifi_subtitle": "Funkgerät mit Ihrem Netzwerk verbinden, damit die App es über TCP erreicht",
+  "wifi_info": "Das Funkgerät verbindet sich beim Start mit diesem WLAN. Neue Einstellungen gelten nach einem Neustart. In der App verbinden Sie sich dann im Tab TCP mit der hier angezeigten Adresse.",
+  "wifi_overWifiWarning": "Sie sind über TCP verbunden. Wenn das Funkgerät nach dem Neustart nicht ins Netzwerk kommt, erreichen Sie es nur noch über Bluetooth oder USB, sofern vorhanden.",
+  "wifi_batteryInfo": "WLAN verbraucht mehr Akku. Hat das Funkgerät auch Bluetooth, funktioniert beides gleichzeitig.",
+  "wifi_connectedAs": "Verbunden als {address}",
+  "wifi_notConnected": "Mit keinem Netzwerk verbunden",
+  "wifi_network": "Netzwerkname (SSID)",
+  "wifi_networkForget": "Das Funkgerät vergisst das gespeicherte Netzwerk",
+  "wifi_passwordNew": "Für ein Netzwerk ohne Passwort leer lassen",
+  "wifi_passwordKeep": "Leer lassen, um das gespeicherte Passwort zu behalten",
+  "wifi_turnOffTitle": "Die genutzte Verbindung ausschalten?",
+  "wifi_turnOffMessage": "Sie sind über WLAN mit dem Funkgerät verbunden. Nach dem Neustart erreichen Sie es nur noch über Bluetooth oder USB, sofern vorhanden.",
+  "wifi_saved": "WLAN-Einstellungen gespeichert. Sie gelten nach einem Neustart.",
+  "wifi_saveRejected": "Das Funkgerät hat die WLAN-Einstellungen abgelehnt",
+  "wifi_loadFailed": "Die WLAN-Einstellungen konnten nicht vom Funkgerät gelesen werden"
 }

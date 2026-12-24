@@ -4777,5 +4777,21 @@
   "tcpSaved_nameLabel": "Nome (facoltativo)",
   "tcpSaved_removed": "Rimosso: {name}",
   "settings_buzzer": "Cicalino",
-  "settings_buzzerSubtitle": "La radio stessa emette un segnale acustico quando arriva un messaggio"
+  "settings_buzzerSubtitle": "La radio stessa emette un segnale acustico quando arriva un messaggio",
+  "wifi_title": "Wi-Fi",
+  "wifi_subtitle": "Collega la radio alla tua rete, così l'app può raggiungerla via TCP",
+  "wifi_info": "La radio si collega a questa rete Wi-Fi all'avvio. Le nuove impostazioni valgono dopo un riavvio. Nell'app connettiti alla radio nella scheda TCP con l'indirizzo mostrato qui.",
+  "wifi_overWifiWarning": "Sei connesso via TCP. Se dopo il riavvio la radio non riesce a entrare nella rete, potrai raggiungerla solo via Bluetooth o USB, se li ha.",
+  "wifi_batteryInfo": "Il Wi-Fi consuma più batteria. Se la radio ha anche il Bluetooth, funzionano entrambi insieme.",
+  "wifi_connectedAs": "Connessa come {address}",
+  "wifi_notConnected": "Non connessa a una rete",
+  "wifi_network": "Nome della rete (SSID)",
+  "wifi_networkForget": "La radio dimenticherà la rete salvata",
+  "wifi_passwordNew": "Lascia vuoto per una rete senza password",
+  "wifi_passwordKeep": "Lascia vuoto per mantenere la password salvata",
+  "wifi_turnOffTitle": "Disattivare la connessione che stai usando?",
+  "wifi_turnOffMessage": "Sei connesso alla radio via Wi-Fi. Dopo il riavvio potrai raggiungerla solo via Bluetooth o USB, se li ha.",
+  "wifi_saved": "Impostazioni Wi-Fi salvate. Valgono dopo un riavvio.",
+  "wifi_saveRejected": "La radio ha rifiutato le impostazioni Wi-Fi",
+  "wifi_loadFailed": "Impossibile leggere le impostazioni Wi-Fi dalla radio"
 }

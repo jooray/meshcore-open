@@ -17425,6 +17425,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The radio itself beeps when a message arrives'**
   String get settings_buzzerSubtitle;
+
+  /// Settings row, page title and switch
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi'**
+  String get wifi_title;
+
+  /// No description provided for @wifi_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the radio to your network, so the app can reach it over TCP'**
+  String get wifi_subtitle;
+
+  /// No description provided for @wifi_info.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio joins this Wi-Fi network when it starts. New settings are used after a reboot. In the app, connect to the radio on the TCP tab with the address shown here.'**
+  String get wifi_info;
+
+  /// Shown on the Wi-Fi page while the app is connected over TCP
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re connected over TCP. If the radio can\'t join the network after the reboot, you can reach it only over Bluetooth or USB, if it has them.'**
+  String get wifi_overWifiWarning;
+
+  /// No description provided for @wifi_batteryInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi uses more battery. If the radio also has Bluetooth, both work at the same time.'**
+  String get wifi_batteryInfo;
+
+  /// Under the Wi-Fi switch: the radio is in a network; address is IP:port
+  ///
+  /// In en, this message translates to:
+  /// **'Connected as {address}'**
+  String wifi_connectedAs(String address);
+
+  /// No description provided for @wifi_notConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected to a network'**
+  String get wifi_notConnected;
+
+  /// No description provided for @wifi_network.
+  ///
+  /// In en, this message translates to:
+  /// **'Network name (SSID)'**
+  String get wifi_network;
+
+  /// Helper under the network name field when it was cleared
+  ///
+  /// In en, this message translates to:
+  /// **'The radio will forget the saved network'**
+  String get wifi_networkForget;
+
+  /// No description provided for @wifi_passwordNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty for a network without a password'**
+  String get wifi_passwordNew;
+
+  /// No description provided for @wifi_passwordKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to keep the saved password'**
+  String get wifi_passwordKeep;
+
+  /// Confirmation before saving Wi-Fi off while connected over it
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off the connection you\'re using?'**
+  String get wifi_turnOffTitle;
+
+  /// No description provided for @wifi_turnOffMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re connected to the radio over Wi-Fi. After the reboot you can reach it only over Bluetooth or USB, if it has them.'**
+  String get wifi_turnOffMessage;
+
+  /// No description provided for @wifi_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi settings saved. They are used after a reboot.'**
+  String get wifi_saved;
+
+  /// No description provided for @wifi_saveRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio rejected the Wi-Fi settings'**
+  String get wifi_saveRejected;
+
+  /// No description provided for @wifi_loadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read the Wi-Fi settings from the radio'**
+  String get wifi_loadFailed;
 }
 
 class _AppLocalizationsDelegate

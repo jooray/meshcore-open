@@ -10640,4 +10640,60 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get settings_buzzerSubtitle =>
       'Samo radio wydaje dźwięk, gdy przychodzi wiadomość';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle =>
+      'Połącz radio ze swoją siecią, aby aplikacja mogła się z nim łączyć przez TCP';
+
+  @override
+  String get wifi_info =>
+      'Radio łączy się z tą siecią Wi-Fi przy starcie. Nowe ustawienia działają po ponownym uruchomieniu. W aplikacji połącz się z radiem na karcie TCP, używając adresu, który tu zobaczysz.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'Masz połączenie przez TCP. Jeśli po ponownym uruchomieniu radio nie połączy się z siecią, dostaniesz się do niego tylko przez Bluetooth lub USB, jeśli je ma.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'Wi-Fi zużywa więcej baterii. Jeśli radio ma też Bluetooth, oba działają jednocześnie.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Połączone jako $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Brak połączenia z siecią';
+
+  @override
+  String get wifi_network => 'Nazwa sieci (SSID)';
+
+  @override
+  String get wifi_networkForget => 'Radio zapomni zapisaną sieć';
+
+  @override
+  String get wifi_passwordNew => 'Zostaw puste, jeśli sieć nie ma hasła';
+
+  @override
+  String get wifi_passwordKeep => 'Zostaw puste, aby zachować zapisane hasło';
+
+  @override
+  String get wifi_turnOffTitle => 'Wyłączyć połączenie, którego używasz?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'Masz połączenie z radiem przez Wi-Fi. Po ponownym uruchomieniu dostaniesz się do niego tylko przez Bluetooth lub USB, jeśli je ma.';
+
+  @override
+  String get wifi_saved =>
+      'Zapisano ustawienia Wi-Fi. Zadziałają po ponownym uruchomieniu.';
+
+  @override
+  String get wifi_saveRejected => 'Radio odrzuciło ustawienia Wi-Fi';
+
+  @override
+  String get wifi_loadFailed => 'Nie udało się odczytać ustawień Wi-Fi z radia';
 }

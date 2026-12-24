@@ -96,6 +96,18 @@ The PIN is never written to the Companion Debug Log, which marks such frames "se
 
 Open region management to add/fetch names and select a default flood scope. Channel chat can override it; clearing an override inherits the default. See [Regions](regions.md), including message labels and temporary reply-region choices.
 
+### Wi-Fi
+Shown only when the radio says that its firmware has Wi-Fi: companion firmware v1.18 or newer on ESP32 and Raspberry Pi Pico W boards built with it. The row appears once the radio has answered.
+
+The page sets the network the radio joins when it starts, so the app can reach it on the [TCP tab](scanner-and-connection.md#tcp-tab), on port 5000:
+- **Wi-Fi** switch, with the radio's current address in the network under it
+- **Network name (SSID)**: up to 32 bytes, exact upper and lower case. Clearing it makes the radio forget the network and its password
+- **Password**: up to 63 bytes, hidden until you tap the eye icon. The app never reads it back from the radio. Empty keeps the saved one while the network name is the same; with a new name, empty means a network without a password
+
+**Save** stores the settings, but the radio uses them only after a reboot; a **Reboot Device** row then appears on the page. Bluetooth and Wi-Fi don't exclude each other: a radio that has both answers on both. Over TCP, the page warns that wrong settings can leave the radio reachable only over Bluetooth or USB, and saving with Wi-Fi off asks first.
+
+The password is never written to the Companion Debug Log, which marks such frames "secret hidden", and the commands of this page are not added to the Companion CLI history.
+
 ### Radio stats
 Opens the radio statistics screen for the paired radio: noise floor, last RSSI, last SNR, and total TX/RX airtime. Only enabled when connected to a device that supports companion radio stats (firmware code 8+). See the [radio-statistics guide](radio-statistics.md).
 

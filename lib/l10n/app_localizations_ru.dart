@@ -10624,4 +10624,61 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get settings_buzzerSubtitle =>
       'Само радио подаёт сигнал, когда приходит сообщение';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle =>
+      'Подключите радио к своей сети, чтобы приложение связывалось с ним по TCP';
+
+  @override
+  String get wifi_info =>
+      'Радио подключается к этой сети Wi-Fi при запуске. Новые настройки действуют после перезагрузки. В приложении подключитесь к радио на вкладке TCP по адресу, показанному здесь.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'Вы подключены по TCP. Если после перезагрузки радио не сможет войти в сеть, связаться с ним можно будет только по Bluetooth или USB, если они есть.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'Wi-Fi расходует больше заряда. Если у радио есть и Bluetooth, они работают одновременно.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Подключено как $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Нет подключения к сети';
+
+  @override
+  String get wifi_network => 'Имя сети (SSID)';
+
+  @override
+  String get wifi_networkForget => 'Радио забудет сохранённую сеть';
+
+  @override
+  String get wifi_passwordNew => 'Оставьте пустым для сети без пароля';
+
+  @override
+  String get wifi_passwordKeep =>
+      'Оставьте пустым, чтобы сохранить прежний пароль';
+
+  @override
+  String get wifi_turnOffTitle => 'Отключить используемое подключение?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'Вы подключены к радио по Wi-Fi. После перезагрузки связаться с ним можно будет только по Bluetooth или USB, если они есть.';
+
+  @override
+  String get wifi_saved =>
+      'Настройки Wi-Fi сохранены. Они начнут действовать после перезагрузки.';
+
+  @override
+  String get wifi_saveRejected => 'Радио отклонило настройки Wi-Fi';
+
+  @override
+  String get wifi_loadFailed => 'Не удалось прочитать настройки Wi-Fi с радио';
 }
