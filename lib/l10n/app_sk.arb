@@ -4671,5 +4671,16 @@
   "shareChannel_communityNote": "Tento kanál patrí do komunity {community}. Kód sprístupní iba tento kanál. Ak chcete niekoho pozvať do celej komunity, zdieľajte jej QR kód v časti Spravovať komunity.",
   "channelPath_copyPath": "Kopírovať cestu",
   "channelPath_copyPathReversed": "Kopírovať obrátenú cestu",
-  "channelPath_pathCopied": "Cesta skopírovaná"
+  "channelPath_pathCopied": "Cesta skopírovaná",
+  "settings_rebootToApply": "Rádio použije uložené zmeny po reštarte",
+  "settings_blePinSubtitle": "PIN, ktorý telefón potrebuje na spárovanie s rádiom",
+  "blePin_info": "Nový PIN začne platiť po najbližšom reštarte rádia.",
+  "blePin_fixed": "Pevný PIN",
+  "blePin_fixedOnSubtitle": "Rádio si vždy vypýta tento PIN",
+  "blePin_fixedOffSubtitle": "Rádio s displejom ukáže po každom zapnutí nový PIN, ostatné používajú PIN z firmvéru, často 123456",
+  "blePin_field": "PIN",
+  "blePin_rule": "6 číslic, prvá nesmie byť 0",
+  "blePin_saved": "PIN uložený. Začne platiť po reštarte rádia.",
+  "blePin_pairingInfo": "Už spárované telefóny sa môžu pripájať ďalej. Ak párovanie po zmene zlyhá, odstráňte rádio v nastaveniach Bluetooth v telefóne a spárujte ho znova s novým PIN-om.",
+  "blePin_forgottenInfo": "Ak PIN zabudnete, rádio s displejom ho ukáže. Pri rádiu bez displeja potrebujete na nastavenie nového PIN-u USB kábel."
 }

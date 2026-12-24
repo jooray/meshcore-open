@@ -4510,5 +4510,16 @@
   "shareChannel_communityNote": "Dit kanaal hoort bij de community {community}. De code opent alleen dit kanaal. Wil je iemand uitnodigen voor de hele community, deel dan de QR-code via Communities beheren.",
   "channelPath_copyPath": "Pad kopiëren",
   "channelPath_copyPathReversed": "Omgekeerd pad kopiëren",
-  "channelPath_pathCopied": "Pad gekopieerd"
+  "channelPath_pathCopied": "Pad gekopieerd",
+  "settings_rebootToApply": "De radio gebruikt de opgeslagen wijzigingen na een herstart",
+  "settings_blePinSubtitle": "De pincode die een telefoon nodig heeft om met de radio te koppelen",
+  "blePin_info": "De radio gebruikt een nieuwe pincode na de volgende herstart.",
+  "blePin_fixed": "Vaste pincode",
+  "blePin_fixedOnSubtitle": "De radio vraagt altijd om deze pincode",
+  "blePin_fixedOffSubtitle": "Een radio met scherm toont na elke start een nieuwe pincode, andere gebruiken de pincode uit de firmware, vaak 123456",
+  "blePin_field": "Pincode",
+  "blePin_rule": "6 cijfers, het eerste mag geen 0 zijn",
+  "blePin_saved": "Pincode opgeslagen. Start de radio opnieuw op om hem te gebruiken.",
+  "blePin_pairingInfo": "Telefoons die al gekoppeld zijn, kunnen verbinding blijven maken. Als koppelen na de wijziging mislukt, verwijder de radio dan in de Bluetooth-instellingen van de telefoon en koppel opnieuw met de nieuwe pincode.",
+  "blePin_forgottenInfo": "Als je de pincode vergeet, toont een radio met scherm hem. Voor een radio zonder scherm heb je een USB-kabel nodig om een nieuwe in te stellen."
 }

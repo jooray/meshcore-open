@@ -4710,5 +4710,16 @@
   "shareChannel_communityNote": "Ez a csatorna a(z) {community} közösséghez tartozik. A kód csak ezt a csatornát nyitja meg. Ha valakit a teljes közösségbe szeretne meghívni, ossza meg annak QR-kódját a Közösségek kezelése menüből.",
   "channelPath_copyPath": "Útvonal másolása",
   "channelPath_copyPathReversed": "Fordított útvonal másolása",
-  "channelPath_pathCopied": "Útvonal másolva"
+  "channelPath_pathCopied": "Útvonal másolva",
+  "settings_rebootToApply": "A rádió újraindítás után használja a mentett módosításokat",
+  "settings_blePinSubtitle": "A PIN, amely a telefonnak a rádióval való párosításhoz kell",
+  "blePin_info": "A rádió a következő újraindítás után használja az új PIN-t.",
+  "blePin_fixed": "Rögzített PIN",
+  "blePin_fixedOnSubtitle": "A rádió mindig ezt a PIN-t kéri",
+  "blePin_fixedOffSubtitle": "A kijelzős rádió minden indításkor új PIN-t mutat, a többi a firmware PIN-jét használja, ami gyakran 123456",
+  "blePin_field": "PIN",
+  "blePin_rule": "6 számjegy, az első nem lehet 0",
+  "blePin_saved": "PIN mentve. A használatához indítsa újra a rádiót.",
+  "blePin_pairingInfo": "A már párosított telefonok továbbra is csatlakozhatnak. Ha a módosítás után a párosítás nem sikerül, távolítsa el a rádiót a telefon Bluetooth-beállításaiban, és párosítsa újra az új PIN-nel.",
+  "blePin_forgottenInfo": "Ha elfelejti a PIN-t, a kijelzős rádió megmutatja. Kijelző nélküli rádiónál USB-kábel kell az új beállításához."
 }

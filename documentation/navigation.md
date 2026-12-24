@@ -72,6 +72,7 @@ Settings (push from any main screen)
   │     ├─ [Battery tile, Telemetry row] → push → TelemetryScreen
   │     ├─ [Noise Floor tile, Radio Stats row] → push → CompanionRadioStatsScreen
   │     ├─ [Contacts / Channels tile] → replace stack → ContactsScreen / ChannelsScreen
+  │     ├─ [Bluetooth PIN row] → push → BluetoothPinScreen
   │     ├─ [Radio Settings row] → push → RadioSettingsScreen
   │     ├─ [Privacy Settings row] → push → PrivacySettingsScreen
   │     └─ [View as Text] → push → device info text page

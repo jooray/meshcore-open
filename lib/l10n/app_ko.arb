@@ -4981,5 +4981,16 @@
   "shareChannel_communityNote": "이 채널은 {community} 커뮤니티에 속합니다. 이 코드로는 이 채널만 열 수 있습니다. 커뮤니티 전체에 초대하려면 '커뮤니티 관리'에서 QR 코드를 공유하세요.",
   "channelPath_copyPath": "경로 복사",
   "channelPath_copyPathReversed": "역방향 경로 복사",
-  "channelPath_pathCopied": "경로가 복사되었습니다"
+  "channelPath_pathCopied": "경로가 복사되었습니다",
+  "settings_rebootToApply": "저장한 변경 사항은 라디오를 재부팅한 후 적용됩니다",
+  "settings_blePinSubtitle": "휴대전화를 라디오와 페어링할 때 필요한 PIN",
+  "blePin_info": "새 PIN은 라디오를 다음에 재부팅한 후 적용됩니다.",
+  "blePin_fixed": "고정 PIN",
+  "blePin_fixedOnSubtitle": "라디오가 항상 이 PIN을 요구합니다",
+  "blePin_fixedOffSubtitle": "화면이 있는 라디오는 시작할 때마다 새 PIN을 표시하고, 나머지는 펌웨어의 PIN(보통 123456)을 사용합니다",
+  "blePin_field": "PIN",
+  "blePin_rule": "숫자 6자리, 첫 자리는 0일 수 없습니다",
+  "blePin_saved": "PIN을 저장했습니다. 사용하려면 라디오를 재부팅하세요.",
+  "blePin_pairingInfo": "이미 페어링된 휴대전화는 계속 연결할 수 있습니다. 변경 후 페어링에 실패하면 휴대전화의 블루투스 설정에서 라디오를 삭제하고 새 PIN으로 다시 페어링하세요.",
+  "blePin_forgottenInfo": "PIN을 잊어버린 경우 화면이 있는 라디오는 PIN을 표시합니다. 화면이 없는 라디오에 새 PIN을 설정하려면 USB 케이블이 필요합니다."
 }
