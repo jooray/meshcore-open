@@ -4694,5 +4694,22 @@
   "channels_gameNoticesDefault": "Zgodnie z ustawieniem aplikacji",
   "chess_moveConfirmTitle": "Zagrać ten ruch?",
   "chess_moveConfirmBody": "Na pewno chcesz zagrać {move}?",
-  "chess_moveConfirmPlay": "Zagraj"
+  "chess_moveConfirmPlay": "Zagraj",
+  "settings_rebootToApply": "Radio użyje zapisanych zmian po restarcie",
+  "wifi_title": "Wi-Fi",
+  "wifi_subtitle": "Połącz radio ze swoją siecią, aby aplikacja mogła się z nim łączyć przez TCP",
+  "wifi_info": "Radio łączy się z tą siecią Wi-Fi przy starcie. Nowe ustawienia działają po ponownym uruchomieniu. W aplikacji połącz się z radiem na karcie TCP, używając adresu, który tu zobaczysz.",
+  "wifi_overWifiWarning": "Masz połączenie przez TCP. Jeśli po ponownym uruchomieniu radio nie połączy się z siecią, dostaniesz się do niego tylko przez Bluetooth lub USB, jeśli je ma.",
+  "wifi_batteryInfo": "Wi-Fi zużywa więcej baterii. Jeśli radio ma też Bluetooth, oba działają jednocześnie.",
+  "wifi_connectedAs": "Połączone jako {address}",
+  "wifi_notConnected": "Brak połączenia z siecią",
+  "wifi_network": "Nazwa sieci (SSID)",
+  "wifi_networkForget": "Radio zapomni zapisaną sieć",
+  "wifi_passwordNew": "Zostaw puste, jeśli sieć nie ma hasła",
+  "wifi_passwordKeep": "Zostaw puste, aby zachować zapisane hasło",
+  "wifi_turnOffTitle": "Wyłączyć połączenie, którego używasz?",
+  "wifi_turnOffMessage": "Masz połączenie z radiem przez Wi-Fi. Po ponownym uruchomieniu dostaniesz się do niego tylko przez Bluetooth lub USB, jeśli je ma.",
+  "wifi_saved": "Zapisano ustawienia Wi-Fi. Zadziałają po ponownym uruchomieniu.",
+  "wifi_saveRejected": "Radio odrzuciło ustawienia Wi-Fi",
+  "wifi_loadFailed": "Nie udało się odczytać ustawień Wi-Fi z radia"
 }

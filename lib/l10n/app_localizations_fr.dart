@@ -10042,4 +10042,67 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_rebootToApply =>
+      'La radio applique les modifications enregistrées après un redémarrage';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle =>
+      'Connecter la radio à votre réseau pour que l\'application la joigne en TCP';
+
+  @override
+  String get wifi_info =>
+      'La radio rejoint ce réseau Wi-Fi à son démarrage. Les nouveaux réglages s\'appliquent après un redémarrage. Dans l\'application, connectez-vous à la radio dans l\'onglet TCP avec l\'adresse affichée ici.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'Vous êtes connecté en TCP. Si la radio ne parvient pas à rejoindre le réseau après le redémarrage, vous ne pourrez la joindre que par Bluetooth ou USB, si elle en dispose.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'Le Wi-Fi consomme plus de batterie. Si la radio a aussi le Bluetooth, les deux fonctionnent en même temps.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Connectée : $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Non connectée à un réseau';
+
+  @override
+  String get wifi_network => 'Nom du réseau (SSID)';
+
+  @override
+  String get wifi_networkForget => 'La radio oubliera le réseau enregistré';
+
+  @override
+  String get wifi_passwordNew =>
+      'Laissez vide pour un réseau sans mot de passe';
+
+  @override
+  String get wifi_passwordKeep =>
+      'Laissez vide pour garder le mot de passe enregistré';
+
+  @override
+  String get wifi_turnOffTitle => 'Couper la connexion que vous utilisez ?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'Vous êtes connecté à la radio en Wi-Fi. Après le redémarrage, vous ne pourrez la joindre que par Bluetooth ou USB, si elle en dispose.';
+
+  @override
+  String get wifi_saved =>
+      'Réglages Wi-Fi enregistrés. Ils s\'appliquent après un redémarrage.';
+
+  @override
+  String get wifi_saveRejected => 'La radio a refusé les réglages Wi-Fi';
+
+  @override
+  String get wifi_loadFailed =>
+      'Impossible de lire les réglages Wi-Fi de la radio';
 }

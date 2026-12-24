@@ -9993,4 +9993,66 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_rebootToApply =>
+      'A rádió újraindítás után használja a mentett módosításokat';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle =>
+      'Csatlakoztassa a rádiót a hálózatához, hogy az alkalmazás TCP-n elérje';
+
+  @override
+  String get wifi_info =>
+      'A rádió induláskor csatlakozik ehhez a Wi-Fi-hálózathoz. Az új beállítások újraindítás után érvényesek. Az alkalmazásban a TCP lapon csatlakozhat a rádióhoz az itt látható címmel.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'TCP-n csatlakozik. Ha a rádió az újraindítás után nem tud csatlakozni a hálózathoz, csak Bluetoothon vagy USB-n érheti el, ha van benne.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'A Wi-Fi jobban meríti az akkumulátort. Ha a rádióban Bluetooth is van, a kettő egyszerre működik.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Csatlakozva: $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Nem csatlakozik hálózathoz';
+
+  @override
+  String get wifi_network => 'Hálózat neve (SSID)';
+
+  @override
+  String get wifi_networkForget => 'A rádió elfelejti a mentett hálózatot';
+
+  @override
+  String get wifi_passwordNew => 'Jelszó nélküli hálózatnál hagyja üresen';
+
+  @override
+  String get wifi_passwordKeep =>
+      'Hagyja üresen a mentett jelszó megtartásához';
+
+  @override
+  String get wifi_turnOffTitle => 'Kikapcsolja a használt kapcsolatot?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'Wi-Fi-n csatlakozik a rádióhoz. Az újraindítás után csak Bluetoothon vagy USB-n érheti el, ha van benne.';
+
+  @override
+  String get wifi_saved =>
+      'A Wi-Fi-beállítások mentve. Újraindítás után érvényesek.';
+
+  @override
+  String get wifi_saveRejected => 'A rádió elutasította a Wi-Fi-beállításokat';
+
+  @override
+  String get wifi_loadFailed =>
+      'Nem sikerült beolvasni a Wi-Fi-beállításokat a rádióról';
 }

@@ -9602,4 +9602,61 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_rebootToApply => '저장한 변경 사항은 라디오를 재부팅한 후 적용됩니다';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle => '앱이 TCP로 연결할 수 있도록 라디오를 네트워크에 연결합니다';
+
+  @override
+  String get wifi_info =>
+      '라디오는 시작할 때 이 Wi-Fi 네트워크에 연결합니다. 새 설정은 재부팅 후 적용됩니다. 앱의 TCP 탭에서 여기에 표시된 주소로 라디오에 연결하세요.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'TCP로 연결되어 있습니다. 재부팅 후 라디오가 네트워크에 연결하지 못하면 블루투스나 USB가 있는 경우에만 그것으로 연결할 수 있습니다.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'Wi-Fi는 배터리를 더 많이 사용합니다. 라디오에 블루투스도 있으면 둘을 동시에 사용할 수 있습니다.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return '연결됨: $address';
+  }
+
+  @override
+  String get wifi_notConnected => '네트워크에 연결되지 않음';
+
+  @override
+  String get wifi_network => '네트워크 이름(SSID)';
+
+  @override
+  String get wifi_networkForget => '라디오가 저장된 네트워크를 지웁니다';
+
+  @override
+  String get wifi_passwordNew => '비밀번호가 없는 네트워크는 비워 두세요';
+
+  @override
+  String get wifi_passwordKeep => '저장된 비밀번호를 유지하려면 비워 두세요';
+
+  @override
+  String get wifi_turnOffTitle => '사용 중인 연결을 끌까요?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'Wi-Fi로 라디오에 연결되어 있습니다. 재부팅 후에는 블루투스나 USB가 있는 경우에만 그것으로 연결할 수 있습니다.';
+
+  @override
+  String get wifi_saved => 'Wi-Fi 설정을 저장했습니다. 재부팅 후 적용됩니다.';
+
+  @override
+  String get wifi_saveRejected => '라디오가 Wi-Fi 설정을 거부했습니다';
+
+  @override
+  String get wifi_loadFailed => '라디오에서 Wi-Fi 설정을 읽지 못했습니다';
 }

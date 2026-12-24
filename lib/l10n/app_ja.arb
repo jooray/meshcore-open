@@ -4795,5 +4795,22 @@
   "channels_gameNoticesDefault": "アプリの初期設定に従う",
   "chess_moveConfirmTitle": "この手を指しますか？",
   "chess_moveConfirmBody": "{move} を指してよろしいですか？",
-  "chess_moveConfirmPlay": "指す"
+  "chess_moveConfirmPlay": "指す",
+  "settings_rebootToApply": "保存した変更は、ラジオの再起動後に反映されます",
+  "wifi_title": "Wi-Fi",
+  "wifi_subtitle": "ラジオをネットワークに接続し、アプリから TCP で使えるようにします",
+  "wifi_info": "ラジオは起動時にこの Wi-Fi ネットワークに接続します。新しい設定は再起動後に有効になります。アプリの TCP タブで、ここに表示されるアドレスを使って接続してください。",
+  "wifi_overWifiWarning": "TCP で接続しています。再起動後にラジオがネットワークに接続できない場合は、Bluetooth か USB（搭載機種のみ）でしか接続できなくなります。",
+  "wifi_batteryInfo": "Wi-Fi はバッテリーを多く消費します。Bluetooth も搭載している場合は、両方を同時に使えます。",
+  "wifi_connectedAs": "接続中: {address}",
+  "wifi_notConnected": "ネットワークに接続していません",
+  "wifi_network": "ネットワーク名（SSID）",
+  "wifi_networkForget": "保存されたネットワークをラジオから削除します",
+  "wifi_passwordNew": "パスワードのないネットワークでは空欄にしてください",
+  "wifi_passwordKeep": "保存済みのパスワードを使う場合は空欄にしてください",
+  "wifi_turnOffTitle": "使用中の接続をオフにしますか？",
+  "wifi_turnOffMessage": "Wi-Fi でラジオに接続しています。再起動後は Bluetooth か USB（搭載機種のみ）でしか接続できなくなります。",
+  "wifi_saved": "Wi-Fi 設定を保存しました。再起動後に有効になります。",
+  "wifi_saveRejected": "ラジオが Wi-Fi 設定を拒否しました",
+  "wifi_loadFailed": "ラジオから Wi-Fi 設定を読み取れませんでした"
 }

@@ -4485,5 +4485,22 @@
   "channels_gameNoticesDefault": "Conforme o ajuste do aplicativo",
   "chess_moveConfirmTitle": "Jogar este lance?",
   "chess_moveConfirmBody": "Tem certeza de que quer jogar {move}?",
-  "chess_moveConfirmPlay": "Jogar"
+  "chess_moveConfirmPlay": "Jogar",
+  "settings_rebootToApply": "O rádio usa as alterações salvas depois de reiniciar",
+  "wifi_title": "Wi-Fi",
+  "wifi_subtitle": "Conecte o rádio à sua rede para o app acessá-lo por TCP",
+  "wifi_info": "O rádio entra nesta rede Wi-Fi ao ligar. As novas configurações valem após reiniciar. No app, conecte-se ao rádio na aba TCP com o endereço mostrado aqui.",
+  "wifi_overWifiWarning": "Você está conectado por TCP. Se o rádio não conseguir entrar na rede após reiniciar, só será possível acessá-lo por Bluetooth ou USB, se ele tiver.",
+  "wifi_batteryInfo": "O Wi-Fi gasta mais bateria. Se o rádio também tiver Bluetooth, os dois funcionam ao mesmo tempo.",
+  "wifi_connectedAs": "Conectado como {address}",
+  "wifi_notConnected": "Não conectado a uma rede",
+  "wifi_network": "Nome da rede (SSID)",
+  "wifi_networkForget": "O rádio vai esquecer a rede salva",
+  "wifi_passwordNew": "Deixe vazio para uma rede sem senha",
+  "wifi_passwordKeep": "Deixe vazio para manter a senha salva",
+  "wifi_turnOffTitle": "Desativar a conexão que você está usando?",
+  "wifi_turnOffMessage": "Você está conectado ao rádio por Wi-Fi. Após reiniciar, só será possível acessá-lo por Bluetooth ou USB, se ele tiver.",
+  "wifi_saved": "Configurações de Wi-Fi salvas. Elas valem após reiniciar.",
+  "wifi_saveRejected": "O rádio recusou as configurações de Wi-Fi",
+  "wifi_loadFailed": "Não foi possível ler as configurações de Wi-Fi do rádio"
 }

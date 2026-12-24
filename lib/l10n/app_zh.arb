@@ -4490,5 +4490,22 @@
   "channels_gameNoticesDefault": "使用应用默认设置",
   "chess_moveConfirmTitle": "走这一步？",
   "chess_moveConfirmBody": "确定要走 {move} 吗？",
-  "chess_moveConfirmPlay": "走棋"
+  "chess_moveConfirmPlay": "走棋",
+  "settings_rebootToApply": "无线电重启后才会使用已保存的更改",
+  "wifi_title": "Wi-Fi",
+  "wifi_subtitle": "将无线电连接到您的网络，以便应用通过 TCP 访问它",
+  "wifi_info": "无线电在启动时加入此 Wi-Fi 网络。新设置在重启后生效。然后在应用的 TCP 标签页中使用此处显示的地址连接无线电。",
+  "wifi_overWifiWarning": "您正通过 TCP 连接。如果重启后无线电无法加入网络，则只能通过蓝牙或 USB（如果有）访问它。",
+  "wifi_batteryInfo": "Wi-Fi 会消耗更多电量。如果无线电也有蓝牙，两者可以同时使用。",
+  "wifi_connectedAs": "已连接：{address}",
+  "wifi_notConnected": "未连接到网络",
+  "wifi_network": "网络名称 (SSID)",
+  "wifi_networkForget": "无线电将忘记已保存的网络",
+  "wifi_passwordNew": "如果网络没有密码，请留空",
+  "wifi_passwordKeep": "留空以保留已保存的密码",
+  "wifi_turnOffTitle": "要关闭您正在使用的连接吗？",
+  "wifi_turnOffMessage": "您正通过 Wi-Fi 连接到无线电。重启后，只能通过蓝牙或 USB（如果有）访问它。",
+  "wifi_saved": "Wi-Fi 设置已保存，将在重启后生效。",
+  "wifi_saveRejected": "无线电拒绝了 Wi-Fi 设置",
+  "wifi_loadFailed": "无法从无线电读取 Wi-Fi 设置"
 }

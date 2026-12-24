@@ -4480,5 +4480,22 @@
   "channels_gameNoticesDefault": "Enligt appens inställning",
   "chess_moveConfirmTitle": "Spela detta drag?",
   "chess_moveConfirmBody": "Är du säker på att du vill spela {move}?",
-  "chess_moveConfirmPlay": "Spela draget"
+  "chess_moveConfirmPlay": "Spela draget",
+  "settings_rebootToApply": "Radion använder de sparade ändringarna efter en omstart",
+  "wifi_title": "Wi-Fi",
+  "wifi_subtitle": "Anslut radion till ditt nätverk så att appen når den via TCP",
+  "wifi_info": "Radion ansluter till det här Wi-Fi-nätverket när den startar. Nya inställningar gäller efter en omstart. Anslut sedan till radion på fliken TCP i appen med adressen som visas här.",
+  "wifi_overWifiWarning": "Du är ansluten via TCP. Om radion inte kommer in på nätverket efter omstarten når du den bara via Bluetooth eller USB, om den har det.",
+  "wifi_batteryInfo": "Wi-Fi drar mer batteri. Om radion också har Bluetooth fungerar båda samtidigt.",
+  "wifi_connectedAs": "Ansluten som {address}",
+  "wifi_notConnected": "Inte ansluten till något nätverk",
+  "wifi_network": "Nätverksnamn (SSID)",
+  "wifi_networkForget": "Radion glömmer det sparade nätverket",
+  "wifi_passwordNew": "Lämna tomt för ett nätverk utan lösenord",
+  "wifi_passwordKeep": "Lämna tomt för att behålla det sparade lösenordet",
+  "wifi_turnOffTitle": "Stänga av anslutningen du använder?",
+  "wifi_turnOffMessage": "Du är ansluten till radion via Wi-Fi. Efter omstarten når du den bara via Bluetooth eller USB, om den har det.",
+  "wifi_saved": "Wi-Fi-inställningarna är sparade. De gäller efter en omstart.",
+  "wifi_saveRejected": "Radion avvisade Wi-Fi-inställningarna",
+  "wifi_loadFailed": "Det gick inte att läsa Wi-Fi-inställningarna från radion"
 }

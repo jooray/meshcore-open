@@ -4324,5 +4324,22 @@
   "channels_gameNoticesDefault": "Volgens de app-instelling",
   "chess_moveConfirmTitle": "Deze zet spelen?",
   "chess_moveConfirmBody": "Weet je zeker dat je {move} wilt spelen?",
-  "chess_moveConfirmPlay": "Zet spelen"
+  "chess_moveConfirmPlay": "Zet spelen",
+  "settings_rebootToApply": "De radio gebruikt de opgeslagen wijzigingen na een herstart",
+  "wifi_title": "Wifi",
+  "wifi_subtitle": "Verbind de radio met je netwerk, zodat de app hem via TCP kan bereiken",
+  "wifi_info": "De radio maakt bij het opstarten verbinding met dit wifi-netwerk. Nieuwe instellingen gelden na een herstart. Verbind in de app op het tabblad TCP met het adres dat hier staat.",
+  "wifi_overWifiWarning": "Je bent via TCP verbonden. Als de radio na de herstart niet op het netwerk komt, kun je hem alleen nog via Bluetooth of USB bereiken, als hij dat heeft.",
+  "wifi_batteryInfo": "Wifi verbruikt meer batterij. Heeft de radio ook Bluetooth, dan werken beide tegelijk.",
+  "wifi_connectedAs": "Verbonden als {address}",
+  "wifi_notConnected": "Niet verbonden met een netwerk",
+  "wifi_network": "Netwerknaam (SSID)",
+  "wifi_networkForget": "De radio vergeet het opgeslagen netwerk",
+  "wifi_passwordNew": "Laat leeg voor een netwerk zonder wachtwoord",
+  "wifi_passwordKeep": "Laat leeg om het opgeslagen wachtwoord te houden",
+  "wifi_turnOffTitle": "De verbinding die je gebruikt uitschakelen?",
+  "wifi_turnOffMessage": "Je bent via wifi met de radio verbonden. Na de herstart kun je hem alleen nog via Bluetooth of USB bereiken, als hij dat heeft.",
+  "wifi_saved": "Wifi-instellingen opgeslagen. Ze gelden na een herstart.",
+  "wifi_saveRejected": "De radio heeft de wifi-instellingen geweigerd",
+  "wifi_loadFailed": "De wifi-instellingen konden niet van de radio worden gelezen"
 }

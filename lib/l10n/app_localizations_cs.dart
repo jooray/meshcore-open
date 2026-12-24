@@ -10014,4 +10014,65 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_rebootToApply =>
+      'Rádio použije uložené změny po restartu';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle =>
+      'Připojte rádio do své sítě, aby se k němu aplikace dostala přes TCP';
+
+  @override
+  String get wifi_info =>
+      'Rádio se do této sítě Wi-Fi připojí při startu. Nová nastavení začnou platit po restartu. V aplikaci se pak k rádiu připojíte na kartě TCP pomocí adresy, kterou tu uvidíte.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'Jste připojeni přes TCP. Pokud se rádio po restartu nedokáže připojit do sítě, dostanete se k němu jen přes Bluetooth nebo USB, pokud je má.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'Wi-Fi víc vybíjí baterii. Pokud má rádio i Bluetooth, fungují obě najednou.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Připojeno jako $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Nepřipojeno k síti';
+
+  @override
+  String get wifi_network => 'Název sítě (SSID)';
+
+  @override
+  String get wifi_networkForget => 'Rádio uloženou síť zapomene';
+
+  @override
+  String get wifi_passwordNew => 'U sítě bez hesla nechte prázdné';
+
+  @override
+  String get wifi_passwordKeep =>
+      'Pokud chcete ponechat uložené heslo, nechte prázdné';
+
+  @override
+  String get wifi_turnOffTitle => 'Vypnout připojení, které používáte?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'K rádiu jste připojeni přes Wi-Fi. Po restartu se k němu dostanete jen přes Bluetooth nebo USB, pokud je má.';
+
+  @override
+  String get wifi_saved =>
+      'Nastavení Wi-Fi je uloženo. Začne platit po restartu.';
+
+  @override
+  String get wifi_saveRejected => 'Rádio odmítlo nastavení Wi-Fi';
+
+  @override
+  String get wifi_loadFailed => 'Nastavení Wi-Fi se nepodařilo načíst z rádia';
 }

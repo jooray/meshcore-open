@@ -10021,4 +10021,66 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_rebootToApply =>
+      'Rádio použije uložené zmeny po reštarte';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle =>
+      'Pripojte rádio do svojej siete, aby sa k nemu aplikácia dostala cez TCP';
+
+  @override
+  String get wifi_info =>
+      'Rádio sa do tejto siete Wi-Fi pripojí pri štarte. Nové nastavenia začnú platiť po reštarte. V aplikácii sa potom k rádiu pripojíte na karte TCP pomocou adresy, ktorú tu uvidíte.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'Ste pripojení cez TCP. Ak sa rádio po reštarte nedokáže pripojiť do siete, dostanete sa k nemu iba cez Bluetooth alebo USB, ak ich má.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'Wi-Fi viac vybíja batériu. Ak má rádio aj Bluetooth, fungujú oboje naraz.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Pripojené ako $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Nepripojené k sieti';
+
+  @override
+  String get wifi_network => 'Názov siete (SSID)';
+
+  @override
+  String get wifi_networkForget => 'Rádio uloženú sieť zabudne';
+
+  @override
+  String get wifi_passwordNew => 'Pri sieti bez hesla nechajte prázdne';
+
+  @override
+  String get wifi_passwordKeep =>
+      'Ak chcete ponechať uložené heslo, nechajte prázdne';
+
+  @override
+  String get wifi_turnOffTitle => 'Vypnúť pripojenie, ktoré používate?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'K rádiu ste pripojení cez Wi-Fi. Po reštarte sa k nemu dostanete iba cez Bluetooth alebo USB, ak ich má.';
+
+  @override
+  String get wifi_saved =>
+      'Nastavenia Wi-Fi sú uložené. Začnú platiť po reštarte.';
+
+  @override
+  String get wifi_saveRejected => 'Rádio odmietlo nastavenia Wi-Fi';
+
+  @override
+  String get wifi_loadFailed =>
+      'Nastavenia Wi-Fi sa nepodarilo načítať z rádia';
 }

@@ -10003,6 +10003,67 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String get settings_rebootToApply =>
+      'O rádio usa as alterações salvas depois de reiniciar';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle =>
+      'Conecte o rádio à sua rede para o app acessá-lo por TCP';
+
+  @override
+  String get wifi_info =>
+      'O rádio entra nesta rede Wi-Fi ao ligar. As novas configurações valem após reiniciar. No app, conecte-se ao rádio na aba TCP com o endereço mostrado aqui.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'Você está conectado por TCP. Se o rádio não conseguir entrar na rede após reiniciar, só será possível acessá-lo por Bluetooth ou USB, se ele tiver.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'O Wi-Fi gasta mais bateria. Se o rádio também tiver Bluetooth, os dois funcionam ao mesmo tempo.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Conectado como $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Não conectado a uma rede';
+
+  @override
+  String get wifi_network => 'Nome da rede (SSID)';
+
+  @override
+  String get wifi_networkForget => 'O rádio vai esquecer a rede salva';
+
+  @override
+  String get wifi_passwordNew => 'Deixe vazio para uma rede sem senha';
+
+  @override
+  String get wifi_passwordKeep => 'Deixe vazio para manter a senha salva';
+
+  @override
+  String get wifi_turnOffTitle => 'Desativar a conexão que você está usando?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'Você está conectado ao rádio por Wi-Fi. Após reiniciar, só será possível acessá-lo por Bluetooth ou USB, se ele tiver.';
+
+  @override
+  String get wifi_saved =>
+      'Configurações de Wi-Fi salvas. Elas valem após reiniciar.';
+
+  @override
+  String get wifi_saveRejected => 'O rádio recusou as configurações de Wi-Fi';
+
+  @override
+  String get wifi_loadFailed =>
+      'Não foi possível ler as configurações de Wi-Fi do rádio';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -19840,4 +19901,66 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get chess_moveConfirmPlay => 'Jogar';
+
+  @override
+  String get settings_rebootToApply =>
+      'O rádio usa as alterações guardadas depois de reiniciar';
+
+  @override
+  String get wifi_title => 'Wi-Fi';
+
+  @override
+  String get wifi_subtitle =>
+      'Ligue o rádio à sua rede para a aplicação o alcançar por TCP';
+
+  @override
+  String get wifi_info =>
+      'O rádio liga-se a esta rede Wi-Fi ao arrancar. As novas definições aplicam-se após reiniciar. Na aplicação, ligue-se ao rádio no separador TCP com o endereço mostrado aqui.';
+
+  @override
+  String get wifi_overWifiWarning =>
+      'Está ligado por TCP. Se o rádio não conseguir entrar na rede após reiniciar, só o poderá alcançar por Bluetooth ou USB, se os tiver.';
+
+  @override
+  String get wifi_batteryInfo =>
+      'O Wi-Fi gasta mais bateria. Se o rádio também tiver Bluetooth, ambos funcionam ao mesmo tempo.';
+
+  @override
+  String wifi_connectedAs(String address) {
+    return 'Ligado como $address';
+  }
+
+  @override
+  String get wifi_notConnected => 'Não ligado a uma rede';
+
+  @override
+  String get wifi_network => 'Nome da rede (SSID)';
+
+  @override
+  String get wifi_networkForget => 'O rádio vai esquecer a rede guardada';
+
+  @override
+  String get wifi_passwordNew => 'Deixe vazio para uma rede sem palavra-passe';
+
+  @override
+  String get wifi_passwordKeep =>
+      'Deixe vazio para manter a palavra-passe guardada';
+
+  @override
+  String get wifi_turnOffTitle => 'Desligar a ligação que está a usar?';
+
+  @override
+  String get wifi_turnOffMessage =>
+      'Está ligado ao rádio por Wi-Fi. Após reiniciar, só o poderá alcançar por Bluetooth ou USB, se os tiver.';
+
+  @override
+  String get wifi_saved =>
+      'Definições de Wi-Fi guardadas. Aplicam-se após reiniciar.';
+
+  @override
+  String get wifi_saveRejected => 'O rádio recusou as definições de Wi-Fi';
+
+  @override
+  String get wifi_loadFailed =>
+      'Não foi possível ler as definições de Wi-Fi do rádio';
 }

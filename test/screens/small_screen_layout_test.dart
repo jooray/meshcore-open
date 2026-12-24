@@ -67,6 +67,7 @@ import 'package:meshcore_open/screens/scanner_screen.dart';
 import 'package:meshcore_open/screens/settings_screen.dart';
 import 'package:meshcore_open/screens/share_contact_screen.dart';
 import 'package:meshcore_open/screens/tcp_screen.dart';
+import 'package:meshcore_open/screens/wifi_settings_screen.dart';
 import 'package:meshcore_open/screens/telemetry_screen.dart';
 import 'package:meshcore_open/screens/usb_screen.dart';
 import 'package:meshcore_open/services/app_debug_log_service.dart';
@@ -377,6 +378,7 @@ final Map<String, _ScreenBuilder> _screens = {
       const LocationPickerScreen(initial: LatLng(45.515232, -122.678385)),
   'ContactSettings': (_) => const ContactSettingsScreen(),
   'PrivacySettings': (_) => const PrivacySettingsScreen(),
+  'WifiSettings': (_) => const WifiSettingsScreen(),
   'MessageFilter': (_) => const MessageFilterSettingsScreen(),
   'MessageFilterRules': (_) => const MessageFilterRulesScreen(),
   'MessageFilterRules selection': (_) => const MessageFilterRulesScreen(),
@@ -507,6 +509,7 @@ void main() {
             'LocationSettings',
             'ContactSettings',
             'PrivacySettings',
+            'WifiSettings',
             'BackupCreate',
             'BackupRestore',
           }.contains(entry.key))
