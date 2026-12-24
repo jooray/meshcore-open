@@ -4958,5 +4958,11 @@
   "contacts_removeSelectedIncomplete": "{total} 件中 {done} 件を削除しました。残りはラジオが確認しませんでした。",
   "contacts_exported": "連絡先 {count} 件を {path} にエクスポートしました",
   "contacts_exportFailed": "連絡先をエクスポートできませんでした: {error}",
-  "listFilter_fewestHops": "ホップ数が少ない順"
+  "listFilter_fewestHops": "ホップ数が少ない順",
+  "advertPath_title": "最後のアドバートの経路",
+  "advertPath_details": "アドバートの詳細",
+  "advertPath_direct": "リピータを介さず直接受信しました。",
+  "advertPath_notFound": "記録された経路がありません",
+  "advertPath_notFoundHint": "ラジオが覚えているのは最近アドバートを受信したノードだけで、再起動すると消えます。このノードが次にアドバートを送信した後に、もう一度お試しください。",
+  "advertPath_failed": "ラジオが応答しませんでした。もう一度お試しください。"
 }

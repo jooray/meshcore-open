@@ -4643,5 +4643,11 @@
   "contacts_removeSelectedIncomplete": "{done} av {total} togs bort. Radion bekräftade inte resten.",
   "contacts_exported": "{count, plural, =1{1 kontakt} other{{count} kontakter}} exporterades till {path}",
   "contacts_exportFailed": "Det gick inte att exportera kontakter: {error}",
-  "listFilter_fewestHops": "Färst hopp"
+  "listFilter_fewestHops": "Färst hopp",
+  "advertPath_title": "Senaste annonsens väg",
+  "advertPath_details": "Annonsdetaljer",
+  "advertPath_direct": "Hördes direkt, utan repeater emellan.",
+  "advertPath_notFound": "Ingen väg registrerad",
+  "advertPath_notFoundHint": "Radion minns bara de noder vars annonser den hörde senast och glömmer dem vid omstart. Försök igen när noden har skickat en ny annons.",
+  "advertPath_failed": "Radion svarade inte. Försök igen."
 }

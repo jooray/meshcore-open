@@ -4586,5 +4586,11 @@
   "contacts_removeSelectedIncomplete": "Премахнати: {done} от {total}. Радиото не потвърди останалите.",
   "contacts_exported": "Експортирани контакти: {count}. Файл: {path}",
   "contacts_exportFailed": "Неуспешно експортиране на контакти: {error}",
-  "listFilter_fewestHops": "Най-малко скокове"
+  "listFilter_fewestHops": "Най-малко скокове",
+  "advertPath_title": "Път на последната обява",
+  "advertPath_details": "Данни за обявата",
+  "advertPath_direct": "Чута директно, без повторител по пътя.",
+  "advertPath_notFound": "Няма записан път",
+  "advertPath_notFoundHint": "Радиото помни само възлите, чиито обяви е чуло последно, и ги забравя при рестартиране. Опитайте отново след следващата обява на този възел.",
+  "advertPath_failed": "Радиото не отговори. Опитайте отново."
 }

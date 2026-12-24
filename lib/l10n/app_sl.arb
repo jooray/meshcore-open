@@ -4825,5 +4825,11 @@
   "contacts_removeSelectedIncomplete": "Odstranjeno: {done} od {total}. Preostalih radio ni potrdil.",
   "contacts_exported": "Izvoženi stiki: {count}. Datoteka: {path}",
   "contacts_exportFailed": "Izvoz stikov ni uspel: {error}",
-  "listFilter_fewestHops": "Najmanj skokov"
+  "listFilter_fewestHops": "Najmanj skokov",
+  "advertPath_title": "Pot zadnjega oglasa",
+  "advertPath_details": "Podrobnosti oglasa",
+  "advertPath_direct": "Slišan neposredno, brez vmesnega ponavljalnika.",
+  "advertPath_notFound": "Ni zabeležene poti",
+  "advertPath_notFoundHint": "Radio si zapomni le vozlišča, katerih oglase je slišal nazadnje, in jih ob ponovnem zagonu pozabi. Poskusite znova, ko se to vozlišče oglasi.",
+  "advertPath_failed": "Radio se ni odzval. Poskusite znova."
 }

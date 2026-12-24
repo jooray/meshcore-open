@@ -4687,5 +4687,11 @@
   "contacts_removeSelectedIncomplete": "{done} / {total} eltávolítva. A többit a rádió nem erősítette meg.",
   "contacts_exported": "{count, plural, one{1 névjegy} other{{count} névjegy}} exportálva ide: {path}",
   "contacts_exportFailed": "A névjegyek exportálása nem sikerült: {error}",
-  "listFilter_fewestHops": "Legkevesebb ugrás"
+  "listFilter_fewestHops": "Legkevesebb ugrás",
+  "advertPath_title": "Utolsó hirdetés útvonala",
+  "advertPath_details": "Hirdetés részletei",
+  "advertPath_direct": "Közvetlenül érkezett, közbenső átjátszó nélkül.",
+  "advertPath_notFound": "Nincs rögzített útvonal",
+  "advertPath_notFoundHint": "A rádió csak azokra a csomópontokra emlékszik, amelyek hirdetését legutóbb hallotta, és újraindításkor elfelejti őket. Próbáld újra a csomópont következő hirdetése után.",
+  "advertPath_failed": "A rádió nem válaszolt. Próbáld újra."
 }

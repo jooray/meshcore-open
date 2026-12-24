@@ -7636,5 +7636,29 @@
   "listFilter_fewestHops": "Fewest hops",
   "@listFilter_fewestHops": {
     "description": "Sort option for discovered contacts: nodes heard over the fewest hops first"
+  },
+  "advertPath_title": "Last Advert Path",
+  "@advertPath_title": {
+    "description": "Menu entry and page title: the repeaters a node's last advert came through"
+  },
+  "advertPath_details": "Advert Details",
+  "@advertPath_details": {
+    "description": "Header of the card with who sent the advert and when the radio received it"
+  },
+  "advertPath_direct": "Heard directly, with no repeater in between.",
+  "@advertPath_direct": {
+    "description": "Shown instead of the hop list when the advert came without any repeater"
+  },
+  "advertPath_notFound": "No path recorded",
+  "@advertPath_notFound": {
+    "description": "Title shown when the radio does not remember the node's last advert"
+  },
+  "advertPath_notFoundHint": "The radio remembers only the nodes whose adverts it heard most recently, and forgets them when it restarts. Try again after this node advertises.",
+  "@advertPath_notFoundHint": {
+    "description": "Explains why the radio has no record of the node's last advert"
+  },
+  "advertPath_failed": "The radio did not answer. Try again.",
+  "@advertPath_failed": {
+    "description": "Shown when asking the radio for the last advert path failed"
   }
 }

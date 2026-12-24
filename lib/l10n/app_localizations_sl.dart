@@ -10377,4 +10377,24 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get listFilter_fewestHops => 'Najmanj skokov';
+
+  @override
+  String get advertPath_title => 'Pot zadnjega oglasa';
+
+  @override
+  String get advertPath_details => 'Podrobnosti oglasa';
+
+  @override
+  String get advertPath_direct =>
+      'Slišan neposredno, brez vmesnega ponavljalnika.';
+
+  @override
+  String get advertPath_notFound => 'Ni zabeležene poti';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'Radio si zapomni le vozlišča, katerih oglase je slišal nazadnje, in jih ob ponovnem zagonu pozabi. Poskusite znova, ko se to vozlišče oglasi.';
+
+  @override
+  String get advertPath_failed => 'Radio se ni odzval. Poskusite znova.';
 }

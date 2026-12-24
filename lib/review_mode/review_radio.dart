@@ -346,6 +346,9 @@ class ReviewRadio {
       case cmdSendAnonReq:
         _emit([ReviewFrames.err()]);
         break;
+      case cmdGetAdvertPath:
+        _emit([ReviewFrames.err(ReviewFrames.errNotFound)]);
+        break;
       case cmdSendControlData:
         _emit([ReviewFrames.ok()]);
         _handleNodeDiscover(frame);

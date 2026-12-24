@@ -10400,4 +10400,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get listFilter_fewestHops => 'Moins de sauts';
+
+  @override
+  String get advertPath_title => 'Chemin de la dernière annonce';
+
+  @override
+  String get advertPath_details => 'Détails de l\'annonce';
+
+  @override
+  String get advertPath_direct =>
+      'Reçue directement, sans répéteur intermédiaire.';
+
+  @override
+  String get advertPath_notFound => 'Aucun chemin enregistré';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'La radio ne retient que les nœuds dont elle a entendu les annonces le plus récemment et les oublie au redémarrage. Réessayez après la prochaine annonce de ce nœud.';
+
+  @override
+  String get advertPath_failed => 'La radio n\'a pas répondu. Réessayez.';
 }

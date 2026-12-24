@@ -10358,6 +10358,26 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get listFilter_fewestHops => 'Menos saltos';
+
+  @override
+  String get advertPath_title => 'Caminho do último anúncio';
+
+  @override
+  String get advertPath_details => 'Detalhes do anúncio';
+
+  @override
+  String get advertPath_direct =>
+      'Recebido diretamente, sem repetidores pelo meio.';
+
+  @override
+  String get advertPath_notFound => 'Nenhum caminho registado';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'O rádio só se lembra dos nós cujos anúncios ouviu mais recentemente e esquece-os ao reiniciar. Tente novamente depois de este nó se anunciar.';
+
+  @override
+  String get advertPath_failed => 'O rádio não respondeu. Tente novamente.';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -20430,4 +20450,24 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get listFilter_fewestHops => 'Menos hops';
+
+  @override
+  String get advertPath_title => 'Caminho do último anúncio';
+
+  @override
+  String get advertPath_details => 'Detalhes do anúncio';
+
+  @override
+  String get advertPath_direct =>
+      'Recebido diretamente, sem repetidores pelo meio.';
+
+  @override
+  String get advertPath_notFound => 'Nenhum caminho registado';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'O rádio só se lembra dos nós cujos anúncios ouviu mais recentemente e esquece-os ao reiniciar. Tente novamente depois de este nó se anunciar.';
+
+  @override
+  String get advertPath_failed => 'O rádio não respondeu. Tente novamente.';
 }

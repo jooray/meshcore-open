@@ -24,6 +24,7 @@ import '../widgets/mesh_ui.dart';
 import '../widgets/node_scan_sheet.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../utils/radio_guard.dart';
+import 'advert_path_screen.dart';
 
 class DiscoveryScreen extends StatefulWidget {
   const DiscoveryScreen({super.key});
@@ -374,6 +375,12 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                 ),
                 ListTile(
                   enabled: !isRadioReadOnly(connector),
+                  leading: const Icon(Icons.route_outlined),
+                  title: Text(l10n.advertPath_title),
+                  onTap: () => Navigator.of(sheetContext).pop('advert_path'),
+                ),
+                ListTile(
+                  enabled: !isRadioReadOnly(connector),
                   leading: const Icon(Icons.delete),
                   title: Text(l10n.discoveredContacts_deleteContact),
                   onTap: () => Navigator.of(sheetContext).pop('delete_contact'),
@@ -401,6 +408,9 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
           context,
           content: Text(context.l10n.contacts_contactAdvertCopied),
         );
+        break;
+      case 'advert_path':
+        AdvertPathScreen.open(context, contact);
         break;
       case 'delete_contact':
         connector.removeDiscoveredContact(contact);

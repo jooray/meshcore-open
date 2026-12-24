@@ -10441,4 +10441,24 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get listFilter_fewestHops => 'Najmniej skoków';
+
+  @override
+  String get advertPath_title => 'Ścieżka ostatniego rozgłoszenia';
+
+  @override
+  String get advertPath_details => 'Szczegóły rozgłoszenia';
+
+  @override
+  String get advertPath_direct =>
+      'Odebrano bezpośrednio, bez przekaźnika po drodze.';
+
+  @override
+  String get advertPath_notFound => 'Brak zapisanej ścieżki';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'Radio pamięta tylko węzły, których rozgłoszenia słyszało ostatnio, i zapomina je po restarcie. Spróbuj ponownie po następnym rozgłoszeniu tego węzła.';
+
+  @override
+  String get advertPath_failed => 'Radio nie odpowiedziało. Spróbuj ponownie.';
 }

@@ -10338,4 +10338,25 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get listFilter_fewestHops => 'Minste hops';
+
+  @override
+  String get advertPath_title => 'Pad van laatste advert';
+
+  @override
+  String get advertPath_details => 'Advertdetails';
+
+  @override
+  String get advertPath_direct =>
+      'Rechtstreeks ontvangen, zonder repeater ertussen.';
+
+  @override
+  String get advertPath_notFound => 'Geen pad vastgelegd';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'De radio onthoudt alleen de knooppunten waarvan hij het laatst adverts hoorde en vergeet ze bij een herstart. Probeer het opnieuw nadat dit knooppunt een advert heeft verstuurd.';
+
+  @override
+  String get advertPath_failed =>
+      'De radio antwoordde niet. Probeer het opnieuw.';
 }

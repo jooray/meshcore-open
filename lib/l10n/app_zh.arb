@@ -4653,5 +4653,11 @@
   "contacts_removeSelectedIncomplete": "已移除 {done}/{total}。无线电未确认其余联系人。",
   "contacts_exported": "已将 {count} 个联系人导出到 {path}",
   "contacts_exportFailed": "导出联系人失败：{error}",
-  "listFilter_fewestHops": "跳数最少"
+  "listFilter_fewestHops": "跳数最少",
+  "advertPath_title": "最近一次广播的路径",
+  "advertPath_details": "广播详情",
+  "advertPath_direct": "直接收到，中间没有中继器。",
+  "advertPath_notFound": "没有记录的路径",
+  "advertPath_notFoundHint": "无线电只记住最近听到其广播的节点，重启后会清除。请在该节点再次广播后重试。",
+  "advertPath_failed": "无线电没有响应。请重试。"
 }

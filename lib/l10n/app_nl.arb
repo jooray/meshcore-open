@@ -4487,5 +4487,11 @@
   "contacts_removeSelectedIncomplete": "{done} van {total} verwijderd. De radio heeft de rest niet bevestigd.",
   "contacts_exported": "{count, plural, =1{1 contact} other{{count} contacten}} geëxporteerd naar {path}",
   "contacts_exportFailed": "Contacten exporteren mislukt: {error}",
-  "listFilter_fewestHops": "Minste hops"
+  "listFilter_fewestHops": "Minste hops",
+  "advertPath_title": "Pad van laatste advert",
+  "advertPath_details": "Advertdetails",
+  "advertPath_direct": "Rechtstreeks ontvangen, zonder repeater ertussen.",
+  "advertPath_notFound": "Geen pad vastgelegd",
+  "advertPath_notFoundHint": "De radio onthoudt alleen de knooppunten waarvan hij het laatst adverts hoorde en vergeet ze bij een herstart. Probeer het opnieuw nadat dit knooppunt een advert heeft verstuurd.",
+  "advertPath_failed": "De radio antwoordde niet. Probeer het opnieuw."
 }

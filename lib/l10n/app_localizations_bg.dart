@@ -10372,4 +10372,23 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get listFilter_fewestHops => 'Най-малко скокове';
+
+  @override
+  String get advertPath_title => 'Път на последната обява';
+
+  @override
+  String get advertPath_details => 'Данни за обявата';
+
+  @override
+  String get advertPath_direct => 'Чута директно, без повторител по пътя.';
+
+  @override
+  String get advertPath_notFound => 'Няма записан път';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'Радиото помни само възлите, чиито обяви е чуло последно, и ги забравя при рестартиране. Опитайте отново след следващата обява на този възел.';
+
+  @override
+  String get advertPath_failed => 'Радиото не отговори. Опитайте отново.';
 }

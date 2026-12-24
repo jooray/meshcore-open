@@ -9939,4 +9939,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get listFilter_fewestHops => '홉 수 적은 순';
+
+  @override
+  String get advertPath_title => '마지막 어드버트 경로';
+
+  @override
+  String get advertPath_details => '어드버트 세부 정보';
+
+  @override
+  String get advertPath_direct => '리피터 없이 직접 수신했습니다.';
+
+  @override
+  String get advertPath_notFound => '기록된 경로 없음';
+
+  @override
+  String get advertPath_notFoundHint =>
+      '라디오는 최근에 어드버트를 수신한 노드만 기억하며, 다시 시작하면 지워집니다. 이 노드가 다시 어드버트를 보낸 후 다시 시도하세요.';
+
+  @override
+  String get advertPath_failed => '라디오가 응답하지 않았습니다. 다시 시도하세요.';
 }

@@ -10295,4 +10295,23 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get listFilter_fewestHops => 'Färst hopp';
+
+  @override
+  String get advertPath_title => 'Senaste annonsens väg';
+
+  @override
+  String get advertPath_details => 'Annonsdetaljer';
+
+  @override
+  String get advertPath_direct => 'Hördes direkt, utan repeater emellan.';
+
+  @override
+  String get advertPath_notFound => 'Ingen väg registrerad';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'Radion minns bara de noder vars annonser den hörde senast och glömmer dem vid omstart. Försök igen när noden har skickat en ny annons.';
+
+  @override
+  String get advertPath_failed => 'Radion svarade inte. Försök igen.';
 }

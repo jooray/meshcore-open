@@ -207,6 +207,7 @@ const int cmdSetOtherParams = 38;
 const int cmdSendTelemetryReq = 39;
 const int cmdGetCustomVar = 40;
 const int cmdSetCustomVar = 41;
+const int cmdGetAdvertPath = 42; // FIRMWARE_VER_CODE 6+
 const int cmdSendBinaryReq = 50;
 const int cmdSendPathDiscoveryReq = 52; // companion v1.8.0+
 const int cmdSetFloodScope = 54;
@@ -272,6 +273,7 @@ const int respCodeContactMsgRecvV3 = 16;
 const int respCodeChannelMsgRecvV3 = 17;
 const int respCodeChannelInfo = 18;
 const int respCodeCustomVars = 21;
+const int respCodeAdvertPath = 22; // reply to CMD_GET_ADVERT_PATH
 const int respCodeAutoAddConfig = 25;
 const int respCodeAllowedRepeatFreq = 26;
 const int respCodeStats = 24;
@@ -841,6 +843,56 @@ Uint8List buildGetContactByKeyFrame(Uint8List pubKey) {
   writer.writeByte(cmdGetContactByKey);
   writer.writeBytes(pubKey);
   return writer.toBytes();
+}
+
+/// The way a node's last advert took to the radio.
+class AdvertPath {
+  /// When the radio heard it, by the radio's own clock.
+  final DateTime receivedAt;
+
+  /// Bytes per hop in [path].
+  final int hashWidth;
+
+  /// Repeater hashes from the node towards the radio; empty when heard
+  /// directly.
+  final Uint8List path;
+
+  const AdvertPath({
+    required this.receivedAt,
+    required this.hashWidth,
+    required this.path,
+  });
+
+  int get hopCount => path.length ~/ hashWidth;
+}
+
+// Build CMD_GET_ADVERT_PATH frame
+// Format: [cmd][reserved][pub_key x32]
+Uint8List buildGetAdvertPathFrame(Uint8List pubKey) {
+  if (pubKey.length != pubKeySize) {
+    throw ArgumentError.value(pubKey.length, 'pubKey.length', 'must be 32');
+  }
+  return Uint8List.fromList([cmdGetAdvertPath, 0, ...pubKey]);
+}
+
+/// Parses RESP_CODE_ADVERT_PATH: [code][recv_timestamp u32][path_len][path].
+/// path_len is packed (hash width in the top two bits, hop count below).
+/// Null when the frame is cut short or the path length is not a valid one.
+AdvertPath? parseAdvertPathFrame(Uint8List frame) {
+  if (frame.length < 6 || frame[0] != respCodeAdvertPath) return null;
+  final hashWidth = (frame[5] >> 6) + 1;
+  final byteLen = (frame[5] & 0x3F) * hashWidth;
+  if (hashWidth > maxPathHashWidth ||
+      byteLen > maxPathSize ||
+      frame.length < 6 + byteLen) {
+    return null;
+  }
+  final seconds = ByteData.sublistView(frame).getUint32(1, Endian.little);
+  return AdvertPath(
+    receivedAt: DateTime.fromMillisecondsSinceEpoch(seconds * 1000),
+    hashWidth: hashWidth,
+    path: Uint8List.fromList(frame.sublist(6, 6 + byteLen)),
+  );
 }
 
 //Build CMD_GET_CUSTOM_VARS frame

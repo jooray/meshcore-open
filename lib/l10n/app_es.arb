@@ -4782,5 +4782,11 @@
   "contacts_removeSelectedIncomplete": "Eliminados {done} de {total}. La radio no confirmó el resto.",
   "contacts_exported": "{count, plural, one{1 contacto exportado} other{{count} contactos exportados}} a {path}",
   "contacts_exportFailed": "No se pudieron exportar los contactos: {error}",
-  "listFilter_fewestHops": "Menos saltos"
+  "listFilter_fewestHops": "Menos saltos",
+  "advertPath_title": "Ruta del último anuncio",
+  "advertPath_details": "Detalles del anuncio",
+  "advertPath_direct": "Recibido directamente, sin repetidores intermedios.",
+  "advertPath_notFound": "No hay ninguna ruta registrada",
+  "advertPath_notFoundHint": "La radio solo recuerda los nodos cuyos anuncios ha oído más recientemente y los olvida al reiniciarse. Inténtalo de nuevo cuando este nodo se anuncie.",
+  "advertPath_failed": "La radio no respondió. Inténtalo de nuevo."
 }

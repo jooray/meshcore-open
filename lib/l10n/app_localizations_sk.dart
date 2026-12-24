@@ -10373,4 +10373,23 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get listFilter_fewestHops => 'Najmenej skokov';
+
+  @override
+  String get advertPath_title => 'Cesta posledného inzerátu';
+
+  @override
+  String get advertPath_details => 'Podrobnosti o inzeráte';
+
+  @override
+  String get advertPath_direct => 'Zachytený priamo, bez opakovača medzi vami.';
+
+  @override
+  String get advertPath_notFound => 'Žiadna zaznamenaná cesta';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'Rádio si pamätá len uzly, ktorých inzeráty počulo naposledy, a po reštarte ich zabudne. Skúste to znova, keď sa tento uzol ohlási.';
+
+  @override
+  String get advertPath_failed => 'Rádio neodpovedalo. Skúste to znova.';
 }

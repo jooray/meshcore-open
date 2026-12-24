@@ -4857,5 +4857,11 @@
   "contacts_removeSelectedIncomplete": "Usunięto {done} z {total}. Radio nie potwierdziło pozostałych.",
   "contacts_exported": "Wyeksportowane kontakty: {count}. Plik: {path}",
   "contacts_exportFailed": "Nie udało się wyeksportować kontaktów: {error}",
-  "listFilter_fewestHops": "Najmniej skoków"
+  "listFilter_fewestHops": "Najmniej skoków",
+  "advertPath_title": "Ścieżka ostatniego rozgłoszenia",
+  "advertPath_details": "Szczegóły rozgłoszenia",
+  "advertPath_direct": "Odebrano bezpośrednio, bez przekaźnika po drodze.",
+  "advertPath_notFound": "Brak zapisanej ścieżki",
+  "advertPath_notFoundHint": "Radio pamięta tylko węzły, których rozgłoszenia słyszało ostatnio, i zapomina je po restarcie. Spróbuj ponownie po następnym rozgłoszeniu tego węzła.",
+  "advertPath_failed": "Radio nie odpowiedziało. Spróbuj ponownie."
 }

@@ -17083,6 +17083,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fewest hops'**
   String get listFilter_fewestHops;
+
+  /// Menu entry and page title: the repeaters a node's last advert came through
+  ///
+  /// In en, this message translates to:
+  /// **'Last Advert Path'**
+  String get advertPath_title;
+
+  /// Header of the card with who sent the advert and when the radio received it
+  ///
+  /// In en, this message translates to:
+  /// **'Advert Details'**
+  String get advertPath_details;
+
+  /// Shown instead of the hop list when the advert came without any repeater
+  ///
+  /// In en, this message translates to:
+  /// **'Heard directly, with no repeater in between.'**
+  String get advertPath_direct;
+
+  /// Title shown when the radio does not remember the node's last advert
+  ///
+  /// In en, this message translates to:
+  /// **'No path recorded'**
+  String get advertPath_notFound;
+
+  /// Explains why the radio has no record of the node's last advert
+  ///
+  /// In en, this message translates to:
+  /// **'The radio remembers only the nodes whose adverts it heard most recently, and forgets them when it restarts. Try again after this node advertises.'**
+  String get advertPath_notFoundHint;
+
+  /// Shown when asking the radio for the last advert path failed
+  ///
+  /// In en, this message translates to:
+  /// **'The radio did not answer. Try again.'**
+  String get advertPath_failed;
 }
 
 class _AppLocalizationsDelegate

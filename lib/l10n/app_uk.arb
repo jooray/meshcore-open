@@ -4566,5 +4566,11 @@
   "contacts_removeSelectedIncomplete": "Видалено: {done} з {total}. Решту радіо не підтвердило.",
   "contacts_exported": "Експортовано контактів: {count}. Файл: {path}",
   "contacts_exportFailed": "Не вдалося експортувати контакти: {error}",
-  "listFilter_fewestHops": "Найменше переходів"
+  "listFilter_fewestHops": "Найменше переходів",
+  "advertPath_title": "Шлях останнього оголошення",
+  "advertPath_details": "Відомості про оголошення",
+  "advertPath_direct": "Почуто напряму, без ретрансляторів.",
+  "advertPath_notFound": "Шлях не записано",
+  "advertPath_notFoundHint": "Радіо пам'ятає лише вузли, оголошення яких чуло останніми, і забуває їх після перезапуску. Спробуйте ще раз після наступного оголошення цього вузла.",
+  "advertPath_failed": "Радіо не відповіло. Спробуйте ще раз."
 }

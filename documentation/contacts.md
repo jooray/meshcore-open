@@ -92,6 +92,7 @@ The group editor lists **Current members (N)** first, each with a remove button.
 | Manage Repeater | Repeaters only | Login dialog → RepeaterHubScreen |
 | Room Login | Rooms only | Login dialog → ChatScreen |
 | Room Management | Rooms only | Login dialog → RepeaterHubScreen (management mode) |
+| Last Advert Path | All types | Shows the repeaters the node's last advert came through; see [Last Advert Path](#last-advert-path) |
 | Add/Remove Favorite | All types | Toggles the favorite flag |
 | Custom name | All types | Names the contact in this app only; see [Custom Names](#custom-names). Works offline |
 | Share Contact | All types | Requests advert from device → copies `meshcore://<hex>` URI to clipboard |
@@ -108,6 +109,12 @@ The selection bar offers:
 - **Select all**: adds the contacts currently listed, so only the matches of the search, filter and group.
 - **Export to JSON**: writes `meshcore_contacts.json` in the [discovered contacts format](#export-and-import-discovered-contacts), which **Import discovered contacts** reads on any radio. The file holds each contact's public key, name, type, advertised GPS position and last advert time. Favorite marks, telemetry permissions, message times, routing paths and positions learned from telemetry are left out, and there are no private keys or passwords in it. Works offline.
 - **Remove from contacts**: after a confirmation, removes the contacts from the radio one at a time. The dialog names the favorites among them, warns when the radio auto-adds one of the types, and has the same **Keep chat history** option as removing one contact. The app bar shows the progress. If the radio stops answering, the rest stay and a message says how many were removed.
+
+## Last Advert Path
+
+Long-press a contact, or a node on the Discovered Contacts screen, and choose **Last Advert Path** to see how its last advert reached your radio: when it was heard (by the radio's clock) and every repeater it passed, starting at the node. Hops are matched to known nodes like on the packet path page of a message, with the same map and path trace buttons. **Heard directly** means no repeater was in between.
+
+This is the way the advert came in, not the route your radio uses for sending. The radio itself keeps the record, so it also covers adverts heard while the app was closed, but only for the 16 nodes heard most recently and only until it restarts. When it has no record, the page says so. Requires a connected radio with firmware v1.7.1 or newer; before v1.14 the radio does not record paths with 2- or 3-byte IDs correctly.
 
 ## App Bar Menus
 
@@ -141,7 +148,7 @@ Open **Add Contact** from the Contacts overflow menu or the person-add floating 
 - **Scan QR Code**: Opens the QR scanner.
 
 ### Import from Discovered Contacts
-Overflow menu → "Discovered Contacts". Shows nodes heard passively that haven't been added yet. Tap to immediately import (no confirmation dialog), or long-press for more options (Copy URI, Delete). The Discovery screen has its own search bar, type filters (Users, Repeaters, Rooms), and sort options (Heard recently, A-Z, Fewest hops). Its overflow menu has **Export discovered contacts**, **Import discovered contacts**, and "Delete All".
+Overflow menu → "Discovered Contacts". Shows nodes heard passively that haven't been added yet. Tap to immediately import (no confirmation dialog), or long-press for more options (Copy URI, [Last Advert Path](#last-advert-path), Delete). The Discovery screen has its own search bar, type filters (Users, Repeaters, Rooms), and sort options (Heard recently, A-Z, Fewest hops). Its overflow menu has **Export discovered contacts**, **Import discovered contacts**, and "Delete All".
 
 Each row shows the node type, how many repeaters its last advert passed (**Direct** when your radio heard the node itself), and the short public key. **Fewest hops** puts the closest nodes first and nodes with an unknown hop count last. When the same advert arrives several ways, the shortest one counts. The count is unknown for imported nodes, for contacts you removed, and for nodes heard before this was added, until their next advert. It is not saved into the contact: adding a node works the same as before.
 

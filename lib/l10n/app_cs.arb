@@ -5207,5 +5207,11 @@
   "contacts_removeSelectedIncomplete": "Odebráno: {done} z {total}. Zbytek rádio nepotvrdilo.",
   "contacts_exported": "Exportované kontakty: {count}. Soubor: {path}",
   "contacts_exportFailed": "Kontakty se nepodařilo exportovat: {error}",
-  "listFilter_fewestHops": "Nejméně skoků"
+  "listFilter_fewestHops": "Nejméně skoků",
+  "advertPath_title": "Cesta posledního advertu",
+  "advertPath_details": "Podrobnosti o advertu",
+  "advertPath_direct": "Zachycen přímo, bez opakovače mezi vámi.",
+  "advertPath_notFound": "Žádná zaznamenaná cesta",
+  "advertPath_notFoundHint": "Rádio si pamatuje jen uzly, jejichž adverty slyšelo naposledy, a po restartu je zapomene. Zkuste to znovu, až se tento uzel ohlásí.",
+  "advertPath_failed": "Rádio neodpovědělo. Zkuste to znovu."
 }

@@ -10425,4 +10425,23 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get listFilter_fewestHops => 'Меньше хопов';
+
+  @override
+  String get advertPath_title => 'Путь последнего анонса';
+
+  @override
+  String get advertPath_details => 'Сведения об анонсе';
+
+  @override
+  String get advertPath_direct => 'Принят напрямую, без ретрансляторов.';
+
+  @override
+  String get advertPath_notFound => 'Путь не записан';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'Радио помнит только узлы, анонсы которых слышало последними, и забывает их при перезапуске. Повторите попытку после следующего анонса этого узла.';
+
+  @override
+  String get advertPath_failed => 'Радио не ответило. Повторите попытку.';
 }

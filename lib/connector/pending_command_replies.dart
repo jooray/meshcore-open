@@ -107,6 +107,8 @@ int? replyCodeForCommand(Uint8List data) {
       return respCodeChannelInfo;
     case cmdGetCustomVar:
       return respCodeCustomVars;
+    case cmdGetAdvertPath:
+      return respCodeAdvertPath;
     case cmdGetStats:
       return respCodeStats;
     case cmdGetAutoAddConfig:

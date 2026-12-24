@@ -10387,4 +10387,24 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get listFilter_fewestHops => 'Meno salti';
+
+  @override
+  String get advertPath_title => 'Percorso dell\'ultimo annuncio';
+
+  @override
+  String get advertPath_details => 'Dettagli dell\'annuncio';
+
+  @override
+  String get advertPath_direct =>
+      'Ricevuto direttamente, senza ripetitori intermedi.';
+
+  @override
+  String get advertPath_notFound => 'Nessun percorso registrato';
+
+  @override
+  String get advertPath_notFoundHint =>
+      'La radio ricorda solo i nodi di cui ha sentito gli annunci più di recente e li dimentica al riavvio. Riprova dopo il prossimo annuncio di questo nodo.';
+
+  @override
+  String get advertPath_failed => 'La radio non ha risposto. Riprova.';
 }

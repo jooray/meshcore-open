@@ -123,6 +123,7 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 | 39 | CMD_SEND_TELEMETRY_REQ | Request sensor telemetry |
 | 40 | CMD_GET_CUSTOM_VAR | Get custom variables |
 | 41 | CMD_SET_CUSTOM_VAR | Set a custom variable |
+| 42 | CMD_GET_ADVERT_PATH | Ask which way a node's last advert came: `[42][0 reserved][pubkey 32]`. Answered with RESP_CODE_ADVERT_PATH, or ERR 2 (not found) when the radio has no record (firmware code 6+, v1.7.1) |
 | 50 | CMD_SEND_BINARY_REQ | Send binary request: `[50][pubkey 32][req type][...]`. Types the app sends: 0x03 telemetry, 0x05 access list, 0x06 neighbours, 0x07 owner info (repeater firmware level 2+, v1.12+; reply text "version\nname\nowner info") |
 | 52 | CMD_SEND_PATH_DISCOVERY_REQ | Flood a battery-only telemetry request to a contact and report the paths it took: `[52][0][pubkey 32]` (companion v1.8.0+). Answered with RESP_CODE_SENT (tag and estimated timeout), or RESP_CODE_ERR 2 (not a contact) or 3 (not sent). The radio tracks one mesh request at a time; a new status, telemetry, binary, anonymous or path request replaces it |
 | 54 | CMD_SET_FLOOD_SCOPE_KEY | Set flood routing scope (v8+; `cmdSetFloodScope` in the app). `[54,0,key16]` sets, `[54,0]` clears the override (radio default scope then applies), `[54,1]` sends unscoped (firmware code 12+) |
@@ -159,6 +160,7 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 | 17 | RESP_CODE_CHANNEL_MSG_RECV_V3 | Incoming channel message (v3) |
 | 18 | RESP_CODE_CHANNEL_INFO | Channel definition |
 | 21 | RESP_CODE_CUSTOM_VARS | Custom variables |
+| 22 | RESP_CODE_ADVERT_PATH | `[22][received at, uint32 LE, radio clock][path_len][path]`. `path_len` is packed: hash width minus one in the top two bits, hop count in the lower six. Hops run from the node towards the radio. The frame does not name the node. The radio keeps the last 16 nodes heard, in memory only; before v1.14 it stored only paths with 1-byte hashes |
 | 24 | RESP_CODE_STATS | Companion radio stats |
 | 25 | RESP_CODE_AUTO_ADD_CONFIG | Auto-add flags |
 | 27 | RESP_CODE_CHANNEL_DATA_RECV | Received GRP_DATA image chunk |

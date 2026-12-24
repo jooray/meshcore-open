@@ -4648,5 +4648,11 @@
   "contacts_removeSelectedIncomplete": "Removidos {done} de {total}. O rádio não confirmou o resto.",
   "contacts_exported": "{count, plural, =1{1 contato exportado} other{{count} contatos exportados}} para {path}",
   "contacts_exportFailed": "Falha ao exportar contatos: {error}",
-  "listFilter_fewestHops": "Menos saltos"
+  "listFilter_fewestHops": "Menos saltos",
+  "advertPath_title": "Caminho do último anúncio",
+  "advertPath_details": "Detalhes do anúncio",
+  "advertPath_direct": "Recebido diretamente, sem repetidores pelo meio.",
+  "advertPath_notFound": "Nenhum caminho registado",
+  "advertPath_notFoundHint": "O rádio só se lembra dos nós cujos anúncios ouviu mais recentemente e esquece-os ao reiniciar. Tente novamente depois de este nó se anunciar.",
+  "advertPath_failed": "O rádio não respondeu. Tente novamente."
 }

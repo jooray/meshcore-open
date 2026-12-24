@@ -4648,5 +4648,11 @@
   "contacts_removeSelectedIncomplete": "Odstránené: {done} z {total}. Zvyšok rádio nepotvrdilo.",
   "contacts_exported": "Exportované kontakty: {count}. Súbor: {path}",
   "contacts_exportFailed": "Kontakty sa nepodarilo exportovať: {error}",
-  "listFilter_fewestHops": "Najmenej skokov"
+  "listFilter_fewestHops": "Najmenej skokov",
+  "advertPath_title": "Cesta posledného inzerátu",
+  "advertPath_details": "Podrobnosti o inzeráte",
+  "advertPath_direct": "Zachytený priamo, bez opakovača medzi vami.",
+  "advertPath_notFound": "Žiadna zaznamenaná cesta",
+  "advertPath_notFoundHint": "Rádio si pamätá len uzly, ktorých inzeráty počulo naposledy, a po reštarte ich zabudne. Skúste to znova, keď sa tento uzol ohlási.",
+  "advertPath_failed": "Rádio neodpovedalo. Skúste to znova."
 }

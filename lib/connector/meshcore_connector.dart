@@ -965,6 +965,9 @@ class MeshCoreConnector extends ChangeNotifier {
   /// firmware did not report it (pre-v1.13).
   int? get autoAddMaxHops => _autoAddMaxHops;
 
+  /// CMD_GET_ADVERT_PATH exists from companion v1.7.1 (ver code 6).
+  bool get supportsAdvertPath => (_firmwareVerCode ?? 0) >= 6;
+
   /// CMD_GET/SET_AUTOADD_CONFIG exist from companion v1.12.0 (ver code 8).
   bool get supportsAutoAddConfig => (_firmwareVerCode ?? 0) >= 8;
 
@@ -5454,6 +5457,35 @@ class MeshCoreConnector extends ChangeNotifier {
       return Uint8List.fromList(frame.sublist(1));
     } finally {
       await subscription.cancel();
+    }
+  }
+
+  /// Asks the radio which way the last advert of [publicKey] came. Null when
+  /// it has no record: it keeps a few recently heard nodes, in memory only.
+  Future<AdvertPath?> getAdvertPath(Uint8List publicKey) async {
+    Uint8List? reply;
+    final subscription = receivedFrames.listen((frame) {
+      // The reply does not name the node. A late one to an earlier, timed-out
+      // request comes first, so the last one before the ack is ours.
+      if (frame.isNotEmpty && frame[0] == respCodeAdvertPath) reply = frame;
+    });
+    try {
+      await sendFrame(
+        buildGetAdvertPathFrame(publicKey),
+        waitForGenericAck: true,
+      );
+      // Let the listener see every frame received up to now.
+      await Future<void>.delayed(Duration.zero);
+      final path = reply == null ? null : parseAdvertPathFrame(reply!);
+      if (path == null) {
+        throw const FormatException('Invalid advert path frame');
+      }
+      return path;
+    } on FirmwareCommandException catch (e) {
+      if (e.errCode == _errCodeNotFound) return null;
+      rethrow;
+    } finally {
+      unawaited(subscription.cancel());
     }
   }
 
