@@ -10479,4 +10479,66 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get blePin_forgottenInfo =>
       'Když PIN zapomenete, rádio s displejem ho ukáže. U rádia bez displeje potřebujete k nastavení nového PINu USB kabel.';
+
+  @override
+  String get factoryReset_title => 'Obnovit tovární nastavení';
+
+  @override
+  String get factoryReset_subtitle =>
+      'Vymaže z rádia všechno včetně jeho identity';
+
+  @override
+  String get factoryReset_intro =>
+      'Rádio začne znovu jako nové. Tuto akci nelze vrátit.';
+
+  @override
+  String get factoryReset_erased => 'Vymaže se z rádia';
+
+  @override
+  String get factoryReset_identity => 'Klíč identity';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      'Rádio dostane nový. Ostatní uvidí nový uzel a zprávy pro ten starý se k vám už nedostanou';
+
+  @override
+  String get factoryReset_contacts => 'Kontakty a kanály';
+
+  @override
+  String get factoryReset_contactsSubtitle => 'Všechny, i s klíči a cestami';
+
+  @override
+  String get factoryReset_settings => 'Nastavení';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      'Název, nastavení rádia, poloha, PIN Bluetooth a Wi-Fi se vrátí na výchozí hodnoty firmwaru';
+
+  @override
+  String get factoryReset_kept => 'Zůstane v aplikaci';
+
+  @override
+  String get factoryReset_keptInfo =>
+      'Chaty uložené v této aplikaci zůstanou, ale pod starou identitou. Po připojení k obnovenému rádiu je znovu uvidíte, jen když obnovíte zálohu se soukromým klíčem.';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      'Udělejte to jako první a zaškrtněte i Soukromý klíč, aby šla identita vrátit';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return 'Vymaže se klíč identity, kontakty, kanály a nastavení rádia $name. Tuto akci nelze vrátit.';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return 'Pro potvrzení napište $word';
+  }
+
+  @override
+  String get factoryReset_doneTitle => 'Reset odeslán';
+
+  @override
+  String get factoryReset_doneInfo =>
+      'Rádio se vymaže a spustí se s novou identitou. Pokud používáte Bluetooth, nejdřív odeberte rádio v nastavení Bluetooth v telefonu. Potom se připojte a nastavte ho znovu.';
 }

@@ -243,6 +243,15 @@ One-tap device operations. While an action waits for the radio, its row shows a 
 | Reboot Device | Confirmation dialog → reboots the device; a message confirms the command was sent (shown in warning color). The row is disabled, without the warning color, while the radio is offline |
 | Delete All Paths | Confirmation dialog → clears the app's path history for all contacts, not the paths stored on the radio (shown in error color) |
 | Delete All Contacts | Confirmation dialog warns that every contact is removed from the radio and its chat history is deleted → removes every contact stored on the radio, and the app's messages and other local state for each (shown in error color). The row is disabled, without the error color, while the radio is offline. A message reports how many contacts were removed |
+| Factory Reset | Opens a page (shown in error color), see below. The row is disabled while the radio is offline or its firmware is older than v1.7.3 |
+
+### Factory Reset
+
+Erases everything on the radio, which then restarts as a new node. The page says what is lost: the identity key, contacts, channels, and settings such as the name, radio settings, location, Bluetooth PIN and Wi-Fi. A row opens [Create Backup](#create-backup); tick **Private Key** there to be able to get the identity back. **Factory Reset** at the bottom asks you to type `RESET`.
+
+Most firmware closes the connection before it answers, so the app treats a lost connection or a missing answer as sent. Only a refusal by the radio is an error. The app then disconnects and does not reconnect on its own. Over Bluetooth, remove the radio in the phone's Bluetooth settings first, because its pairing keys were erased as well.
+
+Chats saved in the app are not deleted. They belong to the old identity, so after you connect to the reset radio they show up again only if you restore a backup with the private key.
 
 ---
 

@@ -10541,4 +10541,66 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get blePin_forgottenInfo =>
       'Если вы забудете PIN, радио с экраном его покажет. Для радио без экрана нужен USB-кабель, чтобы задать новый.';
+
+  @override
+  String get factoryReset_title => 'Сброс к заводским настройкам';
+
+  @override
+  String get factoryReset_subtitle =>
+      'Стереть всё на радио, включая его идентичность';
+
+  @override
+  String get factoryReset_intro =>
+      'Радио начнёт работу заново, как новое. Это нельзя отменить.';
+
+  @override
+  String get factoryReset_erased => 'Будет стёрто с радио';
+
+  @override
+  String get factoryReset_identity => 'Ключ идентичности';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      'Радио получит новый. Другие увидят новый узел, а сообщения старому до вас больше не дойдут';
+
+  @override
+  String get factoryReset_contacts => 'Контакты и каналы';
+
+  @override
+  String get factoryReset_contactsSubtitle => 'Все, вместе с ключами и путями';
+
+  @override
+  String get factoryReset_settings => 'Настройки';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      'Имя, настройки радио, местоположение, PIN Bluetooth и Wi-Fi вернутся к значениям прошивки по умолчанию';
+
+  @override
+  String get factoryReset_kept => 'Останется в приложении';
+
+  @override
+  String get factoryReset_keptInfo =>
+      'Чаты, сохранённые в этом приложении, останутся, но под старой идентичностью. После подключения к сброшенному радио вы снова увидите их, только если восстановите резервную копию с приватным ключом.';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      'Сделайте это сначала и отметьте также приватный ключ, чтобы идентичность можно было вернуть';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return 'Будут стёрты ключ идентичности, контакты, каналы и настройки $name. Это нельзя отменить.';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return 'Введите $word для подтверждения';
+  }
+
+  @override
+  String get factoryReset_doneTitle => 'Сброс отправлен';
+
+  @override
+  String get factoryReset_doneInfo =>
+      'Радио сотрёт данные и запустится с новой идентичностью. Если вы используете Bluetooth, сначала удалите радио в настройках Bluetooth телефона. Затем подключитесь и настройте его заново.';
 }

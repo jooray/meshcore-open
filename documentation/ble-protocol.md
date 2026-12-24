@@ -126,6 +126,7 @@ The web build uses the same lifecycle through `flutter_blue_plus_web`, with thes
 | 41 | CMD_SET_CUSTOM_VAR | Set a custom variable |
 | 42 | CMD_GET_ADVERT_PATH | Ask which way a node's last advert came: `[42][0 reserved][pubkey 32]`. Answered with RESP_CODE_ADVERT_PATH, or ERR 2 (not found) when the radio has no record (firmware code 6+, v1.7.1) |
 | 50 | CMD_SEND_BINARY_REQ | Send binary request: `[50][pubkey 32][req type][...]`. Types the app sends: 0x03 telemetry, 0x05 access list, 0x06 neighbours, 0x07 owner info (repeater firmware level 2+, v1.12+; reply text "version\nname\nowner info") |
+| 51 | CMD_FACTORY_RESET | Erase the radio and restart: `[51]["reset"]` (code 7+). Older firmware answers OK or ERR first; since about v1.12 the radio closes its link before erasing, so no reply arrives |
 | 52 | CMD_SEND_PATH_DISCOVERY_REQ | Flood a battery-only telemetry request to a contact and report the paths it took: `[52][0][pubkey 32]` (companion v1.8.0+). Answered with RESP_CODE_SENT (tag and estimated timeout), or RESP_CODE_ERR 2 (not a contact) or 3 (not sent). The radio tracks one mesh request at a time; a new status, telemetry, binary, anonymous or path request replaces it |
 | 54 | CMD_SET_FLOOD_SCOPE_KEY | Set flood routing scope (v8+; `cmdSetFloodScope` in the app). `[54,0,key16]` sets, `[54,0]` clears the override (radio default scope then applies), `[54,1]` sends unscoped (firmware code 12+) |
 | 55 | CMD_SEND_CONTROL_DATA | Send control data (e.g. zero-hop discovery, v8+) |

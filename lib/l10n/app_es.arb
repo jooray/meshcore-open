@@ -4816,5 +4816,22 @@
   "blePin_rule": "6 dígitos, el primero no puede ser 0",
   "blePin_saved": "PIN guardado. Reinicie la radio para usarlo.",
   "blePin_pairingInfo": "Los teléfonos ya emparejados pueden seguir conectándose. Si el emparejamiento falla después del cambio, quite la radio en los ajustes de Bluetooth del teléfono y emparéjela de nuevo con el PIN nuevo.",
-  "blePin_forgottenInfo": "Si olvida el PIN, una radio con pantalla lo muestra. Una radio sin pantalla necesita un cable USB para establecer uno nuevo."
+  "blePin_forgottenInfo": "Si olvida el PIN, una radio con pantalla lo muestra. Una radio sin pantalla necesita un cable USB para establecer uno nuevo.",
+  "factoryReset_title": "Restablecer de fábrica",
+  "factoryReset_subtitle": "Borrar todo lo que hay en la radio, también su identidad",
+  "factoryReset_intro": "La radio vuelve a empezar como si fuera nueva. Esto no se puede deshacer.",
+  "factoryReset_erased": "Se borra de la radio",
+  "factoryReset_identity": "Clave de identidad",
+  "factoryReset_identitySubtitle": "La radio recibe una nueva. Los demás ven un nodo nuevo y los mensajes al anterior ya no le llegan",
+  "factoryReset_contacts": "Contactos y canales",
+  "factoryReset_contactsSubtitle": "Todos, con sus claves y rutas",
+  "factoryReset_settings": "Ajustes",
+  "factoryReset_settingsSubtitle": "El nombre, los ajustes de radio, la ubicación, el PIN de Bluetooth y el Wi-Fi vuelven a los valores del firmware",
+  "factoryReset_kept": "Se conserva en la app",
+  "factoryReset_keptInfo": "Los chats guardados en esta app se conservan, pero con la identidad anterior. Después de conectarse a la radio restablecida, solo los verá de nuevo si restaura una copia de seguridad con la clave privada.",
+  "factoryReset_backupSubtitle": "Hágalo primero y marque también Clave privada para poder recuperar la identidad",
+  "factoryReset_confirmMessage": "Esto borra la clave de identidad, los contactos, los canales y los ajustes de {name}. No se puede deshacer.",
+  "factoryReset_confirmField": "Escriba {word} para confirmar",
+  "factoryReset_doneTitle": "Restablecimiento enviado",
+  "factoryReset_doneInfo": "La radio se borra y se reinicia con una identidad nueva. Si usa Bluetooth, primero quite la radio en los ajustes de Bluetooth del teléfono. Después conéctese y configúrela de nuevo."
 }

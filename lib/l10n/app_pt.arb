@@ -4682,5 +4682,22 @@
   "blePin_rule": "6 dígitos, o primeiro não pode ser 0",
   "blePin_saved": "PIN salvo. Reinicie o rádio para usá-lo.",
   "blePin_pairingInfo": "Os telefones já pareados podem continuar se conectando. Se o pareamento falhar depois da alteração, remova o rádio nas configurações de Bluetooth do telefone e pareie de novo com o novo PIN.",
-  "blePin_forgottenInfo": "Se você esquecer o PIN, um rádio com tela o mostra. Um rádio sem tela precisa de um cabo USB para definir um novo."
+  "blePin_forgottenInfo": "Se você esquecer o PIN, um rádio com tela o mostra. Um rádio sem tela precisa de um cabo USB para definir um novo.",
+  "factoryReset_title": "Restaurar padrões de fábrica",
+  "factoryReset_subtitle": "Apagar tudo no rádio, inclusive a identidade dele",
+  "factoryReset_intro": "O rádio recomeça como se fosse novo. Isso não pode ser desfeito.",
+  "factoryReset_erased": "Apagado do rádio",
+  "factoryReset_identity": "Chave de identidade",
+  "factoryReset_identitySubtitle": "O rádio recebe uma nova. Os outros veem um novo nó, e as mensagens para o antigo não chegam mais até você",
+  "factoryReset_contacts": "Contatos e canais",
+  "factoryReset_contactsSubtitle": "Todos, com suas chaves e rotas",
+  "factoryReset_settings": "Configurações",
+  "factoryReset_settingsSubtitle": "Nome, configurações de rádio, localização, PIN Bluetooth e Wi-Fi voltam aos padrões do firmware",
+  "factoryReset_kept": "Mantido no app",
+  "factoryReset_keptInfo": "As conversas salvas neste app continuam, mas na identidade antiga. Depois de conectar ao rádio restaurado, você só as verá de novo se restaurar um backup com a chave privada.",
+  "factoryReset_backupSubtitle": "Faça isso primeiro e marque também Chave privada para poder recuperar a identidade",
+  "factoryReset_confirmMessage": "Isso apaga a chave de identidade, os contatos, os canais e as configurações de {name}. Não pode ser desfeito.",
+  "factoryReset_confirmField": "Digite {word} para confirmar",
+  "factoryReset_doneTitle": "Restauração enviada",
+  "factoryReset_doneInfo": "O rádio se apaga e reinicia com uma nova identidade. Se você usa Bluetooth, primeiro remova o rádio nas configurações de Bluetooth do telefone. Depois conecte e configure-o de novo."
 }

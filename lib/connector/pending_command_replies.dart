@@ -74,6 +74,7 @@ int? replyCodeForCommand(Uint8List data) {
     case cmdSendControlData:
     case cmdSetAutoAddConfig:
     case cmdSetPathHashMode:
+    case cmdFactoryReset:
     case cmdSendChannelData:
     case cmdSetDefaultFloodScope:
       return respCodeOk;

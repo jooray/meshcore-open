@@ -4721,5 +4721,22 @@
   "blePin_rule": "6 számjegy, az első nem lehet 0",
   "blePin_saved": "PIN mentve. A használatához indítsa újra a rádiót.",
   "blePin_pairingInfo": "A már párosított telefonok továbbra is csatlakozhatnak. Ha a módosítás után a párosítás nem sikerül, távolítsa el a rádiót a telefon Bluetooth-beállításaiban, és párosítsa újra az új PIN-nel.",
-  "blePin_forgottenInfo": "Ha elfelejti a PIN-t, a kijelzős rádió megmutatja. Kijelző nélküli rádiónál USB-kábel kell az új beállításához."
+  "blePin_forgottenInfo": "Ha elfelejti a PIN-t, a kijelzős rádió megmutatja. Kijelző nélküli rádiónál USB-kábel kell az új beállításához.",
+  "factoryReset_title": "Gyári visszaállítás",
+  "factoryReset_subtitle": "Minden törlése a rádióról, az identitásával együtt",
+  "factoryReset_intro": "A rádió újként indul. Ez nem vonható vissza.",
+  "factoryReset_erased": "Törlődik a rádióról",
+  "factoryReset_identity": "Identitáskulcs",
+  "factoryReset_identitySubtitle": "A rádió újat kap. Mások új csomópontot látnak, és a réginek küldött üzenetek már nem érik el Önt",
+  "factoryReset_contacts": "Névjegyek és csatornák",
+  "factoryReset_contactsSubtitle": "Mind, a kulcsaikkal és útvonalaikkal együtt",
+  "factoryReset_settings": "Beállítások",
+  "factoryReset_settingsSubtitle": "A név, a rádióbeállítások, a hely, a Bluetooth PIN és a Wi-Fi visszaáll a firmware alapértékeire",
+  "factoryReset_kept": "Megmarad az alkalmazásban",
+  "factoryReset_keptInfo": "Az alkalmazásban mentett csevegések megmaradnak, de a régi identitás alatt. A visszaállított rádióhoz csatlakozás után csak akkor látja őket újra, ha visszaállít egy mentést a privát kulccsal.",
+  "factoryReset_backupSubtitle": "Először ezt végezze el, és jelölje be a Privát kulcsot is, hogy az identitás visszaállítható legyen",
+  "factoryReset_confirmMessage": "Ez törli a(z) {name} identitáskulcsát, névjegyeit, csatornáit és beállításait. Nem vonható vissza.",
+  "factoryReset_confirmField": "A megerősítéshez írja be: {word}",
+  "factoryReset_doneTitle": "Visszaállítás elküldve",
+  "factoryReset_doneInfo": "A rádió törli magát, és új identitással indul újra. Ha Bluetootht használ, először távolítsa el a rádiót a telefon Bluetooth-beállításaiban. Ezután csatlakozzon, és állítsa be újra."
 }

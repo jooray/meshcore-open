@@ -4,6 +4,8 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
+import 'package:meshcore_open/connector/meshcore_protocol.dart';
+import 'package:meshcore_open/connector/pending_command_replies.dart';
 import 'package:meshcore_open/review_mode/review_radio.dart';
 import 'package:meshcore_open/services/message_retry_service.dart';
 import 'package:meshcore_open/services/path_history_service.dart';
@@ -31,6 +33,9 @@ class _FakeTcpCompanion {
   final List<Socket> _clients = [];
   final List<ReviewRadio> _radios = [];
   int accepted = 0;
+
+  /// Called with each frame from the app; true keeps it from the radio.
+  bool Function(Uint8List frame, Socket socket)? intercept;
 
   int get port => _server.port;
 
@@ -66,6 +71,7 @@ class _FakeTcpCompanion {
       socket.listen(
         (bytes) {
           for (final packet in decoder.ingest(Uint8List.fromList(bytes))) {
+            if (intercept?.call(packet.payload, socket) ?? false) continue;
             radio.handle(packet.payload);
           }
         },
@@ -170,6 +176,75 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 1500));
     expect(companion.accepted, 1);
     expect(_connector.state, MeshCoreConnectionState.disconnected);
+  });
+
+  test('a factory reset that drops the link does not reconnect', () async {
+    final companion = _FakeTcpCompanion();
+    await companion.start();
+    addTearDown(companion.close);
+    Uint8List? reset;
+    companion.intercept = (frame, socket) {
+      if (frame[0] != cmdFactoryReset) return false;
+      reset = frame;
+      socket.destroy();
+      return true;
+    };
+
+    await _connector.connectTcp(
+      host: InternetAddress.loopbackIPv4.address,
+      port: companion.port,
+    );
+    await _waitFor(() => _connector.selfPublicKey != null);
+    final watch = Stopwatch()..start();
+    await _connector.factoryReset();
+    expect(watch.elapsed, lessThan(const Duration(seconds: 4)));
+    expect(reset, [51, ...'reset'.codeUnits]);
+    expect(_connector.state, MeshCoreConnectionState.disconnected);
+    expect(_connector.isAutoReconnectScheduled, isFalse);
+
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
+    expect(companion.accepted, 1);
+  });
+
+  test('a factory reset without an answer still disconnects', () async {
+    final companion = _FakeTcpCompanion();
+    await companion.start();
+    addTearDown(companion.close);
+    companion.intercept = (frame, _) => frame[0] == cmdFactoryReset;
+
+    await _connector.connectTcp(
+      host: InternetAddress.loopbackIPv4.address,
+      port: companion.port,
+    );
+    await _waitFor(() => _connector.selfPublicKey != null);
+    await _connector.factoryReset();
+    expect(_connector.state, MeshCoreConnectionState.disconnected);
+    expect(_connector.isAutoReconnectScheduled, isFalse);
+  });
+
+  test('a refused factory reset stays connected', () async {
+    final companion = _FakeTcpCompanion();
+    await companion.start();
+    addTearDown(companion.close);
+    companion.intercept = (frame, socket) {
+      if (frame[0] != cmdFactoryReset) return false;
+      socket.add([usbSerialRxFrameStart, 2, 0, respCodeErr, 5]);
+      return true;
+    };
+
+    await _connector.connectTcp(
+      host: InternetAddress.loopbackIPv4.address,
+      port: companion.port,
+    );
+    // The first sync has its own commands waiting for a reply; an ERR goes to
+    // the oldest one, so let them finish first.
+    await _waitFor(() => _connector.selfPublicKey != null);
+    await Future<void>.delayed(const Duration(seconds: 2));
+    await expectLater(
+      _connector.factoryReset(),
+      throwsA(isA<FirmwareCommandException>()),
+    );
+    expect(_connector.isConnected, isTrue);
   });
 
   test('a first connect that fails does not start reconnecting', () async {

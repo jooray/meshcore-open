@@ -1003,6 +1003,7 @@ class MeshCoreConnector extends ChangeNotifier {
   bool get supportsDefaultFloodScope => (_firmwareVerCode ?? 0) >= 11;
 
   /// CMD_RUN_CLI_COMMAND / RESP_CODE_CLI_REPLY exist from ver code 14 (v1.18+).
+  bool get supportsFactoryReset => (_firmwareVerCode ?? 0) >= 7;
   bool get supportsCompanionCli => (_firmwareVerCode ?? 0) >= 14;
 
   /// TXT_TYPE_CLI_COMMAND and the contact permission for it exist from ver
@@ -7734,6 +7735,43 @@ class MeshCoreConnector extends ChangeNotifier {
   Future<void> rebootDevice() async {
     if (!isConnected) return;
     await sendFrame(buildRebootFrame());
+  }
+
+  /// Erases everything on the radio, which then restarts with a new identity,
+  /// and disconnects without reconnecting. Throws only when the radio refused
+  /// or the command could not be sent.
+  ///
+  /// Newer firmware closes the link before it answers, and over USB it may do
+  /// neither, so a lost link and no answer both count as sent.
+  Future<void> factoryReset() async {
+    if (!isConnected) throw const RadioNotConnectedException();
+    final linkLost = Completer<void>();
+    void onChange() {
+      if (!isConnected && !linkLost.isCompleted) linkLost.complete();
+    }
+
+    addListener(onChange);
+    try {
+      await Future.any([
+        sendFrame(buildFactoryResetFrame(), waitForGenericAck: true),
+        linkLost.future,
+      ]);
+    } on FirmwareCommandException {
+      rethrow;
+    } on TimeoutException {
+      // No answer: see above.
+    } catch (_) {
+      if (isConnected) rethrow;
+    } finally {
+      removeListener(onChange);
+    }
+    // The radio comes back as another node, maybe with another PIN or without
+    // Wi-Fi, so reconnecting on its own would only fail again and again.
+    if (_state == MeshCoreConnectionState.disconnected) {
+      cancelAutoReconnect();
+    } else {
+      await disconnect();
+    }
   }
 
   /// Run a command on the connected companion radio's local CLI.

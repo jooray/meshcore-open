@@ -10503,4 +10503,67 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get blePin_forgottenInfo =>
       'Se dimentichi il PIN, una radio con schermo lo mostra. Per una radio senza schermo serve un cavo USB per impostarne uno nuovo.';
+
+  @override
+  String get factoryReset_title => 'Ripristina dati di fabbrica';
+
+  @override
+  String get factoryReset_subtitle =>
+      'Cancella tutto dalla radio, compresa la sua identità';
+
+  @override
+  String get factoryReset_intro =>
+      'La radio riparte come se fosse nuova. L\'operazione non può essere annullata.';
+
+  @override
+  String get factoryReset_erased => 'Cancellato dalla radio';
+
+  @override
+  String get factoryReset_identity => 'Chiave di identità';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      'La radio ne riceve una nuova. Gli altri vedono un nuovo nodo e i messaggi a quello vecchio non ti arrivano più';
+
+  @override
+  String get factoryReset_contacts => 'Contatti e canali';
+
+  @override
+  String get factoryReset_contactsSubtitle =>
+      'Tutti, con le loro chiavi e i percorsi';
+
+  @override
+  String get factoryReset_settings => 'Impostazioni';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      'Nome, impostazioni radio, posizione, PIN Bluetooth e Wi-Fi tornano ai valori predefiniti del firmware';
+
+  @override
+  String get factoryReset_kept => 'Conservato nell\'app';
+
+  @override
+  String get factoryReset_keptInfo =>
+      'Le chat salvate in questa app restano, ma sotto la vecchia identità. Dopo la connessione alla radio ripristinata le rivedrai solo se ripristini un backup con la chiave privata.';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      'Fallo prima e seleziona anche Chiave privata per poter recuperare l\'identità';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return 'Questo cancella la chiave di identità, i contatti, i canali e le impostazioni di $name. L\'operazione non può essere annullata.';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return 'Scrivi $word per confermare';
+  }
+
+  @override
+  String get factoryReset_doneTitle => 'Ripristino inviato';
+
+  @override
+  String get factoryReset_doneInfo =>
+      'La radio si cancella e si riavvia con una nuova identità. Se usi il Bluetooth, prima rimuovi la radio nelle impostazioni Bluetooth del telefono. Poi connettiti e configurala di nuovo.';
 }

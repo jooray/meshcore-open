@@ -4754,5 +4754,22 @@
   "blePin_rule": "6 chiffres, le premier ne peut pas être 0",
   "blePin_saved": "Code PIN enregistré. Redémarrez la radio pour l'utiliser.",
   "blePin_pairingInfo": "Les téléphones déjà associés peuvent continuer à se connecter. Si l'association échoue après le changement, supprimez la radio dans les réglages Bluetooth du téléphone et associez-la à nouveau avec le nouveau code PIN.",
-  "blePin_forgottenInfo": "Si vous oubliez le code PIN, une radio avec écran l'affiche. Une radio sans écran nécessite un câble USB pour en définir un nouveau."
+  "blePin_forgottenInfo": "Si vous oubliez le code PIN, une radio avec écran l'affiche. Une radio sans écran nécessite un câble USB pour en définir un nouveau.",
+  "factoryReset_title": "Réinitialiser aux valeurs d'usine",
+  "factoryReset_subtitle": "Effacer tout le contenu de la radio, y compris son identité",
+  "factoryReset_intro": "La radio redémarre comme si elle était neuve. Cette action est irréversible.",
+  "factoryReset_erased": "Effacé de la radio",
+  "factoryReset_identity": "Clé d'identité",
+  "factoryReset_identitySubtitle": "La radio en reçoit une nouvelle. Les autres voient un nouveau nœud et les messages envoyés à l'ancien ne vous parviennent plus",
+  "factoryReset_contacts": "Contacts et canaux",
+  "factoryReset_contactsSubtitle": "Tous, avec leurs clés et leurs chemins",
+  "factoryReset_settings": "Réglages",
+  "factoryReset_settingsSubtitle": "Le nom, les réglages radio, la position, le code PIN Bluetooth et le Wi-Fi reviennent aux valeurs du firmware",
+  "factoryReset_kept": "Conservé dans l'application",
+  "factoryReset_keptInfo": "Les discussions enregistrées dans cette application restent, mais sous l'ancienne identité. Une fois connecté à la radio réinitialisée, vous ne les reverrez que si vous restaurez une sauvegarde contenant la clé privée.",
+  "factoryReset_backupSubtitle": "Faites-le d'abord et cochez aussi Clé privée pour pouvoir récupérer l'identité",
+  "factoryReset_confirmMessage": "Cela efface la clé d'identité, les contacts, les canaux et les réglages de {name}. Cette action est irréversible.",
+  "factoryReset_confirmField": "Saisissez {word} pour confirmer",
+  "factoryReset_doneTitle": "Réinitialisation envoyée",
+  "factoryReset_doneInfo": "La radio s'efface et redémarre avec une nouvelle identité. Si vous utilisez le Bluetooth, supprimez d'abord la radio dans les réglages Bluetooth du téléphone. Connectez-vous ensuite et configurez-la à nouveau."
 }

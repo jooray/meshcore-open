@@ -76,6 +76,7 @@ Settings (push from any main screen)
   │     ├─ [Radio Settings row] → push → RadioSettingsScreen
   │     ├─ [Privacy Settings row] → push → PrivacySettingsScreen
   │     └─ [View as Text] → push → device info text page
+  ├─ [Factory Reset] → push → FactoryResetScreen → [Choose Radio, after the reset] → replace → ConnectScreen
   └─ [App Settings] → push → AppSettingsScreen
         └─ [Offline Map Cache] → push → MapCacheScreen
 ```

@@ -4682,5 +4682,22 @@
   "blePin_rule": "6 číslic, prvá nesmie byť 0",
   "blePin_saved": "PIN uložený. Začne platiť po reštarte rádia.",
   "blePin_pairingInfo": "Už spárované telefóny sa môžu pripájať ďalej. Ak párovanie po zmene zlyhá, odstráňte rádio v nastaveniach Bluetooth v telefóne a spárujte ho znova s novým PIN-om.",
-  "blePin_forgottenInfo": "Ak PIN zabudnete, rádio s displejom ho ukáže. Pri rádiu bez displeja potrebujete na nastavenie nového PIN-u USB kábel."
+  "blePin_forgottenInfo": "Ak PIN zabudnete, rádio s displejom ho ukáže. Pri rádiu bez displeja potrebujete na nastavenie nového PIN-u USB kábel.",
+  "factoryReset_title": "Obnoviť výrobné nastavenia",
+  "factoryReset_subtitle": "Vymaže z rádia všetko vrátane jeho identity",
+  "factoryReset_intro": "Rádio začne odznova ako nové. Toto sa nedá vrátiť späť.",
+  "factoryReset_erased": "Vymaže sa z rádia",
+  "factoryReset_identity": "Kľúč identity",
+  "factoryReset_identitySubtitle": "Rádio dostane nový. Ostatní uvidia nový uzol a správy pre ten starý sa k vám už nedostanú",
+  "factoryReset_contacts": "Kontakty a kanály",
+  "factoryReset_contactsSubtitle": "Všetky, aj s kľúčmi a cestami",
+  "factoryReset_settings": "Nastavenia",
+  "factoryReset_settingsSubtitle": "Meno, nastavenia rádia, poloha, PIN Bluetooth a Wi-Fi sa vrátia na predvolené hodnoty firmvéru",
+  "factoryReset_kept": "Zostane v aplikácii",
+  "factoryReset_keptInfo": "Chaty uložené v tejto aplikácii zostanú, ale pod starou identitou. Po pripojení k obnovenému rádiu ich znova uvidíte, iba ak obnovíte zálohu so súkromným kľúčom.",
+  "factoryReset_backupSubtitle": "Urobte to ako prvé a označte aj Súkromný kľúč, aby sa identita dala vrátiť",
+  "factoryReset_confirmMessage": "Vymaže sa kľúč identity, kontakty, kanály a nastavenia rádia {name}. Toto sa nedá vrátiť späť.",
+  "factoryReset_confirmField": "Na potvrdenie napíšte {word}",
+  "factoryReset_doneTitle": "Reset odoslaný",
+  "factoryReset_doneInfo": "Rádio sa vymaže a spustí sa s novou identitou. Ak používate Bluetooth, najprv odstráňte rádio v nastaveniach Bluetooth v telefóne. Potom sa pripojte a nastavte ho znova."
 }

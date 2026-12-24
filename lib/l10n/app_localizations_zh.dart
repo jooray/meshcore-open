@@ -9858,4 +9858,63 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get blePin_forgottenInfo =>
       '如果忘记 PIN，带屏幕的无线电会显示它。没有屏幕的无线电需要用 USB 线设置新的 PIN。';
+
+  @override
+  String get factoryReset_title => '恢复出厂设置';
+
+  @override
+  String get factoryReset_subtitle => '清除无线电上的所有内容，包括其身份';
+
+  @override
+  String get factoryReset_intro => '无线电将像新的一样重新开始。此操作无法撤销。';
+
+  @override
+  String get factoryReset_erased => '将从无线电中清除';
+
+  @override
+  String get factoryReset_identity => '身份密钥';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      '无线电会获得新的密钥。其他人会看到一个新节点，发给旧节点的消息将不再送达';
+
+  @override
+  String get factoryReset_contacts => '联系人和频道';
+
+  @override
+  String get factoryReset_contactsSubtitle => '全部，包括密钥和路径';
+
+  @override
+  String get factoryReset_settings => '设置';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      '名称、无线电设置、位置、蓝牙 PIN 和 Wi-Fi 将恢复为固件默认值';
+
+  @override
+  String get factoryReset_kept => '保留在应用中';
+
+  @override
+  String get factoryReset_keptInfo =>
+      '保存在此应用中的聊天会保留，但属于旧身份。连接到重置后的无线电后，只有恢复包含私钥的备份才能再次看到它们。';
+
+  @override
+  String get factoryReset_backupSubtitle => '请先执行此操作，并勾选私钥，以便日后找回身份';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return '这将清除 $name 的身份密钥、联系人、频道和设置，且无法撤销。';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return '输入 $word 以确认';
+  }
+
+  @override
+  String get factoryReset_doneTitle => '已发送重置命令';
+
+  @override
+  String get factoryReset_doneInfo =>
+      '无线电会清除内容并以新身份重启。如果使用蓝牙，请先在手机的蓝牙设置中移除该无线电，然后重新连接并设置。';
 }

@@ -200,6 +200,8 @@ class BleDebugLogService extends ChangeNotifier {
         return 'CMD_RESET_PATH';
       case cmdRemoveContact:
         return 'CMD_REMOVE_CONTACT';
+      case cmdFactoryReset:
+        return 'CMD_FACTORY_RESET';
       case cmdReboot:
         return 'CMD_REBOOT';
       case cmdSetDevicePin:

@@ -10493,4 +10493,66 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get blePin_forgottenInfo =>
       'Če PIN pozabite, ga radio z zaslonom pokaže. Pri radiu brez zaslona za nastavitev novega potrebujete kabel USB.';
+
+  @override
+  String get factoryReset_title => 'Tovarniška ponastavitev';
+
+  @override
+  String get factoryReset_subtitle =>
+      'Izbriše vse na radiu, tudi njegovo identiteto';
+
+  @override
+  String get factoryReset_intro =>
+      'Radio začne znova, kot bi bil nov. Tega ni mogoče razveljaviti.';
+
+  @override
+  String get factoryReset_erased => 'Izbrisano z radia';
+
+  @override
+  String get factoryReset_identity => 'Ključ identitete';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      'Radio dobi novega. Drugi vidijo novo vozlišče, sporočila staremu pa vas ne dosežejo več';
+
+  @override
+  String get factoryReset_contacts => 'Stiki in kanali';
+
+  @override
+  String get factoryReset_contactsSubtitle => 'Vsi, skupaj s ključi in potmi';
+
+  @override
+  String get factoryReset_settings => 'Nastavitve';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      'Ime, nastavitve radia, lokacija, Bluetooth PIN in Wi-Fi se vrnejo na privzete vrednosti vdelane programske opreme';
+
+  @override
+  String get factoryReset_kept => 'Ostane v aplikaciji';
+
+  @override
+  String get factoryReset_keptInfo =>
+      'Klepeti, shranjeni v tej aplikaciji, ostanejo, vendar pod staro identiteto. Po povezavi s ponastavljenim radiem jih boste spet videli le, če obnovite varnostno kopijo z zasebnim ključem.';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      'Najprej naredite to in označite tudi Zasebni ključ, da bo identiteto mogoče obnoviti';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return 'To izbriše ključ identitete, stike, kanale in nastavitve radia $name. Tega ni mogoče razveljaviti.';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return 'Za potrditev vpišite $word';
+  }
+
+  @override
+  String get factoryReset_doneTitle => 'Ponastavitev poslana';
+
+  @override
+  String get factoryReset_doneInfo =>
+      'Radio se izbriše in znova zažene z novo identiteto. Če uporabljate Bluetooth, najprej odstranite radio v nastavitvah Bluetooth telefona. Nato se povežite in ga znova nastavite.';
 }

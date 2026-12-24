@@ -10465,4 +10465,67 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get blePin_forgottenInfo =>
       'Ha elfelejti a PIN-t, a kijelzős rádió megmutatja. Kijelző nélküli rádiónál USB-kábel kell az új beállításához.';
+
+  @override
+  String get factoryReset_title => 'Gyári visszaállítás';
+
+  @override
+  String get factoryReset_subtitle =>
+      'Minden törlése a rádióról, az identitásával együtt';
+
+  @override
+  String get factoryReset_intro =>
+      'A rádió újként indul. Ez nem vonható vissza.';
+
+  @override
+  String get factoryReset_erased => 'Törlődik a rádióról';
+
+  @override
+  String get factoryReset_identity => 'Identitáskulcs';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      'A rádió újat kap. Mások új csomópontot látnak, és a réginek küldött üzenetek már nem érik el Önt';
+
+  @override
+  String get factoryReset_contacts => 'Névjegyek és csatornák';
+
+  @override
+  String get factoryReset_contactsSubtitle =>
+      'Mind, a kulcsaikkal és útvonalaikkal együtt';
+
+  @override
+  String get factoryReset_settings => 'Beállítások';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      'A név, a rádióbeállítások, a hely, a Bluetooth PIN és a Wi-Fi visszaáll a firmware alapértékeire';
+
+  @override
+  String get factoryReset_kept => 'Megmarad az alkalmazásban';
+
+  @override
+  String get factoryReset_keptInfo =>
+      'Az alkalmazásban mentett csevegések megmaradnak, de a régi identitás alatt. A visszaállított rádióhoz csatlakozás után csak akkor látja őket újra, ha visszaállít egy mentést a privát kulccsal.';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      'Először ezt végezze el, és jelölje be a Privát kulcsot is, hogy az identitás visszaállítható legyen';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return 'Ez törli a(z) $name identitáskulcsát, névjegyeit, csatornáit és beállításait. Nem vonható vissza.';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return 'A megerősítéshez írja be: $word';
+  }
+
+  @override
+  String get factoryReset_doneTitle => 'Visszaállítás elküldve';
+
+  @override
+  String get factoryReset_doneInfo =>
+      'A rádió törli magát, és új identitással indul újra. Ha Bluetootht használ, először távolítsa el a rádiót a telefon Bluetooth-beállításaiban. Ezután csatlakozzon, és állítsa be újra.';
 }

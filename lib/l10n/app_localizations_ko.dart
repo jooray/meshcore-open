@@ -10049,4 +10049,64 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get blePin_forgottenInfo =>
       'PIN을 잊어버린 경우 화면이 있는 라디오는 PIN을 표시합니다. 화면이 없는 라디오에 새 PIN을 설정하려면 USB 케이블이 필요합니다.';
+
+  @override
+  String get factoryReset_title => '공장 초기화';
+
+  @override
+  String get factoryReset_subtitle => 'ID를 포함해 라디오의 모든 내용을 지웁니다';
+
+  @override
+  String get factoryReset_intro => '라디오가 새 제품처럼 다시 시작합니다. 되돌릴 수 없습니다.';
+
+  @override
+  String get factoryReset_erased => '라디오에서 지워지는 항목';
+
+  @override
+  String get factoryReset_identity => 'ID 키';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      '라디오가 새 키를 받습니다. 다른 사람에게는 새 노드로 보이며 이전 노드로 보낸 메시지는 더 이상 도착하지 않습니다';
+
+  @override
+  String get factoryReset_contacts => '연락처 및 채널';
+
+  @override
+  String get factoryReset_contactsSubtitle => '키와 경로를 포함한 전부';
+
+  @override
+  String get factoryReset_settings => '설정';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      '이름, 라디오 설정, 위치, 블루투스 PIN, Wi-Fi가 펌웨어 기본값으로 돌아갑니다';
+
+  @override
+  String get factoryReset_kept => '앱에 남는 항목';
+
+  @override
+  String get factoryReset_keptInfo =>
+      '이 앱에 저장된 채팅은 남지만 이전 ID에 속합니다. 초기화된 라디오에 연결한 후 다시 보려면 개인 키가 포함된 백업을 복원해야 합니다.';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      '먼저 백업하고, ID를 되살릴 수 있도록 개인 키도 선택하세요';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return '$name의 ID 키, 연락처, 채널, 설정을 지웁니다. 되돌릴 수 없습니다.';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return '확인하려면 $word 입력';
+  }
+
+  @override
+  String get factoryReset_doneTitle => '초기화를 보냈습니다';
+
+  @override
+  String get factoryReset_doneInfo =>
+      '라디오가 내용을 지우고 새 ID로 다시 시작합니다. 블루투스를 사용한다면 먼저 휴대전화의 블루투스 설정에서 라디오를 삭제하세요. 그런 다음 연결하고 다시 설정하세요.';
 }

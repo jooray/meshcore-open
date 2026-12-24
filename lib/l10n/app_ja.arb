@@ -4992,5 +4992,22 @@
   "blePin_rule": "6 桁の数字。先頭に 0 は使えません",
   "blePin_saved": "PIN を保存しました。使うにはラジオを再起動してください。",
   "blePin_pairingInfo": "ペアリング済みのスマートフォンは引き続き接続できます。変更後にペアリングできない場合は、スマートフォンの Bluetooth 設定からラジオを削除し、新しい PIN でもう一度ペアリングしてください。",
-  "blePin_forgottenInfo": "PIN を忘れた場合、画面付きのラジオなら画面に表示されます。画面のないラジオで新しい PIN を設定するには USB ケーブルが必要です。"
+  "blePin_forgottenInfo": "PIN を忘れた場合、画面付きのラジオなら画面に表示されます。画面のないラジオで新しい PIN を設定するには USB ケーブルが必要です。",
+  "factoryReset_title": "工場出荷時の状態に戻す",
+  "factoryReset_subtitle": "ID を含め、ラジオの内容をすべて消去します",
+  "factoryReset_intro": "ラジオは新品の状態からやり直しになります。この操作は元に戻せません。",
+  "factoryReset_erased": "ラジオから消去されるもの",
+  "factoryReset_identity": "ID キー",
+  "factoryReset_identitySubtitle": "新しいキーに変わります。ほかの人には新しいノードとして表示され、以前のノード宛てのメッセージは届かなくなります",
+  "factoryReset_contacts": "連絡先とチャンネル",
+  "factoryReset_contactsSubtitle": "キーと経路を含むすべて",
+  "factoryReset_settings": "設定",
+  "factoryReset_settingsSubtitle": "名前、無線設定、位置、Bluetooth PIN、Wi-Fi がファームウェアの初期値に戻ります",
+  "factoryReset_kept": "アプリに残るもの",
+  "factoryReset_keptInfo": "このアプリに保存されたチャットは以前の ID のまま残ります。リセット後のラジオに接続してから再び表示するには、秘密鍵を含むバックアップの復元が必要です。",
+  "factoryReset_backupSubtitle": "先に行ってください。ID を元に戻せるように、秘密鍵も選択してください",
+  "factoryReset_confirmMessage": "{name} の ID キー、連絡先、チャンネル、設定を消去します。元に戻せません。",
+  "factoryReset_confirmField": "確認のため {word} と入力",
+  "factoryReset_doneTitle": "リセットを送信しました",
+  "factoryReset_doneInfo": "ラジオは内容を消去し、新しい ID で再起動します。Bluetooth を使う場合は、先にスマートフォンの Bluetooth 設定からラジオを削除してください。その後、接続して設定し直してください。"
 }

@@ -4755,5 +4755,22 @@
   "blePin_rule": "6 Ziffern, die erste darf nicht 0 sein",
   "blePin_saved": "PIN gespeichert. Starten Sie das Funkgerät neu, um sie zu verwenden.",
   "blePin_pairingInfo": "Bereits gekoppelte Telefone können sich weiter verbinden. Wenn das Koppeln nach der Änderung fehlschlägt, entfernen Sie das Funkgerät in den Bluetooth-Einstellungen des Telefons und koppeln Sie es mit der neuen PIN neu.",
-  "blePin_forgottenInfo": "Wenn Sie die PIN vergessen, zeigt ein Funkgerät mit Display sie an. Bei einem Funkgerät ohne Display brauchen Sie ein USB-Kabel, um eine neue festzulegen."
+  "blePin_forgottenInfo": "Wenn Sie die PIN vergessen, zeigt ein Funkgerät mit Display sie an. Bei einem Funkgerät ohne Display brauchen Sie ein USB-Kabel, um eine neue festzulegen.",
+  "factoryReset_title": "Auf Werkseinstellungen zurücksetzen",
+  "factoryReset_subtitle": "Alles auf dem Funkgerät löschen, auch seine Identität",
+  "factoryReset_intro": "Das Funkgerät beginnt wieder wie neu. Das kann nicht rückgängig gemacht werden.",
+  "factoryReset_erased": "Wird vom Funkgerät gelöscht",
+  "factoryReset_identity": "Identitätsschlüssel",
+  "factoryReset_identitySubtitle": "Das Funkgerät erhält einen neuen. Andere sehen einen neuen Knoten, und Nachrichten an den alten erreichen Sie nicht mehr",
+  "factoryReset_contacts": "Kontakte und Kanäle",
+  "factoryReset_contactsSubtitle": "Alle, mit ihren Schlüsseln und Pfaden",
+  "factoryReset_settings": "Einstellungen",
+  "factoryReset_settingsSubtitle": "Name, Funkeinstellungen, Standort, Bluetooth-PIN und WLAN werden auf die Standardwerte der Firmware zurückgesetzt",
+  "factoryReset_kept": "Bleibt in der App",
+  "factoryReset_keptInfo": "In dieser App gespeicherte Chats bleiben erhalten, aber unter der alten Identität. Nach dem Verbinden mit dem zurückgesetzten Funkgerät sehen Sie sie nur wieder, wenn Sie eine Sicherung mit dem privaten Schlüssel wiederherstellen.",
+  "factoryReset_backupSubtitle": "Tun Sie das zuerst und wählen Sie auch Privater Schlüssel aus, damit die Identität wiederhergestellt werden kann",
+  "factoryReset_confirmMessage": "Dies löscht den Identitätsschlüssel, die Kontakte, Kanäle und Einstellungen von {name}. Das kann nicht rückgängig gemacht werden.",
+  "factoryReset_confirmField": "Zum Bestätigen {word} eingeben",
+  "factoryReset_doneTitle": "Zurücksetzen gesendet",
+  "factoryReset_doneInfo": "Das Funkgerät löscht sich und startet mit einer neuen Identität neu. Wenn Sie Bluetooth verwenden, entfernen Sie das Funkgerät zuerst in den Bluetooth-Einstellungen des Telefons. Verbinden Sie es dann und richten Sie es neu ein."
 }

@@ -7757,5 +7757,59 @@
   "blePin_forgottenInfo": "If you forget the PIN, a radio with a screen shows it. A radio without a screen needs a USB cable to set a new one.",
   "@blePin_forgottenInfo": {
     "description": "What to do when the PIN is forgotten"
+  },
+  "factoryReset_title": "Factory Reset",
+  "@factoryReset_title": {
+    "description": "Row in Settings, page title and button"
+  },
+  "factoryReset_subtitle": "Erase everything on the radio, including its identity",
+  "@factoryReset_subtitle": {
+    "description": "Subtitle of the Factory Reset row in Settings"
+  },
+  "factoryReset_intro": "The radio starts again as if it were new. This can't be undone.",
+  "factoryReset_erased": "Erased from the radio",
+  "@factoryReset_erased": {
+    "description": "Section: what the reset erases"
+  },
+  "factoryReset_identity": "Identity key",
+  "factoryReset_identitySubtitle": "The radio gets a new one. Others see a new node, and messages to the old one no longer reach you",
+  "factoryReset_contacts": "Contacts and channels",
+  "factoryReset_contactsSubtitle": "All of them, with their keys and paths",
+  "factoryReset_settings": "Settings",
+  "factoryReset_settingsSubtitle": "Name, radio settings, location, Bluetooth PIN and Wi-Fi go back to the firmware defaults",
+  "factoryReset_kept": "Kept in the app",
+  "@factoryReset_kept": {
+    "description": "Section: what the app keeps after the reset"
+  },
+  "factoryReset_keptInfo": "Chats saved in this app stay, but under the old identity. After you connect to the reset radio, you see them again only if you restore a backup with the private key.",
+  "factoryReset_backupSubtitle": "Do this first, and tick Private Key to be able to get the identity back",
+  "@factoryReset_backupSubtitle": {
+    "description": "Subtitle of the Create Backup row on the Factory Reset page"
+  },
+  "factoryReset_confirmMessage": "This erases the identity key, contacts, channels and settings of {name}. It can't be undone.",
+  "@factoryReset_confirmMessage": {
+    "description": "Confirmation dialog of the factory reset",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "factoryReset_confirmField": "Type {word} to confirm",
+  "@factoryReset_confirmField": {
+    "description": "Label of the field where the confirmation word is typed",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "factoryReset_doneTitle": "Reset sent",
+  "@factoryReset_doneTitle": {
+    "description": "Shown after the reset command was sent"
+  },
+  "factoryReset_doneInfo": "The radio erases itself and restarts with a new identity. If you use Bluetooth, first remove the radio in the phone's Bluetooth settings. Then connect and set it up again.",
+  "@factoryReset_doneInfo": {
+    "description": "What to do after the reset"
   }
 }

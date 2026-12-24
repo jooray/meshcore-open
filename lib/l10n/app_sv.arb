@@ -4677,5 +4677,22 @@
   "blePin_rule": "6 siffror, den första får inte vara 0",
   "blePin_saved": "PIN-koden sparad. Starta om radion för att använda den.",
   "blePin_pairingInfo": "Telefoner som redan är parkopplade kan fortsätta att ansluta. Om parkopplingen misslyckas efter ändringen tar du bort radion i telefonens Bluetooth-inställningar och parkopplar igen med den nya PIN-koden.",
-  "blePin_forgottenInfo": "Om du glömmer PIN-koden visar en radio med skärm den. En radio utan skärm behöver en USB-kabel för att få en ny."
+  "blePin_forgottenInfo": "Om du glömmer PIN-koden visar en radio med skärm den. En radio utan skärm behöver en USB-kabel för att få en ny.",
+  "factoryReset_title": "Fabriksåterställning",
+  "factoryReset_subtitle": "Radera allt på radion, även dess identitet",
+  "factoryReset_intro": "Radion börjar om som ny. Det går inte att ångra.",
+  "factoryReset_erased": "Raderas från radion",
+  "factoryReset_identity": "Identitetsnyckel",
+  "factoryReset_identitySubtitle": "Radion får en ny. Andra ser en ny nod, och meddelanden till den gamla når dig inte längre",
+  "factoryReset_contacts": "Kontakter och kanaler",
+  "factoryReset_contactsSubtitle": "Alla, med sina nycklar och vägar",
+  "factoryReset_settings": "Inställningar",
+  "factoryReset_settingsSubtitle": "Namn, radioinställningar, plats, Bluetooth-PIN och Wi-Fi återgår till firmwarens standardvärden",
+  "factoryReset_kept": "Finns kvar i appen",
+  "factoryReset_keptInfo": "Chattar som sparats i den här appen finns kvar, men under den gamla identiteten. När du har anslutit till den återställda radion ser du dem igen bara om du återställer en säkerhetskopia med den privata nyckeln.",
+  "factoryReset_backupSubtitle": "Gör det här först och markera även Privat nyckel för att kunna få tillbaka identiteten",
+  "factoryReset_confirmMessage": "Det här raderar identitetsnyckeln, kontakterna, kanalerna och inställningarna för {name}. Det går inte att ångra.",
+  "factoryReset_confirmField": "Skriv {word} för att bekräfta",
+  "factoryReset_doneTitle": "Återställning skickad",
+  "factoryReset_doneInfo": "Radion raderar sig själv och startar om med en ny identitet. Om du använder Bluetooth tar du först bort radion i telefonens Bluetooth-inställningar. Anslut sedan och ställ in den igen."
 }

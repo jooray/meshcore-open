@@ -210,6 +210,7 @@ const int cmdGetCustomVar = 40;
 const int cmdSetCustomVar = 41;
 const int cmdGetAdvertPath = 42; // FIRMWARE_VER_CODE 6+
 const int cmdSendBinaryReq = 50;
+const int cmdFactoryReset = 51; // FIRMWARE_VER_CODE 7+
 const int cmdSendPathDiscoveryReq = 52; // companion v1.8.0+
 const int cmdSetFloodScope = 54;
 const int cmdSendControlData = 55;
@@ -710,6 +711,12 @@ Uint8List buildSetCustomVarFrame(String value) {
   writer.writeString(value);
   writer.writeByte(0);
   return writer.toBytes();
+}
+
+// Build CMD_FACTORY_RESET frame
+// Format: [cmd]["reset"]
+Uint8List buildFactoryResetFrame() {
+  return Uint8List.fromList([cmdFactoryReset, ...utf8.encode('reset')]);
 }
 
 // Build CMD_REBOOT frame

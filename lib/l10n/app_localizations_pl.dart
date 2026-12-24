@@ -10556,4 +10556,67 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get blePin_forgottenInfo =>
       'Jeśli zapomnisz PIN-u, radio z ekranem go pokaże. W radiu bez ekranu do ustawienia nowego potrzebny jest kabel USB.';
+
+  @override
+  String get factoryReset_title => 'Przywróć ustawienia fabryczne';
+
+  @override
+  String get factoryReset_subtitle =>
+      'Usuń wszystko z radia, także jego tożsamość';
+
+  @override
+  String get factoryReset_intro =>
+      'Radio zacznie od nowa, jakby było nowe. Tej operacji nie można cofnąć.';
+
+  @override
+  String get factoryReset_erased => 'Zostanie usunięte z radia';
+
+  @override
+  String get factoryReset_identity => 'Klucz tożsamości';
+
+  @override
+  String get factoryReset_identitySubtitle =>
+      'Radio dostanie nowy. Inni zobaczą nowy węzeł, a wiadomości do starego już do ciebie nie dotrą';
+
+  @override
+  String get factoryReset_contacts => 'Kontakty i kanały';
+
+  @override
+  String get factoryReset_contactsSubtitle =>
+      'Wszystkie, z kluczami i ścieżkami';
+
+  @override
+  String get factoryReset_settings => 'Ustawienia';
+
+  @override
+  String get factoryReset_settingsSubtitle =>
+      'Nazwa, ustawienia radia, lokalizacja, PIN Bluetooth i Wi-Fi wrócą do wartości domyślnych firmware\'u';
+
+  @override
+  String get factoryReset_kept => 'Pozostanie w aplikacji';
+
+  @override
+  String get factoryReset_keptInfo =>
+      'Czaty zapisane w tej aplikacji zostaną, ale pod starą tożsamością. Po połączeniu ze zresetowanym radiem zobaczysz je znowu tylko po przywróceniu kopii zapasowej z kluczem prywatnym.';
+
+  @override
+  String get factoryReset_backupSubtitle =>
+      'Zrób to najpierw i zaznacz też Klucz prywatny, aby móc odzyskać tożsamość';
+
+  @override
+  String factoryReset_confirmMessage(String name) {
+    return 'To usunie klucz tożsamości, kontakty, kanały i ustawienia radia $name. Tej operacji nie można cofnąć.';
+  }
+
+  @override
+  String factoryReset_confirmField(String word) {
+    return 'Wpisz $word, aby potwierdzić';
+  }
+
+  @override
+  String get factoryReset_doneTitle => 'Wysłano reset';
+
+  @override
+  String get factoryReset_doneInfo =>
+      'Radio wyczyści się i uruchomi z nową tożsamością. Jeśli używasz Bluetooth, najpierw usuń radio w ustawieniach Bluetooth telefonu. Potem połącz się i skonfiguruj je ponownie.';
 }

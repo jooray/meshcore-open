@@ -14,6 +14,7 @@ import 'about_screen.dart';
 import 'app_settings_screen.dart';
 import 'contact_settings_screen.dart';
 import 'device_info_screen.dart';
+import 'factory_reset_screen.dart';
 import 'companion_cli_screen.dart';
 import 'location_settings_screen.dart';
 import 'node_name_screen.dart';
@@ -173,6 +174,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   c.isDeletingAllContacts,
                   c.deleteAllContactsDone,
                   c.deleteAllContactsTotal,
+                  c.supportsFactoryReset,
                 ),
                 _buildActionsCardContent,
               ),
@@ -380,6 +382,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final connected = connector.isConnected;
+    final canReset = connected && connector.supportsFactoryReset;
     final offline = l10n.settings_requiresConnection;
     return Column(
       children: [
@@ -434,6 +437,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
           busy: connector.isDeletingAllContacts && connected,
           onTap: connected
               ? () => _confirmDeleteAllContacts(context, connector)
+              : null,
+        ),
+        const Divider(height: 1, indent: 16),
+        MeshNavTile(
+          icon: Icons.delete_forever_outlined,
+          title: l10n.factoryReset_title,
+          subtitle: !connected
+              ? offline
+              : !connector.supportsFactoryReset
+              ? l10n.settings_requiresFirmware('v1.7.3')
+              : l10n.factoryReset_subtitle,
+          titleColor: canReset ? scheme.error : null,
+          iconColor: canReset ? scheme.error : null,
+          onTap: canReset
+              ? () => _push(context, const FactoryResetScreen())
               : null,
         ),
       ],
