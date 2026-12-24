@@ -4845,5 +4845,8 @@
   "shareChannel_copyLink": "Kopiraj povezavo",
   "shareChannel_linkCopied": "Povezava kopirana",
   "shareChannel_shareFailed": "Kanala ni bilo mogoče deliti",
-  "shareChannel_communityNote": "Ta kanal pripada skupnosti {community}. Koda odpre samo ta kanal. Če želite nekoga povabiti v celotno skupnost, delite njeno kodo QR v razdelku Upravljanje skupnosti."
+  "shareChannel_communityNote": "Ta kanal pripada skupnosti {community}. Koda odpre samo ta kanal. Če želite nekoga povabiti v celotno skupnost, delite njeno kodo QR v razdelku Upravljanje skupnosti.",
+  "channelPath_copyPath": "Kopiraj pot",
+  "channelPath_copyPathReversed": "Kopiraj obrnjeno pot",
+  "channelPath_pathCopied": "Pot kopirana"
 }

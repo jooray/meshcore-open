@@ -10004,4 +10004,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String shareChannel_communityNote(String community) {
     return '이 채널은 $community 커뮤니티에 속합니다. 이 코드로는 이 채널만 열 수 있습니다. 커뮤니티 전체에 초대하려면 \'커뮤니티 관리\'에서 QR 코드를 공유하세요.';
   }
+
+  @override
+  String get channelPath_copyPath => '경로 복사';
+
+  @override
+  String get channelPath_copyPathReversed => '역방향 경로 복사';
+
+  @override
+  String get channelPath_pathCopied => '경로가 복사되었습니다';
 }

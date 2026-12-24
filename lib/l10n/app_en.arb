@@ -7704,5 +7704,14 @@
         "type": "String"
       }
     }
-  }
+  },
+  "channelPath_copyPath": "Copy path",
+  "@channelPath_copyPath": {
+    "description": "Copies the repeaters a message went through as comma-separated hex prefixes, sender first"
+  },
+  "channelPath_copyPathReversed": "Copy reversed path",
+  "@channelPath_copyPathReversed": {
+    "description": "Copies the same list last repeater first, as a reply travels"
+  },
+  "channelPath_pathCopied": "Path copied"
 }

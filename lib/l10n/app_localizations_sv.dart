@@ -10363,4 +10363,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String shareChannel_communityNote(String community) {
     return 'Kanalen tillhör gemenskapen $community. Koden öppnar bara den här kanalen. Om du vill bjuda in någon till hela gemenskapen delar du dess QR-kod från Hantera Gemenskaper.';
   }
+
+  @override
+  String get channelPath_copyPath => 'Kopiera rutt';
+
+  @override
+  String get channelPath_copyPathReversed => 'Kopiera omvänd rutt';
+
+  @override
+  String get channelPath_pathCopied => 'Rutten kopierad';
 }

@@ -10509,4 +10509,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String shareChannel_communityNote(String community) {
     return 'Ten kanał należy do społeczności $community. Kod otwiera tylko ten kanał. Aby zaprosić kogoś do całej społeczności, udostępnij jej kod QR w sekcji Zarządzaj Grupami.';
   }
+
+  @override
+  String get channelPath_copyPath => 'Kopiuj ścieżkę';
+
+  @override
+  String get channelPath_copyPathReversed => 'Kopiuj odwróconą ścieżkę';
+
+  @override
+  String get channelPath_pathCopied => 'Skopiowano ścieżkę';
 }

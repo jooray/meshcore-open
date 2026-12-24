@@ -9992,4 +9992,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String shareChannel_communityNote(String community) {
     return 'このチャンネルはコミュニティ「$community」のものです。このコードで開けるのはこのチャンネルだけです。コミュニティ全体に招待するには、「コミュニティを管理」からQRコードを共有してください。';
   }
+
+  @override
+  String get channelPath_copyPath => 'パスをコピー';
+
+  @override
+  String get channelPath_copyPathReversed => '逆順のパスをコピー';
+
+  @override
+  String get channelPath_pathCopied => 'パスをコピーしました';
 }

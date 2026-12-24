@@ -9813,4 +9813,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String shareChannel_communityNote(String community) {
     return '此频道属于社区“$community”。此二维码只能打开该频道。如需邀请他人加入整个社区，请在“管理社区”中分享社区二维码。';
   }
+
+  @override
+  String get channelPath_copyPath => '复制路径';
+
+  @override
+  String get channelPath_copyPathReversed => '复制反向路径';
+
+  @override
+  String get channelPath_pathCopied => '路径已复制';
 }

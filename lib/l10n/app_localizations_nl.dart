@@ -10408,4 +10408,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String shareChannel_communityNote(String community) {
     return 'Dit kanaal hoort bij de community $community. De code opent alleen dit kanaal. Wil je iemand uitnodigen voor de hele community, deel dan de QR-code via Communities beheren.';
   }
+
+  @override
+  String get channelPath_copyPath => 'Pad kopiëren';
+
+  @override
+  String get channelPath_copyPathReversed => 'Omgekeerd pad kopiëren';
+
+  @override
+  String get channelPath_pathCopied => 'Pad gekopieerd';
 }

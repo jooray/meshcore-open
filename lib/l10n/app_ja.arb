@@ -4978,5 +4978,8 @@
   "shareChannel_copyLink": "リンクをコピー",
   "shareChannel_linkCopied": "リンクをコピーしました",
   "shareChannel_shareFailed": "チャンネルを共有できませんでした",
-  "shareChannel_communityNote": "このチャンネルはコミュニティ「{community}」のものです。このコードで開けるのはこのチャンネルだけです。コミュニティ全体に招待するには、「コミュニティを管理」からQRコードを共有してください。"
+  "shareChannel_communityNote": "このチャンネルはコミュニティ「{community}」のものです。このコードで開けるのはこのチャンネルだけです。コミュニティ全体に招待するには、「コミュニティを管理」からQRコードを共有してください。",
+  "channelPath_copyPath": "パスをコピー",
+  "channelPath_copyPathReversed": "逆順のパスをコピー",
+  "channelPath_pathCopied": "パスをコピーしました"
 }

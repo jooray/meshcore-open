@@ -10455,4 +10455,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String shareChannel_communityNote(String community) {
     return 'Questo canale appartiene alla comunità $community. Il codice apre solo questo canale. Per invitare qualcuno nell\'intera comunità, condividi il suo codice QR da Gestisci Comunità.';
   }
+
+  @override
+  String get channelPath_copyPath => 'Copia percorso';
+
+  @override
+  String get channelPath_copyPathReversed => 'Copia percorso inverso';
+
+  @override
+  String get channelPath_pathCopied => 'Percorso copiato';
 }

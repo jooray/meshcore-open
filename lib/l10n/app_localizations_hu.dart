@@ -10416,4 +10416,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String shareChannel_communityNote(String community) {
     return 'Ez a csatorna a(z) $community közösséghez tartozik. A kód csak ezt a csatornát nyitja meg. Ha valakit a teljes közösségbe szeretne meghívni, ossza meg annak QR-kódját a Közösségek kezelése menüből.';
   }
+
+  @override
+  String get channelPath_copyPath => 'Útvonal másolása';
+
+  @override
+  String get channelPath_copyPathReversed => 'Fordított útvonal másolása';
+
+  @override
+  String get channelPath_pathCopied => 'Útvonal másolva';
 }

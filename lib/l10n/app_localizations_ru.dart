@@ -10492,4 +10492,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String shareChannel_communityNote(String community) {
     return 'Этот канал принадлежит сообществу $community. Код открывает только этот канал. Чтобы пригласить кого-то во всё сообщество, поделитесь его QR-кодом в разделе «Управление сообществами».';
   }
+
+  @override
+  String get channelPath_copyPath => 'Копировать путь';
+
+  @override
+  String get channelPath_copyPathReversed => 'Копировать обратный путь';
+
+  @override
+  String get channelPath_pathCopied => 'Путь скопирован';
 }

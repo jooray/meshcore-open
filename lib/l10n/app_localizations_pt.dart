@@ -10427,6 +10427,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String shareChannel_communityNote(String community) {
     return 'Este canal pertence à comunidade $community. O código abre somente este canal. Para convidar alguém para toda a comunidade, compartilhe o código QR dela em Gerenciar Comunidades.';
   }
+
+  @override
+  String get channelPath_copyPath => 'Copiar caminho';
+
+  @override
+  String get channelPath_copyPathReversed => 'Copiar caminho inverso';
+
+  @override
+  String get channelPath_pathCopied => 'Caminho copiado';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -20567,4 +20576,13 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String shareChannel_communityNote(String community) {
     return 'Este canal pertence à comunidade $community. O código abre apenas este canal. Para convidar alguém para toda a comunidade, partilhe o respetivo código QR em Gerir comunidades.';
   }
+
+  @override
+  String get channelPath_copyPath => 'Copiar caminho';
+
+  @override
+  String get channelPath_copyPathReversed => 'Copiar caminho inverso';
+
+  @override
+  String get channelPath_pathCopied => 'Caminho copiado';
 }

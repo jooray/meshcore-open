@@ -10469,4 +10469,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String shareChannel_communityNote(String community) {
     return 'Ce canal appartient à la communauté $community. Le code ne donne accès qu\'à ce canal. Pour inviter quelqu\'un dans toute la communauté, partagez son code QR depuis « Gérer les Communautés ».';
   }
+
+  @override
+  String get channelPath_copyPath => 'Copier le chemin';
+
+  @override
+  String get channelPath_copyPathReversed => 'Copier le chemin inversé';
+
+  @override
+  String get channelPath_pathCopied => 'Chemin copié';
 }

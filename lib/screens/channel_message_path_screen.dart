@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:meshcore_open/helpers/path_helper.dart';
@@ -12,6 +13,8 @@ import 'package:provider/provider.dart';
 import '../connector/meshcore_connector.dart';
 import '../helpers/network_map_fill.dart';
 import '../helpers/path_hop_resolver.dart';
+import '../helpers/path_trace_input.dart';
+import '../helpers/snack_bar_builder.dart';
 import '../services/map_tile_cache_service.dart';
 import '../services/app_settings_service.dart';
 import '../l10n/app_localizations.dart';
@@ -162,8 +165,10 @@ class _ChannelMessagePathScreenState extends State<ChannelMessagePathScreen> {
           effectiveHopCount,
           l10n,
         );
+        // Compared before orienting: a received direct message would otherwise
+        // list its own path again, backwards.
         final extraPaths = _otherPaths(
-          primaryPath,
+          primaryPathTmp,
           widget.message.pathVariants,
         );
         return Scaffold(
@@ -228,7 +233,15 @@ class _ChannelMessagePathScreenState extends State<ChannelMessagePathScreen> {
                 ],
                 SectionHeader(
                   l10n.channelPath_repeaterHops,
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                  padding: EdgeInsets.fromLTRB(
+                    16,
+                    hasHopDetails ? 4 : 16,
+                    hasHopDetails ? 8 : 16,
+                    hasHopDetails ? 0 : 8,
+                  ),
+                  trailing: hasHopDetails
+                      ? _CopyPathButton(primaryPath, hashByteWidth)
+                      : null,
                 ),
                 if (!hasHopDetails)
                   _buildNoHopCard(context, l10n)
@@ -368,7 +381,7 @@ class _ChannelMessagePathScreenState extends State<ChannelMessagePathScreen> {
                     ],
                   ),
                 ),
-                const SizedBox(width: 8),
+                _CopyPathButton(variants[i], hashByteWidth),
                 Icon(
                   Icons.map_outlined,
                   size: 20,
@@ -1879,6 +1892,57 @@ LatLng? _resolvePosition(Contact? contact) {
 
 String _formatPrefix(int prefix) {
   return prefix.toRadixString(16).padLeft(2, '0').toUpperCase();
+}
+
+/// Copies a path as hop prefixes that Path trace by hashes and the manual path
+/// editor accept, in the direction the message travelled or reversed.
+class _CopyPathButton extends StatelessWidget {
+  final Uint8List pathBytes;
+  final int hashByteWidth;
+
+  const _CopyPathButton(this.pathBytes, this.hashByteWidth);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return PopupMenuButton<bool>(
+      icon: Icon(
+        Icons.copy,
+        size: 20,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
+      ),
+      tooltip: l10n.channelPath_copyPath,
+      onSelected: (reverse) => _copy(context, reverse: reverse),
+      itemBuilder: (_) => [
+        PopupMenuItem(
+          value: false,
+          child: MeshMenuItemRow(
+            icon: Icons.copy,
+            label: l10n.channelPath_copyPath,
+          ),
+        ),
+        PopupMenuItem(
+          value: true,
+          child: MeshMenuItemRow(
+            icon: Icons.swap_vert,
+            label: l10n.channelPath_copyPathReversed,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _copy(BuildContext context, {required bool reverse}) async {
+    final hops = _orientPathBytes(pathBytes, hashByteWidth, reverse: reverse);
+    await Clipboard.setData(
+      ClipboardData(text: PathTraceInputParser.format(hops, hashByteWidth)),
+    );
+    if (!context.mounted) return;
+    showDismissibleSnackBar(
+      context,
+      content: Text(context.l10n.channelPath_pathCopied),
+    );
+  }
 }
 
 String _formatPathPrefixes(Uint8List pathBytes, int hashByteWidth) {

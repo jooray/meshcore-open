@@ -4586,5 +4586,8 @@
   "shareChannel_copyLink": "Копіювати посилання",
   "shareChannel_linkCopied": "Посилання скопійовано",
   "shareChannel_shareFailed": "Не вдалося поділитись каналом",
-  "shareChannel_communityNote": "Цей канал належить спільноті {community}. Код відкриває лише цей канал. Щоб запросити когось до всієї спільноти, поділіться її QR-кодом у розділі «Керувати спільнотами»."
+  "shareChannel_communityNote": "Цей канал належить спільноті {community}. Код відкриває лише цей канал. Щоб запросити когось до всієї спільноти, поділіться її QR-кодом у розділі «Керувати спільнотами».",
+  "channelPath_copyPath": "Копіювати шлях",
+  "channelPath_copyPathReversed": "Копіювати зворотний шлях",
+  "channelPath_pathCopied": "Шлях скопійовано"
 }

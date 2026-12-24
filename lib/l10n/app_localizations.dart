@@ -17203,6 +17203,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This channel belongs to the community {community}. The code opens only this channel. To invite someone to the whole community, share its QR code from Manage Communities.'**
   String shareChannel_communityNote(String community);
+
+  /// Copies the repeaters a message went through as comma-separated hex prefixes, sender first
+  ///
+  /// In en, this message translates to:
+  /// **'Copy path'**
+  String get channelPath_copyPath;
+
+  /// Copies the same list last repeater first, as a reply travels
+  ///
+  /// In en, this message translates to:
+  /// **'Copy reversed path'**
+  String get channelPath_copyPathReversed;
+
+  /// No description provided for @channelPath_pathCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Path copied'**
+  String get channelPath_pathCopied;
 }
 
 class _AppLocalizationsDelegate

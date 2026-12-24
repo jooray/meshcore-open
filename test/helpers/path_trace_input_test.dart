@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/helpers/path_trace_input.dart';
 
@@ -29,6 +31,26 @@ void main() {
     expect(p('a1b2c3d4', 2).input!.hops.length, 2);
     expect(p('a1b2c3', 3).input!.hopWidth, 3);
     expect(p('a1b2c3', 2).error, PathTraceInputError.oddLength);
+  });
+
+  test('formatted paths read back at every hop width and default width', () {
+    for (var width = 1; width <= 3; width++) {
+      for (var hops = 1; hops <= 4; hops++) {
+        final path = Uint8List.fromList(
+          List.generate(width * hops, (i) => 0xA0 + i),
+        );
+        final text = PathTraceInputParser.format(path, width);
+        for (var defaultWidth = 1; defaultWidth <= 3; defaultWidth++) {
+          final read = p(text, defaultWidth).input!;
+          expect(read.bytes, path, reason: text);
+          expect(read.hopWidth, width, reason: '$text at $defaultWidth');
+        }
+      }
+    }
+    expect(
+      PathTraceInputParser.format(Uint8List.fromList([0xA1, 0xB2]), 1),
+      'A1,B2',
+    );
   });
 
   test('errors', () {

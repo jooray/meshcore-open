@@ -10432,4 +10432,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String shareChannel_communityNote(String community) {
     return 'Tento kanál patří do komunity $community. Kód zpřístupní jen tento kanál. Pokud chcete někoho pozvat do celé komunity, sdílejte její QR kód v části Spravovat komunity.';
   }
+
+  @override
+  String get channelPath_copyPath => 'Kopírovat cestu';
+
+  @override
+  String get channelPath_copyPathReversed => 'Kopírovat obrácenou cestu';
+
+  @override
+  String get channelPath_pathCopied => 'Cesta zkopírována';
 }

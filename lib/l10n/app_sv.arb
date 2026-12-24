@@ -4663,5 +4663,8 @@
   "shareChannel_copyLink": "Kopiera länk",
   "shareChannel_linkCopied": "Länken kopierad",
   "shareChannel_shareFailed": "Det gick inte att dela kanalen",
-  "shareChannel_communityNote": "Kanalen tillhör gemenskapen {community}. Koden öppnar bara den här kanalen. Om du vill bjuda in någon till hela gemenskapen delar du dess QR-kod från Hantera Gemenskaper."
+  "shareChannel_communityNote": "Kanalen tillhör gemenskapen {community}. Koden öppnar bara den här kanalen. Om du vill bjuda in någon till hela gemenskapen delar du dess QR-kod från Hantera Gemenskaper.",
+  "channelPath_copyPath": "Kopiera rutt",
+  "channelPath_copyPathReversed": "Kopiera omvänd rutt",
+  "channelPath_pathCopied": "Rutten kopierad"
 }

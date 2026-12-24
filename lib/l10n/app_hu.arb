@@ -4707,5 +4707,8 @@
   "shareChannel_copyLink": "Hivatkozás másolása",
   "shareChannel_linkCopied": "Hivatkozás másolva",
   "shareChannel_shareFailed": "Nem sikerült megosztani a csatornát",
-  "shareChannel_communityNote": "Ez a csatorna a(z) {community} közösséghez tartozik. A kód csak ezt a csatornát nyitja meg. Ha valakit a teljes közösségbe szeretne meghívni, ossza meg annak QR-kódját a Közösségek kezelése menüből."
+  "shareChannel_communityNote": "Ez a csatorna a(z) {community} közösséghez tartozik. A kód csak ezt a csatornát nyitja meg. Ha valakit a teljes közösségbe szeretne meghívni, ossza meg annak QR-kódját a Közösségek kezelése menüből.",
+  "channelPath_copyPath": "Útvonal másolása",
+  "channelPath_copyPathReversed": "Fordított útvonal másolása",
+  "channelPath_pathCopied": "Útvonal másolva"
 }

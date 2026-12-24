@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import '../connector/meshcore_protocol.dart';
+import 'path_helper.dart';
 
 enum PathTraceInputError {
   empty,
@@ -38,6 +39,22 @@ class PathTraceInputParser {
   static final RegExp _separators = RegExp(r'[,\s>→/\-]+');
   static final RegExp _hex = RegExp(r'^[0-9a-fA-F]+$');
 
+  /// Text for [hops] (path bytes, [hopWidth] bytes per hop) that [parse]
+  /// reads back, whatever its default width is.
+  ///
+  /// A single hop ends with a comma: without it, `A1B2` also reads as two
+  /// one-byte hops.
+  static String format(Uint8List hops, int hopWidth) {
+    final parts = PathHelper.splitPathBytes(
+      hops,
+      hopWidth,
+    ).map(PathHelper.formatHopHex).toList();
+    return parts.length == 1 ? '${parts.first},' : parts.join(',');
+  }
+
+  /// Hops separated by commas, spaces, arrows and the like define their own
+  /// width, and so does one hop followed by a comma. A bare run of digits is
+  /// split by [defaultWidth].
   static PathTraceParseResult parse(String text, int defaultWidth) {
     final trimmed = text.trim();
     if (trimmed.isEmpty) {
@@ -59,7 +76,7 @@ class PathTraceInputParser {
 
     final List<String> hopStrings;
     final int width;
-    if (tokens.length == 1) {
+    if (tokens.length == 1 && !trimmed.endsWith(',')) {
       final only = tokens.first;
       if (only.length.isOdd) {
         return const PathTraceParseResult.error(PathTraceInputError.oddLength);

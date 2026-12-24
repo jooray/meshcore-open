@@ -10445,4 +10445,13 @@ class AppLocalizationsSl extends AppLocalizations {
   String shareChannel_communityNote(String community) {
     return 'Ta kanal pripada skupnosti $community. Koda odpre samo ta kanal. Če želite nekoga povabiti v celotno skupnost, delite njeno kodo QR v razdelku Upravljanje skupnosti.';
   }
+
+  @override
+  String get channelPath_copyPath => 'Kopiraj pot';
+
+  @override
+  String get channelPath_copyPathReversed => 'Kopiraj obrnjeno pot';
+
+  @override
+  String get channelPath_pathCopied => 'Pot kopirana';
 }

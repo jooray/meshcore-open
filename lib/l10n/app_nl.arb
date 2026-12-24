@@ -4507,5 +4507,8 @@
   "shareChannel_copyLink": "Link kopiëren",
   "shareChannel_linkCopied": "Link gekopieerd",
   "shareChannel_shareFailed": "Kan het kanaal niet delen",
-  "shareChannel_communityNote": "Dit kanaal hoort bij de community {community}. De code opent alleen dit kanaal. Wil je iemand uitnodigen voor de hele community, deel dan de QR-code via Communities beheren."
+  "shareChannel_communityNote": "Dit kanaal hoort bij de community {community}. De code opent alleen dit kanaal. Wil je iemand uitnodigen voor de hele community, deel dan de QR-code via Communities beheren.",
+  "channelPath_copyPath": "Pad kopiëren",
+  "channelPath_copyPathReversed": "Omgekeerd pad kopiëren",
+  "channelPath_pathCopied": "Pad gekopieerd"
 }

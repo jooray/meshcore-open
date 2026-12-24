@@ -10440,4 +10440,13 @@ class AppLocalizationsBg extends AppLocalizations {
   String shareChannel_communityNote(String community) {
     return 'Този канал принадлежи към общността $community. Кодът отваря само този канал. За да поканите някого в цялата общност, споделете нейния QR код от „Управление на общности“.';
   }
+
+  @override
+  String get channelPath_copyPath => 'Копиране на пътя';
+
+  @override
+  String get channelPath_copyPathReversed => 'Копиране на обърнатия път';
+
+  @override
+  String get channelPath_pathCopied => 'Пътят е копиран';
 }

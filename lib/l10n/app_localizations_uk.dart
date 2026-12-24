@@ -10502,4 +10502,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String shareChannel_communityNote(String community) {
     return 'Цей канал належить спільноті $community. Код відкриває лише цей канал. Щоб запросити когось до всієї спільноти, поділіться її QR-кодом у розділі «Керувати спільнотами».';
   }
+
+  @override
+  String get channelPath_copyPath => 'Копіювати шлях';
+
+  @override
+  String get channelPath_copyPathReversed => 'Копіювати зворотний шлях';
+
+  @override
+  String get channelPath_pathCopied => 'Шлях скопійовано';
 }

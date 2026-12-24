@@ -5227,5 +5227,8 @@
   "shareChannel_copyLink": "Kopírovat odkaz",
   "shareChannel_linkCopied": "Odkaz zkopírován",
   "shareChannel_shareFailed": "Kanál se nepodařilo sdílet",
-  "shareChannel_communityNote": "Tento kanál patří do komunity {community}. Kód zpřístupní jen tento kanál. Pokud chcete někoho pozvat do celé komunity, sdílejte její QR kód v části Spravovat komunity."
+  "shareChannel_communityNote": "Tento kanál patří do komunity {community}. Kód zpřístupní jen tento kanál. Pokud chcete někoho pozvat do celé komunity, sdílejte její QR kód v části Spravovat komunity.",
+  "channelPath_copyPath": "Kopírovat cestu",
+  "channelPath_copyPathReversed": "Kopírovat obrácenou cestu",
+  "channelPath_pathCopied": "Cesta zkopírována"
 }

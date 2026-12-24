@@ -4802,5 +4802,8 @@
   "shareChannel_copyLink": "Copiar enlace",
   "shareChannel_linkCopied": "Enlace copiado",
   "shareChannel_shareFailed": "No se pudo compartir el canal",
-  "shareChannel_communityNote": "Este canal pertenece a la comunidad {community}. El código solo da acceso a este canal. Para invitar a alguien a toda la comunidad, comparte su código QR desde Gestionar Comunidades."
+  "shareChannel_communityNote": "Este canal pertenece a la comunidad {community}. El código solo da acceso a este canal. Para invitar a alguien a toda la comunidad, comparte su código QR desde Gestionar Comunidades.",
+  "channelPath_copyPath": "Copiar ruta",
+  "channelPath_copyPathReversed": "Copiar ruta inversa",
+  "channelPath_pathCopied": "Ruta copiada"
 }

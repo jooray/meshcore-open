@@ -4877,5 +4877,8 @@
   "shareChannel_copyLink": "Kopiuj link",
   "shareChannel_linkCopied": "Skopiowano link",
   "shareChannel_shareFailed": "Nie udało się udostępnić kanału",
-  "shareChannel_communityNote": "Ten kanał należy do społeczności {community}. Kod otwiera tylko ten kanał. Aby zaprosić kogoś do całej społeczności, udostępnij jej kod QR w sekcji Zarządzaj Grupami."
+  "shareChannel_communityNote": "Ten kanał należy do społeczności {community}. Kod otwiera tylko ten kanał. Aby zaprosić kogoś do całej społeczności, udostępnij jej kod QR w sekcji Zarządzaj Grupami.",
+  "channelPath_copyPath": "Kopiuj ścieżkę",
+  "channelPath_copyPathReversed": "Kopiuj odwróconą ścieżkę",
+  "channelPath_pathCopied": "Skopiowano ścieżkę"
 }
