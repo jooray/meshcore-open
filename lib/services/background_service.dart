@@ -27,6 +27,10 @@ class BackgroundService {
     // The service only has to exist; the task handler has no periodic work.
     eventAction: ForegroundTaskEventAction.nothing(),
     autoRunOnBoot: false,
+    // On by default in the plugin, and then the CPU never sleeps while a radio
+    // is connected. A packet from the radio wakes the CPU without it; work
+    // that waits for a timer uses CpuWakeService.
+    allowWakeLock: false,
     allowWifiLock: false,
     allowAutoRestart: false,
   );

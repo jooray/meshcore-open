@@ -81,6 +81,7 @@ class MainActivity : FlutterFragmentActivity() {
         private fun addAppPlugins(engine: FlutterEngine) {
             engine.plugins.add(MeshcoreUsbFunctions())
             engine.plugins.add(CompanionRadioPlugin())
+            engine.plugins.add(CpuWakePlugin())
         }
 
         private fun destroyEngine() {
@@ -132,7 +133,7 @@ class MainActivity : FlutterFragmentActivity() {
     // Creates and starts the engine the same way FlutterFragmentActivity does
     // for its own engine, but with the application context so it can outlive
     // this activity. Plugins are registered by the FlutterEngine constructor,
-    // and the app's own (USB, companion radio) here, so they live with the
+    // and the app's own ([addAppPlugins]) here, so they live with the
     // engine.
     private fun ensureEngine() {
         val cache = FlutterEngineCache.getInstance()

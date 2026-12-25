@@ -63,6 +63,7 @@ import '../services/app_settings_service.dart'
     show AppSettingsService, ChannelNotificationMode;
 import '../services/background_service.dart';
 import '../services/companion_device_service.dart';
+import '../services/cpu_wake_service.dart';
 import '../services/timeout_prediction_service.dart';
 import '../services/translation_service.dart';
 import '../services/notification_reply.dart';
@@ -348,6 +349,17 @@ class MeshCoreConnector extends ChangeNotifier {
   // to be out of range, and one pending autoConnect GATT connection waits for
   // it instead of a timer loop of active 15 s connection attempts.
   static const int _quickBleReconnectAttempts = 3;
+
+  /// TCP has no radio chip that waits for the peer, so the first attempts keep
+  /// the CPU running. Later ones run when the phone wakes up for another
+  /// reason, or it could not sleep while the radio is gone.
+  static const int _awakeTcpReconnectAttempts = 6;
+
+  // Reasons for CpuWakeService, visible in `adb shell dumpsys power`.
+  static const String _wakeSend = 'send';
+  static const String _wakeReceive = 'receive';
+  static const String _wakeConnect = 'connect';
+  static const Duration _connectAwakeTime = Duration(seconds: 60);
   BluetoothDevice? _backgroundWaitDevice;
   StreamSubscription<BluetoothConnectionState>? _backgroundWaitSubscription;
   StreamSubscription<CompanionPresence>? _companionPresenceSubscription;
@@ -2719,6 +2731,9 @@ class MeshCoreConnector extends ChangeNotifier {
         appSettingsService: appSettingsService,
         debugLogService: _appDebugLogService,
         recordPathResult: _recordPathResult,
+        holdCpu: (atMost) => atMost == null
+            ? CpuWakeService.instance.release(_wakeSend)
+            : CpuWakeService.instance.hold(_wakeSend, atMost),
         selectRetryPath:
             (contactKey, attemptIndex, directRetries, recentSelections) =>
                 _selectAutoPathForAttempt(
@@ -3945,6 +3960,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
     await stopScan();
     _setState(MeshCoreConnectionState.connecting);
+    CpuWakeService.instance.hold(_wakeConnect, _connectAwakeTime);
     final connectGeneration = ++_bleConnectGeneration;
     _device = device;
     _deviceId = device.remoteId.toString();
@@ -4769,6 +4785,7 @@ class MeshCoreConnector extends ChangeNotifier {
         (_lastDeviceId == null ? null : BluetoothDevice.fromId(_lastDeviceId!));
     if (device == null) return;
     _backgroundWaitDevice = device;
+    CpuWakeService.instance.release(_wakeConnect);
     _appDebugLogService?.info(
       'Radio not reachable after $_reconnectAttempts attempts; waiting for it '
       'with a background connection',
@@ -4923,6 +4940,10 @@ class MeshCoreConnector extends ChangeNotifier {
     }
 
     final delayMs = _nextReconnectDelayMs();
+    CpuWakeService.instance.hold(
+      _wakeConnect,
+      Duration(milliseconds: delayMs) + _connectAwakeTime,
+    );
     _reconnectTimer = Timer(Duration(milliseconds: delayMs), () async {
       if (!_shouldAutoReconnect) return;
       if (_state == MeshCoreConnectionState.connecting ||
@@ -4960,6 +4981,12 @@ class MeshCoreConnector extends ChangeNotifier {
       '(attempt $_reconnectAttempts)',
       tag: 'TCP',
     );
+    if (_reconnectAttempts <= _awakeTcpReconnectAttempts) {
+      CpuWakeService.instance.hold(
+        _wakeConnect,
+        Duration(milliseconds: delayMs) + _connectAwakeTime,
+      );
+    }
     _reconnectTimer = Timer(Duration(milliseconds: delayMs), () async {
       if (!_shouldAutoReconnectTcp) return;
       if (_state == MeshCoreConnectionState.connecting ||
@@ -5050,6 +5077,7 @@ class MeshCoreConnector extends ChangeNotifier {
       _setUserDisconnected(true);
       _cancelReconnectTimer();
       _reconnectAttempts = 0;
+      CpuWakeService.instance.release(_wakeConnect);
       _clearTcpReconnectTarget();
       unawaited(_backgroundService?.stop());
     } else {
@@ -7641,6 +7669,10 @@ class MeshCoreConnector extends ChangeNotifier {
     _queueSyncTimeout?.cancel();
 
     // Set up timeout for this request
+    CpuWakeService.instance.hold(
+      _wakeReceive,
+      const Duration(milliseconds: _queueSyncTimeoutMs + 1000),
+    );
     _queueSyncTimeout = Timer(Duration(milliseconds: _queueSyncTimeoutMs), () {
       _handleQueueSyncTimeout();
     });
@@ -8853,6 +8885,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _isSyncingQueuedMessages = false;
     _queuedMessageSyncInFlight = false;
     _queueSyncRetries = 0; // Reset retry counter on successful completion
+    CpuWakeService.instance.release(_wakeReceive);
     notifyListeners();
     _continueAfterQueuedMessageSync();
   }

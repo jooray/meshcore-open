@@ -272,10 +272,12 @@ On Android, a foreground service (`background_service.dart`) keeps the connectio
 - A persistent notification appears while the service is running
 - Messages are received and retry logic continues even when the app is not in the foreground
 - Swiping the app away from recent apps keeps the link with the radio and the notification while the service runs, so messages keep arriving
+- The phone can sleep while the screen is off; a packet from the radio wakes it. The app keeps the CPU running only for short, time-limited moments: while a sent message waits for its ACK or resend, while waiting messages are read from the radio, and during a connection attempt (`cpu_wake_service.dart`)
 - To stop it, open the app and disconnect. When the service is not running (for example, after you disconnect), swiping the app away closes it as before
 
 ### Limits
 - Force stop, a phone restart, or the system ending the app (some phones do this on swipe or to save battery) ends the link. The app does not reconnect on its own; open it to connect again
+- When a TCP radio stays unreachable, attempts after the sixth run only when the phone is awake for another reason, so reconnecting can take longer with the screen off
 - A link that ends while the app is swiped away (USB unplugged, or TCP that cannot reconnect) stops the service; open the app to connect again
 
 ## URL Image Previews

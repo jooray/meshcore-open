@@ -66,6 +66,10 @@ class RetryServiceConfig {
   )?
   selectRetryPath;
 
+  /// Keeps the CPU running for the given time while a message waits for a
+  /// timer (SENT, ACK or resend); null when no message waits any more.
+  final void Function(Duration? atMost)? holdCpu;
+
   const RetryServiceConfig({
     required this.sendMessage,
     required this.addMessage,
@@ -80,6 +84,7 @@ class RetryServiceConfig {
     this.recordPathResult,
     this.onDeliveryObserved,
     this.selectRetryPath,
+    this.holdCpu,
   });
 }
 
@@ -494,6 +499,7 @@ class MessageRetryService extends ChangeNotifier {
     final timeoutMs =
         _deliveryTimeoutFor(message, contact) +
         sentWatchdogGrace.inMilliseconds;
+    _holdCpu(timeoutMs);
     _timeoutTimers[messageId] = Timer(Duration(milliseconds: timeoutMs), () {
       final current = _pendingMessages[messageId];
       if (current == null ||
@@ -647,7 +653,21 @@ class MessageRetryService extends ChangeNotifier {
     }
   }
 
+  /// Extra time on top of a timer, for the send that follows it.
+  static const int _cpuHoldMarginMs = 10000;
+
+  void _holdCpu(int timerMs) => _config?.holdCpu?.call(
+    Duration(milliseconds: timerMs + _cpuHoldMarginMs),
+  );
+
+  void _releaseCpuIfIdle() {
+    if (_pendingMessages.keys.every(_resolvedMessages.contains)) {
+      _config?.holdCpu?.call(null);
+    }
+  }
+
   void _startTimeoutTimer(String messageId, int timeoutMs) {
+    _holdCpu(timeoutMs);
     _timeoutTimers[messageId]?.cancel();
     _timeoutTimers[messageId] = Timer(Duration(milliseconds: timeoutMs), () {
       _handleTimeout(messageId);
@@ -679,6 +699,7 @@ class MessageRetryService extends ChangeNotifier {
     if (_activeMessages.remove(messageId) && contactKey != null) {
       _pumpQueues(contactKey);
     }
+    _releaseCpuIfIdle();
   }
 
   void _handleTimeout(String messageId) {
@@ -733,6 +754,7 @@ class MessageRetryService extends ChangeNotifier {
         tag: 'AckHash',
       );
 
+      _holdCpu(backoffMs);
       _timeoutTimers[messageId] = Timer(Duration(milliseconds: backoffMs), () {
         if (_pendingMessages.containsKey(messageId)) {
           _attemptSendOrFail(messageId);
@@ -767,6 +789,7 @@ class MessageRetryService extends ChangeNotifier {
       notifyListeners();
 
       _onMessageResolved(messageId, contact.publicKeyHex);
+      _releaseCpuIfIdle();
 
       // Keep message in pending maps for 30s grace period so late ACKs
       // can still match and update the message to delivered.

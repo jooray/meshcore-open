@@ -20,6 +20,7 @@ void main() {
   late List<({int attempt, int timestamp})> sends;
   late int timeoutMs;
   late List<({int pathLength, int tripTimeMs})> observed;
+  late List<Duration?> cpuHolds;
   final selfKey = Uint8List(32);
 
   setUp(() {
@@ -30,6 +31,7 @@ void main() {
     sends = [];
     timeoutMs = 20;
     observed = [];
+    cpuHolds = [];
     service.initialize(
       RetryServiceConfig(
         sendMessage: (_, _, attempt, timestamp) async {
@@ -42,6 +44,7 @@ void main() {
             timeoutMs,
         onDeliveryObserved: (_, pathLength, _, tripTimeMs) =>
             observed.add((pathLength: pathLength, tripTimeMs: tripTimeMs)),
+        holdCpu: cpuHolds.add,
       ),
     );
   });
@@ -54,6 +57,45 @@ void main() {
     'hello',
     selfKey,
   );
+
+  test('keeps the CPU running until the ACK arrives', () async {
+    timeoutMs = 30000;
+    await service.sendMessageWithRetry(contact: _contact(), text: 'hello');
+    await pumpEventQueue();
+    service.updateMessageFromSent(ackHashFor(0), 0);
+    expect(cpuHolds, hasLength(2));
+    expect(cpuHolds.every((h) => h! > const Duration(seconds: 30)), isTrue);
+
+    service.handleAckReceived(ackHashFor(0), 100);
+    expect(cpuHolds.last, isNull);
+  });
+
+  test('keeps the CPU running while another message still waits', () async {
+    timeoutMs = 30000;
+    await service.sendMessageWithRetry(contact: _contact(), text: 'hello');
+    await service.sendMessageWithRetry(
+      contact: Contact(
+        publicKey: Uint8List.fromList(List<int>.generate(32, (i) => i + 1)),
+        name: 'Other',
+        type: 1,
+        pathLength: -1,
+        path: Uint8List(0),
+        lastSeen: DateTime.now(),
+      ),
+      text: 'other',
+    );
+    await pumpEventQueue();
+    service.handleAckReceived(ackHashFor(0), 100);
+    expect(cpuHolds, isNot(contains(null)));
+  });
+
+  test('lets the CPU sleep once the message has failed', () async {
+    service.setMaxRetries(1);
+    await service.sendMessageWithRetry(contact: _contact(), text: 'hello');
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    expect(latest.values.single.status, MessageStatus.failed);
+    expect(cpuHolds.last, isNull);
+  });
 
   test('missing RESP_CODE_SENT times out and retries', () async {
     // A direct path uses the direct budget (default 4). A flood path would

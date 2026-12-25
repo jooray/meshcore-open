@@ -17,6 +17,8 @@ void main() {
     expect(options.stopWithTask, isNull);
     expect(options.toJson().containsKey('stopWithTask'), isFalse);
     expect(options.allowAutoRestart, isFalse);
+    // The plugin's default is true: the CPU would never sleep while connected.
+    expect(options.allowWakeLock, isFalse);
     // The task handler has no periodic work, so no repeat events are sent.
     expect(options.eventAction.type, ForegroundTaskEventType.nothing);
   });
