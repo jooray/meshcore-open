@@ -114,7 +114,7 @@ Opens the radio statistics screen for the paired radio: noise floor, last RSSI, 
 ### Buzzer
 A switch for the small beeper some radios have (for example T1000-E, Heltec T114, RAK WisMesh Tag, ThinkNode M1 or Wio Tracker L1). It is the radio itself that beeps, whatever the phone's notification settings are. The change applies at once and needs no Save.
 
-The switch appears once the radio has said that it has a buzzer. It stays hidden on radios without one, on firmware older than v1.19, and while disconnected. It is read again each time the row is shown, because a button press on the radio can change it too.
+The switch appears once the radio has said that it has a buzzer. It stays hidden on radios without one, on firmware older than v1.19, and while disconnected. It is read again each time the row is shown, because a button press on the radio can change it too. ZephCore firmware has several modes: the switch is on for all but silent, and turning it on selects sound with vibration.
 
 ---
 

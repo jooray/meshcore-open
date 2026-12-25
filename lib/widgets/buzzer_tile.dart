@@ -15,8 +15,12 @@ class BuzzerTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CompanionSettingTile(
     name: 'buzzer',
-    builder: (_, value, reload) => _BuzzerSwitch(on: value == 'on', reload),
+    builder: (_, value, reload) => _BuzzerSwitch(on: _isOn(value), reload),
   );
+
+  /// MeshCore answers `on` or `off`. ZephCore answers a mode, `0 (silent)` to
+  /// `3 (sound)`, and takes `on` and `off` for modes 1 and 0.
+  static bool _isOn(String value) => value != 'off' && !value.startsWith('0');
 }
 
 class _BuzzerSwitch extends StatefulWidget {
