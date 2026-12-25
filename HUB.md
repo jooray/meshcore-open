@@ -23,6 +23,14 @@ upstream dev  <-  pr/channel-data-events  <-  pr/local-api  <-  test/localapi-N 
 | `hub-next` | A rebuilt `hub` pushed by an agent that may not force-push; it becomes `hub` once Juraj force-pushes it. |
 | `*-rebased` (`pr/local-api-rebased`, `pr/channel-data-events-rebased`) | Rebased PR heads pushed under a new name for the same reason; force-push them onto the PR branch to update the PR. |
 
+Since 99.0.5-hub.5, `hub` also has commits after the packaging commit: features of the
+official MeshCore app that upstream does not have yet (offered in
+[zjs81/meshcore-open#826](https://github.com/zjs81/meshcore-open/issues/826)), merged
+from one `parity/<feature>` branch each, and the fix that lets the phone sleep while a
+radio is connected. A rebuild has to carry them over too:
+`git log --first-parent hub-v99.0.5-2..hub-v99.0.5-5` lists them. Drop a feature from the
+list once upstream merges it.
+
 Merged and no longer maintained here: #670 (`fix/background-service-stops-on-pause`),
 #685 (`pr/sk-missing-strings`), #694 (`feat/slovakia-preset`), #695
 (`feat/message-resend`). `feat/local-api`, `feat/local-api-zero-hop`,
