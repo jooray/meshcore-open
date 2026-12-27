@@ -29,7 +29,7 @@ QuickSwitchBar tab 1 (middle) from any main screen.
   - Type icon with color coding (magenta badge overlay for community channels)
   - Channel name (or "Channel N" if unnamed)
   - Unread badge (if messages are unread)
-  - Drag handle (when manual sort is active)
+  - Drag handle on the right edge, as tall as the card (when manual sort is active)
 - **"+" FAB** to add a new channel
 - **Overflow menu**: Bookmarks, Manage Communities, Mark All as Read, Connect or Disconnect, Settings
 
@@ -41,7 +41,7 @@ Pull-to-refresh (swipe down) forces a re-fetch of channels from the device firmw
 
 ### Sorting Options
 
-- **Manual** (default): Drag-and-drop reordering, persisted (drag handles are hidden when a search query is active)
+- **Manual** (default): Drag-and-drop reordering, persisted. The row lifts as soon as you touch its handle; holding the rest of the row opens the channel menu (drag handles are hidden when a search query is active)
 - **A–Z**: Alphabetical
 - **Latest messages**: Most recent first
 - **Unread**: Most unread first
