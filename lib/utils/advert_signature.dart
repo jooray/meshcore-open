@@ -11,9 +11,8 @@ const int advertSignedHeaderLen = _pubKeyLen + _timestampLen + _signatureLen;
 
 final Ed25519 _ed25519 = Ed25519();
 
-/// Verified results keyed by the whole payload, so the same advert heard over
-/// several paths is only checked once. The signature alone is not enough: it
-/// can be copied onto changed app data.
+/// Verified results keyed by the whole advert, so copies heard over several
+/// paths are checked once and a changed copy is checked again.
 final Map<String, bool> _verifiedCache = <String, bool>{};
 const int _verifiedCacheMax = 256;
 

@@ -4,7 +4,6 @@ import 'dart:math' as math;
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:meshcore_open/screens/path_trace_map.dart';
 import 'package:meshcore_open/screens/manual_path_trace_screen.dart';
 import 'package:meshcore_open/services/notification_service.dart';
 import 'package:meshcore_open/utils/app_logger.dart';
@@ -12,6 +11,7 @@ import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/widgets/app_bar.dart';
 import 'package:provider/provider.dart';
 
+import '../chats/conversation_avatar.dart';
 import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
 import '../connector/meshcore_protocol.dart';
@@ -24,48 +24,26 @@ import '../utils/contact_search.dart';
 import '../storage/contact_group_store.dart';
 import '../widgets/connect_sheet.dart';
 import '../utils/radio_guard.dart';
-import '../utils/emoji_utils.dart';
 import '../utils/file_save.dart';
-import '../utils/route_transitions.dart';
+import '../utils/main_navigation.dart';
 import '../utils/share_origin.dart';
+import '../widgets/contact_actions.dart';
 import '../widgets/contact_group_editor_dialog.dart';
-import '../widgets/contact_name_dialog.dart';
 import '../widgets/contact_visuals.dart';
 import '../widgets/list_filter_widget.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/mesh_ui.dart';
+import '../widgets/my_code.dart';
 import '../widgets/notification_hint_card.dart';
 import '../widgets/quick_switch_bar.dart';
-import '../widgets/repeater_login_dialog.dart';
 import '../widgets/right_click_menu_area.dart';
-import '../widgets/room_login_dialog.dart';
 import '../widgets/sync_progress_overlay.dart';
 import '../widgets/unread_badge.dart';
 import '../helpers/snack_bar_builder.dart';
 import 'add_contact_screen.dart';
-import 'advert_path_screen.dart';
 import 'bookmarks_screen.dart';
-import 'channels_screen.dart';
-import 'chat_screen.dart';
 import 'discovery_screen.dart';
-import 'map_screen.dart';
 import '../review_mode/review_mode_banner.dart';
-import 'repeater_hub_screen.dart';
-
-enum RoomLoginDestination { chat, management }
-
-enum ContactOperationType { export, zeroHopShare }
-
-/// An export/import/share awaiting its generic OK/ERR ack. The timer drops
-/// it if no ack arrives, so a stuck op can't consume a later unrelated ack.
-class _PendingContactOperation {
-  final ContactOperationType type;
-  final Timer timeout;
-
-  _PendingContactOperation(this.type, this.timeout);
-}
-
-const Duration _contactOperationTimeout = Duration(seconds: 5);
 
 class ContactsScreen extends StatefulWidget {
   final bool hideBackButton;
@@ -84,7 +62,6 @@ class _ContactsScreenState extends State<ContactsScreen> {
   String _loadedGroupScopeKeyHex = '';
   Timer? _searchDebounce;
 
-  final List<_PendingContactOperation> _pendingOperations = [];
   final DerivedListCache<Contact> _filteredCache = DerivedListCache<Contact>();
   final Map<String, _ContactTileEntrance> _rowCache = {};
   MeshCoreConnector? _rowCacheConnector;
@@ -96,8 +73,6 @@ class _ContactsScreenState extends State<ContactsScreen> {
   /// Set while the selected contacts are being removed from the radio.
   ({int done, int total})? _removal;
 
-  StreamSubscription<Uint8List>? _frameSubscription;
-
   @override
   void initState() {
     super.initState();
@@ -105,7 +80,6 @@ class _ContactsScreenState extends State<ContactsScreen> {
         .read<UiViewStateService>()
         .contactsSearchText;
     _loadGroups();
-    _setupFrameListener();
     _clearAdvertNotifications();
   }
 
@@ -131,57 +105,8 @@ class _ContactsScreenState extends State<ContactsScreen> {
   void dispose() {
     _searchDebounce?.cancel();
     _searchController.dispose();
-    _frameSubscription?.cancel();
-    for (final op in _pendingOperations) {
-      op.timeout.cancel();
-    }
-    _pendingOperations.clear();
     _scopeSyncConnector?.removeListener(_handleConnectorScopeChange);
     super.dispose();
-  }
-
-  void _addPendingOperation(ContactOperationType type) {
-    late final _PendingContactOperation op;
-    op = _PendingContactOperation(
-      type,
-      Timer(_contactOperationTimeout, () {
-        if (!_pendingOperations.remove(op)) return;
-        _showOperationResult(type, success: false);
-      }),
-    );
-    _pendingOperations.add(op);
-  }
-
-  /// Removes the oldest pending operation of [type] (or of any type when
-  /// null) and returns its type, or null when nothing is pending.
-  ContactOperationType? _takePendingOperation([ContactOperationType? type]) {
-    final index = type == null
-        ? (_pendingOperations.isEmpty ? -1 : 0)
-        : _pendingOperations.indexWhere((op) => op.type == type);
-    if (index < 0) return null;
-    final op = _pendingOperations.removeAt(index);
-    op.timeout.cancel();
-    return op.type;
-  }
-
-  void _showOperationResult(
-    ContactOperationType type, {
-    required bool success,
-  }) {
-    if (!mounted) return;
-    final l10n = context.l10n;
-    final String message;
-    switch (type) {
-      case ContactOperationType.zeroHopShare:
-        message = success
-            ? l10n.contacts_zeroHopContactAdvertSent
-            : l10n.contacts_zeroHopContactAdvertFailed;
-      case ContactOperationType.export:
-        message = success
-            ? l10n.contacts_contactAdvertCopied
-            : l10n.contacts_contactAdvertCopyFailed;
-    }
-    showDismissibleSnackBar(context, content: Text(message));
   }
 
   Future<void> _sendSelfAdvert(
@@ -268,92 +193,11 @@ class _ContactsScreenState extends State<ContactsScreen> {
     );
   }
 
-  void _setupFrameListener() {
-    final connector = Provider.of<MeshCoreConnector>(context, listen: false);
-    // Listen for incoming text messages from the repeater
-    _frameSubscription = connector.receivedFrames.listen((frame) {
-      if (frame.isEmpty) return;
-      final frameBuffer = BufferReader(frame);
-      try {
-        final code = frameBuffer.readUInt8();
-
-        if (code == respCodeExportContact) {
-          final advertPacket = frameBuffer.readRemainingBytes();
-          // Validate packet has expected minimum size (98+ bytes per protocol)
-          if (advertPacket.length < 98) {
-            if (mounted) {
-              showDismissibleSnackBar(
-                context,
-                content: Text(context.l10n.contacts_invalidAdvertFormat),
-              );
-            }
-            _takePendingOperation(ContactOperationType.export);
-            return;
-          }
-          final hexString = pubKeyToHex(advertPacket);
-          Clipboard.setData(ClipboardData(text: "meshcore://$hexString"));
-          _takePendingOperation(ContactOperationType.export);
-          if (mounted) {
-            showDismissibleSnackBar(
-              context,
-              content: Text(context.l10n.contacts_contactAdvertCopied),
-            );
-          }
-          return;
-        }
-
-        // Generic OK/ERR acks carry no command correlation, so consume only
-        // the oldest pending operation per ack instead of clearing all.
-        if (code == respCodeOk || code == respCodeErr) {
-          if (!mounted) return;
-          final op = _takePendingOperation();
-          if (op == null) return;
-          _showOperationResult(op, success: code == respCodeOk);
-        }
-      } catch (e) {
-        appLogger.error(
-          'Error processing received frame: $e',
-          tag: 'ContactsScreen',
-        );
-      }
-    });
-  }
-
-  Future<void> _contactExport(Uint8List pubKey) async {
-    final connector = Provider.of<MeshCoreConnector>(context, listen: false);
-    final exportContactFrame = buildExportContactFrame(pubKey);
-    _addPendingOperation(ContactOperationType.export);
-    try {
-      await connector.sendFrame(exportContactFrame, expectsGenericAck: true);
-    } catch (e) {
-      _takePendingOperation(ContactOperationType.export);
-      if (mounted) {
-        showDismissibleSnackBar(
-          context,
-          content: Text(context.l10n.contacts_contactAdvertCopyFailed),
-        );
-      }
-    }
-  }
-
-  Future<void> _contactZeroHop(Uint8List pubKey) async {
-    final connector = Provider.of<MeshCoreConnector>(context, listen: false);
-    final exportContactZeroHopFrame = buildZeroHopContact(pubKey);
-    _addPendingOperation(ContactOperationType.zeroHopShare);
-    try {
-      await connector.sendFrame(
-        exportContactZeroHopFrame,
-        expectsGenericAck: true,
-      );
-    } catch (e) {
-      _takePendingOperation(ContactOperationType.zeroHopShare);
-      if (mounted) {
-        showDismissibleSnackBar(
-          context,
-          content: Text(context.l10n.contacts_zeroHopContactAdvertFailed),
-        );
-      }
-    }
+  void _openAddContact() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const AddContactScreen()),
+    );
   }
 
   void _toggleSelected(Contact contact) {
@@ -501,13 +345,6 @@ class _ContactsScreenState extends State<ContactsScreen> {
     );
   }
 
-  void _openAddContact() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const AddContactScreen()),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final connector = context.watch<MeshCoreConnector>();
@@ -537,9 +374,6 @@ class _ContactsScreenState extends State<ContactsScreen> {
                 actions: [
                   PopupMenuButton(
                     tooltip: context.l10n.contacts_moreOptions,
-                    // onTap handlers run after the menu route pops, so they must
-                    // capture the screen's context — not the itemBuilder's menu
-                    // context, which is deactivated by then.
                     itemBuilder: (menuContext) => <PopupMenuEntry<dynamic>>[
                       PopupMenuItem(
                         enabled: !readOnly,
@@ -547,6 +381,14 @@ class _ContactsScreenState extends State<ContactsScreen> {
                         child: MeshMenuItemRow(
                           icon: Icons.person_add,
                           label: menuContext.l10n.addContact_title,
+                        ),
+                      ),
+                      PopupMenuItem(
+                        enabled: canShowMyCode(connector),
+                        onTap: () => openMyCode(context),
+                        child: MeshMenuItemRow(
+                          icon: Icons.qr_code_2,
+                          label: menuContext.l10n.contacts_myCode,
                         ),
                       ),
                       PopupMenuItem(
@@ -597,7 +439,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
                           label:
                               menuContext.l10n.contacts_copyAdvertToClipboard,
                         ),
-                        onTap: () => _contactExport(Uint8List.fromList([])),
+                        onTap: () => copyContactAdvert(context, Uint8List(0)),
                       ),
                       PopupMenuItem(
                         enabled: !readOnly,
@@ -630,11 +472,10 @@ class _ContactsScreenState extends State<ContactsScreen> {
         bottomNavigationBar: SafeArea(
           top: false,
           child: QuickSwitchBar(
-            selectedIndex: 0,
+            selectedIndex: mainTabContacts,
             onDestinationSelected: (index) =>
-                _handleQuickSwitch(index, context),
-            contactsUnreadCount: connector.getTotalContactsUnreadCount(),
-            channelsUnreadCount: connector.getTotalChannelsUnreadCount(),
+                switchMainTab(context, index, from: mainTabContacts),
+            chatsUnreadCount: connector.getTotalUnreadCount(),
           ),
         ),
       ),
@@ -1200,11 +1041,15 @@ class _ContactsScreenState extends State<ContactsScreen> {
       // list is swapped for an empty state.
       onTap: selected != null
           ? () => _toggleSelected(contact)
-          : () => _openChat(this.context, contact),
+          : () => openContact(this.context, contact),
       onLongPress: selected != null
           ? () => _toggleSelected(contact)
-          : () => _showContactOptions(this.context, connector, contact),
-      onManage: _manageAction(this.context, contact),
+          : () => showContactActionsSheet(this.context, contact),
+      onManage: selected != null
+          ? null
+          : contact.type == advTypeRepeater || contact.type == advTypeRoom
+          ? () => manageContact(this.context, contact)
+          : null,
     );
   }
 
@@ -1302,21 +1147,24 @@ class _ContactsScreenState extends State<ContactsScreen> {
         viewState.contactsSortOption == ContactSortOption.recentMessages
         ? {for (final c in filtered) c: _lastMessageTime(connector, c)}
         : null;
+    int byName(Contact a, Contact b) {
+      final order = a.displayName.toLowerCase().compareTo(
+        b.displayName.toLowerCase(),
+      );
+      // Contacts with the same name keep a fixed order.
+      return order != 0 ? order : a.publicKeyHex.compareTo(b.publicKeyHex);
+    }
+
     int tieBreak(Contact a, Contact b) {
-      switch (viewState.contactsSortOption) {
-        case ContactSortOption.lastSeen:
-          return lastSeenAt![b]!.compareTo(lastSeenAt[a]!);
-        case ContactSortOption.recentMessages:
-          final timeCompare = lastMessageAt![b]!.compareTo(lastMessageAt[a]!);
-          if (timeCompare != 0) return timeCompare;
-          return a.displayName.toLowerCase().compareTo(
-            b.displayName.toLowerCase(),
-          );
-        case ContactSortOption.name:
-          return a.displayName.toLowerCase().compareTo(
-            b.displayName.toLowerCase(),
-          );
-      }
+      if (a.isFavorite != b.isFavorite) return a.isFavorite ? -1 : 1;
+      final order = switch (viewState.contactsSortOption) {
+        ContactSortOption.lastSeen => lastSeenAt![b]!.compareTo(lastSeenAt[a]!),
+        ContactSortOption.recentMessages => lastMessageAt![b]!.compareTo(
+          lastMessageAt[a]!,
+        ),
+        ContactSortOption.name => 0,
+      };
+      return order != 0 ? order : byName(a, b);
     }
 
     filtered.sort(
@@ -1340,118 +1188,6 @@ class _ContactsScreenState extends State<ContactsScreen> {
       case ContactTypeFilter.rooms:
         return contact.type == advTypeRoom;
     }
-  }
-
-  void _openChat(BuildContext context, Contact contact) {
-    // Check if this is a repeater
-    if (contact.type == advTypeRepeater) {
-      _showRepeaterLogin(context, contact);
-    } else if (contact.type == advTypeRoom &&
-        !isRadioReadOnly(context.read<MeshCoreConnector>())) {
-      _showRoomLogin(context, contact, RoomLoginDestination.chat);
-    } else {
-      // Offline a room opens straight onto its saved history, read-only:
-      // logging in needs the radio.
-      final connector = context.read<MeshCoreConnector>();
-      final unread = connector.getUnreadCountForContactKey(
-        contact.publicKeyHex,
-      );
-      connector.markContactRead(contact.publicKeyHex);
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) =>
-              ChatScreen(contact: contact, initialUnreadCount: unread),
-        ),
-      );
-    }
-  }
-
-  VoidCallback? _manageAction(BuildContext context, Contact contact) {
-    if (contact.type == advTypeRepeater) {
-      return () => _showRepeaterLogin(context, contact);
-    }
-    if (contact.type == advTypeRoom) {
-      return () =>
-          _showRoomLogin(context, contact, RoomLoginDestination.management);
-    }
-    return null;
-  }
-
-  void _handleQuickSwitch(int index, BuildContext context) {
-    FocusManager.instance.primaryFocus?.unfocus();
-    if (index == 0) return;
-    switch (index) {
-      case 1:
-        Navigator.pushReplacement(
-          context,
-          buildQuickSwitchRoute(const ChannelsScreen(hideBackButton: true)),
-        );
-        break;
-      case 2:
-        Navigator.pushReplacement(
-          context,
-          buildQuickSwitchRoute(const MapScreen(hideBackButton: true)),
-        );
-        break;
-    }
-  }
-
-  void _showRepeaterLogin(BuildContext context, Contact repeater) {
-    if (!ensureRadioConnected(context)) return;
-    showDialog(
-      context: context,
-      builder: (context) => RepeaterLoginDialog(
-        repeater: repeater,
-        onLogin: (password, isAdmin) {
-          // Navigate to repeater hub screen after successful login
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => RepeaterHubScreen(
-                repeater: repeater,
-                password: password,
-                isAdmin: isAdmin,
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-
-  void _showRoomLogin(
-    BuildContext context,
-    Contact room,
-    RoomLoginDestination destination,
-  ) {
-    if (!ensureRadioConnected(context)) return;
-    showDialog(
-      context: context,
-      builder: (context) => RoomLoginDialog(
-        room: room,
-        onLogin: (password, isAdmin) {
-          final connector = context.read<MeshCoreConnector>();
-          final unread = connector.getUnreadCountForContactKey(
-            room.publicKeyHex,
-          );
-          connector.markContactRead(room.publicKeyHex);
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) =>
-                  destination == RoomLoginDestination.management
-                  ? RepeaterHubScreen(
-                      repeater: room,
-                      password: password,
-                      isAdmin: isAdmin,
-                    )
-                  : ChatScreen(contact: room, initialUnreadCount: unread),
-            ),
-          );
-        },
-      ),
-    );
   }
 
   void _confirmDeleteGroup(BuildContext context, ContactGroup group) {
@@ -1539,335 +1275,6 @@ class _ContactsScreenState extends State<ContactsScreen> {
       ),
     );
   }
-
-  void _showContactOptions(
-    BuildContext context,
-    MeshCoreConnector connector,
-    Contact contact,
-  ) {
-    final isRepeater = contact.type == advTypeRepeater;
-    final isRoom = contact.type == advTypeRoom;
-    final isFavorite = contact.isFavorite;
-    // Everything here except the header, custom name and Select talks to the
-    // radio.
-    final readOnly = isRadioReadOnly(connector);
-    Color? tint(Color color) => readOnly ? null : color;
-
-    showMeshSheet(
-      context,
-      builder: (sheetContext) => SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              BottomSheetHeader(
-                title: contact.displayName,
-                subtitle: [
-                  contact.typeLabel(context.l10n),
-                  if (contact.customName != null)
-                    context.l10n.contacts_originalNameValue(contact.name),
-                ].join(' · '),
-              ),
-              if (isRepeater) ...[
-                ListTile(
-                  enabled: !readOnly,
-                  leading: Icon(Icons.radar, color: tint(MeshPalette.signal)),
-                  title: Text(context.l10n.contacts_ping),
-                  onTap: () {
-                    Navigator.pop(sheetContext);
-                    final hw = context
-                        .read<MeshCoreConnector>()
-                        .pathHashByteWidth;
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => PathTraceMapScreen(
-                          title: context.l10n.contacts_repeaterPing,
-                          path: contact.pathBytesForDisplay.isNotEmpty
-                              ? contact.pathBytesForDisplay
-                              : _contactPathPrefix(contact, hw),
-                          flipPathAround: true,
-                          targetContact: contact,
-                          pathHashByteWidth: hw,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                ListTile(
-                  enabled: !readOnly,
-                  leading: Icon(
-                    Icons.cell_tower,
-                    color: tint(MeshPalette.warn),
-                  ),
-                  title: Text(context.l10n.contacts_manageRepeater),
-                  onTap: () {
-                    Navigator.pop(sheetContext);
-                    _showRepeaterLogin(context, contact);
-                  },
-                ),
-              ] else if (isRoom) ...[
-                ListTile(
-                  enabled: !readOnly,
-                  leading: Icon(Icons.radar, color: tint(MeshPalette.signal)),
-                  title: Text(context.l10n.contacts_pathTrace),
-                  onTap: () {
-                    Navigator.pop(sheetContext);
-                    final hw = context
-                        .read<MeshCoreConnector>()
-                        .pathHashByteWidth;
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => PathTraceMapScreen(
-                          title: contact.pathBytesForDisplay.isNotEmpty
-                              ? context.l10n.contacts_roomPathTrace
-                              : context.l10n.contacts_roomPing,
-                          path: contact.pathBytesForDisplay.isNotEmpty
-                              ? contact.pathBytesForDisplay
-                              : _contactPathPrefix(contact, hw),
-                          flipPathAround: true,
-                          targetContact: contact,
-                          pathHashByteWidth: hw,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                ListTile(
-                  enabled: !readOnly,
-                  leading: Icon(
-                    Icons.meeting_room,
-                    color: tint(MeshPalette.blue),
-                  ),
-                  title: Text(context.l10n.contacts_roomLogin),
-                  onTap: () {
-                    Navigator.pop(sheetContext);
-                    _showRoomLogin(context, contact, RoomLoginDestination.chat);
-                  },
-                ),
-                ListTile(
-                  enabled: !readOnly,
-                  leading: Icon(
-                    Icons.room_preferences,
-                    color: tint(MeshPalette.warn),
-                  ),
-                  title: Text(context.l10n.room_management),
-                  onTap: () {
-                    Navigator.pop(sheetContext);
-                    _showRoomLogin(
-                      context,
-                      contact,
-                      RoomLoginDestination.management,
-                    );
-                  },
-                ),
-              ] else ...[
-                if (contact.pathLength > 0)
-                  ListTile(
-                    enabled: !readOnly,
-                    leading: Icon(Icons.radar, color: tint(MeshPalette.signal)),
-                    title: Text(context.l10n.contacts_chatTraceRoute),
-                    onTap: () {
-                      Navigator.pop(sheetContext);
-                      final hw = context
-                          .read<MeshCoreConnector>()
-                          .pathHashByteWidth;
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => PathTraceMapScreen(
-                            title: context.l10n.contacts_pathTraceTo(
-                              contact.displayName,
-                            ),
-                            path: contact.pathBytesForDisplay,
-                            flipPathAround: true,
-                            targetContact: contact,
-                            pathHashByteWidth: hw,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-              ],
-              ListTile(
-                enabled: !readOnly,
-                leading: const Icon(Icons.route_outlined),
-                title: Text(context.l10n.advertPath_title),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  AdvertPathScreen.open(context, contact);
-                },
-              ),
-              ListTile(
-                enabled: !readOnly,
-                leading: Icon(
-                  isFavorite ? Icons.star : Icons.star_border,
-                  color: tint(MeshPalette.warn),
-                ),
-                title: Text(
-                  isFavorite
-                      ? context.l10n.listFilter_removeFromFavorites
-                      : context.l10n.listFilter_addToFavorites,
-                ),
-                onTap: () async {
-                  Navigator.pop(sheetContext);
-                  await connector.setContactFlags(
-                    contact,
-                    isFavorite: !isFavorite,
-                  );
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.edit),
-                title: Text(context.l10n.contacts_customName),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  showContactNameDialog(context, contact);
-                },
-              ),
-              ListTile(
-                enabled: !readOnly,
-                leading: const Icon(Icons.copy),
-                title: Text(context.l10n.contacts_ShareContact),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  _contactExport(contact.publicKey);
-                },
-              ),
-              ListTile(
-                enabled: !readOnly,
-                leading: const Icon(Icons.connect_without_contact),
-                title: Text(context.l10n.contacts_ShareContactZeroHop),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  _contactZeroHop(contact.publicKey);
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.checklist),
-                title: Text(context.l10n.contacts_selectContacts),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  _toggleSelected(contact);
-                },
-              ),
-              ListTile(
-                enabled: !readOnly,
-                leading: Icon(
-                  Icons.delete,
-                  color: tint(Theme.of(context).colorScheme.error),
-                ),
-                title: Text(
-                  context.l10n.contacts_removeFromContacts,
-                  style: TextStyle(
-                    color: tint(Theme.of(context).colorScheme.error),
-                  ),
-                ),
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  confirmRemoveContact(context, connector, contact);
-                },
-              ),
-              const SizedBox(height: 8),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Uint8List _contactPathPrefix(Contact contact, int hashByteWidth) {
-    if (contact.publicKey.isEmpty) return Uint8List(0);
-    final width = hashByteWidth
-        .clamp(1, pubKeySize)
-        .toInt()
-        .clamp(1, contact.publicKey.length)
-        .toInt();
-    return Uint8List.fromList(contact.publicKey.sublist(0, width));
-  }
-}
-
-/// Asks before removing a contact from the radio. [onRemoved] runs once it
-/// was removed.
-void confirmRemoveContact(
-  BuildContext context,
-  MeshCoreConnector connector,
-  Contact contact, {
-  VoidCallback? onRemoved,
-}) {
-  var keepHistory = false;
-  showDialog(
-    context: context,
-    builder: (dialogContext) => StatefulBuilder(
-      builder: (dialogContext, setDialogState) => AlertDialog(
-        scrollable: true,
-        title: Text(context.l10n.contacts_removeFromContacts),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.l10n.contacts_removeFromContactsConfirm(
-                contact.displayName,
-              ),
-            ),
-            if (connector.autoAddsContactType(contact.type)) ...[
-              const SizedBox(height: 12),
-              Text(
-                context.l10n.contacts_removeAutoAddNote,
-                style: TextStyle(
-                  color: Theme.of(dialogContext).colorScheme.error,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-            CheckboxListTile(
-              contentPadding: EdgeInsets.zero,
-              controlAffinity: ListTileControlAffinity.leading,
-              value: keepHistory,
-              title: Text(context.l10n.contacts_keepChatHistory),
-              onChanged: (value) =>
-                  setDialogState(() => keepHistory = value ?? false),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(context.l10n.common_cancel),
-          ),
-          TextButton(
-            onPressed: () async {
-              Navigator.pop(dialogContext);
-              if (!ensureRadioConnected(context)) return;
-              try {
-                await connector.removeContact(
-                  contact,
-                  keepMessages: keepHistory,
-                );
-                onRemoved?.call();
-              } catch (e) {
-                appLogger.warn(
-                  'Remove contact failed: $e',
-                  tag: 'ContactsScreen',
-                );
-                if (!context.mounted) return;
-                showDismissibleSnackBar(
-                  context,
-                  content: Text(context.l10n.contacts_removeFailed),
-                );
-              }
-            },
-            child: Text(
-              context.l10n.contacts_remove,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
 }
 
 /// How many favorites the bulk remove dialog names before "and N more".
@@ -1989,8 +1396,6 @@ class _ContactTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final emoji = firstEmoji(contact.displayName);
-    final isChat = contact.type == advTypeChat;
     final selecting = selected != null;
     final picked = selected ?? false;
 
@@ -2005,26 +1410,7 @@ class _ContactTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         child: Row(
           children: [
-            // Avatar
-            if (emoji != null)
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: scheme.surfaceContainerHigh,
-                  border: Border.all(color: scheme.outlineVariant),
-                ),
-                alignment: Alignment.center,
-                child: Text(emoji, style: const TextStyle(fontSize: 20)),
-              )
-            else
-              AvatarCircle(
-                name: contact.displayName,
-                size: 42,
-                color: isChat ? null : contactTypeColor(contact.type),
-                iconSlot: contactTypeIconSlot(contact.type),
-              ),
+            ContactAvatar(contact: contact),
             const SizedBox(width: 12),
             // Main content. The name owns the whole first row (wrapping to
             // a second line if needed); last-seen and the route share the row

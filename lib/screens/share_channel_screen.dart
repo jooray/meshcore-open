@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../connector/meshcore_connector.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../l10n/l10n.dart';
 import '../models/channel.dart';
@@ -13,71 +12,39 @@ import '../theme/mesh_theme.dart';
 import '../utils/channel_qr.dart';
 import '../utils/share_origin.dart';
 import '../widgets/adaptive_app_bar_title.dart';
-import '../widgets/mesh_nav_tile.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/qr_code_display.dart';
 
-Future<void> pushShareChannelScreen(
-  BuildContext context,
-  MeshCoreConnector connector,
-  Channel channel, {
-  Community? community,
-}) {
-  final name = channel.name.isEmpty
-      ? context.l10n.channels_channelIndex(channel.index)
-      : channel.name;
-  final region = connector.getChannelRegion(channel.index);
-  return Navigator.push(
-    context,
+/// Whether [channel] can be shared with its own code. Community channels are
+/// shared through their community, and everyone can already add Public.
+bool canShareChannel(Channel channel, CommunityPskIndex communityIndex) {
+  if (channel.storageId == null || channel.name.trim().isEmpty) return false;
+  final type = Channel.getChannelType(channel, communityIndex);
+  return type == ChannelType.private || type == ChannelType.hashtag;
+}
+
+/// Opens the Share channel page. Works without a radio.
+Future<void> openShareChannelScreen(BuildContext context, Channel channel) {
+  return Navigator.of(context).push<void>(
     MaterialPageRoute<void>(
-      builder: (_) => ShareChannelScreen(
-        name: name,
-        pskHex: channel.pskHex,
-        region: region.isEmpty ? null : region,
-        communityName: community?.name,
-      ),
+      builder: (_) => ShareChannelScreen(channel: channel),
     ),
   );
 }
 
-/// A channel's QR code and link, for adding it on another phone.
-class ShareChannelScreen extends StatefulWidget {
-  final String name;
-  final String pskHex;
+/// A channel's QR code and link, for joining it on another phone. The code
+/// holds the channel's secret.
+class ShareChannelScreen extends StatelessWidget {
+  final Channel channel;
 
-  /// The channel's own region, or null when it has none.
-  final String? region;
-
-  /// Set for a channel whose key comes from this community's secret.
-  final String? communityName;
-
-  const ShareChannelScreen({
-    super.key,
-    required this.name,
-    required this.pskHex,
-    this.region,
-    this.communityName,
-  });
-
-  @override
-  State<ShareChannelScreen> createState() => _ShareChannelScreenState();
-}
-
-class _ShareChannelScreenState extends State<ShareChannelScreen> {
-  bool _includeRegion = true;
+  const ShareChannelScreen({super.key, required this.channel});
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final region = widget.region;
-    final communityName = widget.communityName;
-    final link = buildChannelQrLink(
-      name: widget.name,
-      pskHex: widget.pskHex,
-      region: _includeRegion ? region : null,
-    );
+    final link = buildChannelQrLink(name: channel.name, psk: channel.psk);
 
     return Scaffold(
       appBar: AppBar(
@@ -86,92 +53,72 @@ class _ShareChannelScreenState extends State<ShareChannelScreen> {
       ),
       body: SafeArea(
         top: false,
-        child: MeshSettingsTileTheme(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(0, 8, 0, 24),
-            children: [
-              MeshInfoCard(l10n.shareChannel_warning),
-              MeshCard(
-                padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
-                child: Column(
-                  children: [
-                    Text(
-                      widget.name,
-                      textAlign: TextAlign.center,
-                      style: MeshTheme.mono(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: scheme.onSurface,
-                      ),
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(0, 8, 0, 24),
+          children: [
+            MeshCard(
+              padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
+              child: Column(
+                children: [
+                  Text(
+                    channel.name,
+                    textAlign: TextAlign.center,
+                    style: MeshTheme.mono(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: scheme.onSurface,
                     ),
-                    LayoutBuilder(
-                      builder: (context, constraints) => QrCodeDisplay(
-                        data: link,
-                        // The code sits in a 16px white frame.
-                        size: math.min(220, constraints.maxWidth - 32),
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                      ),
-                    ),
-                    Text(
-                      l10n.shareChannel_scanHint,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              if (region != null)
-                MeshCard(
-                  padding: EdgeInsets.zero,
-                  child: SwitchListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 4,
-                    ),
-                    secondary: const Icon(Icons.landscape, size: 24),
-                    title: Text(l10n.shareChannel_includeRegion),
-                    subtitle: Text(l10n.channels_regionSetTo(region)),
-                    value: _includeRegion,
-                    onChanged: (value) =>
-                        setState(() => _includeRegion = value),
                   ),
-                ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-                child: Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    OutlinedButton.icon(
-                      onPressed: () => _copyLink(link),
-                      icon: const Icon(Icons.content_copy, size: 18),
-                      label: Text(l10n.shareChannel_copyLink),
+                  LayoutBuilder(
+                    builder: (context, constraints) => QrCodeDisplay(
+                      data: link,
+                      // The code sits in a 16px white frame.
+                      size: math.min(240, constraints.maxWidth - 32),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
-                    Builder(
-                      builder: (buttonContext) => FilledButton.icon(
-                        onPressed: () => _share(buttonContext, link),
-                        icon: const Icon(Icons.share, size: 18),
-                        label: Text(l10n.common_share),
-                      ),
+                  ),
+                  Text(
+                    l10n.shareChannel_scanHint,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              if (communityName != null)
-                MeshInfoCard(l10n.shareChannel_communityNote(communityName)),
-            ],
-          ),
+            ),
+            MeshInfoCard(l10n.shareChannel_warning),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: () => _copyLink(context, link),
+                    icon: const Icon(Icons.content_copy, size: 18),
+                    label: Text(l10n.shareChannel_copyLink),
+                  ),
+                  Builder(
+                    builder: (buttonContext) => FilledButton.icon(
+                      onPressed: () => _share(buttonContext, link),
+                      icon: const Icon(Icons.share, size: 18),
+                      label: Text(l10n.common_share),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Future<void> _copyLink(String link) async {
+  Future<void> _copyLink(BuildContext context, String link) async {
     await Clipboard.setData(ClipboardData(text: link));
-    if (!mounted) return;
+    if (!context.mounted) return;
     showDismissibleSnackBar(
       context,
       content: Text(context.l10n.shareChannel_linkCopied),
@@ -183,7 +130,7 @@ class _ShareChannelScreenState extends State<ShareChannelScreen> {
       await SharePlus.instance.share(
         ShareParams(
           text: link,
-          subject: widget.name,
+          subject: channel.name,
           sharePositionOrigin: shareOriginOf(buttonContext),
         ),
       );

@@ -26,8 +26,6 @@
   "common_retry": "Retry",
   "common_hide": "Hide",
   "common_remove": "Remove",
-  "common_enable": "Enable",
-  "common_disable": "Disable",
   "common_undo": "Undo",
   "messageStatus_sent": "Sent",
   "messageStatus_delivered": "Delivered. The contact confirmed they got it.",
@@ -243,9 +241,7 @@
   "backupRestore_failed": "Backup operation failed: {error}",
   "@backupRestore_failed": {
     "placeholders": {
-      "error": {
-        "type": "String"
-      }
+      "error": {"type": "String"}
     }
   },
   "backupRestore_fileTooLarge": "Backup file is larger than the 100 MB limit.",
@@ -368,9 +364,12 @@
   "settings_deleteAllPaths": "Delete All Paths",
   "settings_deleteAllPathsSubtitle": "Clear the app's path history for all contacts",
   "settings_allPathsDeleted": "Paths deleted",
+  "settings_deleteAllTelemetry": "Delete All Telemetry History",
+  "settings_deleteAllTelemetrySubtitle": "Delete the telemetry replies saved for every node",
+  "settings_allTelemetryDeleted": "Telemetry history deleted",
   "settings_deleteAllContacts": "Delete All Contacts",
   "settings_deleteAllContactsSubtitle": "Remove every contact stored on the radio",
-  "settings_deleteAllContactsConfirm": "Every contact will be removed from the radio, its chat history will be deleted, and this can't be undone.",
+  "settings_deleteAllContactsConfirm": "Every contact will be removed from the radio, its chat history and telemetry will be deleted, and this can't be undone.",
   "settings_deleteAllContactsProgress": "Removing {done} of {total}",
   "@settings_deleteAllContactsProgress": {
     "placeholders": {
@@ -683,36 +682,6 @@
   "appSettings_notificationsDisabled": "Notifications disabled",
   "appSettings_messageNotifications": "Message Notifications",
   "appSettings_messageNotificationsSubtitle": "Show notification when receiving new messages",
-  "appSettings_connectionSection": "Connection",
-  "appSettings_autoConnectOnStart": "Connect on start",
-  "appSettings_autoConnectOnStartSubtitle": "Connect to the last radio when the app starts, unless you disconnected it",
-  "appSettings_keepConnected": "Keep connected in the background",
-  "appSettings_keepConnectedSubtitle": "Android starts MeshCore Open when {name} comes into range, even after closing the app",
-  "@appSettings_keepConnectedSubtitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "appSettings_keepConnectedSubtitleNoPresence": "Lets MeshCore Open stay connected to {name} in the background",
-  "@appSettings_keepConnectedSubtitleNoPresence": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "appSettings_keepConnectedNoRadio": "Connect to a Bluetooth radio first",
-  "appSettings_keepConnectedNotFound": "{name} was not found. Turn it on, keep it close and try again.",
-  "@appSettings_keepConnectedNotFound": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "appSettings_keepConnectedFailed": "Android could not set this up",
   "appSettings_batteryOptimization": "Background Activity",
   "appSettings_batteryOptimizationSubtitle": "Set MeshCore Open to \"Don't optimize\" in battery settings so messages keep arriving in the background",
   "appSettings_channelMessageNotifications": "Channel Message Notifications",
@@ -802,9 +771,7 @@
   "appSettings_batteryFullReferenceValue": "{millivolts} mV counts as 100%",
   "@appSettings_batteryFullReferenceValue": {
     "placeholders": {
-      "millivolts": {
-        "type": "int"
-      }
+      "millivolts": {"type": "int"}
     }
   },
   "appSettings_batteryFullReferenceSet": "Use current reading",
@@ -945,7 +912,7 @@
     }
   },
   "contacts_removeFromContacts": "Remove from contacts",
-  "contacts_removeFromContactsConfirm": "{contactName} will move to Discovered contacts. Chat history will be deleted.",
+  "contacts_removeFromContactsConfirm": "{contactName} will move to Discovered contacts. Chat history and telemetry will be deleted.",
   "@contacts_removeFromContactsConfirm": {
     "placeholders": {
       "contactName": {
@@ -1830,7 +1797,6 @@
   "manualTrace_errorMixedWidths": "All hashes must be the same length",
   "manualTrace_errorUnsupportedWidth": "Hashes must be 1, 2 or 3 bytes (2, 4 or 6 hex characters)",
   "manualTrace_errorTooManyHops": "Path is too long (maximum {max} bytes)",
-  "manualTrace_errorTraceTooLong": "Too many hops to trace in one request. Remove some hops or choose As entered.",
   "@manualTrace_errorTooManyHops": {
     "placeholders": {
       "max": {
@@ -1838,6 +1804,7 @@
       }
     }
   },
+  "manualTrace_errorTraceTooLong": "Too many hops to trace in one request. Remove some hops or choose As entered.",
   "mapCache_title": "Offline Map Cache",
   "mapCache_selectAreaFirst": "Select an area to cache first",
   "mapCache_noTilesToDownload": "No tiles to download for this area",
@@ -2079,12 +2046,12 @@
     "description": "Repeater setting: auto sync device clock after successful login"
   },
   "repeater_clockSyncAfterLoginSubtitle": "Default follows Repeaters and Rooms in App Settings. On and Off apply only to this repeater.",
-  "repeater_clockSyncDefault": "Default",
-  "repeater_clockSyncOn": "On",
-  "repeater_clockSyncOff": "Off",
   "@repeater_clockSyncAfterLoginSubtitle": {
     "description": "Repeater setting subtitle: describes the clock sync after login behavior"
   },
+  "repeater_clockSyncDefault": "Default",
+  "repeater_clockSyncOn": "On",
+  "repeater_clockSyncOff": "Off",
   "repeater_statusTitle": "Repeater Status",
   "repeater_routingMode": "Routing mode",
   "repeater_refresh": "Refresh",
@@ -2572,14 +2539,6 @@
   "repeater_cliHelpStatsCore": "(Serial only) Shows core firmware statistics.",
   "telemetry_receivedData": "Received Telemetry Data",
   "telemetry_requestTimeout": "Telemetry request timed out.",
-  "telemetry_errorLoading": "Error loading telemetry: {error}",
-  "@telemetry_errorLoading": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "telemetry_noData": "No telemetry data available.",
   "telemetryProfile_title": "Telemetry labels",
   "@telemetryProfile_title": {
@@ -2884,7 +2843,6 @@
       }
     }
   },
-  "telemetry_autoFetchQuantity": "Requests quantity",
   "telemetry_error": "Unable to retrieve data",
   "neighbors_receivedData": "Received Neighbors Data",
   "neighbors_requestTimedOut": "Neighbors request timed out.",
@@ -2963,12 +2921,20 @@
   "channelPath_otherObservedPaths": "Other Observed Paths",
   "channelPath_repeaterHops": "Repeater Hops",
   "channelPath_noHopDetails": "Hop details are not provided for this packet.",
+  "channelPath_tooLongForRoute": "This message was too long for the radio to report its route.",
   "channelPath_loadingOnlineMap": "Loading repeater locations from the online map...",
   "channelPath_messageDetails": "Message Details",
   "channelPath_senderLabel": "Sender",
   "channelPath_timeLabel": "Time",
   "channelPath_repeatsLabel": "Repeats",
   "channelPath_pathLabel": "Path {index}",
+  "@channelPath_pathLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "channelPath_observedLabel": "Observed",
   "channelPath_observedPathTitle": "Observed path {index} • {hops}",
   "@channelPath_observedPathTitle": {
@@ -3030,13 +2996,6 @@
   "channelPath_noRepeaterLocations": "No repeater locations available for this path.",
   "channelPath_primaryPath": "Path {index} (Primary)",
   "@channelPath_primaryPath": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "@channelPath_pathLabel": {
     "placeholders": {
       "index": {
         "type": "int"
@@ -3582,9 +3541,7 @@
   "settings_gpxExportAllContacts": "All contacts locations",
   "settings_gpxExportShareText": "Map data exported from meshcore-open",
   "settings_gpxExportShareSubject": "meshcore-open GPX map data export",
-  "snrIndicator_nearByRepeaters": "Nearby Repeaters",
   "snrIndicator_lastSeen": "Last seen",
-  "snrIndicator_nearByRepeatersDescription": "Repeaters your radio heard directly, most recently heard first.",
   "snrIndicator_unknownRepeater": "Unknown repeater",
   "snrIndicator_unknownRepeaterHint": "This repeater isn't in your contacts yet. Its name, location and options appear once your radio receives its advert.",
   "contactsSettings_title": "Contacts settings",
@@ -3662,53 +3619,11 @@
   "appSettings_languageJa": "Japanese",
   "appSettings_languageKo": "Korean",
   "radioStats_tooltip": "Radio & mesh stats",
-  "radioStats_screenTitle": "Radio stats",
+  "radioStats_screenTitle": "Radio Stats",
   "radioStats_sectionSignal": "Signal",
   "radioStats_sectionAirtime": "Airtime",
-  "radioStats_notConnected": "Connect to a device to view radio statistics.",
-  "radioStats_firmwareTooOld": "Radio statistics require companion firmware v8 or newer.",
-  "radioStats_waiting": "Waiting for data…",
-  "radioStats_noiseFloor": "Noise floor: {noiseDbm} dBm",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastRssi": "Last RSSI: {rssiDbm} dBm",
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_lastSnr": "Last SNR: {snr} dB",
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "radioStats_txAir": "TX airtime (total): {seconds} s",
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_rxAir": "RX airtime (total): {seconds} s",
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "radioStats_chartCaption": "Noise floor (dBm) over recent samples.",
+  "radioStats_firmwareTooOld": "Radio Stats needs companion firmware v1.11 or newer",
+  "radioStats_waiting": "Waiting for data",
   "radioStats_stripNoise": "Noise floor: {noiseDbm} dBm",
   "@radioStats_stripNoise": {
     "placeholders": {
@@ -3719,7 +3634,6 @@
   },
   "radioStats_stripWaiting": "Fetching radio stats…",
   "radioStats_settingsTile": "Radio Stats",
-  "radioStats_settingsSubtitle": "Noise floor, RSSI, SNR, and airtime",
   "translation_title": "Translation",
   "imageMessages_enableTitle": "Enable image messages",
   "imageMessages_enableSubtitle": "Send images over the mesh. Requires a one-time image model download.",
@@ -4149,60 +4063,29 @@
     }
   },
   "reviewMode_dialogTitle": "Enter review mode?",
-  "@reviewMode_dialogTitle": {
-    "description": "Title of the review mode confirmation dialog"
-  },
+  "@reviewMode_dialogTitle": {"description": "Title of the review mode confirmation dialog"},
   "reviewMode_dialogBody": "Review mode connects to a simulated radio with sample contacts, channels and messages. No real radio is needed.",
-  "@reviewMode_dialogBody": {
-    "description": "Body of the review mode confirmation dialog"
-  },
+  "@reviewMode_dialogBody": {"description": "Body of the review mode confirmation dialog"},
   "reviewMode_confirm": "Enter",
-  "@reviewMode_confirm": {
-    "description": "Confirm button of the review mode dialog"
-  },
+  "@reviewMode_confirm": {"description": "Confirm button of the review mode dialog"},
   "reviewMode_cancel": "Cancel",
-  "@reviewMode_cancel": {
-    "description": "Cancel button of the review mode dialog"
-  },
+  "@reviewMode_cancel": {"description": "Cancel button of the review mode dialog"},
   "reviewMode_banner": "Review mode — simulated data",
-  "@reviewMode_banner": {
-    "description": "Label of the banner shown while review mode is active"
-  },
+  "@reviewMode_banner": {"description": "Label of the banner shown while review mode is active"},
   "reviewMode_sendTest": "Send test message",
-  "@reviewMode_sendTest": {
-    "description": "Banner action that makes the simulated radio deliver a message"
-  },
+  "@reviewMode_sendTest": {"description": "Banner action that makes the simulated radio deliver a message"},
   "reviewMode_testSent": "A test message will arrive shortly.",
-  "@reviewMode_testSent": {
-    "description": "Snackbar shown after requesting a test message"
-  },
+  "@reviewMode_testSent": {"description": "Snackbar shown after requesting a test message"},
   "reviewMode_exit": "Exit",
-  "@reviewMode_exit": {
-    "description": "Banner action that leaves review mode"
-  },
+  "@reviewMode_exit": {"description": "Banner action that leaves review mode"},
   "reviewMode_connectFailed": "Could not start review mode: {error}",
-  "@reviewMode_connectFailed": {
-    "description": "Snackbar shown when review mode fails to connect",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
+  "@reviewMode_connectFailed": {"description": "Snackbar shown when review mode fails to connect", "placeholders": {"error": {"type": "String"}}},
   "channels_waitForSync": "Channels are still loading from the radio. Try again when the sync finishes.",
-  "@channels_waitForSync": {
-    "description": "Snackbar when the user tries to add a channel before the channel list has fully synced"
-  },
+  "@channels_waitForSync": {"description": "Snackbar when the user tries to add a channel before the channel list has fully synced"},
   "channels_nameTooLong": "Name is too long (max {maxBytes} bytes).",
-  "@channels_nameTooLong": {
-    "description": "Snackbar when a channel name would not fit on the radio",
-    "placeholders": {
-      "maxBytes": {
-        "type": "int"
-      }
-    }
-  },
+  "@channels_nameTooLong": {"description": "Snackbar when a channel name would not fit on the radio", "placeholders": {"maxBytes": {"type": "int"}}},
   "repeater_valueRequired": "{field}: enter a value",
+  "@repeater_valueRequired": {"description": "Save error when a changed repeater setting was left empty", "placeholders": {"field": {"type": "String"}}},
   "repeater_floodMaxAdvert": "Advert flood max hops",
   "repeater_floodMaxAdvertHelper": "Maximum hops a flooded advert may travel (0-64, default 8)",
   "repeater_floodMaxUnscoped": "Unscoped flood max hops",
@@ -4218,14 +4101,6 @@
   "repeater_extraSf": "Extra spreading factors",
   "repeater_extraSfHelper": "Up to 3 more spreading factors to listen on at the same time, separated by commas (for example 9,10). Leave empty to turn off.",
   "repeater_lr2021Only": "Only for repeaters with an LR2021 radio. Other repeaters don't have this setting and reject it.",
-  "@repeater_valueRequired": {
-    "description": "Save error when a changed repeater setting was left empty",
-    "placeholders": {
-      "field": {
-        "type": "String"
-      }
-    }
-  },
   "losMapDetailTooltip": "Map detail",
   "losUnitsTooltip": "Units",
   "losDistance": "Distance",
@@ -4233,55 +4108,27 @@
   "losBlockedBy": "Blocked by",
   "losObstruction": "Obstruction",
   "losDistanceFromA": "{distance} from A",
-  "@losDistanceFromA": {
-    "description": "Distance of the worst obstruction from point A, e.g. \"1.2 km from A\"",
-    "placeholders": {
-      "distance": {
-        "type": "String"
-      }
-    }
-  },
+  "@losDistanceFromA": {"description": "Distance of the worst obstruction from point A, e.g. \"1.2 km from A\"", "placeholders": {"distance": {"type": "String"}}},
   "losWorstBadge": "WORST",
-  "@losWorstBadge": {
-    "description": "Badge on the worst obstruction in the list"
-  },
+  "@losWorstBadge": {"description": "Badge on the worst obstruction in the list"},
   "losBlockedAmount": "Blocked {amount}",
-  "@losBlockedAmount": {
-    "description": "How much an obstruction blocks the beam, e.g. \"Blocked 12 m\"",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
+  "@losBlockedAmount": {"description": "How much an obstruction blocks the beam, e.g. \"Blocked 12 m\"", "placeholders": {"amount": {"type": "String"}}},
   "losFromA": "From A",
   "losFromB": "From B",
   "losElevation": "Elevation",
   "losCenterOnMap": "Center on map",
   "losStatusClear": "Clear",
-  "@losStatusClear": {
-    "description": "Line-of-sight status"
-  },
+  "@losStatusClear": {"description": "Line-of-sight status"},
   "losStatusMarginal": "Marginal",
-  "@losStatusMarginal": {
-    "description": "Line-of-sight status"
-  },
+  "@losStatusMarginal": {"description": "Line-of-sight status"},
   "losStatusBlocked": "Blocked",
-  "@losStatusBlocked": {
-    "description": "Line-of-sight status and legend entry"
-  },
+  "@losStatusBlocked": {"description": "Line-of-sight status and legend entry"},
   "losStatusCheckingShort": "Checking",
-  "@losStatusCheckingShort": {
-    "description": "Line-of-sight status while the check runs"
-  },
+  "@losStatusCheckingShort": {"description": "Line-of-sight status while the check runs"},
   "losStatusNoResult": "No result",
-  "@losStatusNoResult": {
-    "description": "Line-of-sight status when there is no result"
-  },
+  "@losStatusNoResult": {"description": "Line-of-sight status when there is no result"},
   "losSelectedPill": "Selected",
-  "@losSelectedPill": {
-    "description": "Label drawn on the elevation chart at the selected point"
-  },
+  "@losSelectedPill": {"description": "Label drawn on the elevation chart at the selected point"},
   "gif_tapToLoad": "Tap to load GIF",
   "gif_loadFailedRetry": "Can't load GIF\nTap to retry",
   "qr_cameraPermissionDenied": "Camera permission denied.\nPlease enable camera access in settings.",
@@ -4289,260 +4136,82 @@
   "qr_cameraUnavailableTitle": "Camera not available",
   "qr_cameraUnavailableDesktop": "The app can't use the camera on Windows and Linux. Scan a QR code from a picture instead.",
   "qr_cameraStartFailed": "Failed to start camera.\n{details}",
-  "@qr_cameraStartFailed": {
-    "placeholders": {
-      "details": {
-        "type": "String"
-      }
-    }
-  },
+  "@qr_cameraStartFailed": {"placeholders": {"details": {"type": "String"}}},
   "qr_flash": "Flash",
-  "@qr_flash": {
-    "description": "QR scanner: tooltip and screen-reader name of the camera flash (torch) button"
-  },
+  "@qr_flash": {"description": "QR scanner: tooltip and screen-reader name of the camera flash (torch) button"},
   "qr_switchCamera": "Switch camera",
-  "@qr_switchCamera": {
-    "description": "QR scanner: tooltip and screen-reader name of the button that switches between the front and back camera"
-  },
+  "@qr_switchCamera": {"description": "QR scanner: tooltip and screen-reader name of the button that switches between the front and back camera"},
   "imageMessages_downloadFailedWithError": "The image model could not be downloaded: {error}",
-  "@imageMessages_downloadFailedWithError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
+  "@imageMessages_downloadFailedWithError": {"placeholders": {"error": {"type": "String"}}},
   "map_nodeId": "ID",
   "map_markerHideHint": "Hide: hidden until you leave the map.",
   "map_markerRemoveHint": "Remove: stays hidden until you restore it from the filter menu.",
   "map_markerRemoved": "Marker removed",
   "map_restoreRemovedMarkers": "Restore removed markers",
   "map_restoreRemovedMarkersSubtitle": "{count} removed",
-  "@map_restoreRemovedMarkersSubtitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@map_restoreRemovedMarkersSubtitle": {"placeholders": {"count": {"type": "int"}}},
   "map_markersRestored": "Restored {count} markers",
-  "@map_markersRestored": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@map_markersRestored": {"placeholders": {"count": {"type": "int"}}},
   "map_setLocationConfirmTitle": "Set as your location?",
   "map_setLocationConfirmBody": "Your node will advertise this position:\n{lat}, {lon}",
-  "@map_setLocationConfirmBody": {
-    "placeholders": {
-      "lat": {
-        "type": "String"
-      },
-      "lon": {
-        "type": "String"
-      }
-    }
-  },
+  "@map_setLocationConfirmBody": {"placeholders": {"lat": {"type": "String"}, "lon": {"type": "String"}}},
   "map_setLocationAction": "Set location",
   "map_locationSetSuccess": "Node location updated",
   "map_locationSetFailed": "The device did not confirm the new location. Try again.",
   "map_poiClusterTitle": "{count} markers here",
-  "@map_poiClusterTitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@map_poiClusterTitle": {"placeholders": {"count": {"type": "int"}}},
   "map_poiClusterSemantics": "{count} shared markers. Tap to list them.",
-  "@map_poiClusterSemantics": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@map_poiClusterSemantics": {"placeholders": {"count": {"type": "int"}}},
   "map_youWithMarkers": "You and {count} markers",
-  "@map_youWithMarkers": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@map_youWithMarkers": {"placeholders": {"count": {"type": "int"}}},
   "map_sharedMarkerSemantics": "Shared marker: {label}",
-  "@map_sharedMarkerSemantics": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
+  "@map_sharedMarkerSemantics": {"placeholders": {"label": {"type": "String"}}},
   "map_nodeMarkerSemantics": "{name}, {type}, {status}",
-  "@map_nodeMarkerSemantics": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "type": {
-        "type": "String"
-      },
-      "status": {
-        "type": "String"
-      }
-    }
-  },
+  "@map_nodeMarkerSemantics": {"placeholders": {"name": {"type": "String"}, "type": {"type": "String"}, "status": {"type": "String"}}},
   "map_requestLocation": "Update location",
   "map_locationUpdated": "Location updated",
   "map_locationNotShared": "{name} replied without a location",
-  "@map_locationNotShared": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@map_locationNotShared": {"placeholders": {"name": {"type": "String"}}},
   "map_locationRequestFailed": "No reply from {name}",
-  "@map_locationRequestFailed": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@map_locationRequestFailed": {"placeholders": {"name": {"type": "String"}}},
   "mapCache_zoomLevel": "Zoom {zoom}",
-  "@mapCache_zoomLevel": {
-    "placeholders": {
-      "zoom": {
-        "type": "int"
-      }
-    }
-  },
+  "@mapCache_zoomLevel": {"placeholders": {"zoom": {"type": "int"}}},
   "mapCache_sizeBytes": "{size} B",
-  "@mapCache_sizeBytes": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
+  "@mapCache_sizeBytes": {"placeholders": {"size": {"type": "String"}}},
   "mapCache_sizeKilobytes": "{size} KB",
-  "@mapCache_sizeKilobytes": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
+  "@mapCache_sizeKilobytes": {"placeholders": {"size": {"type": "String"}}},
   "mapCache_sizeMegabytes": "{size} MB",
-  "@mapCache_sizeMegabytes": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
+  "@mapCache_sizeMegabytes": {"placeholders": {"size": {"type": "String"}}},
   "mapCache_sizeGigabytes": "{size} GB",
-  "@mapCache_sizeGigabytes": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
+  "@mapCache_sizeGigabytes": {"placeholders": {"size": {"type": "String"}}},
   "mapCache_downloadCancelled": "Download cancelled. Cached {count} tiles.",
-  "@mapCache_downloadCancelled": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@mapCache_downloadCancelled": {"placeholders": {"count": {"type": "int"}}},
   "mapCache_tooManyTilesTitle": "Area too large",
   "mapCache_tooManyTiles": "This area needs {count} tiles, more than the limit of {max}. Pick a smaller area or lower the maximum zoom.",
-  "@mapCache_tooManyTiles": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
+  "@mapCache_tooManyTiles": {"placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}},
   "chat_clearChatConfirm": "This erases every message in this conversation from this device. It cannot be undone.",
   "channels_clearChatConfirm": "This erases every message in this channel from this device, including received images. It cannot be undone.",
   "channels_timeNow": "now",
   "channels_timeMinutes": "{minutes}m",
-  "@channels_timeMinutes": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
+  "@channels_timeMinutes": {"placeholders": {"minutes": {"type": "int"}}},
   "channels_timeHours": "{hours}h",
-  "@channels_timeHours": {
-    "placeholders": {
-      "hours": {
-        "type": "int"
-      }
-    }
-  },
+  "@channels_timeHours": {"placeholders": {"hours": {"type": "int"}}},
   "channels_timeDays": "{days}d",
-  "@channels_timeDays": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
+  "@channels_timeDays": {"placeholders": {"days": {"type": "int"}}},
   "channels_indexChip": "CH {index}",
-  "@channels_indexChip": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
+  "@channels_indexChip": {"placeholders": {"index": {"type": "int"}}},
   "reaction_unknownSender": "Unknown",
   "pathMap_noSelfGpsFix": "Local node has no GPS fix",
   "pathTrace_sendFailed": "Could not send the path trace: {error}",
-  "@pathTrace_sendFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
+  "@pathTrace_sendFailed": {"placeholders": {"error": {"type": "String"}}},
   "losErrorNoInternet": "Elevation data needs an internet connection",
   "losResultStale": "Out of date: antenna height changed",
   "losSnrValue": "{snr} dB",
-  "@losSnrValue": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
+  "@losSnrValue": {"placeholders": {"snr": {"type": "String"}}},
   "losFrequencyValue": "{frequency} MHz",
-  "@losFrequencyValue": {
-    "placeholders": {
-      "frequency": {
-        "type": "String"
-      }
-    }
-  },
+  "@losFrequencyValue": {"placeholders": {"frequency": {"type": "String"}}},
   "losKFactorValue": "k={kFactor}",
-  "@losKFactorValue": {
-    "placeholders": {
-      "kFactor": {
-        "type": "String"
-      }
-    }
-  },
+  "@losKFactorValue": {"placeholders": {"kFactor": {"type": "String"}}},
   "losEndpointA": "A",
   "losEndpointB": "B",
   "units_km": "km",
@@ -4551,90 +4220,27 @@
   "units_ft": "ft",
   "telemetry_loading": "Loading telemetry…",
   "telemetry_axisValue": "X: {x}, Y: {y}, Z: {z}",
-  "@telemetry_axisValue": {
-    "placeholders": {
-      "x": {
-        "type": "String"
-      },
-      "y": {
-        "type": "String"
-      },
-      "z": {
-        "type": "String"
-      }
-    }
-  },
+  "@telemetry_axisValue": {"placeholders": {"x": {"type": "String"}, "y": {"type": "String"}, "z": {"type": "String"}}},
   "telemetry_colourValue": "R: {red}, G: {green}, B: {blue}",
-  "@telemetry_colourValue": {
-    "placeholders": {
-      "red": {
-        "type": "String"
-      },
-      "green": {
-        "type": "String"
-      },
-      "blue": {
-        "type": "String"
-      }
-    }
-  },
+  "@telemetry_colourValue": {"placeholders": {"red": {"type": "String"}, "green": {"type": "String"}, "blue": {"type": "String"}}},
   "telemetry_altitudeValueFeet": "{feet} ft",
-  "@telemetry_altitudeValueFeet": {
-    "placeholders": {
-      "feet": {
-        "type": "String"
-      }
-    }
-  },
+  "@telemetry_altitudeValueFeet": {"placeholders": {"feet": {"type": "String"}}},
   "telemetry_distanceValueFeet": "{feet} ft",
-  "@telemetry_distanceValueFeet": {
-    "placeholders": {
-      "feet": {
-        "type": "String"
-      }
-    }
-  },
+  "@telemetry_distanceValueFeet": {"placeholders": {"feet": {"type": "String"}}},
   "settings_notConnectedError": "Not connected to a radio. Connect and try again.",
   "settings_requiresConnection": "Connect to a radio to use this",
   "settings_txPowerInvalidRange": "Invalid TX power ({min} to {max} dBm)",
-  "@settings_txPowerInvalidRange": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
+  "@settings_txPowerInvalidRange": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
   "settings_contactSettingsSaved": "Contact settings saved",
   "settings_locationClearHelper": "Leave both fields empty to remove your location.",
   "settings_locationCleared": "Location removed",
   "settings_regionFetchDiscovering": "Looking for nearby repeaters…",
   "settings_regionFetchProgress": "Asking repeater {current} of {total}…",
-  "@settings_regionFetchProgress": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
+  "@settings_regionFetchProgress": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
   "settings_regionFetchNoRepeaters": "No repeaters are known yet. Add a repeater as a contact or wait for one to advertise, then try again.",
   "settings_regionFetchNoneResponded": "No nearby repeaters answered. Move closer to a repeater and try again.",
   "appSettings_sourceSummary": "{label} - {description}",
-  "@appSettings_sourceSummary": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "description": {
-        "type": "String"
-      }
-    }
-  },
+  "@appSettings_sourceSummary": {"placeholders": {"label": {"type": "String"}, "description": {"type": "String"}}},
   "appSettings_routingSection": "Routing",
   "appSettings_resetRoutingToDefault": "Reset routing settings to defaults",
   "appSettings_resetRoutingToDefaultSubtitle": "Restore the routing settings in this section to their defaults",
@@ -4644,44 +4250,11 @@
   "appSettings_hideApiKey": "Hide API key",
   "translation_defaultModelName": "Model",
   "translation_downloadProgressBytes": "{fileName}: {current} MB",
-  "@translation_downloadProgressBytes": {
-    "placeholders": {
-      "fileName": {
-        "type": "String"
-      },
-      "current": {
-        "type": "String"
-      }
-    }
-  },
+  "@translation_downloadProgressBytes": {"placeholders": {"fileName": {"type": "String"}, "current": {"type": "String"}}},
   "translation_downloadProgressTotal": "{fileName}: {current} / {total} MB ({percent}%)",
-  "@translation_downloadProgressTotal": {
-    "placeholders": {
-      "fileName": {
-        "type": "String"
-      },
-      "current": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      },
-      "percent": {
-        "type": "String"
-      }
-    }
-  },
+  "@translation_downloadProgressTotal": {"placeholders": {"fileName": {"type": "String"}, "current": {"type": "String"}, "total": {"type": "String"}, "percent": {"type": "String"}}},
   "translation_downloadedModelDetails": "{size} MB • {source}",
-  "@translation_downloadedModelDetails": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      },
-      "source": {
-        "type": "String"
-      }
-    }
-  },
+  "@translation_downloadedModelDetails": {"placeholders": {"size": {"type": "String"}, "source": {"type": "String"}}},
   "repeater_radioDisconnected": "Radio disconnected",
   "repeater_radioDisconnectedHint": "Reconnect to your radio to send commands, refresh or save changes.",
   "repeater_cliSend": "Send command",
@@ -4696,93 +4269,27 @@
   "repeater_unsavedChangesMessage": "You have changes that haven't been saved to the repeater.",
   "repeater_discardChanges": "Discard",
   "repeater_actionSentNoReply": "{action}: command sent. The repeater does not reply to this command.",
-  "@repeater_actionSentNoReply": {
-    "placeholders": {
-      "action": {
-        "type": "String"
-      }
-    }
-  },
+  "@repeater_actionSentNoReply": {"placeholders": {"action": {"type": "String"}}},
   "repeater_invalidSettingValue": "{setting}: {value} is not valid",
-  "@repeater_invalidSettingValue": {
-    "placeholders": {
-      "setting": {
-        "type": "String"
-      },
-      "value": {
-        "type": "String"
-      }
-    }
-  },
+  "@repeater_invalidSettingValue": {"placeholders": {"setting": {"type": "String"}, "value": {"type": "String"}}},
   "repeater_prvKeyLengthError": "Private key must be exactly {length} hex characters",
-  "@repeater_prvKeyLengthError": {
-    "placeholders": {
-      "length": {
-        "type": "int"
-      }
-    }
-  },
+  "@repeater_prvKeyLengthError": {"placeholders": {"length": {"type": "int"}}},
   "contacts_advertFailed": "Couldn't send advertisement",
   "contacts_manageGroups": "Manage groups",
   "contacts_keyPrefixSemantics": "Key prefix {prefix}",
-  "@contacts_keyPrefixSemantics": {
-    "placeholders": {
-      "prefix": {
-        "type": "String"
-      }
-    }
-  },
+  "@contacts_keyPrefixSemantics": {"placeholders": {"prefix": {"type": "String"}}},
   "community_shortId": "ID: {id}…",
-  "@community_shortId": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
+  "@community_shortId": {"placeholders": {"id": {"type": "String"}}},
   "tcpConnectedToHeader": "Connected to",
   "usbChooseSerialPort": "Choose serial port",
   "neighbors_durationSeconds": "{seconds}s",
-  "@neighbors_durationSeconds": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
+  "@neighbors_durationSeconds": {"placeholders": {"seconds": {"type": "String"}}},
   "neighbors_durationMinutes": "{minutes}m {seconds}s",
-  "@neighbors_durationMinutes": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      },
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
+  "@neighbors_durationMinutes": {"placeholders": {"minutes": {"type": "int"}, "seconds": {"type": "String"}}},
   "neighbors_durationHours": "{hours}h {minutes}m",
-  "@neighbors_durationHours": {
-    "placeholders": {
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
+  "@neighbors_durationHours": {"placeholders": {"hours": {"type": "int"}, "minutes": {"type": "int"}}},
   "neighbors_durationDays": "{days}d {hours}h",
-  "@neighbors_durationDays": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      }
-    }
-  },
+  "@neighbors_durationDays": {"placeholders": {"days": {"type": "int"}, "hours": {"type": "int"}}},
   "networkMap_settingsSection": "Network map",
   "networkMap_uploadTitle": "Share what my radio hears",
   "networkMap_uploadExplanation": "When this is on and your radio is connected, the app sends a short summary of the packets your radio hears to the MeshCore Open network map, so everyone can see which repeaters exist and how they link up. It sends each packet's type, route, hops, signal strength and size, plus repeater names and rough locations from their own adverts. It never sends message text, who is talking to whom, channel names, your contacts or your exact position: locations are rounded to about 2 km, and your app gets a new random ID every day.",
@@ -4796,16 +4303,7 @@
   "networkMap_statusWaiting": "On. Waiting for a radio connection.",
   "networkMap_statusNothingSent": "On. Nothing sent yet.",
   "networkMap_statusLastSent": "Last sent {time}. {count} packets today.",
-  "@networkMap_statusLastSent": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@networkMap_statusLastSent": {"placeholders": {"time": {"type": "String"}, "count": {"type": "int"}}},
   "networkMap_sourceLocal": "Local",
   "networkMap_sourceOnline": "Online",
   "networkMap_sourceBoth": "Both",
@@ -5299,25 +4797,17 @@
   "modelDownload_verifying": "Verifying the download",
   "modelDownload_useModel": "Use this model",
   "modelDownload_removeFailed": "Couldn't remove the model: {error}",
-  "modelDownload_progress": "{current} / {total} MB ({percent}%)",
   "@modelDownload_removeFailed": {
     "placeholders": {
-      "error": {
-        "type": "String"
-      }
+      "error": {"type": "String"}
     }
   },
+  "modelDownload_progress": "{current} / {total} MB ({percent}%)",
   "@modelDownload_progress": {
     "placeholders": {
-      "current": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      },
-      "percent": {
-        "type": "String"
-      }
+      "current": {"type": "String"},
+      "total": {"type": "String"},
+      "percent": {"type": "String"}
     }
   },
   "chatCompression_title": "Compression",
@@ -5729,13 +5219,13 @@
   "repeater_aclEmpty": "No companions in the ACL",
   "repeater_aclInvalidPubkey": "Enter the full public key (64 hex characters)",
   "repeater_aclLoadFailed": "Could not load the ACL: {error}",
-  "@repeater_aclLoadFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
+  "@repeater_aclLoadFailed":     {
+        "placeholders":  {
+                             "error":  {
+                                           "type":  "String"
+                                       }
+                         }
+    },
   "repeater_aclLoadHint": "Tap refresh to load the ACL from the repeater",
   "repeater_aclManualAdd": "Add",
   "repeater_aclManualEntry": "Public key",
@@ -5743,21 +5233,21 @@
   "repeater_aclNoCompanionsFound": "No companions found",
   "repeater_aclRefresh": "Refresh ACL",
   "repeater_aclRemoveAction": "Remove {name}",
-  "@repeater_aclRemoveAction": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@repeater_aclRemoveAction":     {
+        "placeholders":  {
+                             "name":  {
+                                          "type":  "String"
+                                      }
+                         }
+    },
   "repeater_aclRemoveConfirmMessage": "Remove {name} from the ACL?",
-  "@repeater_aclRemoveConfirmMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@repeater_aclRemoveConfirmMessage":     {
+        "placeholders":  {
+                             "name":  {
+                                          "type":  "String"
+                                      }
+                         }
+    },
   "repeater_aclRemoveConfirmTitle": "Remove from ACL",
   "repeater_aclRemoveTooltip": "Remove from ACL",
   "repeater_aclRole": "Role",
@@ -5794,33 +5284,33 @@
   "repeater_regionsHome": "Home region",
   "repeater_regionsHomeHelper": "Where this repeater sits in the region tree",
   "repeater_regionsLoadFailed": "Could not load regions: {error}",
-  "@repeater_regionsLoadFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
+  "@repeater_regionsLoadFailed":     {
+        "placeholders":  {
+                             "error":  {
+                                           "type":  "String"
+                                       }
+                         }
+    },
   "repeater_regionsLoadHint": "Tap refresh to load regions from the repeater",
   "repeater_regionsParent": "Parent region",
   "repeater_regionsParentHelper": "Optional. Places the new region under an existing one",
   "repeater_regionsRefresh": "Refresh regions",
   "repeater_regionsRemoveAction": "Remove {name}",
-  "@repeater_regionsRemoveAction": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@repeater_regionsRemoveAction":     {
+        "placeholders":  {
+                             "name":  {
+                                          "type":  "String"
+                                      }
+                         }
+    },
   "repeater_regionsRemoveConfirmMessage": "Remove {name} from the repeater?",
-  "@repeater_regionsRemoveConfirmMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@repeater_regionsRemoveConfirmMessage":     {
+        "placeholders":  {
+                             "name":  {
+                                          "type":  "String"
+                                      }
+                         }
+    },
   "repeater_regionsRemoveConfirmTitle": "Remove region",
   "repeater_regionsRemoveTooltip": "Remove region",
   "repeater_regionsScreenTitle": "Repeater regions",
@@ -5831,60 +5321,24 @@
   "repeater_startOtaConfirm": "This will put the repeater into OTA mode. Continue?",
   "repeater_startOtaSubtitle": "This will put the repeater into OTA mode",
   "deviceInfo_lastConnectedAgo": "Last connected {time}",
-  "@deviceInfo_lastConnectedAgo": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
+  "@deviceInfo_lastConnectedAgo": {"placeholders": {"time": {"type": "String"}}},
   "deviceInfo_lastConnectedJustNow": "Last connected just now",
   "deviceInfo_storage": "Storage",
   "deviceInfo_storageOf": "/ {total}KB",
-  "@deviceInfo_storageOf": {
-    "placeholders": {
-      "total": {
-        "type": "String"
-      }
-    }
-  },
+  "@deviceInfo_storageOf": {"placeholders": {"total": {"type": "String"}}},
   "deviceInfo_ofMax": "/ {max}",
-  "@deviceInfo_ofMax": {
-    "placeholders": {
-      "max": {
-        "type": "String"
-      }
-    }
-  },
+  "@deviceInfo_ofMax": {"placeholders": {"max": {"type": "String"}}},
   "deviceInfo_volts": "{volts}V",
-  "@deviceInfo_volts": {
-    "placeholders": {
-      "volts": {
-        "type": "String"
-      }
-    }
-  },
+  "@deviceInfo_volts": {"placeholders": {"volts": {"type": "String"}}},
   "deviceInfo_device": "Device",
   "deviceInfo_model": "Model",
   "deviceInfo_buildDate": "Build Date",
   "deviceInfo_runningSince": "Running Since",
   "deviceInfo_radioClock": "Radio Clock",
   "deviceInfo_clockBehind": "{duration} behind",
-  "@deviceInfo_clockBehind": {
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
+  "@deviceInfo_clockBehind": {"placeholders": {"duration": {"type": "String"}}},
   "deviceInfo_clockAhead": "{duration} ahead",
-  "@deviceInfo_clockAhead": {
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
+  "@deviceInfo_clockAhead": {"placeholders": {"duration": {"type": "String"}}},
   "deviceInfo_clockInSync": "In sync",
   "deviceInfo_connection": "Connection",
   "deviceInfo_link": "Link",
@@ -5893,13 +5347,7 @@
   "deviceInfo_signal": "Signal",
   "deviceInfo_signalUpdated": "Updated every 10s",
   "deviceInfo_dbm": "{dbm} dBm",
-  "@deviceInfo_dbm": {
-    "placeholders": {
-      "dbm": {
-        "type": "int"
-      }
-    }
-  },
+  "@deviceInfo_dbm": {"placeholders": {"dbm": {"type": "int"}}},
   "deviceInfo_blePin": "Bluetooth PIN",
   "deviceInfo_pinFixed": "Fixed",
   "deviceInfo_pinNotFixed": "Not fixed",
@@ -5911,13 +5359,7 @@
   "deviceInfo_hidePin": "Hide PIN",
   "deviceInfo_frequency": "Frequency",
   "deviceInfo_khz": "{khz} kHz",
-  "@deviceInfo_khz": {
-    "placeholders": {
-      "khz": {
-        "type": "String"
-      }
-    }
-  },
+  "@deviceInfo_khz": {"placeholders": {"khz": {"type": "String"}}},
   "deviceInfo_txPower": "TX Power",
   "deviceInfo_hashSize": "Hash Size",
   "deviceInfo_repeat": "Repeat",
@@ -5940,119 +5382,29 @@
   "deviceInfo_lastRssi": "Last RSSI",
   "deviceInfo_lastSnr": "Last SNR",
   "deviceInfo_db": "{db} dB",
-  "@deviceInfo_db": {
-    "placeholders": {
-      "db": {
-        "type": "String"
-      }
-    }
-  },
+  "@deviceInfo_db": {"placeholders": {"db": {"type": "String"}}},
   "deviceInfo_durationDays": "{days}d {hours}h",
-  "@deviceInfo_durationDays": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      }
-    }
-  },
+  "@deviceInfo_durationDays": {"placeholders": {"days": {"type": "int"}, "hours": {"type": "int"}}},
   "deviceInfo_durationHours": "{hours}h {minutes}m",
-  "@deviceInfo_durationHours": {
-    "placeholders": {
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
+  "@deviceInfo_durationHours": {"placeholders": {"hours": {"type": "int"}, "minutes": {"type": "int"}}},
   "deviceInfo_durationMinutes": "{minutes}m {seconds}s",
-  "@deviceInfo_durationMinutes": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      },
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
+  "@deviceInfo_durationMinutes": {"placeholders": {"minutes": {"type": "int"}, "seconds": {"type": "int"}}},
   "deviceInfo_durationSeconds": "{seconds}s",
-  "@deviceInfo_durationSeconds": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
+  "@deviceInfo_durationSeconds": {"placeholders": {"seconds": {"type": "int"}}},
   "deviceInfo_forDays": "{days, plural, =1{1 day} other{{days} days}} {hours, plural, =1{1 hour} other{{hours} hours}}",
-  "@deviceInfo_forDays": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      }
-    }
-  },
+  "@deviceInfo_forDays": {"placeholders": {"days": {"type": "int"}, "hours": {"type": "int"}}},
   "deviceInfo_forDaysOnly": "{days, plural, =1{1 day} other{{days} days}}",
-  "@deviceInfo_forDaysOnly": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
+  "@deviceInfo_forDaysOnly": {"placeholders": {"days": {"type": "int"}}},
   "deviceInfo_forHours": "{hours, plural, =1{1 hour} other{{hours} hours}}",
-  "@deviceInfo_forHours": {
-    "placeholders": {
-      "hours": {
-        "type": "int"
-      }
-    }
-  },
+  "@deviceInfo_forHours": {"placeholders": {"hours": {"type": "int"}}},
   "deviceInfo_forMinutes": "{minutes} min",
-  "@deviceInfo_forMinutes": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
+  "@deviceInfo_forMinutes": {"placeholders": {"minutes": {"type": "int"}}},
   "deviceInfo_forSeconds": "{seconds} sec",
-  "@deviceInfo_forSeconds": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
+  "@deviceInfo_forSeconds": {"placeholders": {"seconds": {"type": "int"}}},
   "deviceInfo_dayTime": "{day}, {time}",
-  "@deviceInfo_dayTime": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      },
-      "time": {
-        "type": "String"
-      }
-    }
-  },
+  "@deviceInfo_dayTime": {"placeholders": {"day": {"type": "String"}, "time": {"type": "String"}}},
   "deviceInfo_valueWithDetail": "{value} ({detail})",
-  "@deviceInfo_valueWithDetail": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      },
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
+  "@deviceInfo_valueWithDetail": {"placeholders": {"value": {"type": "String"}, "detail": {"type": "String"}}},
   "deviceInfo_app": "App",
   "shareContact_title": "Share Contact",
   "shareContact_scanHint": "Scan to add this contact",
@@ -6060,40 +5412,15 @@
   "shareContact_shareFailed": "Couldn't share the contact",
   "shareContact_info": "To chat directly with someone, they must have you in their contacts and you must have them in yours.",
   "chat_joinHashtagTitle": "Join #{tag}?",
-  "@chat_joinHashtagTitle": {
-    "description": "Confirmation title when joining a hashtag mentioned in a message. tag does not include #.",
-    "placeholders": {
-      "tag": {
-        "type": "String"
-      }
-    }
-  },
+  "@chat_joinHashtagTitle": {"description": "Confirmation title when joining a hashtag mentioned in a message. tag does not include #.", "placeholders": {"tag": {"type": "String"}}},
   "chat_joinHashtagPublicBody": "This adds a public hashtag channel. Anyone can join it.",
-  "@chat_joinHashtagPublicBody": {
-    "description": "Confirmation body when the hashtag will be a public channel"
-  },
+  "@chat_joinHashtagPublicBody": {"description": "Confirmation body when the hashtag will be a public channel"},
   "chat_joinHashtagCommunityBody": "This adds a community hashtag channel for {community}. Only members of that community can join.",
-  "@chat_joinHashtagCommunityBody": {
-    "description": "Confirmation body when the hashtag will be a community channel",
-    "placeholders": {
-      "community": {
-        "type": "String"
-      }
-    }
-  },
+  "@chat_joinHashtagCommunityBody": {"description": "Confirmation body when the hashtag will be a community channel", "placeholders": {"community": {"type": "String"}}},
   "chat_joinHashtagAction": "Join",
-  "@chat_joinHashtagAction": {
-    "description": "Confirms joining the hashtag channel"
-  },
+  "@chat_joinHashtagAction": {"description": "Confirms joining the hashtag channel"},
   "chat_joinHashtagFailed": "Couldn't join #{tag}",
-  "@chat_joinHashtagFailed": {
-    "description": "Snackbar when adding the hashtag channel fails. tag does not include #.",
-    "placeholders": {
-      "tag": {
-        "type": "String"
-      }
-    }
-  },
+  "@chat_joinHashtagFailed": {"description": "Snackbar when adding the hashtag channel fails. tag does not include #.", "placeholders": {"tag": {"type": "String"}}},
   "mention_suggestions": "Mention suggestions",
   "@mention_suggestions": {
     "description": "Accessibility label for the nickname list above the message composer"
@@ -6131,1144 +5458,983 @@
   "repeaterInfo_tapToLoad": "Tap to load",
   "repeaterInfo_lastReset": "Last Reset",
   "repeaterInfo_shutdownReason": "Shutdown: {reason}",
-  "@repeaterInfo_shutdownReason": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
+  "@repeaterInfo_shutdownReason": {"placeholders": {"reason": {"type": "String"}}},
   "repeaterInfo_notOnFirmware": "Not on this firmware",
   "repeaterInfo_notOnBoard": "Not available on this board",
   "repeaterInfo_power": "Power",
-  "@repeaterInfo_power": {
-    "description": "The repeater's power supply: USB, solar, external power and charger"
-  },
+  "@repeaterInfo_power": {"description": "The repeater's power supply: USB, solar, external power and charger"},
   "repeaterInfo_powerUsb": "USB: {state}",
-  "@repeaterInfo_powerUsb": {
-    "placeholders": {
-      "state": {
-        "type": "String",
-        "example": "Yes"
-      }
-    }
-  },
+  "@repeaterInfo_powerUsb": {"placeholders": {"state": {"type": "String", "example": "Yes"}}},
   "repeaterInfo_powerSolar": "Solar: {state}",
-  "@repeaterInfo_powerSolar": {
-    "placeholders": {
-      "state": {
-        "type": "String",
-        "example": "Yes"
-      }
-    }
-  },
+  "@repeaterInfo_powerSolar": {"placeholders": {"state": {"type": "String", "example": "Yes"}}},
   "repeaterInfo_powerExternal": "External: {state}",
-  "@repeaterInfo_powerExternal": {
-    "description": "External power supply",
-    "placeholders": {
-      "state": {
-        "type": "String",
-        "example": "Yes"
-      }
-    }
-  },
+  "@repeaterInfo_powerExternal": {"description": "External power supply", "placeholders": {"state": {"type": "String", "example": "Yes"}}},
   "repeaterInfo_powerCharger": "Charging: {state}",
-  "@repeaterInfo_powerCharger": {
-    "description": "Whether the battery is charging",
-    "placeholders": {
-      "state": {
-        "type": "String",
-        "example": "Yes"
-      }
-    }
-  },
+  "@repeaterInfo_powerCharger": {"description": "Whether the battery is charging", "placeholders": {"state": {"type": "String", "example": "Yes"}}},
   "repeaterInfo_noReply": "{item}: no reply",
-  "@repeaterInfo_noReply": {
-    "placeholders": {
-      "item": {
-        "type": "String",
-        "example": "Power"
-      }
-    }
-  },
+  "@repeaterInfo_noReply": {"placeholders": {"item": {"type": "String", "example": "Power"}}},
   "common_yes": "Yes",
   "common_no": "No",
   "repeaterInfo_operatorInfoNotSet": "Not set",
-  "@repeaterInfo_operatorInfoNotSet": {
-    "description": "Value of the Operator Info cell when the node's owner never set any"
-  },
+  "@repeaterInfo_operatorInfoNotSet": {"description": "Value of the Operator Info cell when the node's owner never set any"},
   "mcoimg_drawAction": "Draw image (MCOimg)",
-  "@mcoimg_drawAction": {
-    "description": "Composer action that opens the MCOimg drawing editor"
-  },
+  "@mcoimg_drawAction": {"description": "Composer action that opens the MCOimg drawing editor"},
   "mcoimg_received": "Image received",
-  "@mcoimg_received": {
-    "description": "Notification summary for a received MCOimg image"
-  },
+  "@mcoimg_received": {"description": "Notification summary for a received MCOimg image"},
   "mcoimg_cannotSend": "MCOimg does not fit in one packet",
-  "@mcoimg_cannotSend": {
-    "description": "Shown when an MCOimg image is too large to send"
-  },
+  "@mcoimg_cannotSend": {"description": "Shown when an MCOimg image is too large to send"},
   "mcoimg_saved": "Image saved",
-  "@mcoimg_saved": {
-    "description": "Confirmation after saving an MCOimg image as PNG"
-  },
+  "@mcoimg_saved": {"description": "Confirmation after saving an MCOimg image as PNG"},
   "mcoimg_startTitle": "Send a drawing",
   "mcoimg_drawNew": "Draw a new MCOimg",
+  "@mcoimg_drawNew": {"description": "Option to start a blank MCOimg drawing"},
   "mcoimg_drawShapes": "Draw with shapes and text",
-  "@mcoimg_drawNew": {
-    "description": "Option to start a blank MCOimg drawing"
-  },
   "mcoimg_importPicture": "Import a picture",
-  "@mcoimg_importPicture": {
-    "description": "Option to import a picture as an MCOimg"
-  },
+  "@mcoimg_importPicture": {"description": "Option to import a picture as an MCOimg"},
   "mcoimg_couldNotReadImage": "Could not read that image",
-  "@mcoimg_couldNotReadImage": {
-    "description": "Shown when a picked image cannot be decoded"
-  },
+  "@mcoimg_couldNotReadImage": {"description": "Shown when a picked image cannot be decoded"},
   "mcoimg_versionSizeChoice": "{version} ({bytes}B)",
-  "@mcoimg_versionSizeChoice": {
-    "description": "Encoding choice label: format version and byte size",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      },
-      "bytes": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_versionSizeChoice": {"description": "Encoding choice label: format version and byte size", "placeholders": {"version": {"type": "String"}, "bytes": {"type": "int"}}},
   "mcoimg_importTitle": "Import image",
-  "@mcoimg_importTitle": {
-    "description": "Import dialog title"
-  },
+  "@mcoimg_importTitle": {"description": "Import dialog title"},
   "mcoimg_size": "Size",
-  "@mcoimg_size": {
-    "description": "Label for image dimensions or byte size"
-  },
+  "@mcoimg_size": {"description": "Label for image dimensions or byte size"},
   "mcoimg_palette": "Palette",
-  "@mcoimg_palette": {
-    "description": "Label for the color palette"
-  },
+  "@mcoimg_palette": {"description": "Label for the color palette"},
   "mcoimg_paletteMonochrome": "Monochrome",
-  "@mcoimg_paletteMonochrome": {
-    "description": "Monochrome palette option"
-  },
+  "@mcoimg_paletteMonochrome": {"description": "Monochrome palette option"},
   "mcoimg_paletteMaster": "Master {colors}",
-  "@mcoimg_paletteMaster": {
-    "description": "Master palette option with color count",
-    "placeholders": {
-      "colors": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_paletteMaster": {"description": "Master palette option with color count", "placeholders": {"colors": {"type": "int"}}},
   "mcoimg_dither": "Dither",
-  "@mcoimg_dither": {
-    "description": "Dithering switch label"
-  },
+  "@mcoimg_dither": {"description": "Dithering switch label"},
   "mcoimg_dimensions": "{width} × {height}",
-  "@mcoimg_dimensions": {
-    "description": "Image dimensions",
-    "placeholders": {
-      "width": {
-        "type": "int"
-      },
-      "height": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_dimensions": {"description": "Image dimensions", "placeholders": {"width": {"type": "int"}, "height": {"type": "int"}}},
   "mcoimg_usingProfileToFit": "Using {profile}, {width} × {height} to fit one packet",
-  "@mcoimg_usingProfileToFit": {
-    "description": "Note that the palette or size was reduced to fit one packet",
-    "placeholders": {
-      "profile": {
-        "type": "String"
-      },
-      "width": {
-        "type": "int"
-      },
-      "height": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_usingProfileToFit": {"description": "Note that the palette or size was reduced to fit one packet", "placeholders": {"profile": {"type": "String"}, "width": {"type": "int"}, "height": {"type": "int"}}},
   "mcoimg_encodingSummary": "{version} · {transport}\n{bytes} / {budget} bytes · 1 packet",
-  "@mcoimg_encodingSummary": {
-    "description": "Encoding summary in the import dialog",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      },
-      "transport": {
-        "type": "String"
-      },
-      "bytes": {
-        "type": "int"
-      },
-      "budget": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_encodingSummary": {"description": "Encoding summary in the import dialog", "placeholders": {"version": {"type": "String"}, "transport": {"type": "String"}, "bytes": {"type": "int"}, "budget": {"type": "int"}}},
   "mcoimg_encodingSummaryDoesNotFit": "{version} · {transport}\n{bytes} / {budget} bytes · 1 packet · DOES NOT FIT",
-  "@mcoimg_encodingSummaryDoesNotFit": {
-    "description": "Encoding summary when the image is too large",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      },
-      "transport": {
-        "type": "String"
-      },
-      "bytes": {
-        "type": "int"
-      },
-      "budget": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_encodingSummaryDoesNotFit": {"description": "Encoding summary when the image is too large", "placeholders": {"version": {"type": "String"}, "transport": {"type": "String"}, "bytes": {"type": "int"}, "budget": {"type": "int"}}},
   "mcoimg_useInEditor": "Use in editor",
-  "@mcoimg_useInEditor": {
-    "description": "Accept the imported image and open it in the editor"
-  },
+  "@mcoimg_useInEditor": {"description": "Accept the imported image and open it in the editor"},
   "mcoimg_transportChannelData": "Channel data",
-  "@mcoimg_transportChannelData": {
-    "description": "Transport label for binary channel messages"
-  },
+  "@mcoimg_transportChannelData": {"description": "Transport label for binary channel messages"},
   "mcoimg_transportChannelText": "Channel text",
-  "@mcoimg_transportChannelText": {
-    "description": "Transport label for text channel messages"
-  },
+  "@mcoimg_transportChannelText": {"description": "Transport label for text channel messages"},
   "mcoimg_transportDirectMessage": "Direct message",
-  "@mcoimg_transportDirectMessage": {
-    "description": "Transport label for direct messages"
-  },
+  "@mcoimg_transportDirectMessage": {"description": "Transport label for direct messages"},
   "mcoimg_sendTitle": "Send MCOimg",
-  "@mcoimg_sendTitle": {
-    "description": "Title of the send preview sheet"
-  },
+  "@mcoimg_sendTitle": {"description": "Title of the send preview sheet"},
   "mcoimg_formatLabel": "MCOimg {version}",
-  "@mcoimg_formatLabel": {
-    "description": "Format row label",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
+  "@mcoimg_formatLabel": {"description": "Format row label", "placeholders": {"version": {"type": "String"}}},
   "mcoimg_bytesUsed": "{bytes} / {budget} bytes",
-  "@mcoimg_bytesUsed": {
-    "description": "Byte usage of the encoded image",
-    "placeholders": {
-      "bytes": {
-        "type": "int"
-      },
-      "budget": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_bytesUsed": {"description": "Byte usage of the encoded image", "placeholders": {"bytes": {"type": "int"}, "budget": {"type": "int"}}},
   "mcoimg_airtime": "Airtime",
-  "@mcoimg_airtime": {
-    "description": "Estimated radio airtime label"
-  },
+  "@mcoimg_airtime": {"description": "Estimated radio airtime label"},
   "mcoimg_airtimeUnknown": "unknown",
-  "@mcoimg_airtimeUnknown": {
-    "description": "Shown when airtime cannot be estimated"
-  },
+  "@mcoimg_airtimeUnknown": {"description": "Shown when airtime cannot be estimated"},
   "mcoimg_conversionWarning": "This encoding converts the drawing; colors or editability may change.",
-  "@mcoimg_conversionWarning": {
-    "description": "Warning shown when the chosen encoding is not equivalent to the drawing"
-  },
+  "@mcoimg_conversionWarning": {"description": "Warning shown when the chosen encoding is not equivalent to the drawing"},
   "mcoimg_doesNotFit": "Does not fit",
-  "@mcoimg_doesNotFit": {
-    "description": "Send button label when the image is too large"
-  },
+  "@mcoimg_doesNotFit": {"description": "Send button label when the image is too large"},
   "mcoimg_saveAsPng": "Save as PNG",
-  "@mcoimg_saveAsPng": {
-    "description": "Tooltip for saving an image as PNG"
-  },
+  "@mcoimg_saveAsPng": {"description": "Tooltip for saving an image as PNG"},
   "mcoimg_copyPayload": "Copy payload",
-  "@mcoimg_copyPayload": {
-    "description": "Tooltip for copying the raw image payload"
-  },
+  "@mcoimg_copyPayload": {"description": "Tooltip for copying the raw image payload"},
   "mcoimg_payloadCopied": "Image payload copied",
-  "@mcoimg_payloadCopied": {
-    "description": "Confirmation after copying the payload"
-  },
+  "@mcoimg_payloadCopied": {"description": "Confirmation after copying the payload"},
   "mcoimg_unsupportedFormat": "Unsupported image format",
-  "@mcoimg_unsupportedFormat": {
-    "description": "Placeholder for an image format that cannot be shown"
-  },
+  "@mcoimg_unsupportedFormat": {"description": "Placeholder for an image format that cannot be shown"},
   "mcoimg_decodeFailed": "Couldn't show this image",
-  "@mcoimg_decodeFailed": {
-    "description": "Placeholder for a received image whose decoding timed out or failed; a Retry button follows"
-  },
+  "@mcoimg_decodeFailed": {"description": "Placeholder for a received image whose decoding timed out or failed; a Retry button follows"},
   "mcoimg_editorTitle": "Draw MCOimg",
-  "@mcoimg_editorTitle": {
-    "description": "Title of the drawing editor"
-  },
+  "@mcoimg_editorTitle": {"description": "Title of the drawing editor"},
   "mcoimg_textTitle": "Text",
-  "@mcoimg_textTitle": {
-    "description": "Title of the text prompt and the text tool"
-  },
+  "@mcoimg_textTitle": {"description": "Title of the text prompt and the text tool"},
   "mcoimg_textHint": "Text to draw",
-  "@mcoimg_textHint": {
-    "description": "Hint in the text prompt"
-  },
+  "@mcoimg_textHint": {"description": "Hint in the text prompt"},
   "mcoimg_canvasSize": "Canvas size",
-  "@mcoimg_canvasSize": {
-    "description": "Canvas size menu item and dialog title"
-  },
+  "@mcoimg_canvasSize": {"description": "Canvas size menu item and dialog title"},
   "mcoimg_previewAndSend": "Preview & send",
-  "@mcoimg_previewAndSend": {
-    "description": "Button that opens the send preview"
-  },
+  "@mcoimg_previewAndSend": {"description": "Button that opens the send preview"},
   "mcoimg_toolPencil": "Pencil",
-  "@mcoimg_toolPencil": {
-    "description": "Pencil tool"
-  },
+  "@mcoimg_toolPencil": {"description": "Pencil tool"},
   "mcoimg_toolEraser": "Eraser",
-  "@mcoimg_toolEraser": {
-    "description": "Eraser tool"
-  },
+  "@mcoimg_toolEraser": {"description": "Eraser tool"},
   "mcoimg_toolFill": "Fill",
-  "@mcoimg_toolFill": {
-    "description": "Fill tool"
-  },
+  "@mcoimg_toolFill": {"description": "Fill tool"},
   "mcoimg_toolPickColor": "Pick color",
-  "@mcoimg_toolPickColor": {
-    "description": "Color picker tool"
-  },
+  "@mcoimg_toolPickColor": {"description": "Color picker tool"},
   "mcoimg_toolDot": "Dot",
-  "@mcoimg_toolDot": {
-    "description": "Dot tool"
-  },
+  "@mcoimg_toolDot": {"description": "Dot tool"},
   "mcoimg_toolLine": "Line",
-  "@mcoimg_toolLine": {
-    "description": "Line tool"
-  },
+  "@mcoimg_toolLine": {"description": "Line tool"},
   "mcoimg_toolRectangle": "Rectangle",
-  "@mcoimg_toolRectangle": {
-    "description": "Rectangle tool"
-  },
+  "@mcoimg_toolRectangle": {"description": "Rectangle tool"},
   "mcoimg_toolEllipse": "Ellipse",
-  "@mcoimg_toolEllipse": {
-    "description": "Ellipse tool"
-  },
+  "@mcoimg_toolEllipse": {"description": "Ellipse tool"},
   "mcoimg_redo": "Redo",
-  "@mcoimg_redo": {
-    "description": "Redo action tooltip"
-  },
+  "@mcoimg_redo": {"description": "Redo action tooltip"},
   "mcoimg_bytesOver": "{bytes} bytes over",
-  "@mcoimg_bytesOver": {
-    "description": "How many bytes an image is over its one-packet budget",
-    "placeholders": {
-      "bytes": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_bytesOver": {"description": "How many bytes an image is over its one-packet budget", "placeholders": {"bytes": {"type": "int"}}},
   "mcoimg_airtimeOnePacket": "Estimated airtime (1 packet, this radio)",
-  "@mcoimg_airtimeOnePacket": {
-    "description": "Label for the local one-packet airtime estimate of an image"
-  },
+  "@mcoimg_airtimeOnePacket": {"description": "Label for the local one-packet airtime estimate of an image"},
   "mcoimg_encoding": "Encoding…",
+  "@mcoimg_encoding": {"description": "Shown while the image send preview is being encoded"},
   "mcoimg_compressingFurther": "Looking for a smaller encoding. You can send now.",
-  "@mcoimg_encoding": {
-    "description": "Shown while the image send preview is being encoded"
-  },
-  "@mcoimg_compressingFurther": {
-    "description": "Send preview: a slower, stronger compression is running in the background while the current result can already be sent"
-  },
+  "@mcoimg_compressingFurther": {"description": "Send preview: a slower, stronger compression is running in the background while the current result can already be sent"},
   "mcoimg_senderNameUnknown": "Send is available once the radio's name is known.",
-  "@mcoimg_senderNameUnknown": {
-    "description": "Why image Send is disabled while the radio name is unknown"
-  },
+  "@mcoimg_senderNameUnknown": {"description": "Why image Send is disabled while the radio name is unknown"},
   "mcoimg_radioDisconnected": "Connect a radio to send this image.",
-  "@mcoimg_radioDisconnected": {
-    "description": "Why image Send is disabled while disconnected"
-  },
+  "@mcoimg_radioDisconnected": {"description": "Why image Send is disabled while disconnected"},
   "mcoimg_previewFailed": "This encoding didn't decode back correctly, so it can't be sent.",
-  "@mcoimg_previewFailed": {
-    "description": "Why image Send is disabled when the encoded image fails its decode check"
-  },
+  "@mcoimg_previewFailed": {"description": "Why image Send is disabled when the encoded image fails its decode check"},
   "mcoimg_encodeFailed": "This drawing can't be encoded. Try fewer colors or less text.",
-  "@mcoimg_encodeFailed": {
-    "description": "Shown when no image encoding could be made from the drawing"
-  },
+  "@mcoimg_encodeFailed": {"description": "Shown when no image encoding could be made from the drawing"},
   "mcoimg_flattenToV3": "Flatten to v3 (not editable, text becomes pixels)",
-  "@mcoimg_flattenToV3": {
-    "description": "Explicit choice to send a drawing with lines, shapes or text as a flattened v3 raster"
-  },
+  "@mcoimg_flattenToV3": {"description": "Explicit choice to send a drawing with lines, shapes or text as a flattened v3 raster"},
   "mcoimg_flattenWarning": "Lines, shapes and text become pixels. Receivers can't edit them.",
-  "@mcoimg_flattenWarning": {
-    "description": "Warning under the flattened v3 image choice"
-  },
+  "@mcoimg_flattenWarning": {"description": "Warning under the flattened v3 image choice"},
   "mcoimg_keepEditing": "Keep editing",
-  "@mcoimg_keepEditing": {
-    "description": "Button that closes the image send preview and returns to the editor"
-  },
+  "@mcoimg_keepEditing": {"description": "Button that closes the image send preview and returns to the editor"},
   "mcoimg_sendFailed": "The image wasn't sent. Your drawing is kept.",
-  "@mcoimg_sendFailed": {
-    "description": "Snackbar when sending an image failed"
-  },
+  "@mcoimg_sendFailed": {"description": "Snackbar when sending an image failed"},
   "mcoimg_sendUnconfirmed": "The radio didn't confirm the image, so it may not have been sent. Your drawing is kept.",
-  "@mcoimg_sendUnconfirmed": {
-    "description": "Snackbar when the radio did not confirm an image send in time"
-  },
+  "@mcoimg_sendUnconfirmed": {"description": "Snackbar when the radio did not confirm an image send in time"},
   "mcoimg_sendNoLongerFits": "The image no longer fits one packet. Your drawing is kept.",
-  "@mcoimg_sendNoLongerFits": {
-    "description": "Snackbar when an image no longer fits its packet at send time"
-  },
+  "@mcoimg_sendNoLongerFits": {"description": "Snackbar when an image no longer fits its packet at send time"},
   "mcoimg_sendConnectionChanged": "The connection changed. Check the preview and send again.",
-  "@mcoimg_sendConnectionChanged": {
-    "description": "Snackbar when the radio connection or transport changed before an image was sent"
-  },
+  "@mcoimg_sendConnectionChanged": {"description": "Snackbar when the radio connection or transport changed before an image was sent"},
   "mcoimg_imagePreview": "Image",
-  "@mcoimg_imagePreview": {
-    "description": "Channel list preview and viewer title for an MCOimg image message"
-  },
+  "@mcoimg_imagePreview": {"description": "Channel list preview and viewer title for an MCOimg image message"},
   "mcoimg_snr": "SNR {snr} dB",
-  "@mcoimg_snr": {
-    "description": "Signal-to-noise ratio of a received image packet",
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
+  "@mcoimg_snr": {"description": "Signal-to-noise ratio of a received image packet", "placeholders": {"snr": {"type": "String"}}},
   "mcoimg_unsupportedTokenText": "Original text",
-  "@mcoimg_unsupportedTokenText": {
-    "description": "Label above the original text of an image message this app cannot show"
-  },
+  "@mcoimg_unsupportedTokenText": {"description": "Label above the original text of an image message this app cannot show"},
   "mcoimg_sendFailedRow": "Not sent",
+  "@mcoimg_sendFailedRow": {"description": "Shown on an outgoing image whose send failed"},
   "mcoimg_sendUnconfirmedRow": "Not confirmed",
-  "@mcoimg_sendUnconfirmedRow": {
-    "description": "Under an image the radio did not confirm sending; it may or may not have gone out"
-  },
-  "@mcoimg_sendFailedRow": {
-    "description": "Shown on an outgoing image whose send failed"
-  },
+  "@mcoimg_sendUnconfirmedRow": {"description": "Under an image the radio did not confirm sending; it may or may not have gone out"},
   "mcoimg_toolSelect": "Select and move",
-  "@mcoimg_toolSelect": {
-    "description": "Editor tool that selects and moves shapes"
-  },
+  "@mcoimg_toolSelect": {"description": "Editor tool that selects and moves shapes"},
   "mcoimg_toolPan": "Move view",
-  "@mcoimg_toolPan": {
-    "description": "Editor tool that pans the zoomed canvas"
-  },
+  "@mcoimg_toolPan": {"description": "Editor tool that pans the zoomed canvas"},
   "mcoimg_toolPath": "Path",
-  "@mcoimg_toolPath": {
-    "description": "Editor tool that draws a polyline by tapping its corners"
-  },
+  "@mcoimg_toolPath": {"description": "Editor tool that draws a polyline by tapping its corners"},
   "mcoimg_toolWave": "Curve",
-  "@mcoimg_toolWave": {
-    "description": "Editor tool that draws a curved line"
-  },
+  "@mcoimg_toolWave": {"description": "Editor tool that draws a curved line"},
   "mcoimg_strokeColor": "Line color",
-  "@mcoimg_strokeColor": {
-    "description": "Style button for the outline color of new shapes; also the pencil color"
-  },
+  "@mcoimg_strokeColor": {"description": "Style button for the outline color of new shapes; also the pencil color"},
   "mcoimg_fillColor": "Fill color",
-  "@mcoimg_fillColor": {
-    "description": "Style button for the inside color of new shapes"
-  },
+  "@mcoimg_fillColor": {"description": "Style button for the inside color of new shapes"},
   "mcoimg_noFill": "No fill",
-  "@mcoimg_noFill": {
-    "description": "Fill choice that leaves the inside of a shape empty"
-  },
+  "@mcoimg_noFill": {"description": "Fill choice that leaves the inside of a shape empty"},
   "mcoimg_strokeWidthValue": "Line width {width}",
-  "@mcoimg_strokeWidthValue": {
-    "description": "Current outline width of new shapes",
-    "placeholders": {
-      "width": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_strokeWidthValue": {"description": "Current outline width of new shapes", "placeholders": {"width": {"type": "int"}}},
   "mcoimg_thinner": "Thinner line",
-  "@mcoimg_thinner": {
-    "description": "Button that makes the line width smaller"
-  },
+  "@mcoimg_thinner": {"description": "Button that makes the line width smaller"},
   "mcoimg_thicker": "Thicker line",
-  "@mcoimg_thicker": {
-    "description": "Button that makes the line width larger"
-  },
+  "@mcoimg_thicker": {"description": "Button that makes the line width larger"},
   "mcoimg_closedShape": "Closed shape",
-  "@mcoimg_closedShape": {
-    "description": "Option that joins the last corner of a path or curve back to the first"
-  },
+  "@mcoimg_closedShape": {"description": "Option that joins the last corner of a path or curve back to the first"},
   "mcoimg_finishPath": "Finish path",
-  "@mcoimg_finishPath": {
-    "description": "Button that ends the path being drawn"
-  },
+  "@mcoimg_finishPath": {"description": "Button that ends the path being drawn"},
   "mcoimg_layers": "Layers",
-  "@mcoimg_layers": {
-    "description": "Title of the editor layers panel"
-  },
+  "@mcoimg_layers": {"description": "Title of the editor layers panel"},
   "mcoimg_pixelLayer": "Pixel layer",
-  "@mcoimg_pixelLayer": {
-    "description": "Name of the raster layer in the layers panel"
-  },
+  "@mcoimg_pixelLayer": {"description": "Name of the raster layer in the layers panel"},
   "mcoimg_layerText": "Text: {text}",
-  "@mcoimg_layerText": {
-    "description": "Name of a text layer in the layers panel",
-    "placeholders": {
-      "text": {
-        "type": "String"
-      }
-    }
-  },
+  "@mcoimg_layerText": {"description": "Name of a text layer in the layers panel", "placeholders": {"text": {"type": "String"}}},
   "mcoimg_layerGroup": "Group",
-  "@mcoimg_layerGroup": {
-    "description": "Name of a group of shapes in the layers panel"
-  },
+  "@mcoimg_layerGroup": {"description": "Name of a group of shapes in the layers panel"},
   "mcoimg_bringForward": "Bring forward",
-  "@mcoimg_bringForward": {
-    "description": "Moves the selected layer one step up"
-  },
+  "@mcoimg_bringForward": {"description": "Moves the selected layer one step up"},
   "mcoimg_sendBackward": "Send backward",
-  "@mcoimg_sendBackward": {
-    "description": "Moves the selected layer one step down"
-  },
+  "@mcoimg_sendBackward": {"description": "Moves the selected layer one step down"},
   "mcoimg_showLayer": "Show layer",
-  "@mcoimg_showLayer": {
-    "description": "Makes a hidden layer visible"
-  },
+  "@mcoimg_showLayer": {"description": "Makes a hidden layer visible"},
   "mcoimg_hideLayer": "Hide layer",
-  "@mcoimg_hideLayer": {
-    "description": "Hides a layer; hidden layers are not sent"
-  },
+  "@mcoimg_hideLayer": {"description": "Hides a layer; hidden layers are not sent"},
   "mcoimg_hiddenNotSent": "Hidden layers stay here but are not sent.",
-  "@mcoimg_hiddenNotSent": {
-    "description": "Note in the layers panel"
-  },
+  "@mcoimg_hiddenNotSent": {"description": "Note in the layers panel"},
   "mcoimg_applyStyle": "Use current colors and width",
-  "@mcoimg_applyStyle": {
-    "description": "Applies the current line color, fill and width to the selected shape"
-  },
+  "@mcoimg_applyStyle": {"description": "Applies the current line color, fill and width to the selected shape"},
   "mcoimg_editText": "Edit text",
-  "@mcoimg_editText": {
-    "description": "Edits the selected text"
-  },
+  "@mcoimg_editText": {"description": "Edits the selected text"},
   "mcoimg_deeperCurve": "Deeper curve",
-  "@mcoimg_deeperCurve": {
-    "description": "Makes the selected curve bend more"
-  },
+  "@mcoimg_deeperCurve": {"description": "Makes the selected curve bend more"},
   "mcoimg_shallowerCurve": "Shallower curve",
-  "@mcoimg_shallowerCurve": {
-    "description": "Makes the selected curve bend less"
-  },
+  "@mcoimg_shallowerCurve": {"description": "Makes the selected curve bend less"},
   "mcoimg_flipCurve": "Flip curve",
-  "@mcoimg_flipCurve": {
-    "description": "Bends the selected curve to the other side"
-  },
+  "@mcoimg_flipCurve": {"description": "Bends the selected curve to the other side"},
   "mcoimg_zoomIn": "Zoom in",
-  "@mcoimg_zoomIn": {
-    "description": "Editor zoom button"
-  },
+  "@mcoimg_zoomIn": {"description": "Editor zoom button"},
   "mcoimg_zoomOut": "Zoom out",
-  "@mcoimg_zoomOut": {
-    "description": "Editor zoom button"
-  },
+  "@mcoimg_zoomOut": {"description": "Editor zoom button"},
   "mcoimg_fitToView": "Fit to view",
-  "@mcoimg_fitToView": {
-    "description": "Shows the whole canvas"
-  },
+  "@mcoimg_fitToView": {"description": "Shows the whole canvas"},
   "mcoimg_pixelGrid": "Pixel grid",
-  "@mcoimg_pixelGrid": {
-    "description": "Shows or hides grid lines between pixels"
-  },
+  "@mcoimg_pixelGrid": {"description": "Shows or hides grid lines between pixels"},
   "mcoimg_customSize": "Custom size",
-  "@mcoimg_customSize": {
-    "description": "Heading for entering any canvas width and height"
-  },
+  "@mcoimg_customSize": {"description": "Heading for entering any canvas width and height"},
   "mcoimg_width": "Width",
-  "@mcoimg_width": {
-    "description": "Canvas width field"
-  },
+  "@mcoimg_width": {"description": "Canvas width field"},
   "mcoimg_height": "Height",
-  "@mcoimg_height": {
-    "description": "Canvas height field"
-  },
+  "@mcoimg_height": {"description": "Canvas height field"},
   "mcoimg_sizeRange": "1 to 256",
-  "@mcoimg_sizeRange": {
-    "description": "Allowed range for a canvas width or height"
-  },
+  "@mcoimg_sizeRange": {"description": "Allowed range for a canvas width or height"},
   "mcoimg_apply": "Apply",
-  "@mcoimg_apply": {
-    "description": "Applies the entered canvas size"
-  },
+  "@mcoimg_apply": {"description": "Applies the entered canvas size"},
   "mcoimg_pixelPresets": "Pixel drawing",
-  "@mcoimg_pixelPresets": {
-    "description": "Heading for small canvas sizes suited to pixel art"
-  },
+  "@mcoimg_pixelPresets": {"description": "Heading for small canvas sizes suited to pixel art"},
   "mcoimg_vectorPresets": "Shapes and text",
-  "@mcoimg_vectorPresets": {
-    "description": "Heading for large canvas sizes suited to shapes and text"
-  },
+  "@mcoimg_vectorPresets": {"description": "Heading for large canvas sizes suited to shapes and text"},
   "mcoimg_paletteGrayscale": "Grayscale {colors}",
-  "@mcoimg_paletteGrayscale": {
-    "description": "Grayscale palette with this many shades",
-    "placeholders": {
-      "colors": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_paletteGrayscale": {"description": "Grayscale palette with this many shades", "placeholders": {"colors": {"type": "int"}}},
   "mcoimg_paletteDynamic": "Wide range {colors}",
-  "@mcoimg_paletteDynamic": {
-    "description": "Palette picked from a wide range of colors, with this many colors",
-    "placeholders": {
-      "colors": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_paletteDynamic": {"description": "Palette picked from a wide range of colors, with this many colors", "placeholders": {"colors": {"type": "int"}}},
   "mcoimg_paletteCurrent": "Current palette",
-  "@mcoimg_paletteCurrent": {
-    "description": "Marks the palette the drawing uses"
-  },
+  "@mcoimg_paletteCurrent": {"description": "Marks the palette the drawing uses"},
   "mcoimg_paletteRemapNote": "Colors already drawn change to the nearest color in the new palette.",
-  "@mcoimg_paletteRemapNote": {
-    "description": "Note in the palette picker"
-  },
+  "@mcoimg_paletteRemapNote": {"description": "Note in the palette picker"},
   "mcoimg_customColor": "Custom color",
-  "@mcoimg_customColor": {
-    "description": "Opens the custom color picker"
-  },
+  "@mcoimg_customColor": {"description": "Opens the custom color picker"},
   "mcoimg_customColorRequested": "Requested",
-  "@mcoimg_customColorRequested": {
-    "description": "Label of the color the user mixed"
-  },
+  "@mcoimg_customColorRequested": {"description": "Label of the color the user mixed"},
   "mcoimg_customColorNearest": "Nearest in palette",
-  "@mcoimg_customColorNearest": {
-    "description": "Label of the palette color that will be used"
-  },
+  "@mcoimg_customColorNearest": {"description": "Label of the palette color that will be used"},
   "mcoimg_red": "Red",
-  "@mcoimg_red": {
-    "description": "Red slider"
-  },
+  "@mcoimg_red": {"description": "Red slider"},
   "mcoimg_green": "Green",
-  "@mcoimg_green": {
-    "description": "Green slider"
-  },
+  "@mcoimg_green": {"description": "Green slider"},
   "mcoimg_blue": "Blue",
-  "@mcoimg_blue": {
-    "description": "Blue slider"
-  },
+  "@mcoimg_blue": {"description": "Blue slider"},
   "mcoimg_useColor": "Use color",
-  "@mcoimg_useColor": {
-    "description": "Picks the nearest palette color"
-  },
+  "@mcoimg_useColor": {"description": "Picks the nearest palette color"},
   "mcoimg_colorSwatch": "Color {hex}",
-  "@mcoimg_colorSwatch": {
-    "description": "Screen-reader label of a color swatch",
-    "placeholders": {
-      "hex": {
-        "type": "String"
-      }
-    }
-  },
+  "@mcoimg_colorSwatch": {"description": "Screen-reader label of a color swatch", "placeholders": {"hex": {"type": "String"}}},
   "mcoimg_transparent": "Transparent",
-  "@mcoimg_transparent": {
-    "description": "Label of the transparent color"
-  },
+  "@mcoimg_transparent": {"description": "Label of the transparent color"},
   "mcoimg_clearTitle": "Clear the canvas?",
-  "@mcoimg_clearTitle": {
-    "description": "Title of the clear canvas confirmation"
-  },
+  "@mcoimg_clearTitle": {"description": "Title of the clear canvas confirmation"},
   "mcoimg_clearMessage": "Everything you drew will be removed.",
-  "@mcoimg_clearMessage": {
-    "description": "Body of the clear canvas confirmation"
-  },
+  "@mcoimg_clearMessage": {"description": "Body of the clear canvas confirmation"},
   "mcoimg_discardTitle": "Discard this drawing?",
-  "@mcoimg_discardTitle": {
-    "description": "Title of the leave-editor confirmation"
-  },
+  "@mcoimg_discardTitle": {"description": "Title of the leave-editor confirmation"},
   "mcoimg_discardMessage": "Your changes to this drawing will be lost.",
-  "@mcoimg_discardMessage": {
-    "description": "Body of the leave-editor confirmation"
-  },
+  "@mcoimg_discardMessage": {"description": "Body of the leave-editor confirmation"},
   "mcoimg_discard": "Discard",
-  "@mcoimg_discard": {
-    "description": "Leaves the editor without keeping the drawing"
-  },
+  "@mcoimg_discard": {"description": "Leaves the editor without keeping the drawing"},
   "mcoimg_tooManyColors": "This drawing already uses 64 colors. Pick a color it already uses.",
-  "@mcoimg_tooManyColors": {
-    "description": "Shown when a drawing with shapes or text would go over 64 colors"
-  },
+  "@mcoimg_tooManyColors": {"description": "Shown when a drawing with shapes or text would go over 64 colors"},
   "mcoimg_noTransparentColor": "Every color of this palette is in the picture, so none is left to mark as transparent.",
-  "@mcoimg_noTransparentColor": {
-    "description": "Shown when the eraser cannot reserve a transparent color"
-  },
+  "@mcoimg_noTransparentColor": {"description": "Shown when the eraser cannot reserve a transparent color"},
   "mcoimg_transparencyDropped": "This palette has no color to spare for transparency, so see-through parts are now white.",
-  "@mcoimg_transparencyDropped": {
-    "description": "Shown when a palette change has to fill transparent pixels because the new palette has no free color"
-  },
+  "@mcoimg_transparencyDropped": {"description": "Shown when a palette change has to fill transparent pixels because the new palette has no free color"},
   "mcoimg_textUnsupported": "This text has characters that can't be sent.",
-  "@mcoimg_textUnsupported": {
-    "description": "Error under the text field when MCOtxt cannot encode the text"
-  },
+  "@mcoimg_textUnsupported": {"description": "Error under the text field when MCOtxt cannot encode the text"},
   "mcoimg_fontSize": "Text size {size}",
-  "@mcoimg_fontSize": {
-    "description": "Current text size in canvas cells",
-    "placeholders": {
-      "size": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_fontSize": {"description": "Current text size in canvas cells", "placeholders": {"size": {"type": "int"}}},
   "mcoimg_textBoxFullWidth": "Box reaches the right edge",
-  "@mcoimg_textBoxFullWidth": {
-    "description": "Option that makes the text box run to the right edge of the canvas"
-  },
+  "@mcoimg_textBoxFullWidth": {"description": "Option that makes the text box run to the right edge of the canvas"},
   "mcoimg_textBoxWidth": "Box width {width}",
-  "@mcoimg_textBoxWidth": {
-    "description": "Width of the text box in canvas cells",
-    "placeholders": {
-      "width": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_textBoxWidth": {"description": "Width of the text box in canvas cells", "placeholders": {"width": {"type": "int"}}},
   "mcoimg_alignLeft": "Left",
-  "@mcoimg_alignLeft": {
-    "description": "Text alignment"
-  },
+  "@mcoimg_alignLeft": {"description": "Text alignment"},
   "mcoimg_alignCenter": "Center",
-  "@mcoimg_alignCenter": {
-    "description": "Text alignment"
-  },
+  "@mcoimg_alignCenter": {"description": "Text alignment"},
   "mcoimg_alignRight": "Right",
-  "@mcoimg_alignRight": {
-    "description": "Text alignment"
-  },
+  "@mcoimg_alignRight": {"description": "Text alignment"},
   "mcoimg_sizePending": "Measuring size…",
-  "@mcoimg_sizePending": {
-    "description": "Shown while the drawing's encoded size is being measured"
-  },
+  "@mcoimg_sizePending": {"description": "Shown while the drawing's encoded size is being measured"},
   "mcoimg_sizeFits": "MCOimg {version} · {bytes} / {budget} bytes · fits",
-  "@mcoimg_sizeFits": {
-    "description": "Live encoded size of the drawing when it fits one packet",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      },
-      "bytes": {
-        "type": "int"
-      },
-      "budget": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_sizeFits": {"description": "Live encoded size of the drawing when it fits one packet", "placeholders": {"version": {"type": "String"}, "bytes": {"type": "int"}, "budget": {"type": "int"}}},
   "mcoimg_sizeOver": "MCOimg {version} · {bytes} / {budget} bytes · {over} over",
-  "@mcoimg_sizeOver": {
-    "description": "Live encoded size of the drawing when it is too large",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      },
-      "bytes": {
-        "type": "int"
-      },
-      "budget": {
-        "type": "int"
-      },
-      "over": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_sizeOver": {"description": "Live encoded size of the drawing when it is too large", "placeholders": {"version": {"type": "String"}, "bytes": {"type": "int"}, "budget": {"type": "int"}, "over": {"type": "int"}}},
   "mcoimg_canvasLabel": "Drawing canvas, {width} × {height}",
-  "@mcoimg_canvasLabel": {
-    "description": "Screen-reader label of the editor canvas",
-    "placeholders": {
-      "width": {
-        "type": "int"
-      },
-      "height": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_canvasLabel": {"description": "Screen-reader label of the editor canvas", "placeholders": {"width": {"type": "int"}, "height": {"type": "int"}}},
   "mcoimg_moreOptions": "More options",
-  "@mcoimg_moreOptions": {
-    "description": "Editor overflow menu"
-  },
+  "@mcoimg_moreOptions": {"description": "Editor overflow menu"},
   "mcoimg_textSheetTitle": "Text",
-  "@mcoimg_textSheetTitle": {
-    "description": "Title of the add or edit text sheet"
-  },
+  "@mcoimg_textSheetTitle": {"description": "Title of the add or edit text sheet"},
   "mcoimg_importTooLarge": "That picture is too large to import",
-  "@mcoimg_importTooLarge": {
-    "description": "Snackbar when an imported picture is over the file size or pixel limit"
-  },
+  "@mcoimg_importTooLarge": {"description": "Snackbar when an imported picture is over the file size or pixel limit"},
   "mcoimg_importCrop": "Crop",
-  "@mcoimg_importCrop": {
-    "description": "Section header for the crop controls in the import screen"
-  },
+  "@mcoimg_importCrop": {"description": "Section header for the crop controls in the import screen"},
   "mcoimg_cropAspectOriginal": "Original",
-  "@mcoimg_cropAspectOriginal": {
-    "description": "Crop aspect ratio option: same shape as the picture"
-  },
+  "@mcoimg_cropAspectOriginal": {"description": "Crop aspect ratio option: same shape as the picture"},
   "mcoimg_cropAspectSquare": "Square",
-  "@mcoimg_cropAspectSquare": {
-    "description": "Crop aspect ratio option: 1:1"
-  },
+  "@mcoimg_cropAspectSquare": {"description": "Crop aspect ratio option: 1:1"},
   "mcoimg_cropAspectFree": "Free",
-  "@mcoimg_cropAspectFree": {
-    "description": "Crop aspect ratio option: any shape"
-  },
+  "@mcoimg_cropAspectFree": {"description": "Crop aspect ratio option: any shape"},
   "mcoimg_cropReset": "Reset crop",
-  "@mcoimg_cropReset": {
-    "description": "Button that selects the whole picture again"
-  },
+  "@mcoimg_cropReset": {"description": "Button that selects the whole picture again"},
   "mcoimg_cropAreaLabel": "Crop area. Drag to move it, or drag a corner to resize it.",
-  "@mcoimg_cropAreaLabel": {
-    "description": "Screen reader label for the crop rectangle"
-  },
+  "@mcoimg_cropAreaLabel": {"description": "Screen reader label for the crop rectangle"},
   "mcoimg_importPreview": "Preview",
-  "@mcoimg_importPreview": {
-    "description": "Section header for the original and result previews"
-  },
+  "@mcoimg_importPreview": {"description": "Section header for the original and result previews"},
   "mcoimg_importOriginal": "Original",
-  "@mcoimg_importOriginal": {
-    "description": "Caption under the original picture"
-  },
+  "@mcoimg_importOriginal": {"description": "Caption under the original picture"},
   "mcoimg_importResult": "As sent",
-  "@mcoimg_importResult": {
-    "description": "Caption under the decoded MCOimg result"
-  },
+  "@mcoimg_importResult": {"description": "Caption under the decoded MCOimg result"},
   "mcoimg_importQuality": "Size and colors",
-  "@mcoimg_importQuality": {
-    "description": "Section header for size, palette and scaling controls"
-  },
+  "@mcoimg_importQuality": {"description": "Section header for size, palette and scaling controls"},
   "mcoimg_scaling": "Scaling",
-  "@mcoimg_scaling": {
-    "description": "Label for the pixel art / photo scaling choice"
-  },
+  "@mcoimg_scaling": {"description": "Label for the pixel art / photo scaling choice"},
   "mcoimg_scalingPixelArt": "Pixel art",
-  "@mcoimg_scalingPixelArt": {
-    "description": "Scaling option that keeps hard edges"
-  },
+  "@mcoimg_scalingPixelArt": {"description": "Scaling option that keeps hard edges"},
   "mcoimg_scalingPhoto": "Photo",
-  "@mcoimg_scalingPhoto": {
-    "description": "Scaling option that blends pixels smoothly"
-  },
+  "@mcoimg_scalingPhoto": {"description": "Scaling option that blends pixels smoothly"},
   "mcoimg_scalingHelp": "Pixel art keeps hard edges and exact colors. Photo blends neighboring pixels for smoother shading.",
-  "@mcoimg_scalingHelp": {
-    "description": "Explains the scaling options"
-  },
+  "@mcoimg_scalingHelp": {"description": "Explains the scaling options"},
   "mcoimg_paletteColors": "{count} colors",
-  "@mcoimg_paletteColors": {
-    "description": "Palette name: standard color palette",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_paletteColors": {"description": "Palette name: standard color palette", "placeholders": {"count": {"type": "int"}}},
   "mcoimg_paletteGrays": "{count} shades of gray",
-  "@mcoimg_paletteGrays": {
-    "description": "Palette name: grayscale palette",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_paletteGrays": {"description": "Palette name: grayscale palette", "placeholders": {"count": {"type": "int"}}},
   "mcoimg_paletteExtended": "{count} colors, extended set",
-  "@mcoimg_paletteExtended": {
-    "description": "Palette name: color set taken from the 512-color table",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_paletteExtended": {"description": "Palette name: color set taken from the 512-color table", "placeholders": {"count": {"type": "int"}}},
   "mcoimg_paletteExact": "This palette has every color in the picture.",
-  "@mcoimg_paletteExact": {
-    "description": "Note under the palette when no color changes"
-  },
+  "@mcoimg_paletteExact": {"description": "Note under the palette when no color changes"},
   "mcoimg_transparency": "Transparency",
-  "@mcoimg_transparency": {
-    "description": "Section header for transparency controls"
-  },
+  "@mcoimg_transparency": {"description": "Section header for transparency controls"},
   "mcoimg_transparencyHelp": "MCOimg pixels are either fully see-through or solid. Partly see-through pixels become transparent or are blended onto a background color.",
-  "@mcoimg_transparencyHelp": {
-    "description": "Explains how partial transparency is handled"
-  },
+  "@mcoimg_transparencyHelp": {"description": "Explains how partial transparency is handled"},
   "mcoimg_transparencyKeep": "Keep transparent",
-  "@mcoimg_transparencyKeep": {
-    "description": "Transparency option: keep see-through pixels"
-  },
+  "@mcoimg_transparencyKeep": {"description": "Transparency option: keep see-through pixels"},
   "mcoimg_transparencyFill": "Fill background",
-  "@mcoimg_transparencyFill": {
-    "description": "Transparency option: blend onto a background color"
-  },
+  "@mcoimg_transparencyFill": {"description": "Transparency option: blend onto a background color"},
   "mcoimg_transparencyThreshold": "Transparent below {percent}% opacity",
-  "@mcoimg_transparencyThreshold": {
-    "description": "Slider title for the transparency threshold",
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_transparencyThreshold": {"description": "Slider title for the transparency threshold", "placeholders": {"percent": {"type": "int"}}},
   "mcoimg_backgroundColor": "Background color",
-  "@mcoimg_backgroundColor": {
-    "description": "Label for the background color swatches"
-  },
+  "@mcoimg_backgroundColor": {"description": "Label for the background color swatches"},
   "mcoimg_colorWhite": "White",
-  "@mcoimg_colorWhite": {
-    "description": "Color name"
-  },
+  "@mcoimg_colorWhite": {"description": "Color name"},
   "mcoimg_colorLightGray": "Light gray",
-  "@mcoimg_colorLightGray": {
-    "description": "Color name"
-  },
+  "@mcoimg_colorLightGray": {"description": "Color name"},
   "mcoimg_colorDarkGray": "Dark gray",
-  "@mcoimg_colorDarkGray": {
-    "description": "Color name"
-  },
+  "@mcoimg_colorDarkGray": {"description": "Color name"},
   "mcoimg_colorBlack": "Black",
-  "@mcoimg_colorBlack": {
-    "description": "Color name"
-  },
+  "@mcoimg_colorBlack": {"description": "Color name"},
   "mcoimg_colorRed": "Red",
-  "@mcoimg_colorRed": {
-    "description": "Color name"
-  },
+  "@mcoimg_colorRed": {"description": "Color name"},
   "mcoimg_colorGreen": "Green",
-  "@mcoimg_colorGreen": {
-    "description": "Color name"
-  },
+  "@mcoimg_colorGreen": {"description": "Color name"},
   "mcoimg_colorBlue": "Blue",
-  "@mcoimg_colorBlue": {
-    "description": "Color name"
-  },
+  "@mcoimg_colorBlue": {"description": "Color name"},
   "mcoimg_colorYellow": "Yellow",
-  "@mcoimg_colorYellow": {
-    "description": "Color name"
-  },
+  "@mcoimg_colorYellow": {"description": "Color name"},
   "mcoimg_bytesLabel": "Bytes",
-  "@mcoimg_bytesLabel": {
-    "description": "Label for the encoded size in bytes"
-  },
+  "@mcoimg_bytesLabel": {"description": "Label for the encoded size in bytes"},
   "mcoimg_format": "Format",
-  "@mcoimg_format": {
-    "description": "Label for the MCOimg version and transport"
-  },
+  "@mcoimg_format": {"description": "Label for the MCOimg version and transport"},
   "mcoimg_formatValue": "MCOimg {version} · {transport}",
-  "@mcoimg_formatValue": {
-    "description": "Version and transport, e.g. MCOimg v3 · Channel data",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      },
-      "transport": {
-        "type": "String"
-      }
-    }
-  },
+  "@mcoimg_formatValue": {"description": "Version and transport, e.g. MCOimg v3 · Channel data", "placeholders": {"version": {"type": "String"}, "transport": {"type": "String"}}},
   "mcoimg_updatingPreview": "Updating preview…",
-  "@mcoimg_updatingPreview": {
-    "description": "Shown while the preview is being recalculated"
-  },
+  "@mcoimg_updatingPreview": {"description": "Shown while the preview is being recalculated"},
   "mcoimg_tryHarder": "Try harder",
-  "@mcoimg_tryHarder": {
-    "description": "Button that runs a slower search for a smaller encoding"
-  },
+  "@mcoimg_tryHarder": {"description": "Button that runs a slower search for a smaller encoding"},
   "mcoimg_tryHarderHelp": "Searches longer for a smaller encoding. This can take a while.",
-  "@mcoimg_tryHarderHelp": {
-    "description": "Explains the Try harder button"
-  },
+  "@mcoimg_tryHarderHelp": {"description": "Explains the Try harder button"},
   "mcoimg_tryingHarder": "Trying harder…",
-  "@mcoimg_tryingHarder": {
-    "description": "Shown while the slower search runs"
-  },
+  "@mcoimg_tryingHarder": {"description": "Shown while the slower search runs"},
   "mcoimg_tooBigTitle": "Too big to send as is",
-  "@mcoimg_tooBigTitle": {
-    "description": "Title of the notice when the image does not fit one packet"
-  },
+  "@mcoimg_tooBigTitle": {"description": "Title of the notice when the image does not fit one packet"},
   "mcoimg_tooBigBody": "It is {over} bytes over the one-packet limit. You can still open it in the editor and simplify it, or pick a smaller size or palette.",
-  "@mcoimg_tooBigBody": {
-    "description": "Explains what to do when the image does not fit",
-    "placeholders": {
-      "over": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_tooBigBody": {"description": "Explains what to do when the image does not fit", "placeholders": {"over": {"type": "int"}}},
   "mcoimg_sendAsPhoto": "Send as a photo instead",
-  "@mcoimg_sendAsPhoto": {
-    "description": "Button that switches to the photo image sender"
-  },
+  "@mcoimg_sendAsPhoto": {"description": "Button that switches to the photo image sender"},
   "mcoimg_optimizeToFit": "Optimize to fit",
-  "@mcoimg_optimizeToFit": {
-    "description": "Title and button for finding a version of the drawing that fits one packet"
-  },
+  "@mcoimg_optimizeToFit": {"description": "Title and button for finding a version of the drawing that fits one packet"},
   "mcoimg_optimizeToFitHelp": "The drawing does not fit in one packet. Pick a version that does. Nothing changes until you choose one.",
-  "@mcoimg_optimizeToFitHelp": {
-    "description": "Explains the Optimize to fit screen"
-  },
+  "@mcoimg_optimizeToFitHelp": {"description": "Explains the Optimize to fit screen"},
   "mcoimg_optimizeToFitCurrent": "Now",
-  "@mcoimg_optimizeToFitCurrent": {
-    "description": "Caption under the current drawing"
-  },
+  "@mcoimg_optimizeToFitCurrent": {"description": "Caption under the current drawing"},
   "mcoimg_fitExactPalette": "Same colors, smaller palette",
-  "@mcoimg_fitExactPalette": {
-    "description": "Alternative that keeps every color"
-  },
+  "@mcoimg_fitExactPalette": {"description": "Alternative that keeps every color"},
   "mcoimg_fitPalette": "Fewer colors: {palette}",
-  "@mcoimg_fitPalette": {
-    "description": "Alternative with a smaller palette",
-    "placeholders": {
-      "palette": {
-        "type": "String"
-      }
-    }
-  },
+  "@mcoimg_fitPalette": {"description": "Alternative with a smaller palette", "placeholders": {"palette": {"type": "String"}}},
   "mcoimg_fitSize": "Smaller: {width} × {height}",
-  "@mcoimg_fitSize": {
-    "description": "Alternative with a smaller canvas",
-    "placeholders": {
-      "width": {
-        "type": "int"
-      },
-      "height": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_fitSize": {"description": "Alternative with a smaller canvas", "placeholders": {"width": {"type": "int"}, "height": {"type": "int"}}},
   "mcoimg_fitSizeAndPalette": "{width} × {height}, {palette}",
-  "@mcoimg_fitSizeAndPalette": {
-    "description": "Alternative with a smaller canvas and palette",
-    "placeholders": {
-      "width": {
-        "type": "int"
-      },
-      "height": {
-        "type": "int"
-      },
-      "palette": {
-        "type": "String"
-      }
-    }
-  },
+  "@mcoimg_fitSizeAndPalette": {"description": "Alternative with a smaller canvas and palette", "placeholders": {"width": {"type": "int"}, "height": {"type": "int"}, "palette": {"type": "String"}}},
   "mcoimg_fitNone": "No smaller version fits. Simplify the drawing or use fewer colors.",
-  "@mcoimg_fitNone": {
-    "description": "Shown when no alternative fits"
-  },
+  "@mcoimg_fitNone": {"description": "Shown when no alternative fits"},
   "mcoimg_fitSearching": "Looking for versions that fit…",
-  "@mcoimg_fitSearching": {
-    "description": "Shown while alternatives are calculated"
-  },
+  "@mcoimg_fitSearching": {"description": "Shown while alternatives are calculated"},
   "mcoimg_useThisVersion": "Use this version",
-  "@mcoimg_useThisVersion": {
-    "description": "Button that applies the chosen alternative"
-  },
+  "@mcoimg_useThisVersion": {"description": "Button that applies the chosen alternative"},
   "mcoimg_sizeBody": "MCOimg {version} · {bytes} bytes",
-  "@mcoimg_sizeBody": {
-    "description": "Live encoded size of the drawing when the transport is not known yet",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      },
-      "bytes": {
-        "type": "int"
-      }
-    }
-  },
+  "@mcoimg_sizeBody": {"description": "Live encoded size of the drawing when the transport is not known yet", "placeholders": {"version": {"type": "String"}, "bytes": {"type": "int"}}},
   "chess_noticeStarted": "{name} started a chess game with {opponent}",
-  "@chess_noticeStarted": {
-    "description": "Channel notice when a chess game begins",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "opponent": {
-        "type": "String"
-      }
-    }
-  },
+  "@chess_noticeStarted": {"description": "Channel notice when a chess game begins", "placeholders": {"name": {"type": "String"}, "opponent": {"type": "String"}}},
   "chess_noticePlayed": "{name} played {move}",
-  "@chess_noticePlayed": {
-    "description": "Channel notice for the latest chess move",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "move": {
-        "type": "String"
-      }
-    }
-  },
+  "@chess_noticePlayed": {"description": "Channel notice for the latest chess move", "placeholders": {"name": {"type": "String"}, "move": {"type": "String"}}},
   "chess_noticeResigned": "{name} resigned",
-  "@chess_noticeResigned": {
-    "description": "Channel notice when a player resigns",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@chess_noticeResigned": {"description": "Channel notice when a player resigns", "placeholders": {"name": {"type": "String"}}},
   "chess_noticeWatch": "Watch",
-  "@chess_noticeWatch": {
-    "description": "Button that opens a chess game to watch"
-  },
+  "@chess_noticeWatch": {"description": "Button that opens a chess game to watch"},
   "appSettings_gameNotices": "Game notices in channels",
-  "@appSettings_gameNotices": {
-    "description": "Settings switch for chess notices in channel chats"
-  },
+  "@appSettings_gameNotices": {"description": "Settings switch for chess notices in channel chats"},
   "appSettings_gameNoticesSubtitle": "Show chess games in the channel chat. Hide them for one channel from its menu. Hiding them does not stop the game.",
-  "@appSettings_gameNoticesSubtitle": {
-    "description": "Explains the chess notice switch and that hiding notices does not stop the game"
-  },
+  "@appSettings_gameNoticesSubtitle": {"description": "Explains the chess notice switch and that hiding notices does not stop the game"},
   "channels_gameNotices": "Game notices",
-  "@channels_gameNotices": {
-    "description": "Channel menu item that shows or hides chess notices"
-  },
+  "@channels_gameNotices": {"description": "Channel menu item that shows or hides chess notices"},
   "channels_gameNoticesShown": "Shown in this channel",
-  "@channels_gameNoticesShown": {
-    "description": "This channel shows chess notices, overriding the app default"
-  },
+  "@channels_gameNoticesShown": {"description": "This channel shows chess notices, overriding the app default"},
   "channels_gameNoticesHidden": "Hidden in this channel",
-  "@channels_gameNoticesHidden": {
-    "description": "This channel hides chess notices, overriding the app default"
-  },
+  "@channels_gameNoticesHidden": {"description": "This channel hides chess notices, overriding the app default"},
   "channels_gameNoticesDefault": "Using the app default",
-  "@channels_gameNoticesDefault": {
-    "description": "This channel follows the app default for chess notices"
-  },
+  "@channels_gameNoticesDefault": {"description": "This channel follows the app default for chess notices"},
   "chess_moveConfirmTitle": "Play this move?",
-  "@chess_moveConfirmTitle": {
-    "description": "Title of the dialog shown before a chess move is sent"
-  },
+  "@chess_moveConfirmTitle": {"description": "Title of the dialog shown before a chess move is sent"},
   "chess_moveConfirmBody": "Are you sure you want to play {move}?",
-  "@chess_moveConfirmBody": {
-    "description": "Asks the player to confirm the chosen chess move",
-    "placeholders": {
-      "move": {
-        "type": "String"
-      }
-    }
-  },
+  "@chess_moveConfirmBody": {"description": "Asks the player to confirm the chosen chess move", "placeholders": {"move": {"type": "String"}}},
   "chess_moveConfirmPlay": "Play move",
-  "@chess_moveConfirmPlay": {
-    "description": "Confirms and sends the chosen chess move"
-  },
+  "@chess_moveConfirmPlay": {"description": "Confirms and sends the chosen chess move"},
   "companionCli_title": "Companion CLI",
   "companionCli_noReply": "No reply received.",
   "companionCli_requiresFirmware": "Requires firmware v1.18+ (ver code 14+)",
   "settings_companionCliSubtitle": "Run commands on this companion radio",
+  "settings_contactsAndPrivacy": "Contacts & Privacy",
+  "@settings_contactsAndPrivacy": {"description": "Settings screen: header above the Contact Settings and Privacy Settings rows"},
+  "appSettings_chatTextSize": "Chat text size: {percent}%",
+  "@appSettings_chatTextSize": {"description": "App Settings: title of the chat text size slider", "placeholders": {"percent": {"type": "int"}}},
+  "appSettings_chatTextSizeSubtitle": "You can also pinch with two fingers in a chat",
+  "@appSettings_chatTextSizeSubtitle": {"description": "App Settings: hint under the chat text size title"},
+  "appSettings_chatTextSizeSample": "This is how your messages will look.",
+  "@appSettings_chatTextSizeSample": {"description": "App Settings: sample chat message shown at the chosen text size"},
+  "appSettings_chatTextSizeReset": "Reset to default size",
+  "@appSettings_chatTextSizeReset": {"description": "App Settings: button that sets the chat text size back to 100%"},
+  "chat_messagePrivately": "Message privately",
+  "chat_senderNotHeard": "No advert heard from {name} yet, so they can't be messaged privately.",
+  "@chat_senderNotHeard": {"placeholders": {"name": {"type": "String"}}},
+  "chat_addSenderTitle": "Add to contacts?",
+  "chat_addSenderToMessage": "{name} isn't in your contacts. Add them to send a private message?",
+  "@chat_addSenderToMessage": {"placeholders": {"name": {"type": "String"}}},
+  "chat_pickSenderTitle": "Which {name}?",
+  "@chat_pickSenderTitle": {"placeholders": {"name": {"type": "String"}}},
+  "chat_pickSenderSubtitle": "More than one node uses this name",
+  "chat_contactsFullTitle": "Contacts full ({count}/{max})",
+  "@chat_contactsFullTitle": {"placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}},
+  "chat_contactsFullSubtitle": "Choose a contact to replace with {name}",
+  "@chat_contactsFullSubtitle": {"placeholders": {"name": {"type": "String"}}},
+  "chat_contactsFullNoRoom": "Contacts are full and every contact is a favorite. Remove one first.",
+  "chat_leastRecentlyActive": "least recently active",
+  "chat_replaceContactTitle": "Replace contact?",
+  "chat_replaceContactMessage": "Remove {oldName} from the radio's contacts and add {newName}? Chat history with {oldName} is kept.",
+  "@chat_replaceContactMessage": {"placeholders": {"oldName": {"type": "String"}, "newName": {"type": "String"}}},
+  "chat_replaceContactConfirm": "Replace",
+  "shareChannel_title": "Share channel",
+  "shareChannel_scanHint": "Scan this code to join the channel",
+  "shareChannel_warning": "Anyone with this code can read and write in this channel. Share it only with people you trust.",
+  "shareChannel_copyLink": "Copy link",
+  "shareChannel_linkCopied": "Channel link copied",
+  "shareChannel_shareFailed": "Couldn't share the channel",
+  "channelSender_options": "Options for {name}",
+  "@channelSender_options": {"description": "Screen reader label of the sender's picture beside a channel message; opens message privately and add to contacts", "placeholders": {"name": {"type": "String"}}},
+  "scanner_noRadiosTitle": "No radios found",
+  "scanner_checkRadioOn": "Is the radio switched on and close by?",
+  "scanner_checkNotInUse": "Is it already connected to another phone or app? Disconnect it there first.",
+  "scanner_checkBluetoothAllowed": "Is Bluetooth on, and is this app allowed to use it?",
+  "scanner_scanFailedTitle": "The scan didn't work",
+  "scanner_scanFailedMessage": "Turn Bluetooth off and on again, then tap Scan.",
+  "scanner_locationOffMessage": "This version of Android needs Location to find Bluetooth devices. Turn on Location, then tap Scan.",
+  "scanner_notAllowedTitle": "This app isn't allowed to use Bluetooth",
+  "scanner_notAllowedMessage": "Open your device's settings, allow Bluetooth for this app, then tap Scan again.",
+  "scanner_notAllowedAndroidMessage": "Open Android settings, then Apps, then this app, then Permissions. Allow Nearby devices (on Android 11 or older, allow Location), then tap Scan again.",
+  "login_passwordRejected": "That password was not accepted. Check it and try again.",
+  "login_noAnswer": "No answer. It may be off or out of range, or the password may be wrong: a wrong password often gets no reply. Check the password, or change the routing here, then try again.",
+  "login_notSent": "The login could not be sent. Check that your radio is still connected, then try again.",
+  "login_usingSavedPassword": "Logging in with your saved password…",
+  "snrIndicator_about": "This icon shows how well your radio hears nearby repeaters. More bars mean a stronger signal.",
+  "snrIndicator_noneHeard": "Your radio has not heard a repeater directly yet. When it does, the signal shows here and you can tap it to see the list.",
+  "contacts_showOnMap": "Show on map",
+  "contacts_myCode": "My code",
+  "nav_chats": "Chats",
+  "chats_search": "Search chats and messages",
+  "chats_filterPeople": "People",
+  "chats_noUnread": "Nothing unread",
+  "chats_noPeople": "No messages with people yet",
+  "chats_noPeopleHint": "Pick a contact to write to. Your conversations then show up here.",
+  "chats_empty": "No chats yet",
+  "chats_emptyHint": "Tap + to write to someone or add a channel. Your conversations show up here.",
+  "chats_new": "New chat or channel",
+  "chats_messageContact": "Message a contact",
+  "chats_noContactsHint": "Add a contact first, then you can write to them.",
+  "chats_manageChannels": "Manage channels",
+  "chats_pin": "Pin to top",
+  "chats_unpin": "Unpin",
+  "chats_pinned": "Pinned",
+  "chats_markAllReadConfirm": "Mark every chat and channel as read? This cannot be undone.",
+  "chats_previewFrom": "{name}: {message}",
+  "@chats_previewFrom": {"placeholders": {"name": {"type": "String"}, "message": {"type": "String"}}},
+  "chats_messages": "Messages",
+  "chats_nothingFound": "Nothing found",
+  "chats_showAll": "Show all ({count})",
+  "@chats_showAll": {"placeholders": {"count": {"type": "int"}}},
+  "chats_moreMatches": "Showing the newest {count} messages. Type more to narrow the search.",
+  "@chats_moreMatches": {"placeholders": {"count": {"type": "int"}}},
+  "radioStats_dotHint": "The dot in the top bar blinks while your radio is sending or receiving.",
+  "pathTrace_notAvailableHint": "A node on the route may be out of range or switched off.",
+  "settingsSearch_hint": "Search settings",
+  "settingsSearch_noResults": "No matching settings",
+  "settingsSearch_wordsNodeName": "my name, username, nickname, rename",
+  "@settingsSearch_wordsNodeName": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Node Name; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsRadio": "LoRa, preset, range",
+  "@settingsSearch_wordsRadio": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Radio Settings; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsTxPower": "transmit power, signal strength, range",
+  "@settingsSearch_wordsTxPower": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting TX Power; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsLocation": "position, GPS, coordinates, where I am",
+  "@settingsSearch_wordsLocation": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Location; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsShareLocation": "share my location, hide my location, position, tracking",
+  "@settingsSearch_wordsShareLocation": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Advert Location; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsTelemetry": "sensors, temperature, battery",
+  "@settingsSearch_wordsTelemetry": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Telemetry; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsAutoAdd": "add people automatically, new contacts",
+  "@settingsSearch_wordsAutoAdd": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Auto-add contacts; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsTheme": "dark mode, night mode, light mode, appearance",
+  "@settingsSearch_wordsTheme": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Theme; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsColorTheme": "colors, style, background",
+  "@settingsSearch_wordsColorTheme": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Color theme; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsTextSize": "font size, bigger text, larger letters, zoom",
+  "@settingsSearch_wordsTextSize": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Chat text size; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsLanguage": "change language, English",
+  "@settingsSearch_wordsLanguage": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Language; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsNotifications": "alerts, sounds, mute, silence",
+  "@settingsSearch_wordsNotifications": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Enable Notifications; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsImages": "pictures, photos, camera",
+  "@settingsSearch_wordsImages": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Enable image messages; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsBattery": "battery percentage, wrong battery level, charge",
+  "@settingsSearch_wordsBattery": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Battery Chemistry; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsUnits": "kilometers, miles, distance, meters, feet",
+  "@settingsSearch_wordsUnits": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Units; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsOfflineMap": "download map, save map, no internet",
+  "@settingsSearch_wordsOfflineMap": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Offline Map Cache; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsMapType": "satellite, map style, map type, topographic",
+  "@settingsSearch_wordsMapType": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting map tile source; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsFilter": "spam, block, hide messages, junk, mute words",
+  "@settingsSearch_wordsFilter": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Message Filter; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsTranslation": "translate messages, foreign language",
+  "@settingsSearch_wordsTranslation": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Translation; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsBackup": "save my data, transfer, new phone, import, export",
+  "@settingsSearch_wordsBackup": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Create Backup and Restore Backup; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsReboot": "restart, reset, frozen, not responding",
+  "@settingsSearch_wordsReboot": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Reboot Device; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsDelete": "remove, clear, erase, reset",
+  "@settingsSearch_wordsDelete": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Delete All Contacts / Paths; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsClock": "clock, wrong time, date",
+  "@settingsSearch_wordsClock": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting Sync Time; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsLogs": "report a problem, troubleshooting, diagnostics, errors",
+  "@settingsSearch_wordsLogs": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting debug logs; add natural synonyms in your language rather than translating word for word."},
+  "settingsSearch_wordsAbout": "app version, licenses, help",
+  "@settingsSearch_wordsAbout": {"description": "Hidden search words for Settings search, comma-separated, never shown. Everyday words people might type for the setting About the App; add natural synonyms in your language rather than translating word for word."},
+  "radioStats_noRepeaters": "None in the last 30 minutes",
+  "@radioStats_noRepeaters": {"description": "Empty repeater list on Repeaters Heard"},
+  "radioStats_packetCount": "{count, plural, =1{1 packet} other{{count} packets}}",
+  "@radioStats_packetCount": {"placeholders": {"count": {"type": "int", "format": "decimalPattern"}}},
+  "repeatersHeard_title": "Repeaters Heard",
+  "repeatersHeard_info": "Repeaters your radio heard in the last 30 minutes (adverts, flood packets and scan answers)",
+  "@repeatersHeard_info": {"description": "Info box on Repeaters Heard and in the signal icon popup; scan answers are replies to Scan for nearby nodes or Send Request"},
+  "repeatersHeard_listTitle": "Repeaters ({count})",
+  "@repeatersHeard_listTitle": {"description": "Label above the list, with how many repeaters it shows", "placeholders": {"count": {"type": "int", "format": "decimalPattern"}}},
+  "repeatersHeard_sortButton": "Sort: {order}",
+  "@repeatersHeard_sortButton": {"description": "{order} is the Packets or Last Heard sort name", "placeholders": {"order": {"type": "String"}}},
+  "repeatersHeard_countOfTotal": "{count} of {total}",
+  "@repeatersHeard_countOfTotal": {"description": "This repeater's packets out of all listed, e.g. 20 of 50", "placeholders": {"count": {"type": "int", "format": "decimalPattern"}, "total": {"type": "int", "format": "decimalPattern"}}},
+  "repeatersHeard_countOfTotalLabel": "{total, plural, =1{{count} of 1 packet} other{{count} of {total} packets}}",
+  "@repeatersHeard_countOfTotalLabel": {"description": "Screen reader text for the visible \"20 of 50\"", "placeholders": {"count": {"type": "int", "format": "decimalPattern"}, "total": {"type": "int", "format": "decimalPattern"}}},
+  "repeatersHeard_twoNames": "{first} or {second}",
+  "@repeatersHeard_twoNames": {"description": "A repeater's name when two contacts share its ID, e.g. Hilltop or Ridge", "placeholders": {"first": {"type": "String"}, "second": {"type": "String"}}},
+  "repeatersHeard_moreNames": "{count, plural, other{{first} or {count} more}}",
+  "@repeatersHeard_moreNames": {"description": "A repeater's name when three or more contacts share its ID, e.g. Hilltop or 2 more", "placeholders": {"first": {"type": "String"}, "count": {"type": "int"}}},
+  "repeatersHeard_chooserTitle": "Which one?",
+  "@repeatersHeard_chooserTitle": {"description": "Title of a sheet listing the repeater and room contacts that share one ID; the user picks one"},
+  "repeatersHeard_chooserInfo": "These contacts share the ID {id}, so the app can't tell which one your radio heard",
+  "@repeatersHeard_chooserInfo": {"description": "{id} is a hex ID such as 5E", "placeholders": {"id": {"type": "String"}}},
+  "repeatersHeard_identifyTitle": "Identify Repeaters",
+  "@repeatersHeard_identifyTitle": {"description": "Section title above the Send Request button; the button asks nearby repeaters to identify themselves"},
+  "repeatersHeard_identifyDescription": "Asks the repeaters in range to identify themselves, so quiet ones are listed and shared IDs can be named",
+  "@repeatersHeard_identifyDescription": {"description": "Under Identify Repeaters; quiet ones are repeaters in range that passed on no packets; ID means the short hex ID shown on each repeater card"},
+  "repeatersHeard_identifySend": "Send Request",
+  "@repeatersHeard_identifySend": {"description": "Button that sends one nearby node discovery request; disabled for 30 seconds after"},
+  "repeatersHeard_identifySent": "Request sent. Answers can take a few seconds to arrive.",
+  "@repeatersHeard_identifySent": {"description": "Snackbar after Send Request; keep both full stops"},
+  "repeatersHeard_sortPackets": "Packets",
+  "repeatersHeard_sortLastHeard": "Last Heard",
+  "repeatersHeard_shareBelow": "<{percent}",
+  "@repeatersHeard_shareBelow": {"description": "A repeater's share of the packets when it is above 0 but under {percent}; {percent} is 0.1% formatted for the language", "placeholders": {"percent": {"type": "String"}}},
+  "packetsHeard_title": "Packets Heard",
+  "@packetsHeard_title": {"description": "Title of the page that lists every packet the radio heard"},
+  "packetsHeard_description": "Newest first. The app keeps the last {count}",
+  "@packetsHeard_description": {"description": "Description under the packet list header; count is how many packets the app keeps", "placeholders": {"count": {"type": "int"}}},
+  "packetsHeard_empty": "Packets your radio hears appear here",
+  "@packetsHeard_empty": {"description": "Shown while no packet was heard"},
+  "packetsHeard_noMatches": "No packets match your filter",
+  "@packetsHeard_noMatches": {"description": "Shown when a packet type or Duplicates filter hides every packet"},
+  "packetsHeard_newPackets": "{count, plural, =1{1 new} other{{count} new}}",
+  "@packetsHeard_newPackets": {"description": "Button floating at the top of the packet list while a card is open: how many packets were heard since then and are not shown yet. Keep it short", "placeholders": {"count": {"type": "int"}}},
+  "packetsHeard_showNewPackets": "{count, plural, =1{Show 1 new packet} other{Show {count} new packets}}",
+  "@packetsHeard_showNewPackets": {"description": "Screen reader label of the button with the number of new packets (packetsHeard_newPackets)", "placeholders": {"count": {"type": "int"}}},
+  "packetsHeard_packets": "Packets",
+  "@packetsHeard_packets": {"description": "Label of the tile with the number of packets heard, and of the list header"},
+  "packetsHeard_listTitle": "Packets ({count})",
+  "@packetsHeard_listTitle": {"description": "Header of the packet list with how many packets it shows", "placeholders": {"count": {"type": "int"}}},
+  "packetsHeard_listTitleFiltered": "Packets ({shown} of {total})",
+  "@packetsHeard_listTitleFiltered": {"description": "Header of the packet list while a filter is on: how many packets are shown out of all", "placeholders": {"shown": {"type": "int"}, "total": {"type": "int"}}},
+  "packetsHeard_inMinutes": "in {minutes}\u00a0min",
+  "@packetsHeard_inMinutes": {"description": "Unit after the packet count: the minutes from the first packet shown to the last", "placeholders": {"minutes": {"type": "int"}}},
+  "packetsHeard_inDuration": "in {duration}",
+  "@packetsHeard_inDuration": {"description": "Unit after the packet count from an hour up: the time from the first packet shown to the last, such as 2h 28m", "placeholders": {"duration": {"type": "String"}}},
+  "packetsHeard_duplicates": "Duplicates",
+  "@packetsHeard_duplicates": {"description": "Packets Heard tile: how many packets were heard again (the same packet through another repeater); MeshCore calls these duplicates"},
+  "packetsHeard_duplicateShare": "{percent}% of {total}",
+  "@packetsHeard_duplicateShare": {"description": "Under the Duplicates count: the duplicates as a share of every packet heard, and that total", "placeholders": {"percent": {"type": "int"}, "total": {"type": "int", "format": "decimalPattern"}}},
+  "packetsHeard_duplicatesHint": "Show only packets heard more than once",
+  "@packetsHeard_duplicatesHint": {"description": "Screen reader hint for the Duplicates tile, which filters the list"},
+  "packetsHeard_averageHops": "Avg Hops",
+  "@packetsHeard_averageHops": {"description": "Packets Heard tile: average number of repeaters flood packets came through. Keep it short, abbreviated like packetsHeard_average"},
+  "packetsHeard_maxHops": "max {count}",
+  "@packetsHeard_maxHops": {"description": "Under Average Hops: the most hops any flood packet came through", "placeholders": {"count": {"type": "int"}}},
+  "packetsHeard_perMinute": "Per Minute",
+  "@packetsHeard_perMinute": {"description": "Label of the tile with the average number of packets per minute"},
+  "packetsHeard_average": "avg",
+  "@packetsHeard_average": {"description": "Short for average, the unit after the packets per minute"},
+  "packetsHeard_types": "Types",
+  "@packetsHeard_types": {"description": "Label of the card with a bar of the packet types heard"},
+  "packetsHeard_tapToFilter": "Tap to filter",
+  "@packetsHeard_tapToFilter": {"description": "Hint beside the Types label: tapping a type shows only packets of that type"},
+  "packetsHeard_typeCode": "{type, select, grp{GRP} dat{DAT} adv{ADV} dm{DM} ack{ACK} multi{MULTI} pth{PTH} req{REQ} rsp{RSP} anon{ANON} trc{TRC} ctl{CTL} raw{RAW} bad{BAD} other{?}}",
+  "@packetsHeard_typeCode": {"description": "Short codes of packet types in the type bar legend, after the firmware names (GRP_TXT, ADVERT, TXT_MSG...); keep them 3 to 5 characters. bad is a packet too short or broken to read", "placeholders": {"type": {"type": "String"}}},
+  "packetsHeard_typeCodeOther": "T{number}",
+  "@packetsHeard_typeCodeOther": {"description": "Short code in the type bar legend for a packet type this app does not know, by its number", "placeholders": {"number": {"type": "int"}}},
+  "packetsHeard_clearFilter": "Clear Filter",
+  "@packetsHeard_clearFilter": {"description": "Button beside the packet list header that shows every packet again"},
+  "packetsHeard_typeAdvert": "Advert",
+  "@packetsHeard_typeAdvert": {"description": "Packet type: a node announcing itself"},
+  "packetsHeard_typeChannelMessage": "Channel Message",
+  "@packetsHeard_typeChannelMessage": {"description": "Packet type: a message on a channel"},
+  "packetsHeard_typeChannelData": "Channel Data",
+  "@packetsHeard_typeChannelData": {"description": "Packet type: data on a channel, such as a picture part"},
+  "packetsHeard_typeDirectMessage": "Direct Message",
+  "@packetsHeard_typeDirectMessage": {"description": "Packet type: a message between two nodes"},
+  "packetsHeard_typeAck": "ACK",
+  "@packetsHeard_typeAck": {"description": "Packet type: confirms a message was received"},
+  "packetsHeard_typePath": "Path",
+  "@packetsHeard_typePath": {"description": "Packet type: a route sent back to a node"},
+  "packetsHeard_typeTrace": "Trace",
+  "@packetsHeard_typeTrace": {"description": "Packet type: a route test that collects the SNR at each repeater"},
+  "packetsHeard_typeRequest": "Request",
+  "@packetsHeard_typeRequest": {"description": "Packet type: a request to a node (status, telemetry, login)"},
+  "packetsHeard_typeResponse": "Response",
+  "@packetsHeard_typeResponse": {"description": "Packet type: the answer to a request"},
+  "packetsHeard_typeAnonRequest": "Anonymous Request",
+  "@packetsHeard_typeAnonRequest": {"description": "Packet type: a request carrying the sender key, such as a login"},
+  "packetsHeard_typeControl": "Control",
+  "@packetsHeard_typeControl": {"description": "Packet type: control packets such as node discovery"},
+  "packetsHeard_typeMultipart": "Multipart",
+  "@packetsHeard_typeMultipart": {"description": "Packet type: one of several parts"},
+  "packetsHeard_typeRaw": "Raw",
+  "@packetsHeard_typeRaw": {"description": "Packet type: data defined by an app"},
+  "packetsHeard_typeOther": "Type {number}",
+  "@packetsHeard_typeOther": {"description": "Packet type this app does not know, by its number", "placeholders": {"number": {"type": "int"}}},
+  "packetsHeard_typeUnreadable": "Unreadable",
+  "@packetsHeard_typeUnreadable": {"description": "Label of a packet too short or broken to read"},
+  "packetsHeard_db": "{value}dB",
+  "@packetsHeard_db": {"description": "SNR value with its unit, no space (compact list)", "placeholders": {"value": {"type": "String"}}},
+  "packetsHeard_dbm": "{value}dBm",
+  "@packetsHeard_dbm": {"description": "RSSI value with its unit, no space (compact list)", "placeholders": {"value": {"type": "int"}}},
+  "packetsHeard_byteCount": "{count}B",
+  "@packetsHeard_byteCount": {"description": "A size in bytes, short, no space", "placeholders": {"count": {"type": "int"}}},
+  "packetsHeard_ms": "{ms}ms",
+  "@packetsHeard_ms": {"description": "Airtime in milliseconds, short, no space", "placeholders": {"ms": {"type": "int"}}},
+  "packetsHeard_seconds": "{seconds}s",
+  "@packetsHeard_seconds": {"description": "Airtime in seconds, short, no space", "placeholders": {"seconds": {"type": "String"}}},
+  "packetsHeard_snrLabel": "SNR {value} dB",
+  "@packetsHeard_snrLabel": {"description": "Screen reader label of the SNR of a packet", "placeholders": {"value": {"type": "String"}}},
+  "packetsHeard_rssiLabel": "RSSI {value} dBm",
+  "@packetsHeard_rssiLabel": {"description": "Screen reader label of the RSSI of a packet", "placeholders": {"value": {"type": "int"}}},
+  "packetsHeard_copyMark": "{number}/{total}",
+  "@packetsHeard_copyMark": {"description": "Copy mark on a packet heard more than once: which copy of how many", "placeholders": {"number": {"type": "int"}, "total": {"type": "int"}}},
+  "packetsHeard_heardOf": "Heard {number} of {total}",
+  "@packetsHeard_heardOf": {"description": "Screen reader label for the 1/3 mark: which arrival of the same packet this is", "placeholders": {"number": {"type": "int"}, "total": {"type": "int"}}},
+  "packetsHeard_duplicateNumber": "Duplicate {number}",
+  "@packetsHeard_duplicateNumber": {"description": "Screen reader label of a later arrival of a packet heard before (shown as packetsHeard_copyNumber); number counts the arrivals, the first being 1", "placeholders": {"number": {"type": "int"}}},
+  "packetsHeard_copyNumber": "#{number}",
+  "@packetsHeard_copyNumber": {"description": "Short number on a later arrival of a packet heard before, such as #2; screen readers hear packetsHeard_duplicateNumber instead. Keep the # form", "placeholders": {"number": {"type": "int"}}},
+  "packetsHeard_after": "+{time}",
+  "@packetsHeard_after": {"description": "How long after the first copy a later copy was heard, such as +3s", "placeholders": {"time": {"type": "String"}}},
+  "packetsHeard_via": "via",
+  "@packetsHeard_via": {"description": "Before the ID of the repeater a copy came through"},
+  "packetsHeard_moreHops": "{count} more",
+  "@packetsHeard_moreHops": {"description": "Screen reader label of the ellipsis between the first and last repeater IDs", "placeholders": {"count": {"type": "int"}}},
+  "packetsHeard_markYours": "Yours",
+  "@packetsHeard_markYours": {"description": "Mark on a packet your radio sent, heard back after a repeater passed it on"},
+  "packetsHeard_markYourScan": "Your Scan",
+  "@packetsHeard_markYourScan": {"description": "Mark on an answer to a nearby node scan this app sent"},
+  "packetsHeard_markNew": "New",
+  "@packetsHeard_markNew": {"description": "Mark on an advert from a node that is not in your contacts"},
+  "packetsHeard_markBadSignature": "Bad Signature",
+  "@packetsHeard_markBadSignature": {"description": "Mark on an advert whose signature does not match its key; the app ignores it"},
+  "packetsHeard_otherChannel": "Other channel",
+  "@packetsHeard_otherChannel": {"description": "Channel of a channel packet that is not one of yours"},
+  "packetsHeard_channelHash": "Channel {hash}",
+  "@packetsHeard_channelHash": {"description": "A channel you do not have, by its 1-byte hash in hex", "placeholders": {"hash": {"type": "String"}}},
+  "packetsHeard_encrypted": "encrypted",
+  "@packetsHeard_encrypted": {"description": "Screen reader label of the lock before the size of an encrypted packet"},
+  "packetsHeard_picturePart": "Picture from {sender} \u00b7 part {part} of {total}",
+  "@packetsHeard_picturePart": {"description": "A part of a picture sent on a channel; sender is the ID of the sending node", "placeholders": {"sender": {"type": "String"}, "part": {"type": "int"}, "total": {"type": "int"}}},
+  "packetsHeard_pictureRepairPart": "Picture from {sender} \u00b7 repair part",
+  "@packetsHeard_pictureRepairPart": {"description": "The extra part of a picture that lets the receiver rebuild one lost part", "placeholders": {"sender": {"type": "String"}}},
+  "packetsHeard_picture": "Picture",
+  "@packetsHeard_picture": {"description": "Channel data that is a picture"},
+  "packetsHeard_dataType": "Data type {type}",
+  "@packetsHeard_dataType": {"description": "Channel data of another kind, by its type number in hex", "placeholders": {"type": {"type": "String"}}},
+  "packetsHeard_confirmsYours": "Confirms your message",
+  "@packetsHeard_confirmsYours": {"description": "An ACK for one of your messages"},
+  "packetsHeard_moreParts": "{count} more {count, plural, =1{part} other{parts}}",
+  "@packetsHeard_moreParts": {"description": "How many parts follow a multipart packet", "placeholders": {"count": {"type": "int"}}},
+  "packetsHeard_traceProgress": "{done} of {total} {total, plural, =1{hop} other{hops}}",
+  "@packetsHeard_traceProgress": {"description": "How far a trace got along its route", "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "packetsHeard_traceDone": "done",
+  "@packetsHeard_traceDone": {"description": "A trace that passed every repeater on its route"},
+  "packetsHeard_discoverRequest": "Discover Request",
+  "@packetsHeard_discoverRequest": {"description": "A node scan asking nearby nodes to answer"},
+  "packetsHeard_discoverAnswer": "Discover Answer",
+  "@packetsHeard_discoverAnswer": {"description": "A node answering a node scan"},
+  "packetsHeard_tag": "tag {tag}",
+  "@packetsHeard_tag": {"description": "The tag of a scan or trace, in hex", "placeholders": {"tag": {"type": "String"}}},
+  "packetsHeard_heardYouAt": "heard you at {snr}",
+  "@packetsHeard_heardYouAt": {"description": "The SNR at which the answering node heard your scan", "placeholders": {"snr": {"type": "String"}}},
+  "packetsHeard_time": "Time",
+  "@packetsHeard_time": {"description": "Detail label: when the packet was heard"},
+  "packetsHeard_path": "Path",
+  "@packetsHeard_path": {"description": "Detail label: the repeaters of the packet, by ID"},
+  "packetsHeard_pathZeroHop": "Heard straight from the sender",
+  "@packetsHeard_pathZeroHop": {"description": "Path of a packet no repeater passed on"},
+  "packetsHeard_route": "Route",
+  "@packetsHeard_route": {"description": "Detail label: flood or direct, hops and region"},
+  "packetsHeard_hopsToGo": "{count} {count, plural, =1{hop} other{hops}} to go",
+  "@packetsHeard_hopsToGo": {"description": "Repeaters a direct packet must still pass", "placeholders": {"count": {"type": "int"}}},
+  "packetsHeard_regionNamed": "region {name}",
+  "@packetsHeard_regionNamed": {"description": "The region a packet was sent to; name is a saved region name", "placeholders": {"name": {"type": "String"}}},
+  "packetsHeard_regionUnknown": "Unknown region",
+  "@packetsHeard_regionUnknown": {"description": "A region flood sent to a region this app does not know"},
+  "packetsHeard_regionNowhere": "Not passed on",
+  "@packetsHeard_regionNowhere": {"description": "A packet whose transport codes are 0, 0: firmware means send to nowhere, so repeaters do not pass it on"},
+  "packetsHeard_allRegions": "all regions",
+  "@packetsHeard_allRegions": {"description": "A flood packet sent to every region"},
+  "packetsHeard_signal": "Signal",
+  "@packetsHeard_signal": {"description": "Detail label: SNR, RSSI and noise floor"},
+  "packetsHeard_signalValue": "SNR {snr}dB \u00b7 RSSI {rssi}dBm",
+  "@packetsHeard_signalValue": {"description": "SNR and RSSI of a packet, units without a space", "placeholders": {"snr": {"type": "String"}, "rssi": {"type": "int"}}},
+  "packetsHeard_firstHeard": "First Heard",
+  "@packetsHeard_firstHeard": {"description": "Detail label of a later copy: when and through which repeater the first copy was heard"},
+  "packetsHeard_sentAt": "Sent At",
+  "@packetsHeard_sentAt": {"description": "Detail label: the time on the sender clock inside a channel message"},
+  "packetsHeard_compression": "Compression",
+  "@packetsHeard_compression": {"description": "Packets Heard details label: how a channel message's text was compressed by its sender"},
+  "packetsHeard_smaz": "SMAZ",
+  "@packetsHeard_smaz": {"description": "Name of the SMAZ text compression; usually kept as is"},
+  "packetsHeard_hash": "Hash",
+  "@packetsHeard_hash": {"description": "Detail label: the packet hash, the same for every copy"},
+  "packetsHeard_key": "Key",
+  "@packetsHeard_key": {"description": "Detail label: a public key"},
+  "packetsHeard_name": "Name",
+  "@packetsHeard_name": {"description": "Packets Heard details label: the node's name, from its own advert or a known node with the same full key"},
+  "packetsHeard_location": "Location",
+  "@packetsHeard_location": {"description": "Detail label: where an advert says the node is"},
+  "packetsHeard_locationNotShared": "Not shared",
+  "@packetsHeard_locationNotShared": {"description": "An advert without a location"},
+  "packetsHeard_signedAt": "Signed At",
+  "@packetsHeard_signedAt": {"description": "Detail label: when the node signed its advert, by its own clock"},
+  "packetsHeard_snrPerHop": "SNR per Hop",
+  "@packetsHeard_snrPerHop": {"description": "Detail label: the SNR each repeater on a trace heard it with"},
+  "packetsHeard_bytes": "Bytes",
+  "@packetsHeard_bytes": {"description": "Label of the folded row with every byte of the packet; keep it one short word"},
+  "packetsHeard_sizeBytes": "{count} {count, plural, =1{byte} other{bytes}}",
+  "@packetsHeard_sizeBytes": {"description": "A size in bytes", "placeholders": {"count": {"type": "int"}}},
+  "packetsHeard_airtimeMs": "about {ms} ms on air",
+  "@packetsHeard_airtimeMs": {"description": "Screen reader text: the estimated airtime of the packet", "placeholders": {"ms": {"type": "int"}}},
+  "packetsHeard_airtimeSeconds": "about {seconds} s on air",
+  "@packetsHeard_airtimeSeconds": {"description": "Screen reader text: the estimated airtime of the packet", "placeholders": {"seconds": {"type": "String"}}},
+  "packetsHeard_field": "{field, select, header{Header} transportCodes{Transport Codes} pathLength{Path Length} path{Path} snrs{SNRs} destination{Destination} source{Source} senderKey{Sender Key} mac{MAC} encrypted{Encrypted} channelHash{Channel Hash} publicKey{Public Key} timestamp{Timestamp} signature{Signature} flags{Flags} location{Location} features{Features} name{Name} ackCode{ACK Code} multipart{Parts} tag{Tag} authCode{Auth Code} traceFlags{Flags} traceRoute{Route} controlType{Subtype} typeFilter{Type Filter} since{Since} snr{SNR} key{Key} other{Data}}",
+  "@packetsHeard_field": {"description": "Names of the fields of a packet in the byte view", "placeholders": {"field": {"type": "String"}}},
+  "packetsHeard_routeType": "{route, select, transportFlood{Transport Flood} flood{Flood} direct{Direct} other{Transport Direct}}",
+  "@packetsHeard_routeType": {"description": "Route type in the packet header", "placeholders": {"route": {"type": "String"}}},
+  "packetsHeard_headerValue": "{route} \u00b7 {type} \u00b7 v{version}",
+  "@packetsHeard_headerValue": {"description": "Meaning of the header byte: route type, packet type and payload version", "placeholders": {"route": {"type": "String"}, "type": {"type": "String"}, "version": {"type": "int"}}},
+  "packetsHeard_pathLengthValue": "{count} x {width} {width, plural, =1{byte} other{bytes}}",
+  "@packetsHeard_pathLengthValue": {"description": "Meaning of the path length byte: how many IDs of how many bytes", "placeholders": {"count": {"type": "int"}, "width": {"type": "int"}}},
+  "packetsHeard_idBytes": "{width}-byte IDs",
+  "@packetsHeard_idBytes": {"description": "Meaning of a trace flags byte: the size of the IDs on its route", "placeholders": {"width": {"type": "int"}}},
+  "packetsHeard_decrypted": "decrypted",
+  "@packetsHeard_decrypted": {"description": "The encrypted part was read with your channel key"},
+  "packetsHeard_signatureValid": "Matches the key",
+  "@packetsHeard_signatureValid": {"description": "An advert signature that matches its key"},
+  "packetsHeard_sinceAny": "Any time",
+  "@packetsHeard_sinceAny": {"description": "A node scan asking for nodes heard at any time"},
+  "packetsHeard_copyAll": "Copy All",
+  "@packetsHeard_copyAll": {"description": "Button that copies every byte of the packet"},
+  "packetsHeard_copyValue": "Copy {name}",
+  "@packetsHeard_copyValue": {"description": "Tooltip of a copy button; name is the label of what it copies, such as Path or Hash", "placeholders": {"name": {"type": "String"}}},
+  "packetsHeard_valueCopied": "{name} copied",
+  "@packetsHeard_valueCopied": {"description": "Shown after copying a value; name is the label of what was copied", "placeholders": {"name": {"type": "String"}}},
+  "packetsHeard_bytesCopied": "Packet bytes copied",
+  "@packetsHeard_bytesCopied": {"description": "Shown after copying every byte of the packet"},
+  "packetsHeard_openContact": "Open Contact",
+  "@packetsHeard_openContact": {"description": "Button that opens the contact of an advert"},
+  "packetsHeard_viewPath": "View Path",
+  "@packetsHeard_viewPath": {"description": "Button that draws the path on a map, sending nothing"},
+  "radioStats_sectionRepeaters": "Repeaters Seen",
+  "radioStats_settingsSummary": "Signal, packets, repeaters, and airtime",
+  "@radioStats_settingsSummary": {"description": "Subtitle of the Radio Stats row in Settings"},
+  "radioStats_noReply": "No reply from the radio yet. Radio Stats needs companion firmware v1.11 or newer",
+  "radioStats_signalDescription": "Noise floor and the packets your radio heard, {span}",
+  "@radioStats_signalDescription": {"placeholders": {"span": {"type": "String"}}},
+  "radioStats_signalChart": "Noise floor and packet RSSI, {span}",
+  "@radioStats_signalChart": {"placeholders": {"span": {"type": "String"}}},
+  "radioStats_noiseRange": "Noise floor {min} to {max} dBm",
+  "@radioStats_noiseRange": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
+  "radioStats_rssiRange": "Packet RSSI {min} to {max} dBm",
+  "@radioStats_rssiRange": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
+  "radioStats_legendNoise": "Noise floor",
+  "radioStats_legendPackets": "Packet RSSI",
+  "radioStats_axisMinutes": "{minutes}min",
+  "@radioStats_axisMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "radioStats_axisSeconds": "{seconds}s",
+  "@radioStats_axisSeconds": {"placeholders": {"seconds": {"type": "int"}}},
+  "radioStats_axisNow": "now",
+  "radioStats_axisDbm": "dBm",
+  "radioStats_axisPacketsPerMinute": "packets per minute",
+  "radioStats_axisSecondsPerMinute": "seconds on air per minute",
+  "radioStats_sectionPackets": "Recent Packets",
+  "radioStats_packetsDescription": "Packets your radio heard, {span}",
+  "@radioStats_packetsDescription": {"placeholders": {"span": {"type": "String"}}},
+  "radioStats_lastPacket": "Last Packet",
+  "radioStats_secondsAgo": "{seconds}s ago",
+  "@radioStats_secondsAgo": {"placeholders": {"seconds": {"type": "int"}}},
+  "radioStats_heard": "Heard",
+  "radioStats_perMinutes": "/ {minutes}\u00a0min",
+  "@radioStats_perMinutes": {"description": "Keep the non-breaking space between the number and the unit", "placeholders": {"minutes": {"type": "int"}}},
+  "radioStats_packetsChart": "Packets heard each minute, {span}",
+  "@radioStats_packetsChart": {"placeholders": {"span": {"type": "String"}}},
+  "radioStats_mostInMinute": "Most in one minute: {count}",
+  "@radioStats_mostInMinute": {"placeholders": {"count": {"type": "int"}}},
+  "radioStats_noRepeatersIn": "None in the last {minutes}\u00a0min",
+  "@radioStats_noRepeatersIn": {"description": "Empty Repeaters Seen list on Radio Stats, for the same minutes as the section's description ('last 10 min'). Keep the non-breaking space between the number and the unit", "placeholders": {"minutes": {"type": "int"}}},
+  "radioStats_repeatersDescription": "Repeaters your radio heard, {span}",
+  "@radioStats_repeatersDescription": {"placeholders": {"span": {"type": "String"}}},
+  "radioStats_moreRepeaters": "+{count} more",
+  "@radioStats_moreRepeaters": {"placeholders": {"count": {"type": "int", "format": "decimalPattern"}}},
+  "radioStats_timeOnAir": "Time on Air",
+  "radioStats_averageOver": "average over {minutes}\u00a0min",
+  "@radioStats_averageOver": {"description": "Unit under the Time on Air percentage: how many minutes the average is over, the same minutes as the Heard tile. Keep the non-breaking space between the number and the unit", "placeholders": {"minutes": {"type": "int"}}},
+  "radioStats_averageSinceStart": "average, since start",
+  "radioStats_airtimeDescription": "Time your radio spent sending and receiving, {span}",
+  "@radioStats_airtimeDescription": {"placeholders": {"span": {"type": "String"}}},
+  "radioStats_sectionSinceStart": "Airtime Since Start",
+  "radioStats_sinceStartDescription": "Totals since your radio started {duration} ago",
+  "@radioStats_sinceStartDescription": {"placeholders": {"duration": {"type": "String"}}},
+  "radioStats_lastMinutes": "last {minutes}\u00a0min",
+  "@radioStats_lastMinutes": {"description": "Keep the non-breaking space between the number and the unit", "placeholders": {"minutes": {"type": "int"}}},
+  "radioStats_lastSeconds": "last {seconds}\u00a0s",
+  "@radioStats_lastSeconds": {"description": "Keep the non-breaking space between the number and the unit", "placeholders": {"seconds": {"type": "int"}}},
+  "radioStats_accuracyNote": "Data is most detailed when this window is open (read every 1s instead of 30s in the background)",
+  "radioStats_airtimeChart": "Seconds on air each minute, {span}",
+  "@radioStats_airtimeChart": {"placeholders": {"span": {"type": "String"}}},
+  "radioStats_airtimeTotals": "Transmit {tx} s, receive {rx} s",
+  "@radioStats_airtimeTotals": {"placeholders": {"tx": {"type": "int"}, "rx": {"type": "int"}}},
+  "packetsHeard_noiseFloor": "noise floor {dbm}dBm",
+  "@packetsHeard_noiseFloor": {"description": "The noise floor when the packet was heard", "placeholders": {"dbm": {"type": "int"}}},
+  "chat_byteCountPackets": "{used} / {max} · {packets, plural, =1{1 packet} other{{packets} packets}}",
+  "@chat_byteCountPackets": {
+    "description": "Counter under the message field when compression is on: bytes used, most bytes allowed, and the radio packets the message takes (1 or 2)",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "packets": {
+        "type": "int"
+      }
+    }
+  },
+  "telemetry_repeatedLabel": "{label} {number}",
+  "@telemetry_repeatedLabel": {"placeholders": {"label": {"type": "String"}, "number": {"type": "int"}}},
+  "telemetry_requests": "Requests",
+  "telemetry_intervalValue": "{seconds}s",
+  "@telemetry_intervalValue": {"placeholders": {"seconds": {"type": "int"}}},
+  "telemetry_shorterInterval": "Shorter interval",
+  "telemetry_longerInterval": "Longer interval",
+  "telemetry_fewerRequests": "Fewer requests",
+  "telemetry_moreRequests": "More requests",
+  "telemetry_valueRange": "Enter a number from {min} to {max}",
+  "@telemetry_valueRange": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
+  "telemetry_start": "Start",
+  "telemetry_stop": "Stop",
+  "telemetry_autoProgress": "Request {current} of {total}",
+  "@telemetry_autoProgress": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "telemetry_autoNext": "Next in {seconds}s",
+  "@telemetry_autoNext": {"placeholders": {"seconds": {"type": "int"}}},
+  "telemetry_autoWaiting": "Waiting…",
+  "telemetry_autoNoReply": "No reply to the last request",
+  "telemetry_autoSummary": "Every {seconds}s, {count, plural, =1{1 request} other{{count} requests}}",
+  "@telemetry_autoSummary": {"placeholders": {"seconds": {"type": "int"}, "count": {"type": "int"}}},
+  "telemetry_updated": "Updated {time}",
+  "@telemetry_updated": {"placeholders": {"time": {"type": "String"}}},
+  "telemetry_history": "History",
+  "telemetry_historySubtitle": "{count, plural, =1{1 reply since {time}} other{{count} replies since {time}}}",
+  "@telemetry_historySubtitle": {"placeholders": {"count": {"type": "int"}, "time": {"type": "String"}}},
+  "telemetry_chartsNeedTwo": "Charts start with the second reply",
+  "telemetry_moreRepliesHint": "Charts start with the second reply. Start Autorefresh, or refresh, to collect more.",
+  "telemetry_noReplyTitle": "No reply",
+  "telemetry_rememberReplies": "Remember Replies",
+  "telemetry_rememberDescription": "Last {count} replies, with GPS",
+  "@telemetry_rememberDescription": {"placeholders": {"count": {"type": "int"}}},
+  "telemetry_nothingSaved": "Nothing saved yet",
+  "telemetry_savedSince": "{count} saved, since {date}",
+  "@telemetry_savedSince": {"placeholders": {"count": {"type": "int"}, "date": {"type": "String"}}},
+  "telemetry_clearSaved": "Clear Saved Replies",
+  "telemetry_clearSavedTitle": "Clear saved replies?",
+  "telemetry_clearSavedBody": "{count, plural, =1{This deletes 1 saved reply from this node.} other{This deletes {count} saved replies from this node.}}",
+  "@telemetry_clearSavedBody": {"placeholders": {"count": {"type": "int"}}},
+  "telemetry_stopRememberingTitle": "Stop remembering replies?",
+  "telemetry_stopRememberingBody": "{count, plural, =1{Turning this off deletes 1 saved reply from this node.} other{Turning this off deletes {count} saved replies from this node.}}",
+  "@telemetry_stopRememberingBody": {"placeholders": {"count": {"type": "int"}}},
+  "telemetry_turnOff": "Turn Off",
+  "telemetry_rangeVisit": "This Visit",
+  "telemetry_rangeDays": "{count, plural, =1{1 Day} other{{count} Days}}",
+  "@telemetry_rangeDays": {"placeholders": {"count": {"type": "int"}}},
+  "telemetry_rangeAll": "All",
+  "telemetry_table": "Table",
+  "telemetry_charts": "Charts",
+  "telemetry_joinDots": "Join the Dots",
+  "telemetry_min": "Min {value}",
+  "@telemetry_min": {"placeholders": {"value": {"type": "String"}}},
+  "telemetry_avg": "Avg {value}",
+  "@telemetry_avg": {"placeholders": {"value": {"type": "String"}}},
+  "telemetry_max": "Max {value}",
+  "@telemetry_max": {"placeholders": {"value": {"type": "String"}}},
+  "telemetry_visitsNote": "A dashed line marks a new visit.",
+  "telemetry_positions": "{count, plural, =1{1 position} other{{count} positions}}",
+  "@telemetry_positions": {"placeholders": {"count": {"type": "int"}}},
+  "telemetry_chartDescription": "{label}: {count} replies, from {min} to {max}, latest {latest}",
+  "@telemetry_chartDescription": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}, "min": {"type": "String"}, "max": {"type": "String"}, "latest": {"type": "String"}}},
+  "backupRestore_telemetryHistory": "Telemetry History",
+  "appSettings_connectionSection": "Connection",
+  "appSettings_autoConnectOnStart": "Connect on start",
+  "appSettings_autoConnectOnStartSubtitle": "Connect to the last radio when the app starts, unless you disconnected it",
+  "appSettings_keepConnected": "Keep connected in the background",
+  "appSettings_keepConnectedSubtitle": "Android starts MeshCore Open when {name} comes into range, even after closing the app",
+  "@appSettings_keepConnectedSubtitle": {"placeholders": {"name": {"type": "String"}}},
+  "appSettings_keepConnectedSubtitleNoPresence": "Lets MeshCore Open stay connected to {name} in the background",
+  "@appSettings_keepConnectedSubtitleNoPresence": {"placeholders": {"name": {"type": "String"}}},
+  "appSettings_keepConnectedNoRadio": "Connect to a Bluetooth radio first",
+  "appSettings_keepConnectedNotFound": "{name} was not found. Turn it on, keep it close and try again.",
+  "@appSettings_keepConnectedNotFound": {"placeholders": {"name": {"type": "String"}}},
+  "appSettings_keepConnectedFailed": "Android could not set this up",
   "localApi_title": "Local API",
   "localApi_settingsSubtitle": "Let other apps use the radio",
   "localApi_unavailable": "The API is not available.",
@@ -7280,497 +6446,190 @@
   "localApi_noApps": "No apps yet",
   "localApi_noAppsSubtitle": "A request appears here after an app connects.",
   "localApi_pairedOn": "Paired {date}",
-  "@localApi_pairedOn": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
+  "@localApi_pairedOn": {"placeholders": {"date": {"type": "String"}}},
   "localApi_remove": "Remove",
   "localApi_clearData": "Clear stored radio data",
   "localApi_clearDataSubtitle": "Removes channel data kept for apps that were not running.",
   "localApi_dataCleared": "Stored radio data cleared",
   "localApi_pairTitle": "Allow connection?",
   "localApi_pairBody": "“{name}” wants to send and receive MeshCore messages through this app while it keeps the radio connected.",
-  "@localApi_pairBody": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@localApi_pairBody": {"placeholders": {"name": {"type": "String"}}},
   "localApi_keyFingerprint": "Key fingerprint",
   "localApi_pairWarning": "Only allow an app you trust: it will be able to read your messages and transmit on your radio.",
   "localApi_deny": "Deny",
   "localApi_allow": "Allow",
   "localApi_pairExpired": "“{name}” stopped waiting before it was allowed. Open it again to pair.",
-  "@localApi_pairExpired": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@localApi_pairExpired": {"placeholders": {"name": {"type": "String"}}},
   "localApi_pairNotificationTitle": "“{name}” wants to use the radio",
-  "@localApi_pairNotificationTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@localApi_pairNotificationTitle": {"placeholders": {"name": {"type": "String"}}},
   "localApi_pairNotificationBody": "Open MeshCore Open to allow or deny it.",
   "localApi_joinTitle": "Add a channel?",
   "localApi_joinBody": "“{name}” wants to add the hashtag channel {channel} to your radio.",
-  "@localApi_joinBody": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "channel": {
-        "type": "String"
-      }
-    }
-  },
+  "@localApi_joinBody": {"placeholders": {"name": {"type": "String"}, "channel": {"type": "String"}}},
   "localApi_joinWarning": "Anyone who knows a hashtag channel's name can read it and post in it.",
   "localApi_joinAdd": "Add",
   "localApi_regionsTitle": "Suggested flood regions",
   "localApi_regionsSubtitle": "{count} areas. Apps can ask for the nearest one whose radius contains a point.",
-  "@localApi_regionsSubtitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@localApi_regionsSubtitle": {"placeholders": {"count": {"type": "int"}}},
   "localApi_regionCity": "City · {radius} km radius",
-  "@localApi_regionCity": {
-    "placeholders": {
-      "radius": {
-        "type": "int"
-      }
-    }
-  },
+  "@localApi_regionCity": {"placeholders": {"radius": {"type": "int"}}},
   "localApi_regionCountry": "Country · {radius} km radius",
-  "@localApi_regionCountry": {
-    "placeholders": {
-      "radius": {
-        "type": "int"
-      }
-    }
-  },
+  "@localApi_regionCountry": {"placeholders": {"radius": {"type": "int"}}},
   "pathDiscovery_title": "Find a path",
-  "@pathDiscovery_title": {
-    "description": "Title of the routing sheet card that asks a contact for its current path"
-  },
+  "@pathDiscovery_title": {"description": "Title of the routing sheet card that asks a contact for its current path"},
   "pathDiscovery_hint": "Asks this contact for the path in both directions. It floods once and uses airtime. The contact answers only if it allows your telemetry requests, so no answer does not mean it is unreachable.",
-  "@pathDiscovery_hint": {
-    "description": "Explains path discovery for a chat contact"
-  },
+  "@pathDiscovery_hint": {"description": "Explains path discovery for a chat contact"},
   "pathDiscovery_hintLogin": "Asks this node for the path in both directions. It floods once and uses airtime. The node answers only after you have logged in to it, so no answer does not mean it is unreachable.",
-  "@pathDiscovery_hintLogin": {
-    "description": "Explains path discovery for a repeater, room or sensor"
-  },
+  "@pathDiscovery_hintLogin": {"description": "Explains path discovery for a repeater, room or sensor"},
   "pathDiscovery_action": "Find path",
-  "@pathDiscovery_action": {
-    "description": "Button that sends one path request"
-  },
+  "@pathDiscovery_action": {"description": "Button that sends one path request"},
   "pathDiscovery_waiting": "Waiting up to {seconds} s for an answer",
-  "@pathDiscovery_waiting": {
-    "description": "Shown while waiting; the wait is computed by the radio",
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
+  "@pathDiscovery_waiting": {"description": "Shown while waiting; the wait is computed by the radio", "placeholders": {"seconds": {"type": "int"}}},
   "pathDiscovery_noAnswer": "No answer from {name}. It may still be reachable.",
-  "@pathDiscovery_noAnswer": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@pathDiscovery_noAnswer": {"placeholders": {"name": {"type": "String"}}},
   "pathDiscovery_refused": "The radio refused the request",
-  "@pathDiscovery_refused": {
-    "description": "The connected radio answered the request with an error"
-  },
+  "@pathDiscovery_refused": {"description": "The connected radio answered the request with an error"},
   "pathDiscovery_failed": "Lost contact with your radio during the request",
-  "@pathDiscovery_failed": {
-    "description": "The link to the connected radio failed during the request"
-  },
+  "@pathDiscovery_failed": {"description": "The link to the connected radio failed during the request"},
   "pathDiscovery_outbound": "To {name}",
-  "@pathDiscovery_outbound": {
-    "description": "Label of the discovered path to the contact",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@pathDiscovery_outbound": {"description": "Label of the discovered path to the contact", "placeholders": {"name": {"type": "String"}}},
   "pathDiscovery_inbound": "Back from {name}",
-  "@pathDiscovery_inbound": {
-    "description": "Label of the discovered path from the contact back to this radio",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@pathDiscovery_inbound": {"description": "Label of the discovered path from the contact back to this radio", "placeholders": {"name": {"type": "String"}}},
   "pathDiscovery_use": "Use this path",
-  "@pathDiscovery_use": {
-    "description": "Button that sets the discovered outbound path as the contact's manual path"
-  },
+  "@pathDiscovery_use": {"description": "Button that sets the discovered outbound path as the contact's manual path"},
   "discoveredContacts_infoGet": "Get name and owner",
-  "@discoveredContacts_infoGet": {
-    "description": "Button on a scanned repeater: asks it for its name, owner and regions without logging in"
-  },
+  "@discoveredContacts_infoGet": {"description": "Button on a scanned repeater: asks it for its name, owner and regions without logging in"},
   "discoveredContacts_infoWaiting": "Asking the repeater…",
-  "@discoveredContacts_infoWaiting": {
-    "description": "Shown while the repeater is being asked"
-  },
+  "@discoveredContacts_infoWaiting": {"description": "Shown while the repeater is being asked"},
   "discoveredContacts_infoNoAnswer": "No answer. The repeater needs firmware v1.12 or newer and answers only a few such questions every 3 minutes.",
-  "@discoveredContacts_infoNoAnswer": {
-    "description": "The repeater did not answer the name and owner request"
-  },
+  "@discoveredContacts_infoNoAnswer": {"description": "The repeater did not answer the name and owner request"},
   "discoveredContacts_infoName": "Name: {name}",
-  "@discoveredContacts_infoName": {
-    "description": "Name the repeater reported about itself",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@discoveredContacts_infoName": {"description": "Name the repeater reported about itself", "placeholders": {"name": {"type": "String"}}},
   "discoveredContacts_infoOwner": "Owner: {info}",
-  "@discoveredContacts_infoOwner": {
-    "description": "Owner text the repeater's operator has set",
-    "placeholders": {
-      "info": {
-        "type": "String"
-      }
-    }
-  },
+  "@discoveredContacts_infoOwner": {"description": "Owner text the repeater's operator has set", "placeholders": {"info": {"type": "String"}}},
   "discoveredContacts_infoOwnerNotSet": "Owner: not set",
   "@discoveredContacts_infoOwnerNotSet": {},
   "discoveredContacts_infoRegions": "Regions: {regions}",
-  "@discoveredContacts_infoRegions": {
-    "description": "Comma-separated regions the repeater forwards",
-    "placeholders": {
-      "regions": {
-        "type": "String"
-      }
-    }
-  },
+  "@discoveredContacts_infoRegions": {"description": "Comma-separated regions the repeater forwards", "placeholders": {"regions": {"type": "String"}}},
   "discoveredContacts_infoRegionsNone": "Regions: none",
-  "@discoveredContacts_infoRegionsNone": {
-    "description": "The repeater answered with no named regions"
-  },
+  "@discoveredContacts_infoRegionsNone": {"description": "The repeater answered with no named regions"},
   "discoveredContacts_infoRegionsNoAnswer": "Regions: no answer",
-  "@discoveredContacts_infoRegionsNoAnswer": {
-    "description": "The repeater answered the owner question but not the regions one"
-  },
+  "@discoveredContacts_infoRegionsNoAnswer": {"description": "The repeater answered the owner question but not the regions one"},
   "remoteCli_title": "Command line",
-  "@remoteCli_title": {
-    "description": "Chat menu item and screen title: command line of the contact's radio"
-  },
+  "@remoteCli_title": {"description": "Chat menu item and screen title: command line of the contact's radio"},
   "remoteCli_intro": "Commands run on this contact's radio, not on yours. The contact has to allow it first in their app: chat menu, Contact Settings, Allow remote command line. Both radios need firmware v1.18 or newer.",
-  "@remoteCli_intro": {
-    "description": "Explains the remote command line at the top of the screen"
-  },
+  "@remoteCli_intro": {"description": "Explains the remote command line at the top of the screen"},
   "remoteCli_noAnswer": "No answer. {name} may be out of range, may not allow you to run commands, or may have older firmware. The command may still have run.",
-  "@remoteCli_noAnswer": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@remoteCli_noAnswer": {"placeholders": {"name": {"type": "String"}}},
   "remoteCli_sentNoReply": "Sent. The radio does not answer this command.",
-  "@remoteCli_sentNoReply": {
-    "description": "After a restart or power-off command, which the other radio never answers"
-  },
+  "@remoteCli_sentNoReply": {"description": "After a restart or power-off command, which the other radio never answers"},
   "remoteCli_powerTitle": "Send \"{command}\"?",
-  "@remoteCli_powerTitle": {
-    "description": "Confirms sending reboot, poweroff or shutdown",
-    "placeholders": {
-      "command": {
-        "type": "String"
-      }
-    }
-  },
+  "@remoteCli_powerTitle": {"description": "Confirms sending reboot, poweroff or shutdown", "placeholders": {"command": {"type": "String"}}},
   "remoteCli_powerMessage": "The radio of {name} will restart or turn off. A radio that is turned off can only be turned on again by hand.",
-  "@remoteCli_powerMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@remoteCli_powerMessage": {"placeholders": {"name": {"type": "String"}}},
   "contact_remoteCli": "Allow remote command line",
-  "@contact_remoteCli": {
-    "description": "Contact settings switch: lets this contact run commands on the user's radio"
-  },
+  "@contact_remoteCli": {"description": "Contact settings switch: lets this contact run commands on the user's radio"},
   "contact_remoteCliSubtitle": "This contact can change the settings of your radio",
   "@contact_remoteCliSubtitle": {},
   "contact_remoteCliConfirmTitle": "Give control of your radio?",
   "@contact_remoteCliConfirmTitle": {},
   "contact_remoteCliConfirmMessage": "{name} will be able to run commands on your radio over the mesh at any time, without asking you. They can change its name, radio settings and Bluetooth PIN, read a saved Wi-Fi password, and restart it or turn it off. Allow this only for someone you fully trust, or for your own second radio.",
-  "@contact_remoteCliConfirmMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@contact_remoteCliConfirmMessage": {"placeholders": {"name": {"type": "String"}}},
   "contact_remoteCliConfirmAllow": "Allow",
-  "@contact_remoteCliConfirmAllow": {
-    "description": "Button that gives the contact control of the radio"
-  },
+  "@contact_remoteCliConfirmAllow": {"description": "Button that gives the contact control of the radio"},
   "contact_remoteCliNotSaved": "The radio did not confirm the change. Check the switch and try again.",
-  "@contact_remoteCliNotSaved": {
-    "description": "The radio did not confirm the change of the remote command line permission"
-  },
+  "@contact_remoteCliNotSaved": {"description": "The radio did not confirm the change of the remote command line permission"},
   "contacts_customName": "Custom name",
-  "@contacts_customName": {
-    "description": "Menu entry, dialog title and field label for naming a contact in this app only"
-  },
+  "@contacts_customName": {"description": "Menu entry, dialog title and field label for naming a contact in this app only"},
   "contacts_customNameHelper": "Shown only in this app. It is never sent to the radio or the mesh.",
-  "@contacts_customNameHelper": {
-    "description": "Explains that a contact's custom name stays in the app"
-  },
+  "@contacts_customNameHelper": {"description": "Explains that a contact's custom name stays in the app"},
   "contacts_originalName": "Original name",
-  "@contacts_originalName": {
-    "description": "Label for the name a node advertises, shown when the contact has a custom name"
-  },
+  "@contacts_originalName": {"description": "Label for the name a node advertises, shown when the contact has a custom name"},
   "contacts_originalNameValue": "Original name: {name}",
-  "@contacts_originalNameValue": {
-    "description": "The name a node advertises, shown when the contact has a custom name",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@contacts_originalNameValue": {"description": "The name a node advertises, shown when the contact has a custom name", "placeholders": {"name": {"type": "String"}}},
   "contacts_useOriginalName": "Use original name",
-  "@contacts_useOriginalName": {
-    "description": "Button that removes a contact's custom name"
-  },
+  "@contacts_useOriginalName": {"description": "Button that removes a contact's custom name"},
   "contacts_selectContacts": "Select contacts",
-  "@contacts_selectContacts": {
-    "description": "Menu entry that starts selecting several contacts"
-  },
+  "@contacts_selectContacts": {"description": "Menu entry that starts selecting several contacts"},
   "contacts_exportSelected": "Export to JSON",
-  "@contacts_exportSelected": {
-    "description": "Tooltip of the button that exports the selected contacts to a JSON file"
-  },
+  "@contacts_exportSelected": {"description": "Tooltip of the button that exports the selected contacts to a JSON file"},
   "contacts_removeSelectedConfirm": "{count, plural, =1{1 contact} other{{count} contacts}} will move from the radio to Discovered contacts. Chat history will be deleted.",
-  "@contacts_removeSelectedConfirm": {
-    "description": "Body of the dialog before removing the selected contacts from the radio",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@contacts_removeSelectedConfirm": {"description": "Body of the dialog before removing the selected contacts from the radio", "placeholders": {"count": {"type": "int"}}},
   "contacts_removeSelectedFavorites": "Favorites among them: {names}",
-  "@contacts_removeSelectedFavorites": {
-    "description": "Warning in the dialog before removing the selected contacts: which of them are favorites",
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
+  "@contacts_removeSelectedFavorites": {"description": "Warning in the dialog before removing the selected contacts: which of them are favorites", "placeholders": {"names": {"type": "String"}}},
   "contacts_andMore": "{names} and {count} more",
-  "@contacts_andMore": {
-    "description": "A shortened list of names followed by how many were left out",
-    "placeholders": {
-      "names": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@contacts_andMore": {"description": "A shortened list of names followed by how many were left out", "placeholders": {"names": {"type": "String"}, "count": {"type": "int"}}},
   "contacts_removeSelectedAutoAddNote": "Your radio auto-adds some of these contact types, so those contacts will come back the next time they advertise. Turn off auto-add in Contacts settings to keep them removed.",
-  "@contacts_removeSelectedAutoAddNote": {
-    "description": "Warning in the dialog before removing the selected contacts"
-  },
+  "@contacts_removeSelectedAutoAddNote": {"description": "Warning in the dialog before removing the selected contacts"},
   "contacts_removeSelectedIncomplete": "Removed {done} of {total}. The radio did not confirm the rest.",
-  "@contacts_removeSelectedIncomplete": {
-    "description": "Shown when the radio stopped confirming while the selected contacts were being removed",
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
+  "@contacts_removeSelectedIncomplete": {"description": "Shown when the radio stopped confirming while the selected contacts were being removed", "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
   "contacts_exported": "{count, plural, =1{1 contact} other{{count} contacts}} exported to {path}",
-  "@contacts_exported": {
-    "description": "Shown after the selected contacts were exported",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "path": {
-        "type": "String"
-      }
-    }
-  },
+  "@contacts_exported": {"description": "Shown after the selected contacts were exported", "placeholders": {"count": {"type": "int"}, "path": {"type": "String"}}},
   "contacts_exportFailed": "Failed to export contacts: {error}",
-  "@contacts_exportFailed": {
-    "description": "Shown when exporting the selected contacts failed",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
+  "@contacts_exportFailed": {"description": "Shown when exporting the selected contacts failed", "placeholders": {"error": {"type": "String"}}},
   "listFilter_fewestHops": "Fewest hops",
-  "@listFilter_fewestHops": {
-    "description": "Sort option for discovered contacts: nodes heard over the fewest hops first"
-  },
+  "@listFilter_fewestHops": {"description": "Sort option for discovered contacts: nodes heard over the fewest hops first"},
   "advertPath_title": "Last Advert Path",
-  "@advertPath_title": {
-    "description": "Menu entry and page title: the repeaters a node's last advert came through"
-  },
+  "@advertPath_title": {"description": "Menu entry and page title: the repeaters a node's last advert came through"},
   "advertPath_details": "Advert Details",
-  "@advertPath_details": {
-    "description": "Header of the card with who sent the advert and when the radio received it"
-  },
+  "@advertPath_details": {"description": "Header of the card with who sent the advert and when the radio received it"},
   "advertPath_direct": "Heard directly, with no repeater in between.",
-  "@advertPath_direct": {
-    "description": "Shown instead of the hop list when the advert came without any repeater"
-  },
+  "@advertPath_direct": {"description": "Shown instead of the hop list when the advert came without any repeater"},
   "advertPath_notFound": "No path recorded",
-  "@advertPath_notFound": {
-    "description": "Title shown when the radio does not remember the node's last advert"
-  },
+  "@advertPath_notFound": {"description": "Title shown when the radio does not remember the node's last advert"},
   "advertPath_notFoundHint": "The radio remembers only the nodes whose adverts it heard most recently, and forgets them when it restarts. Try again after this node advertises.",
-  "@advertPath_notFoundHint": {
-    "description": "Explains why the radio has no record of the node's last advert"
-  },
+  "@advertPath_notFoundHint": {"description": "Explains why the radio has no record of the node's last advert"},
   "advertPath_failed": "The radio did not answer. Try again.",
-  "@advertPath_failed": {
-    "description": "Shown when asking the radio for the last advert path failed"
-  },
+  "@advertPath_failed": {"description": "Shown when asking the radio for the last advert path failed"},
   "link_invalid": "This MeshCore link is not valid",
-  "@link_invalid": {
-    "description": "Shown when a meshcore:// link opened from another app can't be read"
-  },
+  "@link_invalid": {"description": "Shown when a meshcore:// link opened from another app can't be read"},
   "link_addContactConfirm": "Add this contact to your radio?",
   "link_trustHint": "This came from a link outside the app. Add it only if you trust where it came from.",
-  "@link_trustHint": {
-    "description": "Warning in the confirmation for a channel or contact opened from a meshcore:// link"
-  },
+  "@link_trustHint": {"description": "Warning in the confirmation for a channel or contact opened from a meshcore:// link"},
   "link_connectToAdd": "Connect to your radio to add it.",
-  "@link_connectToAdd": {
-    "description": "Shown above the Connect button while no radio is connected; 'it' is the channel or contact"
-  },
+  "@link_connectToAdd": {"description": "Shown above the Connect button while no radio is connected; 'it' is the channel or contact"},
   "link_waitingForRadio": "Waiting for the radio...",
   "link_contactExists": "\"{name}\" is already in your contacts",
-  "@link_contactExists": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "shareChannel_title": "Share Channel",
-  "shareChannel_warning": "Anyone with this code or link can read and write in this channel.",
-  "@shareChannel_warning": {
-    "description": "Shown above the QR code of a channel. The code contains the channel's secret key"
-  },
-  "shareChannel_scanHint": "Scan to add this channel",
+  "@link_contactExists": {"placeholders": {"name": {"type": "String"}}},
+  "@shareChannel_warning": {"description": "Shown above the QR code of a channel. The code contains the channel's secret key"},
   "shareChannel_includeRegion": "Include region",
-  "@shareChannel_includeRegion": {
-    "description": "Switch that adds the channel's region to the QR code and link"
-  },
-  "shareChannel_copyLink": "Copy Link",
-  "shareChannel_linkCopied": "Link copied",
-  "shareChannel_shareFailed": "Couldn't share the channel",
+  "@shareChannel_includeRegion": {"description": "Switch that adds the channel's region to the QR code and link"},
   "shareChannel_communityNote": "This channel belongs to the community {community}. The code opens only this channel. To invite someone to the whole community, share its QR code from Manage Communities.",
-  "@shareChannel_communityNote": {
-    "description": "Shown when the shared channel's key is derived from a community",
-    "placeholders": {
-      "community": {
-        "type": "String"
-      }
-    }
-  },
+  "@shareChannel_communityNote": {"description": "Shown when the shared channel's key is derived from a community", "placeholders": {"community": {"type": "String"}}},
   "channelPath_copyPath": "Copy path",
-  "@channelPath_copyPath": {
-    "description": "Copies the repeaters a message went through as comma-separated hex prefixes, sender first"
-  },
+  "@channelPath_copyPath": {"description": "Copies the repeaters a message went through as comma-separated hex prefixes, sender first"},
   "channelPath_copyPathReversed": "Copy reversed path",
-  "@channelPath_copyPathReversed": {
-    "description": "Copies the same list last repeater first, as a reply travels"
-  },
+  "@channelPath_copyPathReversed": {"description": "Copies the same list last repeater first, as a reply travels"},
   "channelPath_pathCopied": "Path copied",
   "settings_rebootToApply": "The radio uses the saved changes after a reboot",
-  "@settings_rebootToApply": {
-    "description": "Subtitle of the Reboot Device row shown after saving settings that need a reboot"
-  },
+  "@settings_rebootToApply": {"description": "Subtitle of the Reboot Device row shown after saving settings that need a reboot"},
   "settings_blePinSubtitle": "The PIN a phone needs to pair with the radio",
-  "@settings_blePinSubtitle": {
-    "description": "Subtitle of the Bluetooth PIN row in Settings"
-  },
+  "@settings_blePinSubtitle": {"description": "Subtitle of the Bluetooth PIN row in Settings"},
   "blePin_info": "The radio uses a new PIN after its next reboot.",
-  "@blePin_info": {
-    "description": "Note at the top of the Bluetooth PIN page"
-  },
+  "@blePin_info": {"description": "Note at the top of the Bluetooth PIN page"},
   "blePin_fixed": "Fixed PIN",
-  "@blePin_fixed": {
-    "description": "Switch: use a PIN chosen by the user"
-  },
+  "@blePin_fixed": {"description": "Switch: use a PIN chosen by the user"},
   "blePin_fixedOnSubtitle": "The radio always asks for this PIN",
-  "@blePin_fixedOnSubtitle": {
-    "description": "Subtitle of the Fixed PIN switch while on"
-  },
+  "@blePin_fixedOnSubtitle": {"description": "Subtitle of the Fixed PIN switch while on"},
   "blePin_fixedOffSubtitle": "A radio with a screen shows a new PIN after each start, others use the PIN from the firmware, often 123456",
-  "@blePin_fixedOffSubtitle": {
-    "description": "Subtitle of the Fixed PIN switch while off"
-  },
+  "@blePin_fixedOffSubtitle": {"description": "Subtitle of the Fixed PIN switch while off"},
   "blePin_field": "PIN",
-  "@blePin_field": {
-    "description": "Label of the PIN field"
-  },
+  "@blePin_field": {"description": "Label of the PIN field"},
   "blePin_rule": "6 digits, the first one can't be 0",
-  "@blePin_rule": {
-    "description": "Helper and error text of the PIN field"
-  },
+  "@blePin_rule": {"description": "Helper and error text of the PIN field"},
   "blePin_saved": "PIN saved. Reboot the radio to use it.",
-  "@blePin_saved": {
-    "description": "Shown after the PIN was saved on the radio"
-  },
+  "@blePin_saved": {"description": "Shown after the PIN was saved on the radio"},
   "blePin_pairingInfo": "Phones that are already paired can keep connecting. If pairing fails after the change, remove the radio in the phone's Bluetooth settings and pair again with the new PIN.",
-  "@blePin_pairingInfo": {
-    "description": "What a new PIN means for phones already paired"
-  },
+  "@blePin_pairingInfo": {"description": "What a new PIN means for phones already paired"},
   "blePin_forgottenInfo": "If you forget the PIN, a radio with a screen shows it. A radio without a screen needs a USB cable to set a new one.",
-  "@blePin_forgottenInfo": {
-    "description": "What to do when the PIN is forgotten"
-  },
+  "@blePin_forgottenInfo": {"description": "What to do when the PIN is forgotten"},
   "factoryReset_title": "Factory Reset",
-  "@factoryReset_title": {
-    "description": "Row in Settings, page title and button"
-  },
+  "@factoryReset_title": {"description": "Row in Settings, page title and button"},
   "factoryReset_subtitle": "Erase everything on the radio, including its identity",
-  "@factoryReset_subtitle": {
-    "description": "Subtitle of the Factory Reset row in Settings"
-  },
+  "@factoryReset_subtitle": {"description": "Subtitle of the Factory Reset row in Settings"},
   "factoryReset_intro": "The radio starts again as if it were new. This can't be undone.",
   "factoryReset_erased": "Erased from the radio",
-  "@factoryReset_erased": {
-    "description": "Section: what the reset erases"
-  },
+  "@factoryReset_erased": {"description": "Section: what the reset erases"},
   "factoryReset_identity": "Identity key",
   "factoryReset_identitySubtitle": "The radio gets a new one. Others see a new node, and messages to the old one no longer reach you",
   "factoryReset_contacts": "Contacts and channels",
@@ -7778,98 +6637,46 @@
   "factoryReset_settings": "Settings",
   "factoryReset_settingsSubtitle": "Name, radio settings, location, Bluetooth PIN and Wi-Fi go back to the firmware defaults",
   "factoryReset_kept": "Kept in the app",
-  "@factoryReset_kept": {
-    "description": "Section: what the app keeps after the reset"
-  },
+  "@factoryReset_kept": {"description": "Section: what the app keeps after the reset"},
   "factoryReset_keptInfo": "Chats saved in this app stay, but under the old identity. After you connect to the reset radio, you see them again only if you restore a backup with the private key.",
   "factoryReset_backupSubtitle": "Do this first, and tick Private Key to be able to get the identity back",
-  "@factoryReset_backupSubtitle": {
-    "description": "Subtitle of the Create Backup row on the Factory Reset page"
-  },
+  "@factoryReset_backupSubtitle": {"description": "Subtitle of the Create Backup row on the Factory Reset page"},
   "factoryReset_confirmMessage": "This erases the identity key, contacts, channels and settings of {name}. It can't be undone.",
-  "@factoryReset_confirmMessage": {
-    "description": "Confirmation dialog of the factory reset",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@factoryReset_confirmMessage": {"description": "Confirmation dialog of the factory reset", "placeholders": {"name": {"type": "String"}}},
   "factoryReset_confirmField": "Type {word} to confirm",
-  "@factoryReset_confirmField": {
-    "description": "Label of the field where the confirmation word is typed",
-    "placeholders": {
-      "word": {
-        "type": "String"
-      }
-    }
-  },
+  "@factoryReset_confirmField": {"description": "Label of the field where the confirmation word is typed", "placeholders": {"word": {"type": "String"}}},
   "factoryReset_doneTitle": "Reset sent",
-  "@factoryReset_doneTitle": {
-    "description": "Shown after the reset command was sent"
-  },
+  "@factoryReset_doneTitle": {"description": "Shown after the reset command was sent"},
   "factoryReset_doneInfo": "The radio erases itself and restarts with a new identity. If you use Bluetooth, first remove the radio in the phone's Bluetooth settings. Then connect and set it up again.",
-  "@factoryReset_doneInfo": {
-    "description": "What to do after the reset"
-  },
+  "@factoryReset_doneInfo": {"description": "What to do after the reset"},
   "tcpSaved_header": "Saved connections",
-  "@tcpSaved_header": {
-    "description": "Section on the TCP tab: radios connected to before"
-  },
+  "@tcpSaved_header": {"description": "Section on the TCP tab: radios connected to before"},
   "tcpSaved_editTitle": "Edit connection",
-  "@tcpSaved_editTitle": {
-    "description": "Dialog title: edit the name, host and port of a saved TCP connection"
-  },
+  "@tcpSaved_editTitle": {"description": "Dialog title: edit the name, host and port of a saved TCP connection"},
   "tcpSaved_nameLabel": "Name (optional)",
-  "@tcpSaved_nameLabel": {
-    "description": "Field: a friendly name for the saved connection"
-  },
+  "@tcpSaved_nameLabel": {"description": "Field: a friendly name for the saved connection"},
   "tcpSaved_removed": "{name} removed",
-  "@tcpSaved_removed": {
-    "description": "After removing a saved TCP connection, next to Undo",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@tcpSaved_removed": {"description": "After removing a saved TCP connection, next to Undo", "placeholders": {"name": {"type": "String"}}},
   "settings_buzzer": "Buzzer",
-  "@settings_buzzer": {
-    "description": "Switch in Settings: the small beeper built into the radio, not the phone"
-  },
+  "@settings_buzzer": {"description": "Switch in Settings: the small beeper built into the radio, not the phone"},
   "settings_buzzerSubtitle": "The radio itself beeps when a message arrives",
   "wifi_title": "Wi-Fi",
-  "@wifi_title": {
-    "description": "Settings row, page title and switch"
-  },
+  "@wifi_title": {"description": "Settings row, page title and switch"},
   "wifi_subtitle": "Connect the radio to your network, so the app can reach it over TCP",
   "wifi_info": "The radio joins this Wi-Fi network when it starts. New settings are used after a reboot. In the app, connect to the radio on the TCP tab with the address shown here.",
   "wifi_overWifiWarning": "You're connected over TCP. If the radio can't join the network after the reboot, you can reach it only over Bluetooth or USB, if it has them.",
-  "@wifi_overWifiWarning": {
-    "description": "Shown on the Wi-Fi page while the app is connected over TCP"
-  },
+  "@wifi_overWifiWarning": {"description": "Shown on the Wi-Fi page while the app is connected over TCP"},
   "wifi_batteryInfo": "Wi-Fi uses more battery. If the radio also has Bluetooth, both work at the same time.",
   "wifi_connectedAs": "Connected as {address}",
-  "@wifi_connectedAs": {
-    "description": "Under the Wi-Fi switch: the radio is in a network; address is IP:port",
-    "placeholders": {
-      "address": {
-        "type": "String"
-      }
-    }
-  },
+  "@wifi_connectedAs": {"description": "Under the Wi-Fi switch: the radio is in a network; address is IP:port", "placeholders": {"address": {"type": "String"}}},
   "wifi_notConnected": "Not connected to a network",
   "wifi_network": "Network name (SSID)",
   "wifi_networkForget": "The radio will forget the saved network",
-  "@wifi_networkForget": {
-    "description": "Helper under the network name field when it was cleared"
-  },
+  "@wifi_networkForget": {"description": "Helper under the network name field when it was cleared"},
   "wifi_passwordNew": "Leave empty for a network without a password",
   "wifi_passwordKeep": "Leave empty to keep the saved password",
   "wifi_turnOffTitle": "Turn off the connection you're using?",
-  "@wifi_turnOffTitle": {
-    "description": "Confirmation before saving Wi-Fi off while connected over it"
-  },
+  "@wifi_turnOffTitle": {"description": "Confirmation before saving Wi-Fi off while connected over it"},
   "wifi_turnOffMessage": "You're connected to the radio over Wi-Fi. After the reboot you can reach it only over Bluetooth or USB, if it has them.",
   "wifi_saved": "Wi-Fi settings saved. They are used after a reboot.",
   "wifi_saveRejected": "The radio rejected the Wi-Fi settings",

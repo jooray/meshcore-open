@@ -22,23 +22,23 @@ const int _channelSecretBytes = 16;
 /// The region names Regions accepts, see `region_management_screen.dart`.
 final RegExp _regionName = RegExp(r'^[a-z0-9-]{1,30}$');
 
-/// Channel link that [parseChannelQr] and the official app read.
+/// Channel link that [parseChannelQr] and the official app read. It carries
+/// the channel's secret, so never log it.
 String buildChannelQrLink({
   required String name,
-  required String pskHex,
+  String? pskHex,
+  Uint8List? psk,
   String? region,
 }) {
-  return Uri(
-    scheme: 'meshcore',
-    host: 'channel',
-    path: '/add',
-    queryParameters: {
-      'name': name,
-      'secret': pskHex,
-      if (region != null && region.isNotEmpty)
-        'region_scope': _withoutHash(region),
-    },
-  ).toString();
+  final secret =
+      pskHex ??
+      [for (final byte in psk!) byte.toRadixString(16).padLeft(2, '0')].join();
+  final base =
+      'meshcore://channel/add?name=${Uri.encodeComponent(name)}&secret=$secret';
+  if (region != null && region.isNotEmpty) {
+    return '$base&region_scope=${Uri.encodeComponent(_withoutHash(region))}';
+  }
+  return base;
 }
 
 String _withoutHash(String region) =>

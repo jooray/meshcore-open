@@ -11,7 +11,7 @@ import 'l10n/locale_tag.dart';
 import 'package:provider/provider.dart';
 
 import 'review_mode/review_mode_storage.dart';
-import 'screens/channels_screen.dart';
+import 'chats/chats_screen.dart';
 import 'utils/platform_info.dart';
 
 import 'connector/meshcore_connector.dart';
@@ -512,7 +512,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
   // home there would replace the route the user is on.
   late final Widget _home = LocalApiPairingHost(
     child: widget.connector.hasRadioData
-        ? const ChannelsScreen()
+        ? const ChatsScreen()
         : const ConnectScreen(),
   );
 
